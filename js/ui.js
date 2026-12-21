@@ -1,0 +1,151 @@
+// Kleine Bausteine für die Oberfläche: Elemente bauen, Hinweise, Fenster, Schneegestöber.
+
+export const $ = (s, root = document) => root.querySelector(s);
+
+/** Element bauen: h('button', { class: 'chip', text: 'OK', onclick: fn }, kind1, kind2) */
+export function h(tag, attrs = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === 'text') el.textContent = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  el.append(...kids.filter((x) => x !== null && x !== undefined && x !== false));
+  return el;
+}
+
+export function icon(name, cls = '') {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  if (cls) svg.setAttribute('class', cls);
+  svg.setAttribute('aria-hidden', 'true');
+  const use = document.createElementNS(NS, 'use');
+  use.setAttribute('href', '#i-' + name);
+  svg.append(use);
+  return svg;
+}
+
+/** Cover-Bild mit Ersatz, falls keins da ist oder es nicht lädt. */
+export function cover(url, cls = 'cover') {
+  const box = h('span', { class: cls, 'aria-hidden': 'true' }, icon('music'));
+  if (url) {
+    const img = h('img', { src: url, alt: '', loading: 'lazy', draggable: 'false', referrerpolicy: 'no-referrer' });
+    img.addEventListener('error', () => img.remove());
+    box.append(img);
+  }
+  return box;
+}
+
+/** Schallplatte in ein Element legen. */
+export function fillDisc(el, label = '') {
+  el.replaceChildren($('#tplDisc').content.cloneNode(true));
+  $('.label-text', el).textContent = label;
+}
+
+/** Hat das Handy „Bewegung reduzieren“ eingeschaltet, laufen Animationen im Zeitraffer. */
+export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** Animation abspielen und warten, bis sie fertig ist. */
+export function animate(el, frames, opts) {
+  const o = typeof opts === 'number' ? { duration: opts } : { ...opts };
+  if (calm()) { o.duration = 1; o.delay = 0; }
+  const a = el.animate(frames, { easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'both', ...o });
+  return a.finished.catch(() => {});
+}
+export const pause = (ms) => new Promise((r) => setTimeout(r, calm() ? Math.min(ms, 20) : ms));
+
+export const buzz = (pattern) => { try { navigator.vibrate && navigator.vibrate(pattern); } catch { /* egal */ } };
+
+export const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
+// ---------------------------------------------------------------- Kurzer Hinweis unten
+
+let toastTimer = 0;
+export function toast(msg) {
+  const el = $('#toast');
+  el.textContent = msg;
+  // Ein offenes Fenster liegt über allem: Der Hinweis muss mit hinein, sonst sieht man ihn nicht.
+  const top = [...document.querySelectorAll('dialog[open]')].pop();
+  (top || document.body).append(el);
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+}
+
+// ---------------------------------------------------------------- Fenster (von unten)
+
+export function openSheet(id) {
+  const d = document.getElementById(id);
+  if (!d.open) d.showModal();
+  const body = $('.sheet-body', d);
+  if (body) body.scrollTop = 0;
+}
+export function closeSheet(id) {
+  const d = document.getElementById(id);
+  if (d.open) d.close();
+}
+export function initSheets() {
+  document.addEventListener('click', (e) => {
+    const open = e.target.closest('[data-sheet]');
+    if (open) { openSheet(open.dataset.sheet); return; }
+    if (e.target.closest('[data-close]')) { e.target.closest('dialog').close(); return; }
+    if (e.target.matches('dialog.sheet')) e.target.close(); // Tipp neben das Fenster
+  });
+}
+
+/** Rückfrage. Ergebnis: true bei Ja, sonst false. */
+export function ask({ title, text = '', yes = 'Ja', no = 'Abbrechen' }) {
+  const d = $('#sheet-ask');
+  $('#askTitle').textContent = title;
+  $('#askText').textContent = text;
+  $('#askYes').textContent = yes;
+  $('#askNo').textContent = no;
+  return new Promise((resolve) => {
+    let answer = false;
+    $('#askYes').onclick = () => { answer = true; d.close(); };
+    $('#askNo').onclick = () => d.close();
+    d.addEventListener('close', () => resolve(answer), { once: true });
+    d.showModal();
+  });
+}
+
+// ---------------------------------------------------------------- Schneegestöber
+
+const FLAKE_COLORS = ['#b5152b', '#8fbfdd', '#dba520', '#17633f', '#ffffff', '#b5152b'];
+export function snowburst(anchor, count = 60) {
+  if (calm()) return;
+  const r = (anchor || document.body).getBoundingClientRect();
+  const x0 = r.left + r.width / 2;
+  const y0 = r.top + r.height / 2;
+  for (let i = 0; i < count; i++) {
+    const p = h('i', { class: 'flake' + ['', ' star', ' dot'][i % 3] }); // Schneeflocke, Stern, Schneeball
+    p.style.cssText = `background:${FLAKE_COLORS[i % FLAKE_COLORS.length]};left:${x0}px;top:${y0}px`;
+    document.body.append(p);
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 80 + Math.random() * 160;
+    const dx = Math.cos(angle) * dist;
+    const dy = Math.sin(angle) * dist - 80;
+    p.animate([
+      { transform: 'translate(-50%, -50%) rotate(0deg)', opacity: 1 },
+      { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(${Math.random() * 540}deg)`, opacity: 1, offset: 0.55 },
+      { transform: `translate(calc(-50% + ${dx * 1.1}px), calc(-50% + ${dy + 260}px)) rotate(${Math.random() * 900}deg)`, opacity: 0 },
+    ], { duration: 1400 + Math.random() * 700, easing: 'cubic-bezier(.2,.7,.4,1)' }).onfinish = () => p.remove();
+  }
+}
+
+// ---------------------------------------------------------------- Bildschirm anlassen
+
+let wakeLock = null;
+let wantLock = false;
+export async function keepAwake(on) {
+  wantLock = on;
+  if (!on) { if (wakeLock) wakeLock.release().catch(() => {}); wakeLock = null; return; }
+  try {
+    if ('wakeLock' in navigator && !wakeLock && document.visibilityState === 'visible') {
+      wakeLock = await navigator.wakeLock.request('screen');
+      wakeLock.addEventListener('release', () => { wakeLock = null; });
+    }
+  } catch { /* nicht unterstützt */ }
+}
+document.addEventListener('visibilitychange', () => { if (wantLock && document.visibilityState === 'visible') keepAwake(true); });

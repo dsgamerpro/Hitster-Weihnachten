@@ -1,934 +1,237 @@
-import { parseCard, parseSongsCsv, extractSpotifyId, parseTime, formatTime, spotifyTrackUrl, sleep } from './common.js?v=1';
-import * as sp from './spotify.js?v=1';
-import { Scanner, decodeImageFile } from './scanner.js?v=1';
-
-const $ = (s) => document.querySelector(s);
-const el = {
-  turntable: $('#turntable'),
-  vinyl: $('#vinyl'),
-  labelText: $('#labelText'),
-  kicker: $('#kicker'),
-  status: $('#status'),
-  time: $('#time'),
-  controls: $('#controls'),
-  btnRestart: $('#btnRestart'),
-  btnReveal: $('#btnReveal'),
-  reveal: $('#reveal'),
-  alert: $('#alert'),
-  alertText: $('#alertText'),
-  alertLink: $('#alertLink'),
-  alertRetry: $('#alertRetry'),
-  alertDevices: $('#alertDevices'),
-  btnScan: $('#btnScan'),
-  btnScanText: $('#btnScanText'),
-  scanner: $('#scanner'),
-  camera: $('#camera'),
-  scanHint: $('#scanHint'),
-  btnTorch: $('#btnTorch'),
-  btnCloseScan: $('#btnCloseScan'),
-  photoInput: $('#photoInput'),
-  manualForm: $('#manualForm'),
-  manualInput: $('#manualInput'),
-  toast: $('#toast'),
-};
+// Start der App: Bildschirme wechseln, Hauptmenü, Einstellungen, Spotify-Anmeldung.
+import * as sp from './spotify.js?v=2';
+import * as lib from './library.js?v=2';
+import * as G from './game.js?v=2';
+import * as play from './play.js?v=2';
+import { Player } from './player.js?v=2';
+import { initMusic, openMusic } from './music.js?v=2';
+import { initSetup, openSetup } from './setup.js?v=2';
+import { openFinale, stopFinale } from './finale.js?v=2';
+import { $, h, toast, snowburst, initSheets, openSheet, closeSheet, ask, fillDisc, plural } from './ui.js?v=2';
 
 // ---------------------------------------------------------------- Einstellungen
 
 const SETTINGS_KEY = 'merryhits.settings';
-const settings = { startMode: 'card', stopAfter: 0, autoplay: true, device: 'browser' };
-try { Object.assign(settings, JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}')); } catch { /* egal */ }
-delete settings.playMode; // alte Einstellung aus früheren Versionen
+const settings = { startMode: 'zero', device: 'browser' };
+try {
+  const s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+  if (s.startMode === 'random') settings.startMode = 'random';
+  if (s.device) settings.device = s.device;
+} catch { /* Standard */ }
 const saveSettings = () => localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+localStorage.removeItem('merryhits.game');        // Zähler und Karten der alten Version
+localStorage.removeItem('merryhits.pendingCard');
 
-const ready = () => sp.isConfigured() && sp.isLoggedIn();
-
-// ---------------------------------------------------------------- Songliste (songs.csv)
-// Optional: Steht eine Kartennummer in songs.csv, gilt der Spotify-Link dort. So lassen sich
-// Songs austauschen, ohne die Karte neu zu drucken.
-
-let songListPromise = null;
-function getSongList() {
-  if (!songListPromise) {
-    songListPromise = fetch('songs.csv', { cache: 'no-cache' })
-      .then((r) => (r.ok ? r.text() : ''))
-      .then(parseSongsCsv)
-      .catch(() => []);
-  }
-  return songListPromise;
-}
-
-async function resolveCard(card) {
-  const list = await getSongList();
-  let entry = null;
-  if (card.k) entry = list.find((s) => String(parseInt(s.nr, 10)) === card.k) || null;
-  if (!entry && card.sp) entry = list.find((s) => extractSpotifyId(s.spotify) === card.sp) || null;
-
-  let id = card.sp;
-  let s = card.s;
-  const listId = entry ? extractSpotifyId(entry.spotify) : null;
-  if (listId && listId !== card.sp) { id = listId; s = parseTime(entry.start); }
-  else if (entry && String(entry.start || '').trim() !== '') s = parseTime(entry.start);
-  return { k: card.k, sp: id, s, info: entry };
-}
-
-// ---------------------------------------------------------------- Wiedergabe über Spotify
-
-let current = null; // { k, sp, s, info, startPos }
-let view = 'idle';
-let target = null; // { type: 'sdk' | 'remote', id, name }
-let sdkDeviceId = null;
-let hasPlayed = false;
-let activeTrackId = null;
-let lastState = null;
-let ignoreUntil = 0;
-let playToken = 0;
-let pollTimer = 0;
-let tickTimer = 0;
-let watchTimer = 0;
-let playedMs = 0;
-let playingSince = 0;
-let limitOff = false;
-let timeUp = false;
-
-const sdkHandlers = {
-  name: 'Merry Hits',
-  onState: (s) => {
-    if (target && target.type === 'sdk' && current && s) applyState(normalizeSdk(s));
-  },
-  onAutoplayFailed: () => {
-    if (current && target && target.type === 'sdk') setView('tap');
-  },
-};
-
-function startSdk() {
-  return sp.initSdk(sdkHandlers).then((id) => { sdkDeviceId = id; return id; });
-}
-
-async function getDevices() {
-  const r = await sp.api('/me/player/devices');
-  return ((r && r.devices) || []).filter((d) => d.id);
-}
-
-class PlaybackError extends Error {
-  constructor(message, { devices = false } = {}) { super(message); this.devices = devices; }
-}
-
-async function resolveTarget() {
-  const pref = settings.device;
-  if (!pref || pref === 'browser') {
-    try {
-      const id = await startSdk();
-      return { type: 'sdk', id, name: 'Dieses Handy' };
-    } catch (e) {
-      const list = await getDevices().catch(() => []);
-      const d = list.find((x) => x.is_active && x.id !== sdkDeviceId) || list.find((x) => !x.is_restricted && x.id !== sdkDeviceId);
-      if (d) {
-        toast(`Spiele auf „${d.name}“`);
-        return { type: 'remote', id: d.id, name: d.name };
-      }
-      throw new PlaybackError(`${e.message} Öffne die Spotify-App und wähl sie unter „Gerät wählen“ aus.`, { devices: true });
-    }
-  }
-  const list = await getDevices();
-  const d = list.find((x) => x.id === pref.id) || list.find((x) => x.name === pref.name);
-  if (!d) throw new PlaybackError(`„${pref.name}“ ist gerade nicht erreichbar. Öffne Spotify auf dem Gerät oder wähl ein anderes.`, { devices: true });
-  if (d.id !== pref.id) { settings.device = { id: d.id, name: d.name }; saveSettings(); }
-  return { type: 'remote', id: d.id, name: d.name };
-}
-
-async function playTrack(t, trackId, posMs) {
-  for (let i = 0; ; i++) {
-    try {
-      await sp.api('/me/player/play', {
-        method: 'PUT',
-        query: { device_id: t.id },
-        body: { uris: ['spotify:track:' + trackId], position_ms: Math.max(0, Math.floor(posMs)) },
-      });
-      return;
-    } catch (e) {
-      // Ein frisch gestarteter Browser-Player ist bei Spotify manchmal erst nach einer Sekunde bekannt.
-      if (e.status === 404 && i < 2) { await sleep(1200); continue; }
-      throw e;
-    }
-  }
-}
-
-async function startPlayback() {
-  if (!current) return;
-  const token = ++playToken;
-  hideAlert();
-  setView('loading');
-  stopPolling();
-  try {
-    target = await resolveTarget();
-    if (token !== playToken) return;
-    let posMs = (current.startPos || 0) * 1000;
-    if (settings.startMode === 'random') {
-      const tr = await sp.getTrack(current.sp).catch(() => null);
-      const d = (tr && tr.duration_ms) || 0;
-      if (d > 45000) posMs = Math.floor(d * (0.15 + Math.random() * 0.45));
-    }
-    hasPlayed = false;
-    activeTrackId = null;
-    await playTrack(target, current.sp, posMs);
-    if (token !== playToken) return;
-    startPolling();
-    armWatch();
-  } catch (e) {
-    if (token !== playToken) return;
-    handlePlaybackError(e);
-  }
-}
-
-function handlePlaybackError(e) {
-  stopPolling();
-  clearTimeout(watchTimer);
-  releaseWakeLock();
-  const msg = e instanceof PlaybackError ? e.message : sp.explainError(e);
-  if (e.status === 401 && !sp.isLoggedIn()) refreshMain();
-  showAlert(msg, {
-    retry: !!current,
-    devices: (e instanceof PlaybackError && e.devices) || e.status === 404,
-    link: current && current.sp,
-  });
-  setView(current ? 'error' : 'idle');
-}
-
-/** Läuft nach ein paar Sekunden noch nichts, braucht das Handy einen Tipp (Autoplay-Sperre). */
-function armWatch(ms = 6000) {
-  clearTimeout(watchTimer);
-  watchTimer = setTimeout(() => {
-    if (!current || hasPlayed || view === 'error') return;
-    if (target && target.type === 'sdk') setView('tap');
-    else showAlert(`Spotify startet nicht auf „${target ? target.name : 'dem Gerät'}“. Ist Spotify dort geöffnet?`, { retry: true, devices: true });
-  }, ms);
-}
-
-function normalizeSdk(s) {
-  const tr = s.track_window && s.track_window.current_track;
-  return { playing: !s.paused, position: s.position || 0, duration: s.duration || 0, trackId: tr ? tr.id : null };
-}
-
-async function readState() {
-  if (target.type === 'sdk' && sp.sdkPlayer) {
-    const s = await sp.sdkPlayer.getCurrentState();
-    return s ? normalizeSdk(s) : { playing: false, position: lastState ? lastState.position : 0, duration: 0, trackId: null };
-  }
-  const s = await sp.api('/me/player');
-  if (!s) return { playing: false, position: lastState ? lastState.position : 0, duration: 0, trackId: null };
-  if (s.device && s.device.id && s.device.id !== target.id) {
-    return { playing: false, position: s.progress_ms || 0, duration: 0, trackId: null, elsewhere: true };
-  }
-  return {
-    playing: !!s.is_playing,
-    position: s.progress_ms || 0,
-    duration: (s.item && s.item.duration_ms) || 0,
-    trackId: (s.item && s.item.id) || null,
-  };
-}
-
-function applyState(st) {
-  st.at = performance.now();
-  lastState = st;
-  if (performance.now() < ignoreUntil) return;
-  if (st.playing) {
-    if (!hasPlayed) {
-      hasPlayed = true;
-      activeTrackId = st.trackId;
-      clearTimeout(watchTimer);
-      hideAlert();
-    } else if (activeTrackId && st.trackId && st.trackId !== activeTrackId) {
-      // Spotify ist von selbst zum nächsten Song gesprungen
-      pausePlayback('ended');
-      return;
-    }
-    if (!playingSince) playingSince = performance.now();
-    if (view !== 'playing') setView('playing');
-  } else {
-    accumulate();
-    if (hasPlayed && view === 'playing') {
-      const atEnd = st.position === 0 || (st.duration && st.position >= st.duration - 1500);
-      setView(timeUp ? 'timeup' : atEnd ? 'ended' : 'paused');
-    }
-  }
-}
-
-function startPolling() {
-  stopPolling();
-  pollOnce();
-}
-function stopPolling() { clearTimeout(pollTimer); }
-async function pollOnce() {
-  clearTimeout(pollTimer);
-  if (!current || !target) return;
-  try {
-    const st = await readState();
-    if (st) applyState(st);
-  } catch (e) {
-    if (e.status === 401 && !sp.isLoggedIn()) { handlePlaybackError(e); return; }
-  }
-  let interval = target.type === 'sdk' ? 1000 : 2000;
-  if (view !== 'playing' && view !== 'loading') interval = 4000;
-  if (document.visibilityState !== 'visible') interval = 6000;
-  pollTimer = setTimeout(pollOnce, interval);
-}
-
-function accumulate() {
-  if (playingSince) playedMs += performance.now() - playingSince;
-  playingSince = 0;
-}
-
-function startTick() {
-  clearInterval(tickTimer);
-  tickTimer = setInterval(() => {
-    if (lastState) {
-      const pos = lastState.position + (view === 'playing' && lastState.playing ? performance.now() - lastState.at : 0);
-      el.time.textContent = formatTime(pos / 1000);
-    }
-    if (view === 'playing' && settings.stopAfter > 0 && !limitOff && playingSince) {
-      if (playedMs + (performance.now() - playingSince) >= settings.stopAfter * 1000) {
-        timeUp = true;
-        pausePlayback('timeup');
-      }
-    }
-  }, 250);
-}
-
-async function pausePlayback(nextView = 'paused') {
-  if (!target) return;
-  ignoreUntil = performance.now() + 1800;
-  accumulate();
-  setView(nextView);
-  releaseWakeLock();
-  try {
-    if (target.type === 'sdk' && sp.sdkPlayer) await sp.sdkPlayer.pause();
-    else await sp.api('/me/player/pause', { method: 'PUT', query: { device_id: target.id } });
-  } catch (e) {
-    if (e.status && e.status !== 403) handlePlaybackError(e);
-  }
-}
-
-async function resumePlayback() {
-  if (!target) { startPlayback(); return; }
-  ignoreUntil = performance.now() + 1800;
-  if (!playingSince) playingSince = performance.now();
-  setView('playing');
-  try {
-    if (target.type === 'sdk' && sp.sdkPlayer && (await sp.sdkPlayer.getCurrentState())) {
-      await sp.sdkPlayer.resume();
-    } else if (target.type === 'sdk') {
-      await playTrack(target, current.sp, lastState ? lastState.position : current.startPos * 1000);
-    } else {
-      await sp.api('/me/player/play', { method: 'PUT', query: { device_id: target.id } });
-    }
-    if (!hasPlayed) armWatch();
-    startPolling();
-  } catch (e) {
-    if (e.status !== 403) handlePlaybackError(e);
-  }
-}
-
-async function restart() {
-  if (!current) return;
-  sp.activateSdkElement();
-  hideReveal();
-  playedMs = 0; playingSince = 0; timeUp = false; limitOff = false;
-  if (!target) { startPlayback(); return; }
-  ignoreUntil = performance.now() + 1800;
-  setView('playing');
-  playingSince = performance.now();
-  try {
-    await playTrack(target, current.sp, current.startPos * 1000);
-    lastState = { playing: true, position: current.startPos * 1000, duration: 0, trackId: activeTrackId, at: performance.now() };
-    startPolling();
-  } catch (e) {
-    handlePlaybackError(e);
-  }
-}
-
-async function onVinylClick() {
-  sp.activateSdkElement();
-  if (!ready()) { mainAction(); return; }
-  if (!current) { startScan(); return; }
-  switch (view) {
-    case 'loading': return;
-    case 'error':
-    case 'ready': startPlayback(); return;
-    case 'playing': pausePlayback(); return;
-    case 'ended': restart(); return;
-    default:
-      if (timeUp) { timeUp = false; limitOff = true; }
-      resumePlayback();
-  }
-}
-
-async function loadCard(raw) {
-  hideAlert();
-  hideReveal();
-  if (!ready()) {
-    localStorage.setItem('merryhits.pendingCard', JSON.stringify(raw));
-    setView('idle');
-    showAlert('Melde dich zuerst mit Spotify an. Danach geht es mit dieser Karte weiter.');
-    return;
-  }
-  if (current && view === 'playing') pausePlayback();
-  const card = await resolveCard(raw);
-  if (!card.sp) {
-    showAlert(`Karte Nr. ${card.k} steht nicht in songs.csv und enthält keinen Spotify-Link.`);
-    return;
-  }
-  current = { ...card, startPos: settings.startMode === 'card' ? card.s : 0 };
-  playedMs = 0; playingSince = 0; limitOff = false; timeUp = false; lastState = null;
-  hasPlayed = false; activeTrackId = null;
-  el.time.textContent = '';
-  if (settings.autoplay) startPlayback();
-  else { target = null; setView('ready'); }
-}
-
-// ---------------------------------------------------------------- Anzeige
-
-const VIEWS = {
-  idle: { kicker: 'Ho ho ho!', status: 'Scann die erste Karte', label: 'Ho ho', aria: 'Karte scannen' },
-  login: { kicker: 'Einmal anmelden', status: 'Verbinde dein Spotify-Konto', label: 'Login', aria: 'Mit Spotify verbinden' },
-  loading: { kicker: 'Momentchen', status: 'Der Song wird geladen …', label: '· · ·', aria: 'Song wird geladen' },
-  ready: { kicker: 'Bereit', status: 'Tipp auf die Platte', label: 'Start', aria: 'Abspielen' },
-  tap: { kicker: 'Fast geschafft', status: 'Tipp auf die Platte', label: 'Start', aria: 'Abspielen' },
-  playing: { kicker: 'Welches Jahr?', status: 'Der Song läuft', label: '♪', aria: 'Pause' },
-  paused: { kicker: 'Pause', status: 'Tipp auf die Platte zum Weiterhören', label: 'Pause', aria: 'Weiter abspielen' },
-  timeup: { kicker: 'Zeit um!', status: 'Tipp auf die Platte zum Weiterhören', label: 'Stopp', aria: 'Weiter abspielen' },
-  ended: { kicker: 'Song zu Ende', status: 'Scann die nächste Karte', label: 'Ende', aria: 'Nochmal abspielen' },
-  error: { kicker: 'Oh je', status: 'Das hat nicht geklappt', label: '!', aria: 'Nochmal versuchen' },
-};
-
-function setView(v) {
-  if (v === 'idle' && !ready()) v = 'login';
-  view = v;
-  let cfg = VIEWS[v];
-  if (v === 'login' && sp.needsFreshLogin()) cfg = { ...cfg, kicker: 'Neu anmelden', status: 'Melde dich mit dem richtigen Spotify-Konto an' };
-  el.turntable.dataset.state = v === 'ready' ? 'tap' : v;
-  el.kicker.textContent = cfg.kicker;
-  el.status.textContent = v === 'playing' && target && target.type === 'remote' ? `Läuft auf „${target.name}“` : cfg.status;
-  el.labelText.textContent = v === 'playing' && current && current.k ? 'Nr. ' + current.k : cfg.label;
-  el.vinyl.setAttribute('aria-label', cfg.aria);
-  el.controls.hidden = !current || ['idle', 'login', 'loading', 'tap', 'ready', 'error'].includes(v);
-  if (v === 'playing') { startTick(); requestWakeLock(); }
-  else if (v !== 'loading') clearInterval(tickTimer);
-  refreshMain();
-}
-
-/** Hauptknopf unten: Verbinden → Scannen */
-function refreshMain() {
-  if (!ready()) el.btnScanText.textContent = 'Mit Spotify verbinden';
-  else el.btnScanText.textContent = current ? 'Nächste Karte' : 'Karte scannen';
-}
-
-function mainAction() {
-  sp.activateSdkElement();
-  if (!sp.isConfigured()) { showAlert('Spotify ist nicht eingerichtet: In js/config.js fehlt die Client ID.'); return; }
-  if (!sp.isLoggedIn()) { sp.login().catch((e) => showAlert(e.message)); return; }
-  startScan();
-}
-
-let revealArmed = false;
-let revealTimer = 0;
-function onRevealClick() {
-  const label = el.btnReveal.querySelector('span');
-  if (!revealArmed) {
-    revealArmed = true;
-    el.btnReveal.classList.add('armed');
-    label.textContent = 'Sicher? Nochmal tippen';
-    revealTimer = setTimeout(resetRevealButton, 3500);
-    return;
-  }
-  resetRevealButton();
-  showReveal();
-}
-function resetRevealButton() {
-  clearTimeout(revealTimer);
-  revealArmed = false;
-  el.btnReveal.classList.remove('armed');
-  el.btnReveal.querySelector('span').textContent = 'Lösung';
-}
-
-async function showReveal() {
-  if (!current) return;
-  const info = current.info;
-  let artist = (info && info.interpret) || '';
-  let title = (info && info.titel) || '';
-  let year = (info && info.jahr) || '';
-  let note = '';
-  if (!artist || !title || !year) {
-    try {
-      const tr = await sp.getTrack(current.sp);
-      title = title || tr.name;
-      artist = artist || tr.artists.map((a) => a.name).join(', ');
-      if (!year) { year = sp.yearOf(tr); note = 'Jahr laut Spotify-Album – das Original kann älter sein.'; }
-    } catch { note = 'Songdaten konnten nicht geladen werden.'; }
-  }
-  $('#revealArtist').textContent = artist;
-  $('#revealYear').textContent = year || '????';
-  $('#revealTitle').textContent = title;
-  $('#revealNote').textContent = note;
-  el.reveal.hidden = false;
-  el.reveal.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); // kleine Handys
-  snowburst(el.reveal, 40);
-}
-function hideReveal() { el.reveal.hidden = true; resetRevealButton(); }
-
-function showAlert(text, { retry = false, devices = false, link = null } = {}) {
-  el.alertText.textContent = text;
-  el.alertRetry.hidden = !retry;
-  el.alertDevices.hidden = !devices || !sp.isLoggedIn();
-  if (link) {
-    el.alertLink.href = spotifyTrackUrl(link);
-    el.alertLink.hidden = false;
-  } else el.alertLink.hidden = true;
-  el.alert.hidden = false;
-}
-function hideAlert() { el.alert.hidden = true; }
-
-let toastTimer = 0;
-function toast(msg) {
-  el.toast.textContent = msg;
-  el.toast.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.toast.classList.remove('show'), 2800);
-}
-
-// ---------------------------------------------------------------- Schneegestöber
-
-const FLAKE_COLORS = ['#b5152b', '#8fbfdd', '#dba520', '#17633f', '#ffffff', '#b5152b'];
-function snowburst(anchor, count = 60) {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const r = (anchor || document.body).getBoundingClientRect();
-  const x0 = r.left + r.width / 2;
-  const y0 = r.top + Math.min(r.height / 2, 120);
-  for (let i = 0; i < count; i++) {
-    const p = document.createElement('i');
-    p.className = 'flake' + ['', ' star', ' dot'][i % 3]; // Schneeflocke, Stern, Schneeball
-    p.style.background = FLAKE_COLORS[i % FLAKE_COLORS.length];
-    p.style.left = x0 + 'px';
-    p.style.top = y0 + 'px';
-    document.body.append(p);
-    const angle = Math.random() * Math.PI * 2;
-    const dist = 80 + Math.random() * 160;
-    const dx = Math.cos(angle) * dist;
-    const dy = Math.sin(angle) * dist - 80;
-    const anim = p.animate([
-      { transform: 'translate(-50%, -50%) rotate(0deg)', opacity: 1 },
-      { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(${Math.random() * 540}deg)`, opacity: 1, offset: 0.55 },
-      { transform: `translate(calc(-50% + ${dx * 1.1}px), calc(-50% + ${dy + 260}px)) rotate(${Math.random() * 900}deg)`, opacity: 0 },
-    ], { duration: 1400 + Math.random() * 700, easing: 'cubic-bezier(.2,.7,.4,1)' });
-    anim.onfinish = () => p.remove();
-  }
-}
-
-// ---------------------------------------------------------------- Bildschirm anlassen
-
-let wakeLock = null;
-async function requestWakeLock() {
-  try {
-    if ('wakeLock' in navigator && !wakeLock && document.visibilityState === 'visible') {
-      wakeLock = await navigator.wakeLock.request('screen');
-      wakeLock.addEventListener('release', () => { wakeLock = null; });
-    }
-  } catch { /* nicht unterstützt */ }
-}
-function releaseWakeLock() {
-  if (wakeLock) wakeLock.release().catch(() => {});
-  wakeLock = null;
-}
-document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible') {
-    if (view === 'playing') requestWakeLock();
-    if (current && target) startPolling();
-  }
+const player = new Player({
+  settings, saveSettings,
+  onView: (v) => play.drawPlayer(v),
+  onError: (text, opts) => play.showPlayError(text, opts),
+  onNotice: toast,
 });
 
-// ---------------------------------------------------------------- Scanner
+// ---------------------------------------------------------------- Bildschirme
 
-const scanner = new Scanner(el.camera, { onCode: handleCode });
-let lastBad = { text: '', at: 0 };
-let torchOn = false;
+const SCREENS = ['menu', 'music', 'setup', 'settings', 'game', 'end'];
+let screen = 'menu';
+let backTo = 'menu'; // von der Musikauswahl zurück zum Menü oder zum Spielaufbau
 
-const CARD_ERRORS = {
-  original: 'Das ist eine Karte aus dem gekauften Spiel. Diese App spielt nur eigene Karten.',
-  youtube: 'Das ist ein YouTube-Link. Diese App spielt Spotify-Links.',
-  shortlink: 'Kurzlinks (spotify.link) gehen nicht. Nimm den vollen Link „open.spotify.com/track/…“.',
-  playlist: 'Das ist eine Playlist. Jede Karte braucht einen einzelnen Song.',
-  unknown: 'Das ist kein Song-Code.',
-};
-
-function setScanHint(text, warn = false) {
-  el.scanHint.textContent = text;
-  el.scanHint.classList.toggle('warn', warn);
-}
-
-function cameraErrorText(e) {
-  switch (e && e.name) {
-    case 'NotAllowedError': return 'Kamera nicht erlaubt. Erlaube sie in den Browser-Einstellungen oder nutze „Foto wählen“.';
-    case 'NotFoundError': return 'Keine Kamera gefunden. Nutze „Foto wählen“.';
-    case 'NotReadableError': return 'Die Kamera wird gerade von einer anderen App benutzt.';
-    case 'InsecureContext': return e.message;
-    default: return 'Kamera konnte nicht starten. Nutze „Foto wählen“.';
+function show(name) {
+  const from = screen;
+  if (name !== from) {
+    if (from === 'game') play.leaveGame();
+    if (from === 'end') stopFinale();
   }
+  screen = name;
+  document.body.dataset.screen = name;
+  SCREENS.forEach((s) => { $('#screen-' + s).hidden = s !== name; });
+  window.scrollTo(0, 0);
+  if (name === 'menu') drawMenu();
+  if (name === 'music') openMusic();
+  if (name === 'setup') openSetup();
+  if (name === 'settings') openSettings();
+  // Damit die Zurück-Taste (Android) und Wischen in der App bleiben und sie nicht schließen
+  if (name !== 'menu' && !(history.state && history.state.inside)) history.pushState({ inside: true }, '');
 }
 
-async function startScan() {
-  if (!el.scanner.hidden) return;
-  if (sp.isLoggedIn() && (settings.device === 'browser' || !settings.device)) startSdk().catch(() => {});
-  if (current && view === 'playing') pausePlayback();
-  el.scanner.hidden = false;
-  history.pushState({ scanner: true }, '');
-  setScanHint('Kamera wird gestartet …');
-  try {
-    await scanner.start();
-    if (el.scanner.hidden) { scanner.stop(); return; }
-    el.btnTorch.hidden = !scanner.torchSupported;
-    setScanHint('QR-Code der Karte in den Rahmen halten');
-  } catch (e) {
-    setScanHint(cameraErrorText(e), true);
-  }
+function goBack() {
+  if (screen === 'music') show(backTo);
+  else show('menu');
 }
 
-function closeScan(fromPopState = false) {
-  if (el.scanner.hidden) return;
-  scanner.stop();
-  torchOn = false;
-  el.btnTorch.classList.remove('on');
-  el.scanner.hidden = true;
-  el.manualInput.value = '';
-  if (!fromPopState && history.state && history.state.scanner) history.back();
-}
-
-function handleCode(text) {
-  const card = parseCard(text);
-  if (card.error) {
-    const now = Date.now();
-    if (text !== lastBad.text || now - lastBad.at > 3000) {
-      setScanHint(CARD_ERRORS[card.error], true);
-      navigator.vibrate?.(30);
-    }
-    lastBad = { text, at: now };
-    return false;
-  }
-  navigator.vibrate?.(60);
-  closeScan();
-  loadCard(card);
-  return true;
-}
-
-el.btnScan.addEventListener('click', mainAction);
-el.btnCloseScan.addEventListener('click', () => closeScan());
-window.addEventListener('popstate', () => closeScan(true));
-el.btnTorch.addEventListener('click', async () => {
-  torchOn = !torchOn;
-  el.btnTorch.classList.toggle('on', torchOn);
-  await scanner.setTorch(torchOn);
-});
-el.photoInput.addEventListener('change', async () => {
-  const file = el.photoInput.files && el.photoInput.files[0];
-  el.photoInput.value = '';
-  if (!file) return;
-  setScanHint('Foto wird gelesen …');
-  try {
-    const text = await decodeImageFile(file);
-    if (!text) setScanHint('Auf dem Foto wurde kein QR-Code gefunden.', true);
-    else handleCode(text);
-  } catch {
-    setScanHint('Das Foto konnte nicht gelesen werden.', true);
-  }
-});
-el.manualForm.addEventListener('submit', (e) => {
-  e.preventDefault();
-  sp.activateSdkElement();
-  const v = el.manualInput.value.trim();
-  if (v) handleCode(v);
+window.addEventListener('popstate', () => {
+  const open = [...document.querySelectorAll('dialog[open]')].pop();
+  if (open) { open.close(); history.pushState({ inside: true }, ''); return; }
+  if (screen === 'menu') return;
+  if (screen === 'game') { history.pushState({ inside: true }, ''); openPause(); return; }
+  goBack();
 });
 
-// ---------------------------------------------------------------- Bedienung
-
-el.vinyl.addEventListener('click', onVinylClick);
-el.btnRestart.addEventListener('click', restart);
-el.btnReveal.addEventListener('click', onRevealClick);
-el.alertRetry.addEventListener('click', () => { sp.activateSdkElement(); hideAlert(); startPlayback(); });
-el.alertDevices.addEventListener('click', () => openSheet('settings', { devices: true }));
-
-// Karte direkt per Link geöffnet (QR-Code mit der normalen Kamera-App gescannt)
-function cardFromLocation() {
-  if (!location.hash || location.hash.length < 3) return;
-  const card = parseCard(location.href);
-  history.replaceState(null, '', location.pathname + location.search);
-  if (!card.error) loadCard(card);
-}
-window.addEventListener('hashchange', cardFromLocation);
-
-// ---------------------------------------------------------------- Sheets
-
-const sheets = {
-  rules: $('#sheet-rules'),
-  settings: $('#sheet-settings'),
-  players: $('#sheet-players'),
-};
-function openSheet(name, opts = {}) {
-  const d = sheets[name];
-  if (name === 'settings') renderSpotifySection(opts);
-  if (name === 'players') renderPlayers();
-  if (!d.open) d.showModal();
-}
-document.querySelectorAll('[data-open]').forEach((b) => b.addEventListener('click', () => openSheet(b.dataset.open)));
-Object.values(sheets).forEach((d) => {
-  d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
-  d.querySelector('[data-close]').addEventListener('click', () => d.close());
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-back]')) goBack();
+  else if (e.target.closest('[data-login]')) login();
 });
 
-function syncSettingsForm() {
-  const f = sheets.settings;
-  f.querySelector(`input[name=startMode][value="${settings.startMode}"]`).checked = true;
-  const stop = f.querySelector(`input[name=stopAfter][value="${settings.stopAfter}"]`);
-  if (stop) stop.checked = true;
-  f.querySelector('input[name=autoplay]').checked = !!settings.autoplay;
+function login() {
+  if (!sp.isConfigured()) { toast('Spotify ist nicht eingerichtet: In js/config.js fehlt die Client ID.'); return; }
+  sp.login().catch((e) => toast(e.message));
 }
-sheets.settings.addEventListener('change', (e) => {
-  const t = e.target;
-  if (t.name === 'startMode') settings.startMode = t.value;
-  else if (t.name === 'stopAfter') settings.stopAfter = parseInt(t.value, 10) || 0;
-  else if (t.name === 'autoplay') settings.autoplay = t.checked;
-  else if (t.name === 'device') {
-    settings.device = t.value === 'browser' ? 'browser' : { id: t.value, name: t.dataset.name };
-    if (current) toast('Gilt ab dem nächsten Song.');
-  } else return;
-  saveSettings();
+
+// ---------------------------------------------------------------- Hauptmenü
+
+function drawMenu() {
+  const saved = play.savedGame();
+  const list = lib.selectedPlaylist();
+  const ready = sp.isLoggedIn();
+  $('#btnResume').hidden = !saved || !ready;
+  if (saved) $('#resumeInfo').textContent = `Runde ${saved.round}, ${G.activePlayer(saved).name} ist dran`;
+  $('#btnStart').classList.toggle('calm', !$('#btnResume').hidden);
+  $('#btnStart span').textContent = !ready ? 'Mit Spotify verbinden' : 'Spiel starten';
+  $('#menuMusic').textContent = list ? `${list.name} · ${plural(lib.listStats(list).on, 'Song', 'Songs')}` : 'Playlist hinzufügen';
+  $('#menuSpotify').textContent = ready ? 'Spotify ist verbunden' : 'Spotify ist nicht verbunden';
+}
+
+$('#btnStart').addEventListener('click', async () => {
+  player.unlock();
+  if (!sp.isLoggedIn()) { login(); return; }
+  if (play.savedGame() && !(await ask({ title: 'Neues Spiel beginnen?', text: 'Die gespeicherte Partie wird gelöscht, sobald das neue Spiel losgeht.', yes: 'Neues Spiel' }))) return;
+  if (!lib.selectedPlaylist()) { backTo = 'setup'; show('music'); toast('Such dir zuerst die Musik aus.'); return; }
+  show('setup');
+});
+$('#btnResume').addEventListener('click', () => { player.unlock(); const saved = play.savedGame(); if (saved) startGame(saved); });
+$('#btnMusic').addEventListener('click', () => { backTo = 'menu'; show('music'); });
+$('#btnSettings').addEventListener('click', () => show('settings'));
+
+// ---------------------------------------------------------------- Spiel und Siegerehrung
+
+function startGame(game) {
+  player.unlock();
+  show('game');
+  play.openGame(game);
+}
+
+/** Songs für den Neustart: aktuelle Auswahl der Playlist, sonst die Songs aus der Partie selbst. */
+function songsFor(game) {
+  const list = lib.getPlaylist(game.playlist.id);
+  return list ? lib.playableSongs(list) : Object.entries(game.songs).map(([id, s]) => ({ id, ...s }));
+}
+
+let finished = null;
+function finish(game) {
+  finished = game;
+  show('end');
+  openFinale(game, G.freshSongCount(game, songsFor(game)));
+}
+function again(make) {
+  try { startGame(make(finished, songsFor(finished))); } catch (e) { toast(e.message); }
+}
+$('#btnAgain').addEventListener('click', () => again(G.restartSame));
+$('#btnFresh').addEventListener('click', () => again(G.restartFresh));
+$('#btnHome').addEventListener('click', () => show('menu'));
+
+function openPause() { play.pauseForMenu(); openSheet('sheet-pause'); }
+$('#btnPause').addEventListener('click', openPause);
+$('#sheet-pause').addEventListener('close', () => { if (screen === 'game') play.resumeFromMenu(); });
+$('#btnLeave').addEventListener('click', () => { show('menu'); closeSheet('sheet-pause'); });
+$('#btnFinish').addEventListener('click', async () => {
+  if (!(await ask({ title: 'Partie jetzt beenden?', text: 'Es gewinnt, wer gerade die meisten Karten hat.', yes: 'Beenden' }))) return;
+  play.finishNow();
+  closeSheet('sheet-pause');
 });
 
-// ---------------------------------------------------------------- Spotify-Bereich in den Einstellungen
+// Gerät wählen, wenn die Wiedergabe hakt: Partie ist gespeichert, danach geht es im Menü weiter
+$('#alertDevices').addEventListener('click', () => { show('settings'); $('#deviceField').scrollIntoView({ block: 'start' }); });
+
+// ---------------------------------------------------------------- Einstellungen: Spotify und Gerät
 
 let profile = null;
-let deviceCache = [];
-const spEl = {
-  status: $('#spStatus'),
-  connect: $('#spConnect'),
-  deviceField: $('#deviceField'),
-  deviceList: $('#deviceList'),
-  btnDevices: $('#btnDevices'),
-  forget: $('#spForget'),
-  btnForget: $('#btnForget'),
-};
-
+let devices = [];
 const DEVICE_TYPES = { Smartphone: 'Handy', Computer: 'Computer', Speaker: 'Lautsprecher', TV: 'Fernseher', Tablet: 'Tablet', CastAudio: 'Cast-Lautsprecher', CastVideo: 'Chromecast', AVR: 'Receiver', STB: 'TV-Box', GameConsole: 'Spielkonsole', Automobile: 'Auto' };
 
-async function loadProfile() {
-  try {
-    profile = await sp.api('/me');
-  } catch (e) {
-    profile = null;
-    if (e.status === 403) showAlert(sp.explainError(e));
-    else if (e.status === 401 && !sp.isLoggedIn()) setView(view);
-  }
-  return profile;
+function openSettings() {
+  $(`input[name=startMode][value="${settings.startMode}"]`).checked = true;
+  const on = sp.isLoggedIn();
+  $('#spConnect').hidden = on;
+  $('#spForget').hidden = !on;
+  $('#deviceField').hidden = !on;
+  drawSpotify();
+  if (on) { drawDevices(); findDevices(); }
 }
 
-function renderSpotifySection(opts = {}) {
-  syncSettingsForm();
-  if (!sp.isLoggedIn()) {
-    spEl.status.textContent = sp.needsFreshLogin() ? 'Verbindung gelöscht – bitte neu anmelden' : 'Nicht verbunden';
-    spEl.connect.textContent = sp.needsFreshLogin() ? 'Neu anmelden' : 'Verbinden';
-    spEl.connect.hidden = false;
-    spEl.deviceField.hidden = true;
-    spEl.forget.hidden = true;
-  } else {
-    spEl.status.textContent = profile && profile.display_name ? `Verbunden als ${profile.display_name}` : 'Verbunden';
-    spEl.connect.hidden = true;
-    spEl.deviceField.hidden = false;
-    spEl.forget.hidden = false;
-    renderDevices();
-    refreshDevices();
-  }
-  if (opts.devices && !spEl.deviceField.hidden) setTimeout(() => spEl.deviceField.scrollIntoView({ block: 'center', behavior: 'smooth' }), 150);
+function drawSpotify() {
+  const name = profile && (profile.display_name || profile.id);
+  $('#spStatus').textContent = sp.isLoggedIn() ? (name ? `Verbunden als ${name}` : 'Verbunden') : sp.needsFreshLogin() ? 'Verbindung gelöscht, bitte neu anmelden' : 'Nicht verbunden';
 }
 
-function renderDevices() {
+function drawDevices() {
   const pref = settings.device;
   const prefId = pref && pref !== 'browser' ? pref.id : 'browser';
   const rows = [{ id: 'browser', name: 'Dieses Handy', sub: sp.sdkProblem || 'Der Song läuft direkt hier in der App' }];
-  for (const d of deviceCache) {
-    if (d.id === sdkDeviceId) continue;
-    rows.push({ id: d.id, name: d.name, sub: (DEVICE_TYPES[d.type] || d.type) + (d.is_active ? ' · gerade aktiv' : '') });
+  for (const d of devices) {
+    if (d.id !== player.sdkDeviceId) rows.push({ id: d.id, name: d.name, sub: (DEVICE_TYPES[d.type] || d.type) + (d.is_active ? ' · gerade aktiv' : '') });
   }
-  if (prefId !== 'browser' && !rows.some((r) => r.id === prefId)) {
-    rows.push({ id: prefId, name: pref.name, sub: 'gerade nicht erreichbar' });
-  }
-  spEl.deviceList.innerHTML = '';
-  for (const r of rows) {
-    const label = document.createElement('label');
-    label.className = 'device';
-    const input = document.createElement('input');
-    input.type = 'radio';
-    input.name = 'device';
-    input.value = r.id;
-    input.dataset.name = r.name;
-    input.checked = r.id === prefId;
-    const span = document.createElement('span');
-    span.innerHTML = '<b></b><small></small>';
-    span.querySelector('b').textContent = r.name;
-    span.querySelector('small').textContent = r.sub;
-    label.append(input, span);
-    spEl.deviceList.append(label);
-  }
+  if (!rows.some((r) => r.id === prefId)) rows.push({ id: prefId, name: pref.name, sub: 'gerade nicht erreichbar' });
+  $('#deviceList').replaceChildren(...rows.map((r) => h('label', { class: 'opt' },
+    h('input', { type: 'radio', name: 'device', value: r.id, 'data-name': r.name, checked: r.id === prefId }), h('span', {}, r.name, h('small', { text: r.sub })))));
 }
 
-async function refreshDevices() {
-  spEl.btnDevices.disabled = true;
-  spEl.btnDevices.textContent = 'Suche …';
+async function findDevices() {
+  const btn = $('#btnDevices');
+  btn.disabled = true;
+  btn.textContent = 'Suche …';
   try {
-    if (!profile) await loadProfile();
-    if (profile) spEl.status.textContent = `Verbunden als ${profile.display_name || profile.id}`;
-    deviceCache = await getDevices();
-  } catch (e) {
-    toast(sp.explainError(e));
-  }
-  spEl.btnDevices.disabled = false;
-  spEl.btnDevices.textContent = 'Geräte suchen';
-  renderDevices();
+    if (!profile) profile = await sp.api('/me');
+    devices = await player.getDevices();
+  } catch (e) { toast(sp.explainError(e)); }
+  btn.disabled = false;
+  btn.textContent = 'Geräte suchen';
+  drawSpotify();
+  if (sp.isLoggedIn()) drawDevices(); else openSettings();
 }
+$('#btnDevices').addEventListener('click', findDevices);
 
-spEl.btnDevices.addEventListener('click', refreshDevices);
-spEl.connect.addEventListener('click', () => {
-  if (!sp.isLoggedIn()) sp.login().catch((e) => toast(e.message));
+$('#screen-settings').addEventListener('change', (e) => {
+  const t = e.target;
+  if (t.name === 'startMode') settings.startMode = t.value;
+  else if (t.name === 'device') settings.device = t.value === 'browser' ? 'browser' : { id: t.value, name: t.dataset.name };
+  else return;
+  saveSettings();
 });
 
-/** Verbindung zum Spotify-Konto löschen – danach komplett neue Anmeldung mit Kontoauswahl. */
-async function forgetSpotify() {
+/** Verbindung zum Spotify-Konto löschen, danach komplett neue Anmeldung mit Kontoauswahl. */
+$('#btnForget').addEventListener('click', async () => {
   const who = profile && (profile.display_name || profile.id);
-  const ok = confirm(
-    `Spotify-Verbindung${who ? ` mit „${who}“` : ''} löschen?\n\n`
-    + 'Danach meldest du dich bei Spotify komplett neu an und kannst ein anderes Konto wählen.',
-  );
-  if (!ok) return;
-  if (current && view === 'playing') await pausePlayback().catch(() => {});
+  if (!(await ask({ title: 'Spotify-Verbindung löschen?', text: `${who ? `Verbunden ist „${who}“. ` : ''}Danach meldest du dich bei Spotify neu an und kannst ein anderes Konto wählen. Playlists und Jahre bleiben gespeichert.`, yes: 'Löschen' }))) return;
   try { if (sp.sdkPlayer) sp.sdkPlayer.disconnect(); } catch { /* egal */ }
   sp.forgetConnection();
   settings.device = 'browser';
   saveSettings();
-  localStorage.removeItem('merryhits.pendingCard');
-  sessionStorage.setItem('merryhits.toast', 'Spotify-Verbindung gelöscht. Tippe auf „Mit Spotify verbinden“ und melde dich neu an.');
+  sessionStorage.setItem('merryhits.toast', 'Spotify-Verbindung gelöscht. Melde dich jetzt neu an.');
   location.reload();
-}
-spEl.btnForget.addEventListener('click', forgetSpotify);
-
-// ---------------------------------------------------------------- Spieler & Tokens
-
-const GAME_KEY = 'merryhits.game';
-const MODES = {
-  original: { tokens: 2 },
-  profi: { tokens: 5 },
-  experte: { tokens: 3 },
-  team: { tokens: 5 },
-};
-const MAX_TOKENS = 5;
-const WIN_CARDS = 10;
-let game = { mode: 'original', players: [{ name: 'Mama', tokens: 2, cards: 1 }, { name: 'Papa', tokens: 2, cards: 1 }] };
-try { const g = JSON.parse(localStorage.getItem(GAME_KEY) || 'null'); if (g && Array.isArray(g.players)) game = g; } catch { /* egal */ }
-const saveGame = () => localStorage.setItem(GAME_KEY, JSON.stringify(game));
-
-const playersEl = $('#players');
-const modeSelect = $('#modeSelect');
-
-function renderPlayers() {
-  modeSelect.value = game.mode;
-  playersEl.innerHTML = '';
-  game.players.forEach((p, i) => {
-    const li = document.createElement('li');
-    li.className = 'player' + (p.cards >= WIN_CARDS ? ' winner' : '');
-    li.dataset.i = i;
-    const dots = Array.from({ length: MAX_TOKENS }, (_, j) => `<span class="tok${j < p.tokens ? ' full' : ''}"></span>`).join('');
-    li.innerHTML = `
-      <input class="pname" aria-label="Name" maxlength="24">
-      <button class="remove" data-act="del" aria-label="Entfernen">✕</button>
-      <div class="counter"><span class="clabel">Tokens</span><button data-act="tok-" aria-label="Token weg">−</button><span class="val">${dots}</span><button data-act="tok+" aria-label="Token dazu">+</button></div>
-      <div class="counter"><span class="clabel">Karten</span><button data-act="card-" aria-label="Karte weg">−</button><span class="val">${p.cards} / ${WIN_CARDS}${p.cards >= WIN_CARDS ? ' 🏆' : ''}</span><button data-act="card+" aria-label="Karte dazu">+</button></div>`;
-    li.querySelector('.pname').value = p.name;
-    playersEl.append(li);
-  });
-}
-
-playersEl.addEventListener('input', (e) => {
-  if (!e.target.classList.contains('pname')) return;
-  const i = +e.target.closest('.player').dataset.i;
-  game.players[i].name = e.target.value;
-  saveGame();
-});
-playersEl.addEventListener('click', (e) => {
-  const btn = e.target.closest('button[data-act]');
-  if (!btn) return;
-  const i = +btn.closest('.player').dataset.i;
-  const p = game.players[i];
-  let won = false;
-  switch (btn.dataset.act) {
-    case 'tok-': p.tokens = Math.max(0, p.tokens - 1); break;
-    case 'tok+': p.tokens = Math.min(MAX_TOKENS, p.tokens + 1); break;
-    case 'card-': p.cards = Math.max(0, p.cards - 1); break;
-    case 'card+':
-      p.cards += 1;
-      won = p.cards === WIN_CARDS;
-      break;
-    case 'del':
-      if (game.players.length <= 1) return;
-      game.players.splice(i, 1);
-      break;
-  }
-  saveGame();
-  renderPlayers();
-  if (won) {
-    toast(`Ho ho ho! ${p.name || 'Jemand'} hat gewonnen!`);
-    snowburst(playersEl.children[i] || playersEl, 90);
-  }
-});
-$('#btnAddPlayer').addEventListener('click', () => {
-  if (game.mode === 'team') { toast('Im Team-Modus gibt es nur ein Team.'); return; }
-  game.players.push({ name: `Wichtel ${game.players.length + 1}`, tokens: MODES[game.mode].tokens, cards: 1 });
-  saveGame();
-  renderPlayers();
-  playersEl.lastElementChild?.querySelector('.pname')?.select();
-});
-function newGame() {
-  const t = MODES[game.mode].tokens;
-  if (game.mode === 'team') game.players = [{ name: 'Die Wichtel', tokens: t, cards: 1 }];
-  else {
-    if (game.players.length === 1 && /^(Team|Die Wichtel)$/.test(game.players[0].name)) game.players = [{ name: 'Mama' }, { name: 'Papa' }];
-    game.players = game.players.map((p) => ({ name: p.name, tokens: t, cards: 1 }));
-  }
-  saveGame();
-  renderPlayers();
-}
-$('#btnNewGame').addEventListener('click', () => {
-  if (confirm('Neues Spiel starten? Tokens und Karten werden zurückgesetzt.')) newGame();
-});
-modeSelect.addEventListener('change', () => {
-  game.mode = modeSelect.value;
-  newGame();
-  toast('Neues Spiel – Tokens wurden gesetzt.');
 });
 
 // ---------------------------------------------------------------- Start
 
+initSheets();
+document.querySelectorAll('.menu-disc [data-disc]').forEach((d) => fillDisc(d, 'Ho ho'));
+play.initPlay({ player, onEnd: finish });
+initMusic();
+initSetup({ onGo: startGame, onMusic: () => { backTo = 'setup'; show('music'); } });
+lib.onLibraryChange(() => { if (screen === 'menu') drawMenu(); });
+window.addEventListener('online', () => lib.checker.resume());
+setInterval(() => lib.checker.resume(), 30_000); // nach einer Störung von selbst weiterprüfen
+
 (async function boot() {
-  setView('idle');
+  history.replaceState(null, '', location.href);
+  sessionStorage.removeItem('merryhits.retry');
+  show('menu');
   const r = await sp.handleRedirect().catch((e) => ({ error: e.message }));
-  if (r && r.error) showAlert(r.error);
-  if (r && r.ok && r.returnTo) { location.replace(r.returnTo); return; }
-  setView('idle');
-  if (r && r.ok) { toast('Ho ho ho! Spotify ist verbunden.'); snowburst(el.turntable, 70); }
-  const note = sessionStorage.getItem('merryhits.toast');
-  if (note) { sessionStorage.removeItem('merryhits.toast'); setTimeout(() => toast(note), 300); }
-  if (sp.isLoggedIn()) {
-    loadProfile();
-    if (settings.device === 'browser' || !settings.device) startSdk().catch(() => {});
-    const pending = localStorage.getItem('merryhits.pendingCard');
-    if (pending) {
-      localStorage.removeItem('merryhits.pendingCard');
-      try { loadCard(JSON.parse(pending)); } catch { /* egal */ }
-    }
+  if (r) {
+    drawMenu();
+    if (r.error) toast(r.error);
+    else { toast('Ho ho ho! Spotify ist verbunden.'); snowburst($('.menu-disc'), 70); }
   }
-  cardFromLocation();
+  const note = sessionStorage.getItem('merryhits.toast');
+  if (note) { sessionStorage.removeItem('merryhits.toast'); toast(note); }
+  if (sp.isLoggedIn()) player.warmUp();
+  lib.resumeChecks();
 })();

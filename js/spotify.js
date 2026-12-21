@@ -1,11 +1,10 @@
 // Spotify-Anbindung ohne eigenen Server: Login per Authorization Code + PKCE,
-// Web API für Wiedergabe und Songdaten, Web Playback SDK für Musik direkt im Browser.
-import { SPOTIFY_CLIENT_ID } from './config.js?v=1';
-import { loadScript, sleep } from './common.js?v=1';
+// Web API für Wiedergabe und Playlists, Web Playback SDK für Musik direkt im Browser.
+import { SPOTIFY_CLIENT_ID } from './config.js?v=2';
+import { loadScript, sleep } from './common.js?v=2';
 
 // Eigener Präfix: Alle Seiten unter dsgamerpro.github.io teilen sich denselben localStorage.
 const LS_TOKEN = 'merryhits.spotify.token';
-const LS_CLIENT = 'merryhits.spotify.clientId';
 const LS_PKCE = 'merryhits.spotify.pkce';
 const LS_FRESH = 'merryhits.spotify.fresh'; // nach „Verbindung löschen“: nächste Anmeldung komplett neu
 const TOKEN_URL = 'https://accounts.spotify.com/api/token';
@@ -35,15 +34,7 @@ export function redirectUri() {
 }
 
 export function getClientId() {
-  return (localStorage.getItem(LS_CLIENT) || SPOTIFY_CLIENT_ID || '').trim();
-}
-export function clientIdFromConfig() {
-  return !!SPOTIFY_CLIENT_ID;
-}
-export function setClientId(id) {
-  const v = String(id || '').trim();
-  if (v) localStorage.setItem(LS_CLIENT, v);
-  else localStorage.removeItem(LS_CLIENT);
+  return SPOTIFY_CLIENT_ID.trim();
 }
 export function isConfigured() {
   return /^[0-9a-f]{32}$/i.test(getClientId());
@@ -72,7 +63,6 @@ export function forgetConnection() {
   localStorage.removeItem(LS_TOKEN);
   localStorage.removeItem(LS_PKCE);
   localStorage.setItem(LS_FRESH, '1');
-  trackCache.clear();
 }
 
 export function needsFreshLogin() {
@@ -269,40 +259,77 @@ export function activateSdkElement() {
   try { sdkPlayer && sdkPlayer.activateElement && sdkPlayer.activateElement(); } catch { /* egal */ }
 }
 
-// ---------------------------------------------------------------- Songdaten
+// ---------------------------------------------------------------- Playlists
 
-const trackCache = new Map();
-export function getTrack(id) {
-  if (!trackCache.has(id)) {
-    const p = api('/tracks/' + id, { query: { market: 'from_token' } });
-    p.catch(() => trackCache.delete(id));
-    trackCache.set(id, p);
-  }
-  return trackCache.get(id);
+const NOT_YOURS = 'PLAYLIST_NOT_YOURS';
+
+/** Name, Bild und Besitzer einer Playlist. */
+export function getPlaylistMeta(playlistId) {
+  return api(`/playlists/${playlistId}`, { query: { fields: 'id,name,images,snapshot_id,collaborative,owner(id,display_name)' } });
 }
 
-/** Alle Songs einer (eigenen) Playlist holen. */
-export async function getPlaylistTracks(playlistId) {
+/** Alle Songs einer Playlist holen. Spotify gibt nur eigene und gemeinsame Playlists heraus. */
+export async function getPlaylistTracks(playlistId, onProgress) {
   const out = [];
-  const path = `/playlists/${playlistId}/items`;
   let offset = 0;
   for (let page = 0; page < 40; page++) {
-    const data = await api(path, { query: { limit: '50', offset: String(offset) } });
-    if (data && !data.items && data.name) {
-      throw new SpotifyError('Diese Playlist gehört dir nicht. Spotify gibt nur eigene Playlists oder solche, an denen du mitarbeitest, heraus.', { status: 403 });
+    const data = await api(`/playlists/${playlistId}/items`, { query: { limit: '50', offset: String(offset) } });
+    if (!data || !Array.isArray(data.items)) throw new SpotifyError('Diese Playlist gehört dir nicht.', { status: 403, reason: NOT_YOURS });
+    for (const it of data.items) {
+      const tr = it && (it.item || it.track);
+      if (tr && tr.type === 'track' && tr.id && !tr.is_local && tr.is_playable !== false) out.push(tr);
     }
-    const items = (data && data.items) || [];
-    for (const it of items) {
-      const tr = it.item || it.track;
-      if (tr && tr.type === 'track' && tr.id) out.push(tr);
-    }
-    if (!data || !data.next || !items.length) break;
-    offset += items.length;
+    offset += data.items.length;
+    onProgress && onProgress(offset, data.total || offset);
+    if (!data.next || !data.items.length) break;
   }
   return out;
 }
 
-export function yearOf(track) {
-  const d = track && track.album && track.album.release_date;
-  return d ? d.slice(0, 4) : '';
+/** Playlists des angemeldeten Kontos, deren Songs Spotify herausgibt. */
+export async function getMyPlaylists() {
+  const me = await api('/me');
+  const out = [];
+  let offset = 0;
+  for (let page = 0; page < 10; page++) {
+    const data = await api('/me/playlists', { query: { limit: '50', offset: String(offset) } });
+    const items = (data && data.items) || [];
+    for (const p of items) {
+      if (!p || !p.id || !(p.collaborative || (p.owner && me && p.owner.id === me.id))) continue;
+      const count = (p.items && p.items.total) ?? (p.tracks && p.tracks.total) ?? null;
+      out.push({ id: p.id, name: p.name || 'Ohne Namen', img: (p.images && p.images[0] && p.images[0].url) || '', count });
+    }
+    offset += items.length;
+    if (!data || !data.next || !items.length) break;
+  }
+  return out;
+}
+
+/** Fehlermeldung beim Laden einer Playlist (404 heißt hier etwas anderes als beim Abspielen). */
+export function explainPlaylistError(e) {
+  const status = e && e.status;
+  const msg = String((e && e.message) || '');
+  if (e && e.reason === NOT_YOURS) {
+    return 'Spotify gibt nur Playlists heraus, die dir gehören. Öffne die Playlist in Spotify, tippe auf „…“ → „Zu anderer Playlist hinzufügen“ → „Neue Playlist“ und füge den Link der neuen Playlist hier ein.';
+  }
+  if (status === 404) return 'Diese Playlist hat Spotify nicht gefunden. Playlists von Spotify selbst lassen sich nicht laden. Kopier die Songs in eine eigene Playlist und nimm deren Link.';
+  if (status === 403 && !/registered|developer dashboard|not.*allow/i.test(msg)) return explainPlaylistError({ reason: NOT_YOURS });
+  return explainError(e);
+}
+
+/** Song aus der Spotify-Antwort in das Format der App bringen. */
+/** „Song - Remastered 2011“, „Song (2009 Remaster)“ → „Song“: Der Zusatz stört auf den Karten nur. */
+const REMASTER = /\s*(?:[-–—]\s*|[([]\s*)(?:\d{4}\s+)?(?:digital(?:ly)?\s+)?remaster(?:ed)?(?:\s+(?:version|\d{4}))*\s*[)\]]?\s*$/i;
+
+export function toSong(track) {
+  const images = (track.album && track.album.images) || [];
+  const mid = images.find((i) => i.width && i.width <= 320) || images[1] || images[0];
+  return {
+    id: track.id,
+    t: String(track.name || '').replace(REMASTER, '') || 'Ohne Titel',
+    a: (track.artists || []).map((a) => a.name).filter(Boolean).join(', '),
+    s: parseInt(track.album && track.album.release_date, 10) || 0,
+    d: track.duration_ms || 0,
+    c: (mid && mid.url) || '',
+  };
 }

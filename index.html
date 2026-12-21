@@ -9,21 +9,77 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Merry Hits">
-  <meta name="description" content="Merry Hits – Mama &amp; Papa Edition: Karte scannen, Weihnachtssong hören, Jahr erraten. Frohe Weihnachten!">
+  <meta name="description" content="Merry Hits – Mama &amp; Papa Edition: Päckchen aussuchen, Song hören, in die Zeitleiste einsortieren. Frohe Weihnachten!">
   <title>Merry Hits – Mama &amp; Papa Edition</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icons/icon.svg?v=1" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=1">
-  <link rel="stylesheet" href="css/app.css?v=1">
-  <script type="module" src="js/app.js?v=1"></script>
-  <script type="module" src="js/deko.js?v=1"></script>
+  <link rel="manifest" href="manifest.webmanifest?v=2">
+  <link rel="icon" href="icons/icon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="css/app.css?v=2">
+  <script>
+    // Fehlt wegen wackligem Internet ein Teil der App: einmal von selbst neu laden, danach Bescheid sagen
+    function startFailed() {
+      var tries = Number(sessionStorage.getItem('merryhits.retry') || 0);
+      sessionStorage.setItem('merryhits.retry', tries + 1);
+      if (tries < 2) { setTimeout(function () { location.reload(); }, 1200); return; }
+      sessionStorage.removeItem('merryhits.retry');
+      document.getElementById('startError').hidden = false;
+    }
+  </script>
+  <script type="module" src="js/app.js?v=2" onerror="startFailed()"></script>
+  <script type="module" src="js/deko.js?v=2"></script>
 </head>
-<body>
+<body data-screen="menu">
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4.5 7h15M4.5 12h15M4.5 17h15"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 6v12M15.5 6v12"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17.5V6l10-2v11.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5.5 12h13"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M4 7h3c5 0 5 10 10 10h3M4 17h3c1.7 0 2.8-1.2 3.7-2.7M13.5 9.5C14.4 8 15.4 7 17 7h3M17.5 4.5 20 7l-2.5 2.5M17.5 14.5 20 17l-2.5 2.5"/></symbol>
+    <symbol id="i-grip" viewBox="0 0 24 24"><path d="M8 8h8M8 12h8M8 16h8"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m15.5 15.5 4 4"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.5h4V7M7 7l.8 12.5h8.4L17 7M10.5 10.5v6M13.5 10.5v6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5.5 12.5 4.5 4.5 9-10"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.7a2.3 2.3 0 1 1 3.3 2.1c-.8.4-1.1.9-1.1 1.7M12 16.3v.1"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4.5 11 12 4.5l7.5 6.5M6.5 9.5v10h11v-10"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24"><path d="M5 6h9M5 18h9M5 12h5M19 8.5v7M16.5 13l2.5 2.5 2.5-2.5"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 20V4.5M6 5.5h11l-2.5 3.5 2.5 3.5H6"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.5 6.5H20M8.5 12H20M8.5 17.5H20M4.5 6.5h.1M4.5 12h.1M4.5 17.5h.1"/></symbol>
+  </svg>
+
+  <!-- Schallplatte: wird für Menü, Plattenspieler, Einsortieren und Auspacken kopiert -->
+  <template id="tplDisc">
+    <span class="spin" aria-hidden="true">
+      <span class="grooves"></span>
+      <span class="label">
+        <svg class="label-art" viewBox="0 0 200 200">
+          <defs><path id="lblPath" d="M100 100m-71 0a71 71 0 1 1 142 0a71 71 0 1 1-142 0"/></defs>
+          <circle cx="100" cy="100" r="100" fill="#b5152b"/>
+          <circle cx="100" cy="100" r="92" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>
+          <text fill="#fff" font-size="15" font-weight="800" font-family="system-ui, -apple-system, sans-serif"><textPath href="#lblPath" textLength="440" lengthAdjust="spacing">FROHE WEIHNACHTEN ✦ MERRY HITS ✦</textPath></text>
+          <circle cx="100" cy="100" r="56" fill="#14573a"/>
+          <path transform="translate(62 100) scale(1.1)" d="M0-8V8M-6.9-4L6.9 4M-6.9 4L6.9-4M0-5.4L-2-7.2M0-5.4L2-7.2M0 5.4L-2 7.2M0 5.4L2 7.2M-4.7-2.7L-7.2-1.9M-4.7-2.7L-5.2-5.3M4.7 2.7L7.2 1.9M4.7 2.7L5.2 5.3M-4.7 2.7L-7.2 1.9M-4.7 2.7L-5.2 5.3M4.7-2.7L7.2-1.9M4.7-2.7L5.2-5.3" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".75"/>
+          <path transform="translate(138 100) scale(1.1)" d="M0-8V8M-6.9-4L6.9 4M-6.9 4L6.9-4M0-5.4L-2-7.2M0-5.4L2-7.2M0 5.4L-2 7.2M0 5.4L2 7.2M-4.7-2.7L-7.2-1.9M-4.7-2.7L-5.2-5.3M4.7 2.7L7.2 1.9M4.7 2.7L5.2 5.3M-4.7 2.7L-7.2 1.9M-4.7 2.7L-5.2 5.3M4.7-2.7L7.2-1.9M4.7-2.7L5.2-5.3" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".75"/>
+          <path transform="translate(100 134) scale(1.3)" d="M0-8.5L2.4-2.9 8.4-2.6 3.8 1.3 5.3 7.2 0 3.9-5.3 7.2-3.8 1.3-8.4-2.6-2.4-2.9Z" fill="#f2b632"/>
+        </svg>
+        <span class="label-text"></span>
+        <span class="hole"></span>
+      </span>
+    </span>
+    <span class="sheen" aria-hidden="true"></span>
+  </template>
+
   <!-- Deko: Tannengirlande und Schneefall (baut js/deko.js), Schneeflocken-Muster, Winterdorf -->
   <div class="deko" aria-hidden="true">
     <div class="snow-bg"></div>
     <div class="snowfall"></div>
-    <div class="garland-box"></div>
     <svg class="village" viewBox="0 0 480 180" preserveAspectRatio="xMidYMax meet">
       <path d="M0 180 L0 152 C40 138 82 146 122 153 C170 161 200 148 246 147 C300 146 330 160 372 154 C414 148 448 140 480 148 L480 180 Z M13.8 143.8 L18.2 143.8 L18.2 151.2 L13.8 151.2 Z M16 88 L23.1 114 L8.9 114 Z M16 101.6 L26.8 130.2 L5.2 130.2 Z M16 116.5 L30.3 145 L1.7 145 Z M40.5 142.6 L43.5 142.6 L43.5 147.9 L40.5 147.9 Z M42 103 L47.1 121.5 L36.9 121.5 Z M42 112.7 L49.7 132.9 L34.3 132.9 Z M42 123.2 L52.1 143.5 L31.9 143.5 Z M465.7 141.4 L470.3 141.4 L470.3 149.3 L465.7 149.3 Z M468 82 L475.6 109.7 L460.4 109.7 Z M468 96.5 L479.5 126.9 L456.5 126.9 Z M468 112.4 L483.2 142.7 L452.8 142.7 Z M438.4 143.4 L441.6 143.4 L441.6 148.9 L438.4 148.9 Z M440 102 L445.3 121.3 L434.7 121.3 Z M440 112.1 L448 133.3 L432 133.3 Z M440 123.2 L450.6 144.3 L429.4 144.3 Z M170.2 150 L173.8 150 L173.8 156 L170.2 156 Z M172 105 L177.8 126 L166.2 126 Z M172 116 L180.7 139 L163.3 139 Z M172 128 L183.5 151 L160.5 151 Z M316 150.2 L320 150.2 L320 157.2 L316 157.2 Z M318 98 L324.7 122.4 L311.3 122.4 Z M318 110.8 L328.1 137.4 L307.9 137.4 Z M318 124.7 L331.3 151.4 L304.7 151.4 Z M342.7 154.2 L345.3 154.2 L345.3 158.8 L342.7 158.8 Z M344 120 L348.4 136 L339.6 136 Z M344 128.4 L350.6 145.8 L337.4 145.8 Z M344 137.5 L352.7 155 L335.3 155 Z M64 125 L102 125 L102 154 L64 154 Z M89.8 106 L94 106 L94 120 L89.8 120 Z M61 125 L83 105 L105 125 Z M112 134 L146 134 L146 159 L112 159 Z M135.1 117.8 L138.9 117.8 L138.9 129.8 L135.1 129.8 Z M109 134 L129 117 L149 134 Z M366 132 L404 132 L404 160 L366 160 Z M391.8 114 L396 114 L396 127.2 L391.8 127.2 Z M363 132 L385 113 L407 132 Z M404 122 L430 122 L430 156 L404 156 Z M401 122 L417 106 L433 122 Z M232 104 L252 104 L252 154 L232 154 Z M229.5 104 L242 58 L254.5 104 Z M241.3 46 L242.7 46 L242.7 59 L241.3 59 Z M238.6 49.4 L245.4 49.4 L245.4 50.8 L238.6 50.8 Z M252 122 L294 122 L294 154 L252 154 Z M250 122 L258 102 L290 102 L297 122 Z M201.4 130.6 L210.8 130.6 L210.8 132.2 L201.4 132.2 Z M203 125.4 L209.2 125.4 L209.2 130.8 L203 130.8 Z"/>
       <path class="village-snow" d="M0 152 C40 138 82 146 122 153 C170 161 200 148 246 147 C300 146 330 160 372 154 C414 148 448 140 480 148 L480 151 C448 143.5 414 151.5 372 157.5 C330 163 300 149.5 246 150.5 C200 151.5 170 164.5 122 156.5 C82 149.5 40 141.5 0 155.5 Z M16 88 L19 98.9 L17 97 L16 99.8 L15 97 L13 98.9 Z M16 101.6 L20.6 113.6 L17.6 111.5 L16 114.6 L14.4 111.5 L11.4 113.6 Z M16 116.5 L22 128.5 L18.1 126.3 L16 129.5 L13.9 126.3 L10 128.5 Z M42 103 L44.1 110.8 L42.7 109.4 L42 111.4 L41.3 109.4 L39.9 110.8 Z M42 112.7 L45.2 121.2 L43.1 119.7 L42 121.9 L40.9 119.7 L38.8 121.2 Z M42 123.2 L46.3 131.7 L43.5 130.2 L42 132.4 L40.5 130.2 L37.7 131.7 Z M468 82 L471.2 93.6 L469.1 91.5 L468 94.6 L466.9 91.5 L464.8 93.6 Z M468 96.5 L472.8 109.3 L469.7 107 L468 110.3 L466.3 107 L463.2 109.3 Z M468 112.4 L474.4 125.1 L470.2 122.8 L468 126.1 L465.8 122.8 L461.6 125.1 Z M440 102 L442.2 110.1 L440.8 108.7 L440 110.8 L439.2 108.7 L437.8 110.1 Z M440 112.1 L443.4 121 L441.2 119.4 L440 121.7 L438.8 119.4 L436.6 121 Z M440 123.2 L444.4 132 L441.6 130.4 L440 132.8 L438.4 130.4 L435.6 132 Z M172 105 L174.4 113.8 L172.8 112.2 L172 114.5 L171.2 112.2 L169.6 113.8 Z M172 116 L175.7 125.7 L173.3 123.9 L172 126.4 L170.7 123.9 L168.3 125.7 Z M172 128 L176.8 137.7 L173.7 135.9 L172 138.4 L170.3 135.9 L167.2 137.7 Z M318 98 L320.8 108.2 L319 106.4 L318 109 L317 106.4 L315.2 108.2 Z M318 110.8 L322.3 122 L319.5 119.9 L318 122.9 L316.5 119.9 L313.7 122 Z M318 124.7 L323.6 135.9 L320 133.9 L318 136.8 L316 133.9 L312.4 135.9 Z M344 120 L345.8 126.7 L344.6 125.5 L344 127.2 L343.4 125.5 L342.2 126.7 Z M344 128.4 L346.8 135.7 L345 134.4 L344 136.3 L343 134.4 L341.2 135.7 Z M344 137.5 L347.7 144.8 L345.3 143.5 L344 145.4 L342.7 143.5 L340.3 144.8 Z M89.1 104.4 L94.8 104.4 L94.8 106.4 L89.1 106.4 Z M60 125.6 L83 103.2 L106 125.6 L102.4 125.6 L83 107.6 L63.6 125.6 Z M134.4 116.2 L139.5 116.2 L139.5 118.2 L134.4 118.2 Z M108 134.6 L129 115.2 L150 134.6 L146.4 134.6 L129 119.6 L111.6 134.6 Z M391.1 112.4 L396.8 112.4 L396.8 114.4 L391.1 114.4 Z M362 132.6 L385 111.2 L408 132.6 L404.4 132.6 L385 115.6 L365.6 132.6 Z M400 122.6 L417 104.2 L434 122.6 L430.4 122.6 L417 108.6 L403.6 122.6 Z M242 57 L249 83 L245.6 80.6 L242 84.5 L238.4 80.6 L235 83 Z M249 122.6 L257.4 100.4 L290.6 100.4 L298 122.6 L294.6 122.6 L288.6 104.2 L259.4 104.2 L252.6 122.6 Z M206 155 a8 8 0 1 1 .1 0 Z M206 141.5 a5.6 5.6 0 1 1 .1 0 Z"/>
@@ -31,253 +87,299 @@
     </svg>
   </div>
 
-  <header class="top">
-    <div class="brand">
-      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
-        <circle cx="20" cy="20" r="19" fill="#1d1a1d"/>
-        <circle cx="20" cy="20" r="11" fill="#b5152b"/>
-        <path transform="translate(20 20.4) scale(.95)" d="M0-8.5L2.4-2.9 8.4-2.6 3.8 1.3 5.3 7.2 0 3.9-5.3 7.2-3.8 1.3-8.4-2.6-2.4-2.9Z" fill="#f2b632"/>
-        <circle cx="20" cy="20" r="1.8" fill="#f7f4ec"/>
-      </svg>
-      <div class="brand-text">
-        <b>Merry Hits</b>
-        <small>Mama &amp; Papa Edition</small>
+  <div class="garland-box" aria-hidden="true"></div>
+
+  <!-- Hauptmenü -->
+  <section class="screen" id="screen-menu">
+    <header class="logo">
+      <h1>Merry Hits</h1>
+      <p>Mama &amp; Papa Edition</p>
+    </header>
+    <div class="menu-disc" aria-hidden="true">
+      <div class="turntable" data-state="playing">
+        <div class="ring"></div>
+        <div class="vinyl" data-disc></div>
+        <svg class="hat" viewBox="0 0 100 80" aria-hidden="true">
+          <path d="M12 60C16 30 34 8 58 8C74 8 88 20 91 42L84 45C80 35 74 31 69 31C75 41 78 50 79 60Z" fill="#c4182f"/>
+          <path d="M69 31C62 28 54 29 48 34C57 32 66 37 72 46C75 51 77 55 79 60L79 60C78 50 75 41 69 31Z" fill="#94101f" opacity=".55"/>
+          <rect x="4" y="55" width="84" height="20" rx="10" fill="#fff"/>
+          <path d="M8 69C24 76 68 76 84 69C82 73 79 75 76 75H16C12 75 10 73 8 69Z" fill="#dfe6ea"/>
+          <circle cx="89" cy="47" r="9.5" fill="#fff"/><path d="M81.5 52.5a9.5 9.5 0 0 0 16 -1.5a11 11 0 0 1 -16 1.5Z" fill="#dfe6ea"/>
+        </svg>
       </div>
     </div>
-    <nav class="top-actions">
-      <button class="icon-btn" data-open="players" aria-label="Spieler und Tokens">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.6 14.2c2.4-.3 4.3 1.2 4.9 4.3"/></svg>
-      </button>
-      <button class="icon-btn" data-open="rules" aria-label="Spielregeln">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h9.5L19 9v10.5H5z"/><path d="M14.5 4.5V9H19"/><path d="M8.5 13h7M8.5 16.5h5"/></svg>
-      </button>
-      <button class="icon-btn" data-open="settings" aria-label="Einstellungen">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
-      </button>
+    <p class="xmas">
+      <svg class="xmas-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.5 7.1.7-5.3 4.8 1.5 7L12 17.2 5.8 20.8l1.5-7L2 9l7.1-.7z"/></svg>
+      <span class="xmas-text"><span>Frohe Weihnachten</span> <b>Mama und Papa</b></span>
+      <svg class="xmas-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.5 7.1.7-5.3 4.8 1.5 7L12 17.2 5.8 20.8l1.5-7L2 9l7.1-.7z"/></svg>
+    </p>
+    <nav class="menu" aria-label="Hauptmenü">
+      <p class="notice" id="startError" role="alert" hidden>Die App konnte nicht ganz geladen werden. Prüf dein Internet und lade die Seite neu.</p>
+      <button class="primary two" id="btnResume" type="button" hidden><svg aria-hidden="true"><use href="#i-play"/></svg><span><b>Partie fortsetzen</b><small id="resumeInfo"></small></span></button>
+      <button class="primary" id="btnStart" type="button"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Spiel starten</span></button>
+      <button class="menu-item" id="btnMusic" type="button"><svg aria-hidden="true"><use href="#i-music"/></svg><span><b>Musikauswahl</b><small id="menuMusic"></small></span><svg class="go" aria-hidden="true"><use href="#i-back"/></svg></button>
+      <button class="menu-item" id="btnSettings" type="button"><svg aria-hidden="true"><use href="#i-gear"/></svg><span><b>Einstellungen</b><small id="menuSpotify"></small></span><svg class="go" aria-hidden="true"><use href="#i-back"/></svg></button>
+      <button class="text-btn" data-sheet="sheet-rules" type="button">So wird gespielt</button>
     </nav>
-  </header>
-
-  <!-- Weihnachtsgruß: bleibt immer sichtbar, egal ob ein Song läuft -->
-  <p class="xmas">
-    <svg class="xmas-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.5 7.1.7-5.3 4.8 1.5 7L12 17.2 5.8 20.8l1.5-7L2 9l7.1-.7z"/></svg>
-    <span class="xmas-text"><span>Frohe Weihnachten</span> <b>Mama und Papa</b></span>
-    <svg class="xmas-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.5 7.1.7-5.3 4.8 1.5 7L12 17.2 5.8 20.8l1.5-7L2 9l7.1-.7z"/></svg>
-  </p>
-
-  <main class="stage">
-    <div class="turntable" id="turntable" data-state="idle">
-      <div class="ring" aria-hidden="true"></div>
-      <button class="vinyl" id="vinyl" type="button" aria-label="Karte scannen">
-        <span class="spin" aria-hidden="true">
-          <span class="grooves"></span>
-          <span class="label">
-            <svg class="label-art" viewBox="0 0 200 200">
-              <defs><path id="lblPath" d="M100 100m-71 0a71 71 0 1 1 142 0a71 71 0 1 1-142 0"/></defs>
-              <circle cx="100" cy="100" r="100" fill="#b5152b"/>
-              <circle cx="100" cy="100" r="92" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"/>
-              <text fill="#fff" font-size="15" font-weight="800" font-family="system-ui, -apple-system, sans-serif"><textPath href="#lblPath" textLength="440" lengthAdjust="spacing">FROHE WEIHNACHTEN ✦ MERRY HITS ✦</textPath></text>
-              <circle cx="100" cy="100" r="56" fill="#14573a"/>
-              <path transform="translate(62 100) scale(1.1)" d="M0-8V8M-6.9-4L6.9 4M-6.9 4L6.9-4M0-5.4L-2-7.2M0-5.4L2-7.2M0 5.4L-2 7.2M0 5.4L2 7.2M-4.7-2.7L-7.2-1.9M-4.7-2.7L-5.2-5.3M4.7 2.7L7.2 1.9M4.7 2.7L5.2 5.3M-4.7 2.7L-7.2 1.9M-4.7 2.7L-5.2 5.3M4.7-2.7L7.2-1.9M4.7-2.7L5.2-5.3" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".75"/>
-              <path transform="translate(138 100) scale(1.1)" d="M0-8V8M-6.9-4L6.9 4M-6.9 4L6.9-4M0-5.4L-2-7.2M0-5.4L2-7.2M0 5.4L-2 7.2M0 5.4L2 7.2M-4.7-2.7L-7.2-1.9M-4.7-2.7L-5.2-5.3M4.7 2.7L7.2 1.9M4.7 2.7L5.2 5.3M-4.7 2.7L-7.2 1.9M-4.7 2.7L-5.2 5.3M4.7-2.7L7.2-1.9M4.7-2.7L5.2-5.3" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".75"/>
-              <path transform="translate(100 134) scale(1.3)" d="M0-8.5L2.4-2.9 8.4-2.6 3.8 1.3 5.3 7.2 0 3.9-5.3 7.2-3.8 1.3-8.4-2.6-2.4-2.9Z" fill="#f2b632"/>
-            </svg>
-            <span class="label-text" id="labelText">Ho ho</span>
-            <span class="hole"></span>
-          </span>
-        </span>
-        <span class="sheen" aria-hidden="true"></span>
-        <span class="play-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
-      </button>
-      <svg class="hat" viewBox="0 0 100 80" aria-hidden="true">
-        <path d="M12 60C16 30 34 8 58 8C74 8 88 20 91 42L84 45C80 35 74 31 69 31C75 41 78 50 79 60Z" fill="#c4182f"/>
-        <path d="M69 31C62 28 54 29 48 34C57 32 66 37 72 46C75 51 77 55 79 60L79 60C78 50 75 41 69 31Z" fill="#94101f" opacity=".55"/>
-        <rect x="4" y="55" width="84" height="20" rx="10" fill="#fff"/>
-        <path d="M8 69C24 76 68 76 84 69C82 73 79 75 76 75H16C12 75 10 73 8 69Z" fill="#dfe6ea"/>
-        <circle cx="89" cy="47" r="9.5" fill="#fff"/><path d="M81.5 52.5a9.5 9.5 0 0 0 16 -1.5a11 11 0 0 1 -16 1.5Z" fill="#dfe6ea"/>
-      </svg>
-    </div>
-
-    <p class="kicker" id="kicker">Ho ho ho!</p>
-    <p class="status" id="status">Scann die erste Karte</p>
-    <p class="time" id="time" aria-live="off"></p>
-
-    <div class="controls" id="controls" hidden>
-      <button class="chip" id="btnRestart" type="button">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg>
-        Von vorn
-      </button>
-      <button class="chip" id="btnReveal" type="button">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>
-        <span>Lösung</span>
-      </button>
-    </div>
-
-    <div class="reveal" id="reveal" hidden>
-      <p class="reveal-artist" id="revealArtist"></p>
-      <p class="reveal-year" id="revealYear"></p>
-      <p class="reveal-title" id="revealTitle"></p>
-      <p class="reveal-note" id="revealNote"></p>
-    </div>
-
-    <div class="alert" id="alert" hidden>
-      <p id="alertText"></p>
-      <div class="alert-actions">
-        <button class="chip" id="alertRetry" type="button" hidden>Nochmal versuchen</button>
-        <button class="chip" id="alertDevices" type="button" hidden>Gerät wählen</button>
-        <a class="alert-link" id="alertLink" href="#" target="_blank" rel="noopener" hidden>In Spotify öffnen (zeigt den Titel)</a>
-      </div>
-    </div>
-  </main>
-
-  <footer class="bottom">
-    <button class="primary" id="btnScan" type="button">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M8 8h3v3H8zM13 13h3v3h-3zM13 8h3M8 16h3"/></svg>
-      <span id="btnScanText">Karte scannen</span>
-    </button>
-    <a class="footer-link" href="karten.html">Eigene Karten erstellen →</a>
-  </footer>
-
-  <!-- Scanner -->
-  <section class="scanner" id="scanner" hidden aria-label="QR-Code scannen">
-    <video id="camera" playsinline muted></video>
-    <div class="scan-shade" aria-hidden="true"></div>
-    <p class="xmas xmas-scan" aria-hidden="true"><span class="xmas-text"><span>Frohe Weihnachten</span> <b>Mama und Papa</b></span></p>
-    <div class="scan-frame" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="scan-line"></span></div>
-    <p class="scan-hint" id="scanHint">Kamera wird gestartet …</p>
-    <div class="scan-actions">
-      <button class="ghost" id="btnTorch" type="button" hidden>Licht</button>
-      <label class="ghost" for="photoInput">Foto wählen</label>
-      <input type="file" accept="image/*" id="photoInput" hidden>
-      <button class="ghost" id="btnCloseScan" type="button">Abbrechen</button>
-    </div>
-    <details class="manual">
-      <summary>Code von Hand eingeben</summary>
-      <form id="manualForm">
-        <input id="manualInput" type="text" inputmode="url" autocomplete="off" placeholder="Karten-Link, Spotify-Link oder Nummer">
-        <button class="ghost" type="submit">OK</button>
-      </form>
-    </details>
   </section>
 
-  <!-- Spielregeln -->
-  <dialog class="sheet" id="sheet-rules" aria-labelledby="rulesTitle">
-    <header class="sheet-head"><h2 id="rulesTitle">Spielregeln</h2><button class="icon-btn" data-close aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
-    <div class="sheet-body prose">
-      <p class="lead">Hör den Song, schätz das Erscheinungsjahr und leg die Karte an die richtige Stelle deiner Zeitleiste. Wer zuerst <b>10 Karten</b> richtig liegen hat, gewinnt. Frohe Weihnachten!</p>
-
-      <h3>Vorbereitung</h3>
-      <ul>
-        <li>Jede Person (oder jedes Team) bekommt <b>eine Startkarte</b> offen hingelegt, Jahr nach oben. Das ist der Anfang der eigenen Zeitleiste.</li>
-        <li>Jede Person bekommt <b>2 Tokens</b>. Zählen kannst du sie in der App unter <i>Spieler</i>.</li>
-        <li>Den Stapel mit der QR-Seite nach oben hinlegen.</li>
-        <li>Eine Person ist <b>DJ</b> und bedient das Handy. Der DJ kann fest bleiben oder jede Runde wechseln.</li>
-        <li>Wer anfängt: Jede Person zieht eine Karte, die älteste Jahreszahl beginnt. Danach geht es im Uhrzeigersinn weiter. Die gezogenen Karten kommen zurück in den Stapel.</li>
-      </ul>
-
-      <h3>Ein Zug</h3>
-      <ol>
-        <li>Der DJ scannt die oberste Karte. Der Song startet, Titel und Interpret bleiben geheim.</li>
-        <li>Die Person am Zug legt die Karte verdeckt an die Stelle ihrer Zeitleiste, an der sie das Jahr vermutet: davor, dazwischen oder danach.</li>
-        <li>Karte umdrehen. Liegt sie richtig, bleibt sie liegen. Liegt sie falsch, kommt sie weg.</li>
-        <li>Gleiches Jahr wie eine liegende Karte? Dann ist davor und danach beides richtig.</li>
-        <li>Die nächste Person ist dran.</li>
-      </ol>
-
-      <h3>Tokens</h3>
-      <ul>
-        <li><b>Verdienen:</b> Nennst du in deinem Zug Titel <i>und</i> Interpret richtig, bekommst du 1 Token, auch wenn die Karte am Ende falsch liegt. Mehr als 5 Tokens kann niemand haben.</li>
-        <li><b>Überspringen (1 Token):</b> Du kennst den Song gar nicht? Gib einen Token ab und scanne eine neue Karte.</li>
-        <li><b>„Ho ho ho!“ rufen (1 Token):</b> Glaubst du, jemand anderes hat falsch gelegt, ruf „Ho ho ho!“ und leg einen Token an die Stelle in <i>dessen</i> Zeitleiste, die du für richtig hältst. Hast du recht, kommt die Karte in deine eigene Zeitleiste. Wer zuerst ruft, legt zuerst. Auf jede Stelle passt nur ein Token. Liegst du falsch, ist dein Token weg.</li>
-        <li><b>Karte kaufen (3 Tokens):</b> Jederzeit erlaubt. Nimm die oberste Karte und leg sie ohne Raten an die richtige Stelle.</li>
-      </ul>
-
-      <h3>Varianten</h3>
-      <dl>
-        <dt>Original</dt><dd>Wie oben beschrieben. Start mit 2 Tokens.</dd>
-        <dt>Profi</dt><dd>Eine Karte zählt nur, wenn du zusätzlich Titel und Interpret richtig nennst. Start mit 5 Tokens, neue Tokens gibt es nicht.</dd>
-        <dt>Experte</dt><dd>Titel, Interpret <i>und</i> das genaue Jahr müssen stimmen. Start mit 3 Tokens, neue Tokens gibt es nicht.</dd>
-        <dt>Gemeinsam</dt><dd>Alle spielen als ein Team mit einer Zeitleiste und 5 Tokens. Jede falsch gelegte Karte kostet einen Token. Ihr gewinnt, wenn 10 Karten liegen, bevor die Tokens weg sind.</dd>
-      </dl>
-      <p>Die Stufen lassen sich mischen: Profis spielen Experte, Kinder Original. Wer es länger mag, spielt bis 15 Karten.</p>
-
-      <h3>Tipps</h3>
-      <ul>
-        <li>Leg das Handy mit dem Display nach unten hin. Sperrbildschirm und Benachrichtigungen können sonst den Songtitel zeigen.</li>
-        <li>Ein Bluetooth-Lautsprecher macht die Runde lauter. Unter <i>Einstellungen</i> kannst du auch einen Spotify-Lautsprecher wählen.</li>
-        <li>Unter <i>Einstellungen</i> kannst du die Spielzeit pro Song begrenzen oder an einer zufälligen Stelle starten.</li>
-      </ul>
+  <!-- Musikauswahl -->
+  <section class="screen" id="screen-music" hidden>
+    <header class="bar">
+      <button class="icon-btn" data-back aria-label="Zurück"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+      <h1>Musikauswahl</h1>
+    </header>
+    <div class="content">
+      <div class="notice" id="musicLogin" hidden>
+        <p>Verbinde zuerst dein Spotify-Konto. Danach kannst du Playlists hinzufügen.</p>
+        <button class="chip strong" data-login type="button">Mit Spotify verbinden</button>
+      </div>
+      <form class="card add" id="addForm" autocomplete="off">
+        <label for="addInput">Playlist von Spotify hinzufügen</label>
+        <div class="add-row">
+          <input id="addInput" type="text" inputmode="url" placeholder="Link einfügen" aria-label="Link zur Playlist" autocapitalize="off" spellcheck="false">
+          <button class="chip strong" id="btnAdd" type="submit">Hinzufügen</button>
+        </div>
+        <button class="text-btn left" id="btnMine" type="button">Oder aus meinen Playlists wählen</button>
+        <p class="add-note" id="addNote" role="status" hidden></p>
+      </form>
+      <ul class="lists" id="lists"></ul>
+      <p class="empty" id="listsEmpty" hidden>Noch keine Playlist. Füg oben den Link zu einer deiner Spotify-Playlists ein. Die App merkt sie sich.</p>
     </div>
-  </dialog>
+  </section>
+
+  <!-- Spielaufbau -->
+  <section class="screen" id="screen-setup" hidden>
+    <header class="bar">
+      <button class="icon-btn" data-back aria-label="Zurück"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+      <h1>Neues Spiel</h1>
+    </header>
+    <div class="content">
+      <section class="card">
+        <h2>Musik</h2>
+        <button class="pick-music" id="setupMusic" type="button">
+          <span class="cover" id="setupCover"></span>
+          <span class="pick-text"><b id="setupName"></b><small id="setupInfo"></small></span>
+          <span class="pick-change">Ändern</span>
+        </button>
+      </section>
+      <section class="card">
+        <div class="card-head"><h2>Wer spielt mit?</h2><button class="chip small-chip" id="btnShuffle" type="button"><svg aria-hidden="true"><use href="#i-shuffle"/></svg>Reihenfolge auslosen</button></div>
+        <ol class="players" id="players"></ol>
+        <button class="add-player" id="btnAddPlayer" type="button"><svg aria-hidden="true"><use href="#i-plus"/></svg><span>Mitspieler hinzufügen</span></button>
+        <p class="muted small">Oben fängt an. Zum Umsortieren am Griff rechts ziehen.</p>
+      </section>
+      <section class="card">
+        <h2>Wer zuerst so viele Karten hat, gewinnt</h2>
+        <div class="stepper" id="goalStepper"><button type="button" data-step="-1" aria-label="Weniger Karten"><svg aria-hidden="true"><use href="#i-minus"/></svg></button><output><b></b><small></small></output><button type="button" data-step="1" aria-label="Mehr Karten"><svg aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+        <div class="presets" id="goalPresets"></div>
+        <p class="muted small" id="goalHint"></p>
+      </section>
+      <section class="card">
+        <h2>Zeitlimit pro Song</h2>
+        <div class="stepper" id="timeStepper"><button type="button" data-step="-5" aria-label="Weniger Zeit"><svg aria-hidden="true"><use href="#i-minus"/></svg></button><output><b></b><small></small></output><button type="button" data-step="5" aria-label="Mehr Zeit"><svg aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+        <div class="presets" id="timePresets"></div>
+        <p class="muted small" id="timeHint"></p>
+      </section>
+    </div>
+    <footer class="foot">
+      <p class="foot-note" id="setupNote" role="status" hidden></p>
+      <button class="primary" id="btnGo" type="button"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Los geht’s</span></button>
+    </footer>
+  </section>
 
   <!-- Einstellungen -->
-  <dialog class="sheet" id="sheet-settings" aria-labelledby="settingsTitle">
-    <header class="sheet-head"><h2 id="settingsTitle">Einstellungen</h2><button class="icon-btn" data-close aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
-    <div class="sheet-body">
-      <section class="sp-box" id="spBox">
+  <section class="screen" id="screen-settings" hidden>
+    <header class="bar">
+      <button class="icon-btn" data-back aria-label="Zurück"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+      <h1>Einstellungen</h1>
+    </header>
+    <div class="content">
+      <section class="card">
         <div class="sp-row">
           <span class="sp-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 9.5c3.5-1 7.3-.7 10.2 1M7.6 12.6c2.8-.8 5.9-.5 8.3.9M8.3 15.5c2.2-.6 4.4-.4 6.3.7"/></svg></span>
-          <div class="sp-text">
-            <b>Spotify</b>
-            <span class="muted small" id="spStatus">Nicht verbunden</span>
-          </div>
-          <button class="chip" id="spConnect" type="button">Verbinden</button>
+          <div class="sp-text"><b>Spotify</b><span class="muted small" id="spStatus">Nicht verbunden</span></div>
+          <button class="chip strong" id="spConnect" data-login type="button">Verbinden</button>
         </div>
-
-        <fieldset class="field devices" id="deviceField" hidden>
-          <legend>Musik läuft auf</legend>
-          <div id="deviceList"></div>
-          <button class="chip small-chip" id="btnDevices" type="button">Geräte suchen</button>
-          <p class="muted small">„Dieses Handy“ spielt direkt in der App. Für die Spotify-App oder einen Lautsprecher: Spotify dort kurz öffnen, „Geräte suchen“ tippen und auswählen.</p>
-        </fieldset>
-
         <div class="sp-forget" id="spForget" hidden>
           <p class="small"><b>Falsches Spotify-Konto verbunden?</b><br><span class="muted">Lösch die Verbindung. Danach meldest du dich bei Spotify komplett neu an und kannst ein anderes Konto wählen.</span></p>
           <button class="chip danger-chip" id="btnForget" type="button">Spotify-Verbindung löschen</button>
         </div>
       </section>
+      <fieldset class="card" id="deviceField" hidden>
+        <legend>Musik läuft auf</legend>
+        <div id="deviceList"></div>
+        <button class="chip small-chip" id="btnDevices" type="button">Geräte suchen</button>
+        <p class="muted small">„Dieses Handy“ spielt direkt in der App. Für einen Lautsprecher oder die Spotify-App: Spotify dort kurz öffnen, „Geräte suchen“ tippen und auswählen.</p>
+      </fieldset>
+      <fieldset class="card">
+        <legend>Songs starten</legend>
+        <label class="opt"><input type="radio" name="startMode" value="zero"><span>Von vorn</span></label>
+        <label class="opt"><input type="radio" name="startMode" value="random"><span>An einer zufälligen Stelle <small>Kein Intro, das alles verrät</small></span></label>
+      </fieldset>
+      <p class="muted small pad">Die Musik kommt von Spotify (Premium). Ohne Internet geht es nicht. Playlists, Jahre und Spielstände liegen nur auf diesem Handy.</p>
+    </div>
+  </section>
 
-      <fieldset class="field">
-        <legend>Startpunkt</legend>
-        <label class="opt"><input type="radio" name="startMode" value="card"><span>Wie auf der Karte <small>Startzeit der Karte, sonst der Anfang</small></span></label>
-        <label class="opt"><input type="radio" name="startMode" value="zero"><span>Immer von vorn</span></label>
-        <label class="opt"><input type="radio" name="startMode" value="random"><span>Zufällige Stelle <small>für Profis</small></span></label>
-      </fieldset>
-      <fieldset class="field">
-        <legend>Automatisch stoppen nach</legend>
-        <div class="seg">
-          <label><input type="radio" name="stopAfter" value="0"><span>Nie</span></label>
-          <label><input type="radio" name="stopAfter" value="30"><span>30 s</span></label>
-          <label><input type="radio" name="stopAfter" value="60"><span>60 s</span></label>
-          <label><input type="radio" name="stopAfter" value="90"><span>90 s</span></label>
+  <!-- Spiel -->
+  <section class="screen" id="screen-game" data-phase="handoff" hidden>
+    <header class="game-head">
+      <div class="game-title">
+        <button class="icon-btn" id="btnPause" type="button" aria-label="Spielmenü"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+        <p><b id="turnName"></b><small id="turnInfo"></small></p>
+        <div class="timer" id="timer" role="timer" aria-label="Restzeit" hidden><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19"/><circle class="left" cx="22" cy="22" r="19" pathLength="100"/></svg><b id="timerText"></b></div>
+      </div>
+      <ul class="scores" id="scores" aria-label="Punktestand"></ul>
+    </header>
+
+    <!-- Handy weitergeben -->
+    <div class="phase" id="phase-handoff">
+      <div class="handoff">
+        <span class="avatar" id="handAvatar"></span>
+        <p class="kicker" id="handKicker"></p>
+        <h2 id="handName"></h2>
+      </div>
+      <ol class="board" id="board" aria-label="Punktestand"></ol>
+      <footer class="foot"><button class="primary" id="btnReady" type="button"><span id="readyText"></span></button></footer>
+    </div>
+
+    <!-- Kartenhaufen -->
+    <div class="phase" id="phase-pile">
+      <div class="pile-text"><h2>Such dir ein Päckchen aus</h2><p>Antippen packt aus. Ziehen legt es zur Seite.</p></div>
+      <div class="pile" id="pile"></div>
+      <p class="pile-count muted small" id="pileCount"></p>
+    </div>
+
+    <!-- Plattenspieler -->
+    <div class="phase" id="phase-listen">
+      <div class="deck" id="deck" data-state="idle">
+        <button class="vinyl" id="vinyl" type="button" aria-label="Pause" data-disc></button>
+        <svg class="arm" viewBox="0 0 100 92" aria-hidden="true">
+          <circle cx="87" cy="15" r="7.5" fill="#e9e2d3"/><circle cx="87" cy="15" r="4.6" fill="#dba520"/>
+          <g class="arm-move" id="arm"><path d="M87 15V52l-2.6 6" stroke="#b9bcc2" stroke-width="2.2" fill="none"/><path d="M87 15V52l-2.6 6" stroke="#f6f7f9" stroke-width=".7" fill="none"/><rect x="81.7" y="56.5" width="4.6" height="8" rx="1.2" fill="#1d1a1d" transform="rotate(20 84 60)"/><rect x="84.6" y="6" width="4.8" height="6" rx="1.5" fill="#8d9097"/></g>
+          <circle cx="87" cy="80" r="3.6" fill="#b5152b"/><circle cx="87" cy="80" r="1.3" fill="#fff" opacity=".85"/>
+        </svg>
+      </div>
+      <p class="kicker" id="listenKicker"></p>
+      <p class="status" id="listenStatus"></p>
+      <button class="chip small-chip" id="btnRestart" type="button"><svg aria-hidden="true"><use href="#i-refresh"/></svg>Von vorn</button>
+      <div class="alert" id="alert" role="alert" hidden>
+        <p id="alertText"></p>
+        <div class="alert-actions">
+          <button class="chip" id="alertRetry" type="button">Nochmal versuchen</button>
+          <button class="chip" id="alertDevices" type="button" hidden>Gerät wählen</button>
+          <button class="chip" id="alertSwap" type="button" hidden>Anderes Päckchen</button>
         </div>
-      </fieldset>
-      <fieldset class="field">
-        <legend>Nach dem Scannen</legend>
-        <label class="opt"><input type="checkbox" name="autoplay"><span>Song sofort abspielen</span></label>
-      </fieldset>
-      <p class="muted small">Die Musik kommt von Spotify (Premium). Ohne Internet geht es nicht. Blockiert das Handy den Ton, tippst du einmal auf die Platte.</p>
+      </div>
+      <footer class="foot">
+        <button class="primary" id="btnPlace" type="button"><svg aria-hidden="true"><use href="#i-sort"/></svg><span>Einsortieren</span></button>
+        <button class="secondary" id="btnPass" type="button"><span>Weiß ich nicht</span></button>
+      </footer>
+    </div>
+
+    <!-- Zeitleiste -->
+    <div class="phase" id="phase-place">
+      <div class="now">
+        <button class="vinyl mini" id="vinylMini" type="button" aria-label="Pause" data-disc></button>
+        <p><b id="nowTitle"></b><small id="nowInfo"></small></p>
+      </div>
+      <div class="tl-scroll" id="tlScroll"><ol class="tl" id="tl" aria-label="Zeitleiste"></ol></div>
+      <footer class="foot dock" id="dock">
+        <div class="mystery" id="dockCard" aria-hidden="true"><span class="q">?</span><span><b>Dein Song</b><small>Zieh ihn in die Zeitleiste oder tipp auf eine Lücke</small></span><svg aria-hidden="true"><use href="#i-grip"/></svg></div>
+        <div class="foot-row">
+          <button class="secondary round" id="btnBack" type="button" aria-label="Zurück zum Plattenspieler"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+          <button class="primary" id="btnConfirm" type="button" disabled><span>Hier einsortieren</span></button>
+        </div>
+      </footer>
+      <footer class="foot verdict" id="verdict" aria-live="polite" hidden>
+        <p class="verdict-text"><b id="verdictTitle"></b><span id="verdictText"></span></p>
+        <button class="primary" id="btnNext" type="button"><span id="nextText"></span></button>
+      </footer>
+    </div>
+  </section>
+
+  <!-- Siegerehrung -->
+  <section class="screen" id="screen-end" hidden>
+    <div class="content end">
+      <div class="gold" aria-hidden="true"><div class="gold-rays"></div><div class="vinyl gold-disc" data-disc></div></div>
+      <p class="kicker" id="endKicker"></p>
+      <h1 class="end-name" id="endName"></h1>
+      <p class="muted" id="endInfo"></p>
+      <ol class="podium" id="podium" aria-label="Siegertreppchen"></ol>
+      <h2 class="end-h">Und die Preise gehen an …</h2>
+      <ul class="awards" id="awards"></ul>
+      <h2 class="end-h">Alle Ergebnisse</h2>
+      <div class="table-wrap"><table class="table"><thead><tr><th>Platz</th><th>Name</th><th>Karten</th><th>Treffer</th><th>Ø Zeit</th></tr></thead><tbody id="endRows"></tbody></table></div>
+      <div class="end-actions">
+        <button class="primary two" id="btnAgain" type="button"><svg aria-hidden="true"><use href="#i-refresh"/></svg><span><b>Nochmal spielen</b><small>Alle Karten sind wieder dabei</small></span></button>
+        <button class="menu-item" id="btnFresh" type="button"><svg aria-hidden="true"><use href="#i-shuffle"/></svg><span><b>Weiter mit neuen Karten</b><small id="freshInfo"></small></span></button>
+        <button class="menu-item" id="btnHome" type="button"><svg aria-hidden="true"><use href="#i-home"/></svg><span><b>Zum Hauptmenü</b></span></button>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="sheet" id="sheet-rules" aria-labelledby="sheet-rules-t">
+    <header class="sheet-head"><h2 id="sheet-rules-t">So wird gespielt</h2><button class="icon-btn" data-close aria-label="Schließen"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
+    <div class="sheet-body">
+      <div class="prose">
+        <p class="lead">Ein Handy wandert im Kreis. Wer dran ist, packt ein Päckchen aus, hört den Song und sortiert ihn in die eigene Zeitleiste ein. Wer zuerst genug Karten hat, gewinnt.</p>
+        <h3>Ein Zug</h3>
+        <ol>
+          <li><b>Aussuchen:</b> Wühl im Haufen. Ziehen legt ein Päckchen zur Seite, Antippen packt es aus.</li>
+          <li><b>Hören:</b> Der Song läuft. Ein Tipp auf die Schallplatte hält ihn an oder lässt ihn weiterlaufen.</li>
+          <li><b>Einsortieren:</b> Wann ist der Song erschienen? Zieh ihn an die richtige Stelle zwischen deine Karten oder tipp auf die Lücke. Die Musik läuft dabei weiter.</li>
+          <li><b>Auflösen:</b> Liegt er richtig, gehört die Karte dir. Liegt er falsch, kommt sie weg.</li>
+        </ol>
+        <h3>Gut zu wissen</h3>
+        <ul>
+          <li>Alle starten mit einer Karte. Sie zählt schon mit.</li>
+          <li>Gleiches Jahr wie eine liegende Karte? Dann ist davor und danach beides richtig.</li>
+          <li>„Weiß ich nicht“ beendet den Zug ohne Karte.</li>
+          <li>Mit Zeitlimit: Ist die Zeit um, zählt die Karte dort, wo sie gerade liegt. Liegt sie noch nirgends, ist sie weg.</li>
+          <li>Ist der Haufen leer, gewinnt, wer die meisten Karten hat.</li>
+          <li>Auf dem Sperrbildschirm zeigt das Handy den Songtitel. Also nicht spicken!</li>
+        </ul>
+      </div>
     </div>
   </dialog>
 
-  <!-- Spieler & Tokens -->
-  <dialog class="sheet" id="sheet-players" aria-labelledby="playersTitle">
-    <header class="sheet-head"><h2 id="playersTitle">Spieler &amp; Tokens</h2><button class="icon-btn" data-close aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+  <dialog class="sheet" id="sheet-pause" aria-labelledby="sheet-pause-t">
+    <header class="sheet-head"><h2 id="sheet-pause-t">Kurze Pause</h2><button class="icon-btn" data-close aria-label="Schließen"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
     <div class="sheet-body">
-      <div class="mode-row">
-        <label for="modeSelect">Variante</label>
-        <select id="modeSelect">
-          <option value="original">Original (2 Tokens)</option>
-          <option value="profi">Profi (5 Tokens)</option>
-          <option value="experte">Experte (3 Tokens)</option>
-          <option value="team">Gemeinsam (1 Team, 5 Tokens)</option>
-        </select>
+      <div class="stack">
+        <button class="primary" data-close type="button"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Weiterspielen</span></button>
+        <button class="menu-item" data-sheet="sheet-rules" type="button"><svg aria-hidden="true"><use href="#i-help"/></svg><span><b>So wird gespielt</b></span></button>
+        <button class="menu-item" id="btnLeave" type="button"><svg aria-hidden="true"><use href="#i-home"/></svg><span><b>Zum Hauptmenü</b><small>Die Partie bleibt gespeichert</small></span></button>
+        <button class="menu-item" id="btnFinish" type="button"><svg aria-hidden="true"><use href="#i-flag"/></svg><span><b>Partie jetzt beenden</b><small>Direkt zur Siegerehrung</small></span></button>
       </div>
-      <ul class="players" id="players"></ul>
-      <div class="row-actions">
-        <button class="chip" id="btnAddPlayer" type="button">+ Wichtel</button>
-        <button class="chip" id="btnNewGame" type="button">Neues Spiel</button>
-      </div>
-      <p class="muted small">Ziel: 10 Karten in der Zeitleiste. Höchstens 5 Tokens pro Person.</p>
+    </div>
+  </dialog>
+
+  <dialog class="sheet" id="sheet-year" aria-labelledby="sheet-year-t">
+    <header class="sheet-head"><h2 id="sheet-year-t">Erscheinungsjahr</h2><button class="icon-btn" data-close aria-label="Schließen"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
+    <div class="sheet-body">
+      <form id="yearForm" class="stack" autocomplete="off">
+        <p class="year-song"><b id="yearSong"></b><span class="muted" id="yearArtist"></span></p>
+        <p class="muted small" id="yearNote"></p>
+        <label class="year-field">Jahr <input id="yearInput" type="number" inputmode="numeric" min="1900" max="2100" required></label>
+        <button class="primary" type="submit"><span>Speichern</span></button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="sheet" id="sheet-mine" aria-labelledby="sheet-mine-t">
+    <header class="sheet-head"><h2 id="sheet-mine-t">Meine Playlists</h2><button class="icon-btn" data-close aria-label="Schließen"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
+    <div class="sheet-body">
+      <p class="muted small" id="mineNote" role="status"></p>
+      <ul class="mine" id="mineList"></ul>
+    </div>
+  </dialog>
+
+  <dialog class="sheet ask" id="sheet-ask" aria-labelledby="askTitle">
+    <div class="sheet-body">
+      <h2 id="askTitle"></h2>
+      <p id="askText"></p>
+      <div class="ask-actions"><button class="secondary" id="askNo" type="button"></button><button class="primary" id="askYes" type="button"></button></div>
     </div>
   </dialog>
 
