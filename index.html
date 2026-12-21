@@ -11,10 +11,10 @@
   <meta name="apple-mobile-web-app-title" content="Merry Hits">
   <meta name="description" content="Merry Hits – Mama &amp; Papa Edition: Päckchen aussuchen, Song hören, in die Zeitleiste einsortieren. Frohe Weihnachten!">
   <title>Merry Hits – Mama &amp; Papa Edition</title>
-  <link rel="manifest" href="manifest.webmanifest?v=3">
-  <link rel="icon" href="icons/icon.svg?v=3" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=3">
-  <link rel="stylesheet" href="css/app.css?v=3">
+  <link rel="manifest" href="manifest.webmanifest?v=4">
+  <link rel="icon" href="icons/icon.svg?v=4" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=4">
+  <link rel="stylesheet" href="css/app.css?v=4">
   <script>
     // Fehlt wegen wackligem Internet ein Teil der App: einmal von selbst neu laden, danach Bescheid sagen
     function startFailed() {
@@ -25,8 +25,8 @@
       document.getElementById('startError').hidden = false;
     }
   </script>
-  <script type="module" src="js/app.js?v=3" onerror="startFailed()"></script>
-  <script type="module" src="js/deko.js?v=3"></script>
+  <script type="module" src="js/app.js?v=4" onerror="startFailed()"></script>
+  <script type="module" src="js/deko.js?v=4"></script>
 </head>
 <body data-screen="menu">
   <svg class="sprite" aria-hidden="true">
@@ -217,6 +217,11 @@
         <label class="opt"><input type="radio" name="startMode" value="zero"><span>Von vorn</span></label>
         <label class="opt"><input type="radio" name="startMode" value="random"><span>An einer zufälligen Stelle <small>Kein Intro, das alles verrät</small></span></label>
       </fieldset>
+      <section class="card">
+        <p class="small"><b>Hakt die Musik?</b><br><span class="muted">Das Protokoll zeigt, was zuletzt passiert ist. Es bleibt auf diesem Handy, bis du es selbst verschickst.</span></p>
+        <button class="chip small-chip" id="btnProtocol" type="button">Technik-Protokoll kopieren</button>
+        <pre class="protocol" id="protocolText" hidden></pre>
+      </section>
       <p class="muted small pad">Die Musik kommt von Spotify (Premium). Ohne Internet geht es nicht. Playlists, Jahre und Spielstände liegen nur auf diesem Handy.</p>
     </div>
   </section>
@@ -238,6 +243,7 @@
         <span class="avatar" id="handAvatar"></span>
         <p class="kicker" id="handKicker"></p>
         <h2 id="handName"></h2>
+        <button class="hand-music" id="handMusic" type="button" disabled></button>
       </div>
       <ol class="board" id="board" aria-label="Punktestand"></ol>
       <footer class="foot"><button class="primary" id="btnReady" type="button"><span id="readyText"></span></button></footer>
@@ -266,12 +272,11 @@
       <div class="alert" id="alert" role="alert" hidden>
         <p id="alertText"></p>
         <div class="alert-actions">
-          <a class="chip strong" id="alertOpen" href="spotify:" hidden>Spotify öffnen</a>
+          <button class="chip strong" id="alertOpen" type="button" hidden>Musik einrichten</button>
           <button class="chip" id="alertRetry" type="button">Nochmal versuchen</button>
           <button class="chip" id="alertDevices" type="button" hidden>Gerät wählen</button>
           <button class="chip" id="alertSwap" type="button" hidden>Anderes Päckchen</button>
         </div>
-        <small class="alert-detail" id="alertDetail"></small>
       </div>
       <footer class="foot">
         <button class="primary" id="btnPlace" type="button"><svg aria-hidden="true"><use href="#i-sort"/></svg><span>Einsortieren</span></button>
@@ -328,7 +333,7 @@
         <h3>Ein Zug</h3>
         <ol>
           <li><b>Aussuchen:</b> Wühl im Haufen. Ziehen legt ein Päckchen zur Seite, Antippen packt es aus.</li>
-          <li><b>Hören:</b> Der Song läuft. Ein Tipp auf die Schallplatte hält ihn an oder lässt ihn weiterlaufen.</li>
+          <li><b>Hören:</b> Der Song startet und läuft bis zum nächsten Päckchen durch. Ein Tipp auf die Schallplatte hält ihn an oder lässt ihn weiterlaufen.</li>
           <li><b>Einsortieren:</b> Wann ist der Song erschienen? Zieh ihn an die richtige Stelle zwischen deine Karten oder tipp auf die Lücke. Die Musik läuft dabei weiter.</li>
           <li><b>Auflösen:</b> Liegt er richtig, gehört die Karte dir. Liegt er falsch, kommt sie weg.</li>
         </ol>
@@ -350,10 +355,30 @@
     <div class="sheet-body">
       <div class="stack">
         <button class="primary" data-close type="button"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Weiterspielen</span></button>
+        <button class="menu-item" id="btnMusicToggle" type="button" hidden><svg aria-hidden="true"><use href="#i-pause"/></svg><span><b>Musik anhalten</b></span></button>
         <button class="menu-item" data-sheet="sheet-rules" type="button"><svg aria-hidden="true"><use href="#i-help"/></svg><span><b>So wird gespielt</b></span></button>
         <button class="menu-item" id="btnLeave" type="button"><svg aria-hidden="true"><use href="#i-home"/></svg><span><b>Zum Hauptmenü</b><small>Die Partie bleibt gespeichert</small></span></button>
         <button class="menu-item" id="btnFinish" type="button"><svg aria-hidden="true"><use href="#i-flag"/></svg><span><b>Partie jetzt beenden</b><small>Direkt zur Siegerehrung</small></span></button>
       </div>
+    </div>
+  </dialog>
+
+  <dialog class="sheet" id="sheet-music" aria-labelledby="sheet-music-t">
+    <header class="sheet-head"><h2 id="sheet-music-t">Einmal Spotify wecken</h2><button class="icon-btn" data-close aria-label="Schließen"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
+    <div class="sheet-body">
+      <p class="lead"><span id="musicWhy"></span> Weck sie einmal, dann läuft die Musik die ganze Partie von allein.</p>
+      <ol class="steps">
+        <li>Tipp auf <b>Spotify öffnen</b>.</li>
+        <li>Tipp dort auf <b>Play</b>.</li>
+        <li>Komm hierher zurück. Den Rest macht das Spiel.</li>
+      </ol>
+      <div class="stack">
+        <a class="primary" id="musicOpen" href="spotify:"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Spotify öffnen</span></a>
+        <button class="secondary" id="musicRetry" type="button"><span>Nochmal suchen</span></button>
+        <button class="link" id="musicBrowser" type="button">Ohne Spotify-App versuchen</button>
+      </div>
+      <p class="muted small center" id="musicState" role="status"></p>
+      <small class="alert-detail" id="musicDetail"></small>
     </div>
   </dialog>
 

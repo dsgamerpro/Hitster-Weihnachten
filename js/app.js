@@ -1,22 +1,23 @@
 // Start der App: Bildschirme wechseln, Hauptmenü, Einstellungen, Spotify-Anmeldung.
-import * as sp from './spotify.js?v=3';
-import * as lib from './library.js?v=3';
-import * as G from './game.js?v=3';
-import * as play from './play.js?v=3';
-import { Player } from './player.js?v=3';
-import { initMusic, openMusic } from './music.js?v=3';
-import { initSetup, openSetup } from './setup.js?v=3';
-import { openFinale, stopFinale } from './finale.js?v=3';
-import { $, h, toast, snowburst, initSheets, openSheet, closeSheet, ask, fillDisc, plural } from './ui.js?v=3';
+import * as sp from './spotify.js?v=4';
+import * as lib from './library.js?v=4';
+import * as G from './game.js?v=4';
+import * as play from './play.js?v=4';
+import { Player } from './player.js?v=4';
+import { initMusic, openMusic } from './music.js?v=4';
+import { initSetup, openSetup } from './setup.js?v=4';
+import { openFinale, stopFinale } from './finale.js?v=4';
+import { $, h, toast, snowburst, initSheets, openSheet, closeSheet, ask, fillDisc, plural } from './ui.js?v=4';
 
 // ---------------------------------------------------------------- Einstellungen
 
 const SETTINGS_KEY = 'merryhits.settings';
-const settings = { startMode: 'zero', device: 'browser' };
+const settings = { startMode: 'zero', device: 'browser' }; // way: siehe player.js
 try {
   const s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
   if (s.startMode === 'random') settings.startMode = 'random';
   if (s.device) settings.device = s.device;
+  if (s.way) settings.way = s.way;
 } catch { /* Standard */ }
 const saveSettings = () => localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
 localStorage.removeItem('merryhits.game');        // Zähler und Karten der alten Version
@@ -27,6 +28,7 @@ const player = new Player({
   onView: (v) => play.drawPlayer(v),
   onError: (text, opts) => play.showPlayError(text, opts),
   onNotice: toast,
+  onMusic: (mode) => play.drawMusic(mode),
 });
 
 // ---------------------------------------------------------------- Bildschirme
@@ -38,6 +40,8 @@ let backTo = 'menu'; // von der Musikauswahl zurück zum Menü oder zum Spielauf
 function show(name) {
   const from = screen;
   if (name !== from) {
+    // Bei der Siegerehrung und in der nächsten Partie läuft die Musik einfach weiter
+    if (name !== 'game' && name !== 'end') player.stop();
     if (from === 'game') play.leaveGame();
     if (from === 'end') stopFinale();
   }
@@ -192,11 +196,17 @@ $('#btnDevices').addEventListener('click', findDevices);
 $('#screen-settings').addEventListener('change', (e) => {
   const t = e.target;
   if (t.name === 'startMode') settings.startMode = t.value;
-  else if (t.name === 'device') settings.device = t.value === 'browser' ? 'browser' : { id: t.value, name: t.dataset.name };
+  else if (t.name === 'device') settings.device = t.value === 'browser' ? 'browser' : { id: t.value, name: t.dataset.name, type: (devices.find((d) => d.id === t.value) || {}).type };
   else return;
-  player.standIn = null;
-  player.askedForApp = false;
+  player.forgetWay();
   saveSettings();
+});
+
+$('#btnProtocol').addEventListener('click', async () => {
+  const text = `Merry Hits, ${navigator.userAgent}\nGerät: ${settings.device === 'browser' ? 'dieses Handy' : settings.device.name}, Weg: ${settings.way || 'offen'}\n${sp.protocol() || 'noch leer'}`;
+  $('#protocolText').textContent = text;
+  $('#protocolText').hidden = false;
+  try { await navigator.clipboard.writeText(text); toast('Protokoll kopiert'); } catch { toast('Mach ein Foto vom Protokoll'); }
 });
 
 /** Verbindung zum Spotify-Konto löschen, danach komplett neue Anmeldung mit Kontoauswahl. */
@@ -206,6 +216,7 @@ $('#btnForget').addEventListener('click', async () => {
   try { if (sp.sdkPlayer) sp.sdkPlayer.disconnect(); } catch { /* egal */ }
   sp.forgetConnection();
   settings.device = 'browser';
+  player.forgetWay();
   saveSettings();
   sessionStorage.setItem('merryhits.toast', 'Spotify-Verbindung gelöscht. Melde dich jetzt neu an.');
   location.reload();

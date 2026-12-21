@@ -1,6 +1,6 @@
 // Siegerehrung: goldene Schallplatte, Treppchen, lustige Preise, Tabelle.
-import * as G from './game.js?v=3';
-import { $, h, animate, fillDisc, snowburst, buzz, pause, plural } from './ui.js?v=3';
+import * as G from './game.js?v=4';
+import { $, h, animate, fillDisc, snowburst, buzz, pause, plural } from './ui.js?v=4';
 
 const joinNames = (names) => (names.length < 2 ? names.join('') : names.slice(0, -1).join(', ') + ' und ' + names[names.length - 1]);
 const seconds = (ms) => (ms ? `${(ms / 1000).toFixed(ms < 9950 ? 1 : 0).replace('.', ',')} s` : '–');

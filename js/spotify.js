@@ -1,7 +1,7 @@
 // Spotify-Anbindung ohne eigenen Server: Login per Authorization Code + PKCE,
 // Web API für Wiedergabe und Playlists, Web Playback SDK für Musik direkt im Browser.
-import { SPOTIFY_CLIENT_ID } from './config.js?v=3';
-import { loadScript, sleep } from './common.js?v=3';
+import { SPOTIFY_CLIENT_ID } from './config.js?v=4';
+import { loadScript, sleep } from './common.js?v=4';
 
 // Eigener Präfix: Alle Seiten unter dsgamerpro.github.io teilen sich denselben localStorage.
 const LS_TOKEN = 'merryhits.spotify.token';
@@ -175,6 +175,18 @@ export async function getAccessToken({ force = false } = {}) {
 }
 
 /** Spotify Web API aufrufen. Gibt JSON oder null (bei leerer Antwort) zurück. */
+// Technik-Protokoll: die letzten Schritte der Wiedergabe, damit sich ein Fehler vom Handy nachvollziehen lässt.
+// Liegt nur auf diesem Gerät und enthält keine Zugangsdaten.
+const LS_LOG = 'merryhits.protokoll';
+let steps = [];
+try { steps = JSON.parse(localStorage.getItem(LS_LOG)) || []; } catch { /* leer anfangen */ }
+export function note(text) {
+  steps.push(`${new Date().toTimeString().slice(0, 8)} ${text}`);
+  steps = steps.slice(-120);
+  try { localStorage.setItem(LS_LOG, JSON.stringify(steps)); } catch { /* egal */ }
+}
+export const protocol = () => steps.join('\n');
+
 export async function api(path, { method = 'GET', query, body } = {}, _retry = 0) {
   const token = await getAccessToken({ force: _retry === 1 });
   const url = 'https://api.spotify.com/v1' + path + (query ? '?' + new URLSearchParams(query).toString() : '');
@@ -183,6 +195,7 @@ export async function api(path, { method = 'GET', query, body } = {}, _retry = 0
     headers: { Authorization: 'Bearer ' + token, ...(body ? { 'Content-Type': 'application/json' } : {}) },
     body: body ? JSON.stringify(body) : undefined,
   });
+  if (method !== 'GET' && path.startsWith('/me/player')) note(`${path.slice(10) || '/transfer'} → ${res.status}`);
   if (res.status === 401 && _retry === 0) return api(path, { method, query, body }, 1);
   if (res.status === 429 && _retry < 2) {
     const wait = Math.min(10, parseInt(res.headers.get('Retry-After') || '2', 10) || 2);
@@ -260,14 +273,14 @@ function createPlayer() {
   // Meldungen eines ersetzten Players zählen nicht mehr
   const on = (event, fn) => player.addListener(event, (x) => { if (player === sdkPlayer) fn(x); });
   // final: Neuverbinden hilft nicht. account: ein anderes Gerät auch nicht
-  const fail = (text, account = false) => { sdkProblem = text; if (waiter) waiter.reject(Object.assign(new SpotifyError(text), { final: true, account })); };
-  on('ready', ({ device_id }) => { sdkId = device_id; sdkProblem = ''; if (waiter) waiter.resolve(device_id); });
-  on('not_ready', () => { sdkId = ''; sdkProblem = 'Spotify-Player im Browser ist offline.'; });
+  const fail = (text, account = false) => { note('Browser-Player: ' + text); sdkProblem = text; if (waiter) waiter.reject(Object.assign(new SpotifyError(text), { final: true, account })); };
+  on('ready', ({ device_id }) => { note('Browser-Player bereit'); sdkId = device_id; sdkProblem = ''; if (waiter) waiter.resolve(device_id); });
+  on('not_ready', () => { note('Browser-Player weg'); sdkId = ''; sdkProblem = 'Spotify-Player im Browser ist offline.'; });
   on('initialization_error', ({ message }) => fail('Dieser Browser kann Spotify nicht direkt abspielen. (' + message + ')'));
   on('authentication_error', () => fail('Spotify-Anmeldung abgelaufen. Bitte neu verbinden.', true));
   on('account_error', () => fail('Zum Abspielen im Browser braucht das Spotify-Konto Premium.', true));
-  on('playback_error', ({ message }) => { console.warn('Spotify playback_error', message); });
-  on('autoplay_failed', () => { handlers.onAutoplayFailed && handlers.onAutoplayFailed(); });
+  on('playback_error', ({ message }) => { note('Abspielfehler: ' + message); });
+  on('autoplay_failed', () => { note('Ton braucht einen Tipp'); handlers.onAutoplayFailed && handlers.onAutoplayFailed(); });
   on('player_state_changed', (st) => { handlers.onState && handlers.onState(st); });
 }
 
@@ -305,6 +318,12 @@ export function initSdk(newHandlers) {
 export async function reconnectSdk({ fresh = false } = {}) {
   if (connecting) { try { return await connecting; } catch { /* dann eben jetzt neu */ } }
   return connect({ fresh });
+}
+
+/** Browser-Player abmelden, weil die Spotify-App übernimmt. Zwei Player nebeneinander nehmen sich auf dem iPhone den Ton weg. */
+export function dropSdk() {
+  sdkId = '';
+  try { if (sdkPlayer) sdkPlayer.disconnect(); } catch { /* war schon getrennt */ }
 }
 
 /** Zustand des Browser-Players. Ein eingeschlafener Player antwortet manchmal nie, deshalb mit Frist. */
