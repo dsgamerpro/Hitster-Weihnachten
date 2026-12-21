@@ -1,20 +1,21 @@
 // Wiedergabe über Spotify: entweder direkt im Browser (Web Playback SDK) oder auf einem anderen Gerät.
 //
 // Ansichten (view): idle, loading, tap (Handy verlangt einen Tipp), playing, paused, ended, error
-import * as sp from './spotify.js?v=2';
-import { sleep } from './common.js?v=2';
+import * as sp from './spotify.js?v=3';
+import { sleep } from './common.js?v=3';
 
 class PlaybackError extends Error {
-  constructor(message, { devices = false } = {}) { super(message); this.devices = devices; }
+  constructor(message, { devices = false, openApp = false, detail = '' } = {}) { super(message); Object.assign(this, { devices, openApp, detail }); }
 }
 
 export class Player {
-  /** settings: { device, startMode }, onView(view), onError(text, { devices, song }), onNotice(text) */
+  /** settings: { device, startMode }, onView(view), onError(text, { devices, song, openApp, detail }), onNotice(text) */
   constructor({ settings, saveSettings, onView, onError, onNotice }) {
     Object.assign(this, { settings, saveSettings, onView, onError, onNotice });
     this.view = 'idle';
     this.target = null;       // { type: 'sdk' | 'remote', id, name }
-    this.sdkDeviceId = null;
+    this.standIn = null;      // Ersatzgerät, wenn der Browser-Player nicht will
+    this.askedForApp = false; // „Öffne die Spotify-App“ steht da: beim nächsten Versuch zuerst dort nachsehen
     this.song = null;         // { id, d }
     this.hasPlayed = false;
     this.activeTrackId = null;
@@ -25,7 +26,10 @@ export class Player {
     this.pollTimer = 0;
     this.watchTimer = 0;
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && this.song && this.target) this.poll();
+      if (document.visibilityState !== 'visible') return;
+      if (this.view === 'error' && this.askedForApp && this.song) this.play(this.song); // zurück aus der Spotify-App
+      else if (this.song && this.target) this.poll();
+      else this.warmUp();
     });
   }
 
@@ -35,10 +39,22 @@ export class Player {
     this.onView(v);
   }
 
-  /** Browser-Player starten, damit der erste Song ohne Wartezeit losgeht. */
-  warmUp() {
-    if (!sp.isLoggedIn() || (this.settings.device && this.settings.device !== 'browser')) return;
-    this.startSdk().catch(() => {});
+  get playsHere() { return !this.settings.device || this.settings.device === 'browser'; }
+
+  /**
+   * Browser-Player bereithalten, damit der erste Song ohne Wartezeit losgeht.
+   * Lag die Seite im Hintergrund, kennt Spotify den Player oft nicht mehr: dann gleich neu anmelden.
+   */
+  async warmUp() {
+    if (!sp.isLoggedIn() || !this.playsHere || this.standIn) return;
+    const token = this.token;
+    try {
+      const known = sp.sdkId;
+      const id = await this.startSdk();
+      if (!known) return;
+      const listed = (await this.getDevices()).some((d) => d.id === id);
+      if (!listed && token === this.token && !this.target) await sp.reconnectSdk();
+    } catch { /* wird beim Abspielen gemeldet */ }
   }
 
   /** In jedem Tipp aufrufen: Handys erlauben Ton nur nach einer Berührung. */
@@ -46,10 +62,9 @@ export class Player {
 
   startSdk() {
     return sp.initSdk({
-      name: 'Merry Hits',
       onState: (s) => { if (this.target && this.target.type === 'sdk' && this.song && s) this.applyState(normalizeSdk(s)); },
       onAutoplayFailed: () => { if (this.song && this.target && this.target.type === 'sdk') this.setView('tap'); },
-    }).then((id) => { this.sdkDeviceId = id; return id; });
+    });
   }
 
   async getDevices() {
@@ -57,40 +72,122 @@ export class Player {
     return ((r && r.devices) || []).filter((d) => d.id);
   }
 
-  async resolveTarget() {
-    const pref = this.settings.device;
-    if (!pref || pref === 'browser') {
-      try {
-        const id = await this.startSdk();
-        return { type: 'sdk', id, name: 'Dieses Handy' };
-      } catch (e) {
-        const list = await this.getDevices().catch(() => []);
-        const d = list.find((x) => x.is_active && x.id !== this.sdkDeviceId) || list.find((x) => !x.is_restricted && x.id !== this.sdkDeviceId);
-        if (d) {
-          this.onNotice(`Spiele auf „${d.name}“`);
-          return { type: 'remote', id: d.id, name: d.name };
-        }
-        throw new PlaybackError(`${e.message} Öffne die Spotify-App und wähl sie unter „Gerät wählen“ aus.`, { devices: true });
-      }
+  /** Song starten, wo immer es geht. Setzt this.target. alive() sagt, ob er noch gewünscht ist. */
+  async begin(trackId, posMs, alive) {
+    if (!this.playsHere) {
+      const pref = this.settings.device;
+      const list = await this.getDevices();
+      const d = list.find((x) => x.id === pref.id) || list.find((x) => x.name === pref.name);
+      if (!d) throw new PlaybackError(`„${pref.name}“ ist gerade nicht erreichbar. Öffne Spotify auf dem Gerät oder wähl ein anderes.`, { devices: true });
+      if (d.id !== pref.id) { this.settings.device = { id: d.id, name: d.name }; this.saveSettings(); }
+      if (alive()) await this.playOn(d, trackId, posMs);
+      return;
     }
-    const list = await this.getDevices();
-    const d = list.find((x) => x.id === pref.id) || list.find((x) => x.name === pref.name);
-    if (!d) throw new PlaybackError(`„${pref.name}“ ist gerade nicht erreichbar. Öffne Spotify auf dem Gerät oder wähl ein anderes.`, { devices: true });
-    if (d.id !== pref.id) { this.settings.device = { id: d.id, name: d.name }; this.saveSettings(); }
-    return { type: 'remote', id: d.id, name: d.name };
+    if (this.standIn || this.askedForApp) {
+      this.askedForApp = false;
+      if ((await this.playElsewhere(trackId, posMs, alive)) || !alive()) return;
+      this.standIn = null;
+    }
+    try {
+      await this.playHere(trackId, posMs, alive);
+    } catch (e) {
+      // Nur wenn es am Browser-Player liegt, hilft ein anderes Gerät
+      if (!(e instanceof sp.SpotifyError) || (e.status && e.status !== 404)) throw e;
+      if (e.account) throw new PlaybackError(e.message, { devices: true });
+      if (!alive() || (await this.playElsewhere(trackId, posMs, alive)) || !alive()) return;
+      const names = (await this.getDevices().catch(() => [])).map((d) => d.name).join(', ');
+      if (!alive()) return;
+      this.askedForApp = true;
+      throw new PlaybackError(`${e.status ? 'Spotify findet den Player in diesem Browser nicht.' : e.message} Öffne die Spotify-App, spiel dort kurz irgendeinen Song an und komm hierher zurück. Dann läuft die Musik über die Spotify-App.`,
+        { devices: true, openApp: true, detail: [e.status && `${e.status} ${e.message}`, sp.sdkProblem, `Geräte: ${names || 'keine'}`].filter(Boolean).join(' · ') });
+    }
+  }
+
+  playOn(d, trackId, posMs) {
+    this.target = { type: 'remote', id: d.id, name: d.name };
+    return this.playTrack(this.target, trackId, posMs);
+  }
+
+  /** Ausweichen auf die Spotify-App: das gerade aktive Gerät, sonst ein Handy. */
+  async playElsewhere(trackId, posMs, alive) {
+    const list = (await this.getDevices().catch(() => [])).filter((d) => d.id !== sp.sdkId && d.name !== sp.PLAYER_NAME && !d.is_restricted);
+    const d = (this.standIn && list.find((x) => x.id === this.standIn)) || list.find((x) => x.is_active) || list.find((x) => x.type === 'Smartphone');
+    if (!d || !alive()) return false;
+    try { await this.playOn(d, trackId, posMs); } catch (e) { if (e.status === 404) return false; throw e; }
+    if (this.standIn !== d.id) this.onNotice(`Die Musik läuft über „${d.name}“`);
+    this.standIn = d.id;
+    return true;
+  }
+
+  /**
+   * Auf diesem Handy abspielen. „404 Device not found“ heißt: Spotify kennt den Browser-Player noch nicht
+   * oder nicht mehr. Dann erst kurz warten, danach neu anmelden, zuletzt einen ganz neuen Player anlegen.
+   */
+  async playHere(trackId, posMs, alive) {
+    const revive = async (opts) => {
+      this.onNotice('Spotify wird neu verbunden …');
+      const id = await sp.reconnectSdk(opts);
+      await this.untilListed(3000);
+      await sp.makeActive(id).catch(() => { /* der nächste Abspielversuch entscheidet */ });
+      await sleep(600);
+    };
+    const steps = [null, () => this.untilListed(2000), () => revive(), () => revive({ fresh: true })];
+    let unknown = null; // die 404-Antwort
+    for (let i = 0; i < steps.length; i++) {
+      const step = steps[i];
+      if (step) {
+        // Es dauert jetzt etwas: ehrlich „lädt“ zeigen und danach neu auf den Ton warten
+        this.hasPlayed = false;
+        this.setView('loading');
+        try { await step(); } catch { continue; } // Neuverbinden misslungen: gleich zum nächsten Schritt
+        if (!alive()) return;
+      }
+      let id;
+      try { id = await this.startSdk(); } catch (e) {
+        if (e.final || !(e instanceof sp.SpotifyError) || e.status) throw e;
+        unknown = unknown || e;
+        i = Math.max(i, steps.length - 2); // meldet sich gar nicht: gleich einen neuen Player anlegen
+        continue;
+      }
+      if (!alive()) return;
+      this.target = { type: 'sdk', id, name: 'Dieses Handy' };
+      try {
+        await this.sendPlay(id, trackId, posMs);
+        return;
+      } catch (e) {
+        if (e.status !== 404) throw e;
+        unknown = e;
+      }
+      if (!alive()) return;
+    }
+    throw unknown;
+  }
+
+  /** Warten, bis Spotify den Browser-Player in der Geräteliste führt (oder die Zeit um ist). */
+  async untilListed(ms) {
+    const end = performance.now() + ms;
+    do {
+      await sleep(600);
+      const list = await this.getDevices().catch(() => []);
+      if (list.some((d) => d.id === sp.sdkId)) return;
+    } while (performance.now() < end);
+  }
+
+  sendPlay(deviceId, trackId, posMs) {
+    return sp.api('/me/player/play', {
+      method: 'PUT',
+      query: { device_id: deviceId },
+      body: { uris: ['spotify:track:' + trackId], position_ms: Math.max(0, Math.floor(posMs)) },
+    });
   }
 
   async playTrack(target, trackId, posMs) {
     for (let i = 0; ; i++) {
       try {
-        await sp.api('/me/player/play', {
-          method: 'PUT',
-          query: { device_id: target.id },
-          body: { uris: ['spotify:track:' + trackId], position_ms: Math.max(0, Math.floor(posMs)) },
-        });
+        await this.sendPlay(target.id, trackId, posMs);
         return;
       } catch (e) {
-        // Ein frisch gestarteter Browser-Player ist bei Spotify manchmal erst nach einer Sekunde bekannt.
+        // Lautsprecher und Handys brauchen manchmal einen Moment zum Aufwachen.
         if (e.status === 404 && i < 2) { await sleep(1200); continue; }
         throw e;
       }
@@ -109,10 +206,7 @@ export class Player {
     this.stopPolling();
     this.setView('loading');
     try {
-      const target = await this.resolveTarget();
-      if (token !== this.token) return;
-      this.target = target;
-      await this.playTrack(target, song.id, this.startMs);
+      await this.begin(song.id, this.startMs, () => token === this.token);
       if (token !== this.token) return;
       this.poll();
       this.armWatch();
@@ -128,6 +222,8 @@ export class Player {
     this.setView('error');
     this.onError(own ? e.message : sp.explainError(e), {
       devices: (own && e.devices) || e.status === 404,
+      openApp: own && e.openApp,
+      detail: own ? e.detail : '',
       song: !own && e.status !== 401, // liegt es vielleicht am Song? Dann darf man eine andere Karte nehmen
     });
   }
@@ -145,7 +241,7 @@ export class Player {
   async readState() {
     const stopped = (extra) => ({ playing: false, position: this.lastState ? this.lastState.position : 0, duration: 0, trackId: null, ...extra });
     if (this.target.type === 'sdk' && sp.sdkPlayer) {
-      const s = await sp.sdkPlayer.getCurrentState();
+      const s = await sp.sdkState();
       return s ? normalizeSdk(s) : stopped();
     }
     const s = await sp.api('/me/player');
@@ -227,7 +323,7 @@ export class Player {
   async sendPause() {
     const target = this.target;
     try {
-      if (target.type === 'sdk' && sp.sdkPlayer) await sp.sdkPlayer.pause();
+      if (target.type === 'sdk') { if (sp.sdkId) await sp.sdkPlayer.pause(); }
       else await sp.api('/me/player/pause', { method: 'PUT', query: { device_id: target.id } });
     } catch (e) {
       if (e.status && e.status !== 403 && this.song) this.fail(e);
@@ -240,14 +336,24 @@ export class Player {
     this.ignoreUntil = performance.now() + 1800;
     this.setView('playing');
     if (this.lastState) this.lastState = { ...this.lastState, playing: true, at: performance.now() };
+    const token = this.token;
+    const alive = () => token === this.token;
+    const from = this.lastState ? this.lastState.position : this.startMs;
     try {
-      if (this.target.type === 'sdk' && sp.sdkPlayer && (await sp.sdkPlayer.getCurrentState())) await sp.sdkPlayer.resume();
-      else if (this.target.type === 'sdk') await this.playTrack(this.target, this.song.id, this.lastState ? this.lastState.position : this.startMs);
-      else await sp.api('/me/player/play', { method: 'PUT', query: { device_id: this.target.id } });
+      if (this.target.type !== 'sdk') await sp.api('/me/player/play', { method: 'PUT', query: { device_id: this.target.id } });
+      else if (sp.sdkId && (await sp.sdkState())) {
+        await sp.sdkPlayer.resume();
+        // Nach dem Aufwachen des Handys nimmt der Player den Befehl an, spielt aber nicht: dann neu starten
+        await sleep(1500);
+        if (!alive() || this.view !== 'playing') return;
+        const now = await sp.sdkState();
+        if (alive() && this.view === 'playing' && (!now || now.paused)) await this.playHere(this.song.id, from, alive);
+      } else await this.playHere(this.song.id, from, alive);
+      if (!alive()) return;
       if (!this.hasPlayed) this.armWatch();
       this.poll();
     } catch (e) {
-      if (e.status !== 403) this.fail(e);
+      if (alive() && e.status !== 403) this.lost(e);
     }
   }
 
@@ -260,11 +366,20 @@ export class Player {
     this.setView('playing');
     this.lastState = { playing: true, position: this.startMs, duration: 0, trackId: this.activeTrackId, at: performance.now() };
     try {
-      await this.playTrack(this.target, this.song.id, this.startMs);
-      if (token === this.token) this.poll();
+      if (this.target.type === 'sdk') await this.playHere(this.song.id, this.startMs, () => token === this.token);
+      else await this.playTrack(this.target, this.song.id, this.startMs);
+      if (token !== this.token) return;
+      if (!this.hasPlayed) this.armWatch();
+      this.poll();
     } catch (e) {
-      if (token === this.token) this.fail(e);
+      if (token === this.token) this.lost(e);
     }
+  }
+
+  /** Gerät mitten im Song verschwunden: Song neu starten, dabei greifen alle Auswege. */
+  lost(e) {
+    if (e.status === 404 || (e instanceof sp.SpotifyError && !e.status)) this.play(this.song);
+    else this.fail(e);
   }
 
   /** Tipp auf die Schallplatte. */

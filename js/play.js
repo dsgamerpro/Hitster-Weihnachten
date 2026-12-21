@@ -1,11 +1,11 @@
 // Eine laufende Partie auf dem Bildschirm: Handy weitergeben, Päckchen aussuchen, Song hören,
 // einsortieren, auflösen. Die Regeln selbst stehen in game.js.
-import * as G from './game.js?v=2';
-import { $, h, animate, pause, calm, buzz, snowburst, fillDisc, plural, keepAwake } from './ui.js?v=2';
-import { Pile, giftCard } from './pile.js?v=2';
-import { Timeline } from './timeline.js?v=2';
-import { formatTime } from './common.js?v=2';
-import * as lib from './library.js?v=2';
+import * as G from './game.js?v=3';
+import { $, h, animate, pause, calm, buzz, snowburst, fillDisc, plural, keepAwake } from './ui.js?v=3';
+import { Pile, giftCard } from './pile.js?v=3';
+import { Timeline } from './timeline.js?v=3';
+import { formatTime } from './common.js?v=3';
+import * as lib from './library.js?v=3';
 
 const SAVE_KEY = 'merryhits.partie';
 
@@ -376,6 +376,8 @@ function showAlertAgain() {
   el.alertText.textContent = lastError.text;
   el.alertDevices.hidden = !lastError.opts.devices;
   el.alertSwap.hidden = !lastError.opts.song;
+  $('#alertOpen').hidden = !lastError.opts.openApp;
+  $('#alertDetail').textContent = lastError.opts.detail ? `Technisch: ${lastError.opts.detail}` : '';
   el.alert.hidden = false;
   el.alert.scrollIntoView({ block: 'nearest' });
 }

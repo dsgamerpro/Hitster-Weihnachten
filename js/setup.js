@@ -1,7 +1,7 @@
 // Bildschirm „Neues Spiel“: Musik, Mitspieler samt Reihenfolge, Ziel und Zeitlimit.
-import * as G from './game.js?v=2';
-import * as lib from './library.js?v=2';
-import { $, h, icon, cover, toast, plural, buzz, animate } from './ui.js?v=2';
+import * as G from './game.js?v=3';
+import * as lib from './library.js?v=3';
+import { $, h, icon, cover, toast, plural, buzz, animate } from './ui.js?v=3';
 
 const KEY = 'merryhits.aufbau';
 const GOALS = [5, 10, 15, 20, 30];

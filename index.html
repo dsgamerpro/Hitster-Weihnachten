@@ -11,10 +11,10 @@
   <meta name="apple-mobile-web-app-title" content="Merry Hits">
   <meta name="description" content="Merry Hits – Mama &amp; Papa Edition: Päckchen aussuchen, Song hören, in die Zeitleiste einsortieren. Frohe Weihnachten!">
   <title>Merry Hits – Mama &amp; Papa Edition</title>
-  <link rel="manifest" href="manifest.webmanifest?v=2">
-  <link rel="icon" href="icons/icon.svg?v=2" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
-  <link rel="stylesheet" href="css/app.css?v=2">
+  <link rel="manifest" href="manifest.webmanifest?v=3">
+  <link rel="icon" href="icons/icon.svg?v=3" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=3">
+  <link rel="stylesheet" href="css/app.css?v=3">
   <script>
     // Fehlt wegen wackligem Internet ein Teil der App: einmal von selbst neu laden, danach Bescheid sagen
     function startFailed() {
@@ -25,8 +25,8 @@
       document.getElementById('startError').hidden = false;
     }
   </script>
-  <script type="module" src="js/app.js?v=2" onerror="startFailed()"></script>
-  <script type="module" src="js/deko.js?v=2"></script>
+  <script type="module" src="js/app.js?v=3" onerror="startFailed()"></script>
+  <script type="module" src="js/deko.js?v=3"></script>
 </head>
 <body data-screen="menu">
   <svg class="sprite" aria-hidden="true">
@@ -266,10 +266,12 @@
       <div class="alert" id="alert" role="alert" hidden>
         <p id="alertText"></p>
         <div class="alert-actions">
+          <a class="chip strong" id="alertOpen" href="spotify:" hidden>Spotify öffnen</a>
           <button class="chip" id="alertRetry" type="button">Nochmal versuchen</button>
           <button class="chip" id="alertDevices" type="button" hidden>Gerät wählen</button>
           <button class="chip" id="alertSwap" type="button" hidden>Anderes Päckchen</button>
         </div>
+        <small class="alert-detail" id="alertDetail"></small>
       </div>
       <footer class="foot">
         <button class="primary" id="btnPlace" type="button"><svg aria-hidden="true"><use href="#i-sort"/></svg><span>Einsortieren</span></button>

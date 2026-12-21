@@ -1,13 +1,13 @@
 // Start der App: Bildschirme wechseln, Hauptmenü, Einstellungen, Spotify-Anmeldung.
-import * as sp from './spotify.js?v=2';
-import * as lib from './library.js?v=2';
-import * as G from './game.js?v=2';
-import * as play from './play.js?v=2';
-import { Player } from './player.js?v=2';
-import { initMusic, openMusic } from './music.js?v=2';
-import { initSetup, openSetup } from './setup.js?v=2';
-import { openFinale, stopFinale } from './finale.js?v=2';
-import { $, h, toast, snowburst, initSheets, openSheet, closeSheet, ask, fillDisc, plural } from './ui.js?v=2';
+import * as sp from './spotify.js?v=3';
+import * as lib from './library.js?v=3';
+import * as G from './game.js?v=3';
+import * as play from './play.js?v=3';
+import { Player } from './player.js?v=3';
+import { initMusic, openMusic } from './music.js?v=3';
+import { initSetup, openSetup } from './setup.js?v=3';
+import { openFinale, stopFinale } from './finale.js?v=3';
+import { $, h, toast, snowburst, initSheets, openSheet, closeSheet, ask, fillDisc, plural } from './ui.js?v=3';
 
 // ---------------------------------------------------------------- Einstellungen
 
@@ -167,7 +167,7 @@ function drawDevices() {
   const prefId = pref && pref !== 'browser' ? pref.id : 'browser';
   const rows = [{ id: 'browser', name: 'Dieses Handy', sub: sp.sdkProblem || 'Der Song läuft direkt hier in der App' }];
   for (const d of devices) {
-    if (d.id !== player.sdkDeviceId) rows.push({ id: d.id, name: d.name, sub: (DEVICE_TYPES[d.type] || d.type) + (d.is_active ? ' · gerade aktiv' : '') });
+    if (d.id !== sp.sdkId && d.name !== sp.PLAYER_NAME) rows.push({ id: d.id, name: d.name, sub: (DEVICE_TYPES[d.type] || d.type) + (d.is_active ? ' · gerade aktiv' : '') });
   }
   if (!rows.some((r) => r.id === prefId)) rows.push({ id: prefId, name: pref.name, sub: 'gerade nicht erreichbar' });
   $('#deviceList').replaceChildren(...rows.map((r) => h('label', { class: 'opt' },
@@ -194,6 +194,8 @@ $('#screen-settings').addEventListener('change', (e) => {
   if (t.name === 'startMode') settings.startMode = t.value;
   else if (t.name === 'device') settings.device = t.value === 'browser' ? 'browser' : { id: t.value, name: t.dataset.name };
   else return;
+  player.standIn = null;
+  player.askedForApp = false;
   saveSettings();
 });
 

@@ -1,7 +1,7 @@
 // Spotify-Anbindung ohne eigenen Server: Login per Authorization Code + PKCE,
 // Web API für Wiedergabe und Playlists, Web Playback SDK für Musik direkt im Browser.
-import { SPOTIFY_CLIENT_ID } from './config.js?v=2';
-import { loadScript, sleep } from './common.js?v=2';
+import { SPOTIFY_CLIENT_ID } from './config.js?v=3';
+import { loadScript, sleep } from './common.js?v=3';
 
 // Eigener Präfix: Alle Seiten unter dsgamerpro.github.io teilen sich denselben localStorage.
 const LS_TOKEN = 'merryhits.spotify.token';
@@ -218,41 +218,103 @@ export function explainError(e) {
 
 // ---------------------------------------------------------------- Web Playback SDK
 
-let sdkPromise = null;
+export const PLAYER_NAME = 'Merry Hits';
 export let sdkPlayer = null;
 export let sdkProblem = '';
+/**
+ * Geräte-ID des Browser-Players. Leer, solange er nicht bei Spotify angemeldet ist.
+ * Achtung: Legt ein Handy die Seite schlafen (App-Wechsel, Bildschirmsperre), vergisst Spotify den Player.
+ * Nach dem Neuverbinden kann er eine andere ID haben, deshalb nie eine Kopie davon aufheben.
+ */
+export let sdkId = '';
+let handlers = {};
+let scriptPromise = null;
+let connecting = null; // laufende Anmeldung des Players
+let waiter = null;     // wartet auf „ready“
+
+const within = (promise, ms, text) => {
+  let timer;
+  return Promise.race([promise, new Promise((_, no) => { timer = setTimeout(() => no(new SpotifyError(text)), ms); })]).finally(() => clearTimeout(timer));
+};
+
+function loadSdk() {
+  if (window.Spotify && window.Spotify.Player) return Promise.resolve();
+  if (!scriptPromise) {
+    scriptPromise = new Promise((resolve, reject) => {
+      window.onSpotifyWebPlaybackSDKReady = resolve;
+      loadScript(SDK_URL).catch(() => reject(new SpotifyError('Spotify-Player konnte nicht geladen werden.')));
+    });
+    scriptPromise.catch(() => { scriptPromise = null; });
+  }
+  return scriptPromise;
+}
+
+function createPlayer() {
+  document.querySelectorAll('iframe[src*="sdk.scdn.co/embedded"]').forEach((f) => f.remove()); // Rest eines alten Players
+  const player = new window.Spotify.Player({
+    name: PLAYER_NAME,
+    volume: 1,
+    getOAuthToken: (cb) => { getAccessToken().then(cb, () => {}); },
+  });
+  sdkPlayer = player;
+  // Meldungen eines ersetzten Players zählen nicht mehr
+  const on = (event, fn) => player.addListener(event, (x) => { if (player === sdkPlayer) fn(x); });
+  // final: Neuverbinden hilft nicht. account: ein anderes Gerät auch nicht
+  const fail = (text, account = false) => { sdkProblem = text; if (waiter) waiter.reject(Object.assign(new SpotifyError(text), { final: true, account })); };
+  on('ready', ({ device_id }) => { sdkId = device_id; sdkProblem = ''; if (waiter) waiter.resolve(device_id); });
+  on('not_ready', () => { sdkId = ''; sdkProblem = 'Spotify-Player im Browser ist offline.'; });
+  on('initialization_error', ({ message }) => fail('Dieser Browser kann Spotify nicht direkt abspielen. (' + message + ')'));
+  on('authentication_error', () => fail('Spotify-Anmeldung abgelaufen. Bitte neu verbinden.', true));
+  on('account_error', () => fail('Zum Abspielen im Browser braucht das Spotify-Konto Premium.', true));
+  on('playback_error', ({ message }) => { console.warn('Spotify playback_error', message); });
+  on('autoplay_failed', () => { handlers.onAutoplayFailed && handlers.onAutoplayFailed(); });
+  on('player_state_changed', (st) => { handlers.onState && handlers.onState(st); });
+}
+
+function connect({ fresh = false } = {}) {
+  const again = !!sdkPlayer;
+  sdkId = '';
+  const job = (async () => {
+    await within(loadSdk(), 20000, 'Der Spotify-Player im Browser startet nicht.');
+    if (again) {
+      try { sdkPlayer.disconnect(); } catch { /* war schon getrennt */ }
+      await sleep(250);
+    }
+    if (fresh || !sdkPlayer) createPlayer();
+    const ready = new Promise((resolve, reject) => { waiter = { resolve, reject }; });
+    ready.catch(() => {});
+    Promise.resolve(sdkPlayer.connect()).then((ok) => { if (!ok && waiter) waiter.reject(new SpotifyError('Spotify-Player konnte sich nicht verbinden.')); }, () => {});
+    return within(ready, again && !fresh ? 7000 : 12000, 'Der Spotify-Player im Browser startet nicht.');
+  })().catch((e) => { sdkProblem = e.message; throw e; }).finally(() => { waiter = null; if (connecting === job) connecting = null; });
+  connecting = job;
+  job.catch(() => { /* Fehler wird beim Abspielen gemeldet */ });
+  return job;
+}
 
 /**
- * Startet den Spotify-Player im Browser. Liefert die Geräte-ID, sobald er bereit ist.
+ * Browser-Player anmelden, falls er es nicht schon ist. Liefert seine Geräte-ID.
  * onState bekommt jede Zustandsänderung, onAutoplayFailed meldet blockierten Ton.
  */
-export function initSdk({ name = 'Merry Hits', onState, onAutoplayFailed } = {}) {
-  if (sdkPromise) return sdkPromise;
-  sdkPromise = new Promise((resolve, reject) => {
-    const fail = (msg) => { sdkProblem = msg; reject(new SpotifyError(msg)); };
-    const timer = setTimeout(() => fail('Der Spotify-Player im Browser startet nicht.'), 20000);
-    window.onSpotifyWebPlaybackSDKReady = () => {
-      const player = new window.Spotify.Player({
-        name,
-        volume: 1,
-        getOAuthToken: (cb) => { getAccessToken().then(cb, () => {}); },
-      });
-      sdkPlayer = player;
-      player.addListener('ready', ({ device_id }) => { clearTimeout(timer); sdkProblem = ''; resolve(device_id); });
-      player.addListener('not_ready', () => { sdkProblem = 'Spotify-Player im Browser ist offline.'; });
-      player.addListener('initialization_error', ({ message }) => { clearTimeout(timer); fail('Dieser Browser kann Spotify nicht direkt abspielen. (' + message + ')'); });
-      player.addListener('authentication_error', () => { clearTimeout(timer); fail('Spotify-Anmeldung abgelaufen. Bitte neu verbinden.'); });
-      player.addListener('account_error', () => { clearTimeout(timer); fail('Zum Abspielen im Browser braucht das Spotify-Konto Premium.'); });
-      player.addListener('playback_error', ({ message }) => { console.warn('Spotify playback_error', message); });
-      player.addListener('autoplay_failed', () => { onAutoplayFailed && onAutoplayFailed(); });
-      player.addListener('player_state_changed', (st) => { onState && onState(st); });
-      player.connect().then((ok) => { if (!ok) { clearTimeout(timer); fail('Spotify-Player konnte sich nicht verbinden.'); } });
-    };
-    loadScript(SDK_URL).catch(() => { clearTimeout(timer); fail('Spotify-Player konnte nicht geladen werden.'); });
-  });
-  sdkPromise.catch(() => { /* Fehler wird beim Abspielen gemeldet */ });
-  return sdkPromise;
+export function initSdk(newHandlers) {
+  if (newHandlers) handlers = newHandlers;
+  if (sdkId) return Promise.resolve(sdkId);
+  return connecting || connect();
 }
+
+/** Player neu anmelden, weil Spotify ihn nicht mehr kennt. fresh: ganz neuen Player anlegen. */
+export async function reconnectSdk({ fresh = false } = {}) {
+  if (connecting) { try { return await connecting; } catch { /* dann eben jetzt neu */ } }
+  return connect({ fresh });
+}
+
+/** Zustand des Browser-Players. Ein eingeschlafener Player antwortet manchmal nie, deshalb mit Frist. */
+export function sdkState() {
+  if (!sdkPlayer) return Promise.resolve(null);
+  return Promise.race([sdkPlayer.getCurrentState(), sleep(1500).then(() => null)]);
+}
+
+/** Gerät bei Spotify zum aktiven machen, ohne etwas abzuspielen. */
+export const makeActive = (id) => api('/me/player', { method: 'PUT', body: { device_ids: [id], play: false } });
 
 /** Muss direkt in einem Tipp/Klick aufgerufen werden, damit Handys Ton erlauben. */
 export function activateSdkElement() {

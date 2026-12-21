@@ -42,7 +42,7 @@ export function loadScript(src) {
     if (existing && existing.dataset.loaded) return resolve();
     const s = existing || document.createElement('script');
     s.addEventListener('load', () => { s.dataset.loaded = '1'; resolve(); }, { once: true });
-    s.addEventListener('error', () => reject(new Error('Konnte ' + src + ' nicht laden')), { once: true });
+    s.addEventListener('error', () => { s.remove(); reject(new Error('Konnte ' + src + ' nicht laden')); }, { once: true });
     if (!existing) { s.src = src; s.async = true; document.head.append(s); }
   });
 }
