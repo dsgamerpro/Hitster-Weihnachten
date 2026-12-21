@@ -1,11 +1,12 @@
 // Eine laufende Partie auf dem Bildschirm: Handy weitergeben, Päckchen aussuchen, Song hören,
 // einsortieren, auflösen. Die Regeln selbst stehen in game.js.
-import * as G from './game.js?v=5';
-import { $, h, animate, pause, calm, buzz, snowburst, fillDisc, plural, keepAwake } from './ui.js?v=5';
-import { Pile, giftCard } from './pile.js?v=5';
-import { Timeline } from './timeline.js?v=5';
-import { formatTime } from './common.js?v=5';
-import * as lib from './library.js?v=5';
+import * as G from './game.js?v=6';
+import { $, h, animate, pause, calm, buzz, snowburst, fillDisc, plural, keepAwake } from './ui.js?v=6';
+import { Pile, giftCard } from './pile.js?v=6';
+import { Timeline } from './timeline.js?v=6';
+import { formatTime } from './common.js?v=6';
+import { sound } from './sound.js?v=6';
+import * as lib from './library.js?v=6';
 
 const SAVE_KEY = 'merryhits.partie';
 
@@ -26,6 +27,7 @@ let moved = 0;
 let ticker = 0;
 let lastTick = 0;
 let passArmed = 0;
+let lastBeep = 0;      // letzte angesagte Sekunde vor Ablauf der Zeit
 
 const el = {};
 const phases = ['handoff', 'pile', 'listen', 'place'];
@@ -33,7 +35,7 @@ const phases = ['handoff', 'pile', 'listen', 'place'];
 export function initPlay(opts) {
   player = opts.player;
   onEnd = opts.onEnd;
-  for (const id of ['screen-game', 'turnName', 'turnInfo', 'timer', 'timerText', 'scores', 'handAvatar', 'handKicker', 'handName', 'board', 'readyText', 'pileCount', 'deck', 'vinyl', 'arm',
+  for (const id of ['screen-game', 'turnName', 'turnInfo', 'timer', 'timerText', 'scores', 'handBox', 'handAvatar', 'handKicker', 'handName', 'board', 'readyText', 'pileCount', 'deck', 'vinyl', 'arm',
     'listenKicker', 'listenStatus', 'btnRestart', 'alert', 'alertText', 'alertDevices', 'alertSwap', 'btnPlace', 'btnPass', 'vinylMini', 'nowTitle', 'nowInfo', 'dock', 'btnConfirm', 'verdict',
     'verdictTitle', 'verdictText', 'btnNext', 'nextText', 'tl', 'tlScroll', 'dockCard', 'btnBack', 'btnReady', 'pile']) el[id] = document.getElementById(id);
 
@@ -156,7 +158,7 @@ function drawHead(counts) {
   el.turnInfo.textContent = `Runde ${g.round} · Ziel: ${g.goal} Karten`;
   el.scores.replaceChildren(...g.players.map((q, i) => {
     const n = counts ? counts[i] : q.cards.length;
-    const li = h('li', { class: i === g.turn ? 'on' : '', style: `--c:${q.color}`, 'aria-label': `${q.name}: ${plural(n, 'Karte', 'Karten')}` }, h('span', { text: q.name }), h('b', { text: n }));
+    const li = h('li', { class: i === g.turn ? 'on' : '', style: `--c:${q.color}; --part:${Math.min(1, n / g.goal)}`, 'aria-label': `${q.name}: ${plural(n, 'Karte', 'Karten')}` }, h('span', { text: q.name }), h('b', { text: n }));
     return li;
   }));
   el.scores.style.setProperty('--cols', Math.min(5, g.players.length)); // ab sechs Personen zwei Reihen
@@ -165,6 +167,7 @@ const initial = (name) => ([...name.trim()][0] || '?').toUpperCase();
 
 function setPhase(name) {
   el['screen-game'].dataset.phase = name;
+  document.body.dataset.phase = name;
   phases.forEach((p) => { $('#phase-' + p).hidden = p !== name; });
 }
 
@@ -196,7 +199,7 @@ function showHandoff() {
   el.board.replaceChildren(...g.players.map((q, i) => h('li', { class: i === g.turn ? 'on' : '', style: `--c:${q.color}; --part:${Math.min(1, q.cards.length / g.goal)}` },
     h('i', { text: initial(q.name) }), h('span', { class: 'bn' }, h('b', { text: q.name }), h('em')),
     h('span', { class: 'bc' }, q.cards.length === best && best > 1 && !solo ? h('span', { class: 'lead', text: '★', 'aria-label': 'führt' }) : null, h('b', { text: q.cards.length }), h('small', { text: ` / ${g.goal}` })))));
-  animate(el.handAvatar, [{ transform: 'scale(.4) rotate(-20deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,1.5,.4,1)' });
+  animate(el.handBox, [{ transform: 'scale(.4) rotate(-20deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,1.5,.4,1)' });
 }
 
 // ---------------------------------------------------------------- 2. Haufen
@@ -211,6 +214,7 @@ function showPile(deal) {
   pileSince = performance.now();
   el.pileCount.textContent = `Noch ${plural(G.cardsLeft(g), 'Päckchen', 'Päckchen')} im Haufen`;
   pile.render(g.pile, { deal });
+  if (deal) sound('deal', g.pile.length);
 }
 
 async function pickCard(id, cardEl) {
@@ -218,6 +222,7 @@ async function pickCard(id, cardEl) {
   busy = true;
   player.unlock(); // direkt im Tipp, sonst bleibt es auf Handys stumm
   buzz(20);
+  sound('pick');
   const my = run;
   const pickMs = pileMs + performance.now() - pileSince;
   const from = cardEl.getBoundingClientRect();
@@ -231,6 +236,9 @@ async function pickCard(id, cardEl) {
   player.play(currentSong());
   startTicker();
 }
+
+/** Geräusch zu einer Bewegung: Fällt die Bewegung weg („Bewegung reduzieren“), bleibt es still. */
+const moving = (name) => { if (!calm()) sound(name); };
 
 /** Päckchen auspacken, Platte herausziehen und auf den Teller legen. */
 async function unwrap(from, size, design, my) {
@@ -263,6 +271,7 @@ async function unwrap(from, size, design, my) {
   await animate(gift, [{ transform: `translate(-50%,-50%) translate(${fx}px,${fy}px) scale(${size / big})` }, { transform: 'translate(-50%,-50%)' }], 380);
   if (gone()) return;
   // Schütteln: Was ist wohl drin?
+  moving('rattle');
   await animate(gift, [0, -5, 5, -4, 4, 0].map((r) => ({ transform: `translate(-50%,-50%) rotate(${r}deg)` })), { duration: 360, easing: 'ease-in-out' });
   if (gone()) return;
   // Schleife auf, Papier links und rechts weg
@@ -275,6 +284,7 @@ async function unwrap(from, size, design, my) {
   stage.prepend(disc, sleeve);
   gift.replaceWith(l, r, bowBox);
   buzz([10, 40, 20]);
+  sound('unwrap');
   snowburst(sleeve, 26);
   const T = 'translate(-50%,-50%)';
   await Promise.all([
@@ -285,6 +295,7 @@ async function unwrap(from, size, design, my) {
   ]);
   if (gone()) return;
   // Platte aus der Hülle ziehen …
+  moving('slide');
   await animate(disc, [{ transform: T }, { transform: `${T} translateY(-${big * 0.62}px) rotate(40deg)` }], 420);
   if (gone()) return;
   // … und auf den Plattenteller legen
@@ -301,6 +312,7 @@ async function unwrap(from, size, design, my) {
   stage.remove();
   el.deck.classList.add('armed'); // Tonarm schwenkt ein
   buzz(15);
+  sound('needle');
   await pause(420);
 }
 
@@ -391,6 +403,7 @@ function onPass() {
   if (busy) return;
   if (!passArmed) {
     // Ein versehentlicher Tipp soll den Zug nicht kosten
+    sound('tap');
     el.btnPass.classList.add('armed');
     $('span', el.btnPass).textContent = 'Sicher? Nochmal tippen';
     passArmed = setTimeout(disarmPass, 3500);
@@ -412,6 +425,7 @@ function disarmPass() {
 function startTicker() {
   clearInterval(ticker);
   lastTick = 0;
+  lastBeep = 0;
   ticker = setInterval(tick, 200);
   tick();
 }
@@ -432,8 +446,16 @@ function tick() {
     const part = d ? Math.min(1, player.position() / d) : 0;
     el.arm.style.setProperty('--arm', `${(21 + part * 11).toFixed(2)}deg`);
     if (now - lastSave > 4000) { lastSave = now; save(); }
+    if (counts && g.timeLimit) countDown(Math.ceil(g.timeLimit - g.current.thinkMs / 1000));
     if (g.timeLimit && g.current.thinkMs >= g.timeLimit * 1000 && !busy) resolve('timeout');
   }
+}
+
+/** Die letzten fünf Sekunden ticken hörbar. */
+function countDown(left) {
+  if (left < 1 || left > 5 || left === lastBeep) return;
+  lastBeep = left;
+  sound('clock', left);
 }
 
 function drawNow() {
@@ -451,6 +473,7 @@ function showPlace(fly) {
   g.phase = 'place';
   save();
   disarmPass();
+  pictureDisc(null);
   setPhase('place');
   el.verdict.hidden = true;
   el.dock.hidden = false;
@@ -493,6 +516,7 @@ async function showResult(animated, cardsBefore, countsBefore) {
   const p = g.players[res.p];
   const song = g.songs[res.id];
   busy = animated;
+  pictureDisc(null);
   setPhase('place');
   hideAlert();
   el.dock.hidden = true;
@@ -517,6 +541,7 @@ async function showResult(animated, cardsBefore, countsBefore) {
     year.textContent = '????';
     timeline.scrollTo(row, false);
     buzz(15);
+    if (res.kind === 'timeout' || res.late) sound('timeup'); else moving('roll');
     // Trommelwirbel: Die Jahreszahl läuft durch
     const t0 = performance.now();
     while (!calm() && performance.now() - t0 < 950) {
@@ -533,10 +558,11 @@ async function showResult(animated, cardsBefore, countsBefore) {
   drawHead();
   if (res.ok) {
     row.classList.add('ok');
-    if (animated) { snowburst(row, 46); buzz([20, 60, 40]); bumpScore(res.p); }
+    if (animated) { sound('right'); snowburst(row, 46); buzz([20, 60, 40]); bumpScore(res.p); }
   } else if (res.kind === 'place') {
     row.classList.add('bad');
     if (animated) {
+      sound('wrong');
       buzz([80, 50, 80]);
       await animate(row, [0, -9, 9, -6, 6, 0].map((x) => ({ transform: `translateX(${x}px)` })), { duration: 380, easing: 'ease-in-out' });
       await pause(500);
@@ -552,7 +578,7 @@ async function showResult(animated, cardsBefore, countsBefore) {
     timeline.scrollTo(ghost, animated);
   } else {
     row.classList.add('missed');
-    if (animated) buzz([60, 40, 60]);
+    if (animated) { sound('pass'); buzz([60, 40, 60]); }
   }
   if (!animated) timeline.scrollTo($('.new, .missed', el.tl) || el.tl, false);
 
@@ -574,6 +600,7 @@ function drawVerdict(res, song) {
   const won = p.cards.length >= g.goal;
   el.nowTitle.textContent = song.t;
   el.nowInfo.textContent = song.a;
+  pictureDisc(song.c);
   el.verdict.dataset.ok = res.ok ? '1' : '0';
   el.verdictTitle.textContent = won ? 'Das war die letzte Karte!' : res.ok ? pick(RIGHT) : res.kind === 'pass' ? pick(PASSED) : res.kind === 'timeout' ? 'Zeit um!' : pick(WRONG);
   let text;
@@ -588,6 +615,12 @@ function drawVerdict(res, song) {
   animate(el.verdict, [{ transform: 'translateY(24px)', opacity: 0 }, { transform: 'none', opacity: 1 }], 260);
 }
 
+/** Nach der Auflösung trägt die kleine Platte das Cover. Vorher nie, es würde den Song verraten. */
+function pictureDisc(url) {
+  el.vinylMini.classList.toggle('pic', !!url);
+  if (url) el.vinylMini.style.setProperty('--art', `url(${JSON.stringify(url)})`); else el.vinylMini.style.removeProperty('--art');
+}
+
 function goNext() {
   if (busy || !g || g.phase !== 'result') return;
   player.unlock();
@@ -597,6 +630,7 @@ function goNext() {
   save();
   el.verdict.hidden = true;
   showHandoff();
+  sound(g.players.length > 1 ? 'handoff' : 'tap');
 }
 
 /** Spielmenü offen oder zu: Musik und Uhr halten so lange an. */

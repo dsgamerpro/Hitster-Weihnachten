@@ -1,22 +1,24 @@
 // Start der App: Bildschirme wechseln, Hauptmenü, Einstellungen, Spotify-Anmeldung.
-import * as sp from './spotify.js?v=5';
-import * as lib from './library.js?v=5';
-import * as G from './game.js?v=5';
-import * as play from './play.js?v=5';
-import { Player } from './player.js?v=5';
-import { initMusic, openMusic } from './music.js?v=5';
-import { initSetup, openSetup } from './setup.js?v=5';
-import { openFinale, stopFinale } from './finale.js?v=5';
-import { $, h, toast, snowburst, initSheets, openSheet, closeSheet, ask, fillDisc, plural } from './ui.js?v=5';
+import * as sp from './spotify.js?v=6';
+import * as lib from './library.js?v=6';
+import * as G from './game.js?v=6';
+import * as play from './play.js?v=6';
+import { Player } from './player.js?v=6';
+import { initMusic, openMusic } from './music.js?v=6';
+import { initSetup, openSetup } from './setup.js?v=6';
+import { openFinale, stopFinale } from './finale.js?v=6';
+import { setSound, initSound, sound } from './sound.js?v=6';
+import { $, h, toast, snowburst, initSheets, openSheet, closeSheet, ask, fillDisc, plural } from './ui.js?v=6';
 
 // ---------------------------------------------------------------- Einstellungen
 
 const SETTINGS_KEY = 'merryhits.settings';
-const settings = { startMode: 'zero', device: 'browser', v: 5 };
+const settings = { startMode: 'zero', device: 'browser', sound: true, v: 5 };
 let tidyRepeat = false; // Version 4 hat in Spotify „Song wiederholen“ eingeschaltet
 try {
   const s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
   if (s.startMode === 'random') settings.startMode = 'random';
+  if (s.sound === false) settings.sound = false;
   // Ältere Versionen haben zum Wechsel auf die Spotify-App geraten. Damit fängt jeder wieder bei „Dieses Handy“ an.
   if (s.v === 5 && s.device) settings.device = s.device;
   tidyRepeat = s.v !== 5 || !!s.tidy;
@@ -246,6 +248,17 @@ $('#screen-settings').addEventListener('change', (e) => {
   saveSettings();
 });
 
+// Toneffekte: ein Schalter hier und einer im Spielmenü
+const sfx = [...document.querySelectorAll('[data-sfx]')];
+function useSound() { setSound(settings.sound); sfx.forEach((x) => { x.checked = settings.sound; }); }
+sfx.forEach((x) => x.addEventListener('change', () => {
+  settings.sound = x.checked;
+  saveSettings();
+  useSound();
+  sound('right'); // Hörprobe, wenn sie gerade eingeschaltet wurden
+}));
+useSound();
+
 $('#btnProtocol').addEventListener('click', async () => {
   const text = `Merry Hits, ${navigator.userAgent}\nGerät: ${settings.device === 'browser' ? 'dieses Handy' : settings.device.name}\n${sp.protocol() || 'noch leer'}`;
   $('#protocolText').textContent = text;
@@ -268,6 +281,7 @@ $('#btnForget').addEventListener('click', async () => {
 // ---------------------------------------------------------------- Start
 
 initSheets();
+initSound();
 document.querySelectorAll('.menu-disc [data-disc]').forEach((d) => fillDisc(d, 'Ho ho'));
 play.initPlay({ player, onEnd: finish });
 initMusic();

@@ -85,7 +85,38 @@ export function closeSheet(id) {
   const d = document.getElementById(id);
   if (d.open) d.close();
 }
+/** Fenster am Kopf nach unten wischen: Es folgt dem Finger und geht zu. */
+function swipeAway(d) {
+  const head = $('.sheet-head', d);
+  if (!head) return;
+  head.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button') || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    const y0 = e.clientY;
+    const t0 = performance.now();
+    let dy = 0;
+    head.setPointerCapture(e.pointerId);
+    const move = (ev) => { dy = Math.max(0, ev.clientY - y0); d.style.transform = `translateY(${dy}px)`; };
+    const up = async (ev) => {
+      head.removeEventListener('pointermove', move);
+      head.removeEventListener('pointerup', up);
+      head.removeEventListener('pointercancel', up);
+      const fast = dy > 30 && dy / (performance.now() - t0) > 0.6;
+      const away = ev.type === 'pointerup' && (dy > 110 || fast);
+      const slide = d.animate([{ transform: `translateY(${dy}px)` }, { transform: away ? 'translateY(100%)' : 'none' }], { duration: calm() ? 1 : 200, easing: 'ease-out', fill: 'forwards' });
+      await slide.finished.catch(() => {});
+      if (away && d.open) d.close();
+      d.style.transform = '';
+      slide.cancel();
+    };
+    head.addEventListener('pointermove', move);
+    head.addEventListener('pointerup', up);
+    head.addEventListener('pointercancel', up);
+  });
+}
+
 export function initSheets() {
+  document.querySelectorAll('dialog.sheet').forEach(swipeAway);
+  document.addEventListener('touchstart', () => {}, { passive: true }); // erst damit zeigt Safari gedrückte Knöpfe an
   document.addEventListener('click', (e) => {
     const open = e.target.closest('[data-sheet]');
     if (open) { openSheet(open.dataset.sheet); return; }

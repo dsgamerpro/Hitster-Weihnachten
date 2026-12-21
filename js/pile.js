@@ -1,15 +1,18 @@
 // Der Kartenhaufen: Karten lassen sich mit dem Finger wegziehen und bleiben liegen, wo man sie loslässt.
 // Ein Tipp wählt eine Karte aus.
-import { h, animate, buzz } from './ui.js?v=5';
-import { clamp } from './game.js?v=5';
+import { h, animate, buzz } from './ui.js?v=6';
+import { sound } from './sound.js?v=6';
+import { clamp } from './game.js?v=6';
 
 const MOVE_START = 8;   // ab so vielen Pixeln ist es ein Ziehen und kein Tipp
 const TAP_MAX = 700;    // länger gedrückt halten heißt: doch nicht auswählen
 
-/** Geschenkkarte (Rückseite) mit einem der Geschenkpapiere. */
+/** Geschenkkarte (Rückseite) mit einem der Geschenkpapiere und einer Schleife. */
 export function giftCard(design, tag = 'div', attrs = {}) {
+  const bow = h('span', { class: 'bow' });
+  bow.append(document.getElementById('tplBow').content.cloneNode(true));
   return h(tag, { class: `gift g${design}`, ...attrs },
-    h('span', { class: 'paper' }), h('span', { class: 'ribbon v' }), h('span', { class: 'ribbon h' }), h('span', { class: 'bow' }));
+    h('span', { class: 'paper' }), h('span', { class: 'ribbon v' }), h('span', { class: 'ribbon h' }), bow);
 }
 
 export class Pile {
@@ -24,7 +27,7 @@ export class Pile {
     this.drag = null;
     this.locked = false;
     this.cards = cards.map((c, i) => {
-      const el = giftCard(c.d, 'button', { type: 'button', 'aria-label': `Päckchen ${cards.length - i}` });
+      const el = giftCard(c.d, 'button', { type: 'button', 'data-sound': 'none', 'aria-label': `Päckchen ${cards.length - i}` });
       const item = { ...c, el };
       el.addEventListener('pointerdown', (e) => this.down(e, item));
       el.addEventListener('click', (e) => { if (e.detail === 0) this.pick(item); }); // Tastatur
@@ -80,6 +83,7 @@ export class Pile {
       d.c.el.classList.add('drag');
       d.c.el.style.zIndex = 999;
       buzz(8);
+      sound('lift');
     }
     d.x = clamp(d.px + dx, -this.rx, this.rx);
     d.y = clamp(d.py + dy, -this.ry, this.ry);
@@ -110,6 +114,7 @@ export class Pile {
     c.el.classList.add('glide');
     setTimeout(() => c.el.classList.remove('glide'), 320);
     this.place(c);
+    sound('drop');
     this.onMove(c.id, c.x, c.y);
   }
 

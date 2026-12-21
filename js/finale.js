@@ -1,6 +1,7 @@
 // Siegerehrung: goldene Schallplatte, Treppchen, lustige Preise, Tabelle.
-import * as G from './game.js?v=5';
-import { $, h, animate, fillDisc, snowburst, buzz, pause, plural } from './ui.js?v=5';
+import * as G from './game.js?v=6';
+import { $, h, icon, animate, fillDisc, snowburst, buzz, pause, plural } from './ui.js?v=6';
+import { sound } from './sound.js?v=6';
 
 const joinNames = (names) => (names.length < 2 ? names.join('') : names.slice(0, -1).join(', ') + ' und ' + names[names.length - 1]);
 const seconds = (ms) => (ms ? `${(ms / 1000).toFixed(ms < 9950 ? 1 : 0).replace('.', ',')} s` : '–');
@@ -33,7 +34,7 @@ export async function openFinale(g, freshCount) {
   const podium = $('#podium');
   podium.hidden = solo;
   podium.replaceChildren(...order.map((r) => h('li', { class: `p${r.rank}`, style: `--c:${r.color}`, 'aria-label': `Platz ${r.rank}: ${r.name}, ${plural(r.cards, 'Karte', 'Karten')}` },
-    h('i', { text: ([...r.name][0] || '?').toUpperCase() }), h('b', { text: r.name }), h('small', { text: plural(r.cards, 'Karte', 'Karten') }), h('span', { class: 'step', text: `${r.rank}.` }))));
+    h('i', { text: ([...r.name][0] || '?').toUpperCase() }, r.rank === 1 && icon('hat', 'hat')), h('b', { text: r.name }), h('small', { text: plural(r.cards, 'Karte', 'Karten') }), h('span', { class: 'step', text: `${r.rank}.` }))));
 
   const prizes = G.awards(g);
   $('#awards').replaceChildren(...prizes.map((a) => h('li', {}, h('span', { class: 'aw-icon', 'aria-hidden': 'true', text: a.icon }),
@@ -53,6 +54,7 @@ export async function openFinale(g, freshCount) {
   const steps = [...podium.children];
   steps.forEach((s) => { s.style.opacity = 0; });
   buzz([40, 60, 40, 60, 120]);
+  sound('finale');
   animate(gold, [{ transform: 'translateY(-120vh) rotate(-540deg) scale(1.4)' }, { transform: 'translateY(0) rotate(0deg) scale(1)' }], { duration: 900, easing: 'cubic-bezier(.2,1.1,.4,1)', fill: 'none' });
   await pause(750);
   if (my !== show) return;

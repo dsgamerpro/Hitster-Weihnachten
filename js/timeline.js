@@ -1,6 +1,7 @@
 // Die Zeitleiste: gelegte Karten mit Lücken dazwischen. Die neue Karte lässt sich in eine Lücke
 // ziehen oder per Tipp auf die Lücke legen.
-import { h, icon, cover, calm, buzz } from './ui.js?v=5';
+import { h, icon, cover, calm, buzz } from './ui.js?v=6';
+import { sound } from './sound.js?v=6';
 
 const DRAG_START = 6;
 const EDGE = 64; // so nah am Rand scrollt die Zeitleiste beim Ziehen mit
@@ -51,7 +52,7 @@ export class Timeline {
   slotRow(i) {
     const label = slotLabel(this.cards, i);
     return h('li', { class: 'slot', 'data-slot': i },
-      h('button', { type: 'button', 'aria-label': `Einsortieren: ${label}`, onclick: () => this.select(i) }, h('i', {}, icon('plus')), h('span', { text: label })));
+      h('button', { type: 'button', 'data-sound': 'none', 'aria-label': `Einsortieren: ${label}`, onclick: () => this.select(i) }, h('i', {}, icon('plus')), h('span', { text: label })));
   }
 
   cardRow(c, cls = '') {
@@ -79,7 +80,7 @@ export class Timeline {
     if (y0 !== null) this.scroller.scrollTop += row.getBoundingClientRect().top - y0;
     if (!calm()) row.animate([{ transform: 'scale(.92)', opacity: 0.4 }, { transform: 'none', opacity: 1 }], { duration: 220, easing: 'cubic-bezier(.2,1.4,.4,1)' });
     this.reveal(row);
-    if (!quiet) buzz(12);
+    if (!quiet) { buzz(12); sound('slot', i); }
     this.onSelect(i);
   }
 
@@ -131,6 +132,7 @@ export class Timeline {
       const loop = () => { this.autoScroll(d); d.raf = requestAnimationFrame(loop); };
       d.raf = requestAnimationFrame(loop);
       buzz(8);
+      sound('lift');
     }
     d.ghost.style.transform = `translate(${e.clientX - d.dx}px, ${e.clientY - d.dy}px) rotate(-1.5deg)`;
     this.mark(d);

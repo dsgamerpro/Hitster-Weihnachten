@@ -11,10 +11,10 @@
   <meta name="apple-mobile-web-app-title" content="Merry Hits">
   <meta name="description" content="Merry Hits – Mama &amp; Papa Edition: Päckchen aussuchen, Song hören, in die Zeitleiste einsortieren. Frohe Weihnachten!">
   <title>Merry Hits – Mama &amp; Papa Edition</title>
-  <link rel="manifest" href="manifest.webmanifest?v=5">
-  <link rel="icon" href="icons/icon.svg?v=5" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=5">
-  <link rel="stylesheet" href="css/app.css?v=5">
+  <link rel="manifest" href="manifest.webmanifest?v=6">
+  <link rel="icon" href="icons/icon.svg?v=6" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=6">
+  <link rel="stylesheet" href="css/app.css?v=6">
   <script>
     // Fehlt wegen wackligem Internet ein Teil der App: einmal von selbst neu laden, danach Bescheid sagen
     function startFailed() {
@@ -25,11 +25,13 @@
       document.getElementById('startError').hidden = false;
     }
   </script>
-  <script type="module" src="js/app.js?v=5" onerror="startFailed()"></script>
-  <script type="module" src="js/deko.js?v=5"></script>
+  <script type="module" src="js/app.js?v=6" onerror="startFailed()"></script>
+  <script type="module" src="js/deko.js?v=6"></script>
 </head>
 <body data-screen="menu">
   <svg class="sprite" aria-hidden="true">
+    <symbol id="i-hat" viewBox="0 0 100 80"><path d="M12 60C16 30 34 8 58 8C74 8 88 20 91 42L84 45C80 35 74 31 69 31C75 41 78 50 79 60Z" fill="#c4182f"/><path d="M69 31C62 28 54 29 48 34C57 32 66 37 72 46C75 51 77 55 79 60L79 60C78 50 75 41 69 31Z" fill="#94101f" opacity=".55"/><rect x="4" y="55" width="84" height="20" rx="10" fill="#fff"/><path d="M8 69C24 76 68 76 84 69C82 73 79 75 76 75H16C12 75 10 73 8 69Z" fill="#dfe6ea"/><circle cx="89" cy="47" r="9.5" fill="#fff"/><path d="M81.5 52.5a9.5 9.5 0 0 0 16 -1.5a11 11 0 0 1 -16 1.5Z" fill="#dfe6ea"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5c1.2-1.4 1.6-3 1.6-6a4.4 4.4 0 0 1 8.8 0c0 3 .4 4.6 1.6 6z"/><path d="M10.3 19a1.9 1.9 0 0 0 3.4 0M12 4.3v1.6"/></symbol>
     <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
     <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
@@ -76,6 +78,17 @@
     <span class="sheen" aria-hidden="true"></span>
   </template>
 
+  <!-- Schleife auf den Päckchen, Farben kommen vom Geschenkpapier -->
+  <template id="tplBow">
+    <svg viewBox="-30 -20 60 46" aria-hidden="true">
+      <path class="b2" d="M-3 2L-17 22L-10.5 21L-8 26L2 5ZM3 2L17 22L10.5 21L8 26L-2 5Z"/>
+      <path class="b1" d="M0 0C-7 -15 -28 -20 -28 -4C-28 11 -8 10 0 0C7 -15 28 -20 28 -4C28 11 8 10 0 0Z"/>
+      <path class="b2" d="M-5 -1C-10 -10 -22 -13 -22 -4C-22 4 -11 4 -5 -1ZM5 -1C10 -10 22 -13 22 -4C22 4 11 4 5 -1Z"/>
+      <rect class="b1" x="-6" y="-6.5" width="12" height="12" rx="4.5"/>
+      <path class="shine" d="M-24.5 -8C-22 -13 -16 -13.5 -12 -11.5M12 -11.5C16 -13.5 22 -13 24.5 -8M-3 -3.5H2"/>
+    </svg>
+  </template>
+
   <!-- Deko: Tannengirlande und Schneefall (baut js/deko.js), Schneeflocken-Muster, Winterdorf -->
   <div class="deko" aria-hidden="true">
     <div class="snow-bg"></div>
@@ -92,20 +105,14 @@
   <!-- Hauptmenü -->
   <section class="screen" id="screen-menu">
     <header class="logo">
-      <h1>Merry Hits</h1>
+      <h1><span>Merry</span> <span>Hits</span></h1>
       <p>Mama &amp; Papa Edition</p>
     </header>
     <div class="menu-disc" aria-hidden="true">
       <div class="turntable" data-state="playing">
         <div class="ring"></div>
         <div class="vinyl" data-disc></div>
-        <svg class="hat" viewBox="0 0 100 80" aria-hidden="true">
-          <path d="M12 60C16 30 34 8 58 8C74 8 88 20 91 42L84 45C80 35 74 31 69 31C75 41 78 50 79 60Z" fill="#c4182f"/>
-          <path d="M69 31C62 28 54 29 48 34C57 32 66 37 72 46C75 51 77 55 79 60L79 60C78 50 75 41 69 31Z" fill="#94101f" opacity=".55"/>
-          <rect x="4" y="55" width="84" height="20" rx="10" fill="#fff"/>
-          <path d="M8 69C24 76 68 76 84 69C82 73 79 75 76 75H16C12 75 10 73 8 69Z" fill="#dfe6ea"/>
-          <circle cx="89" cy="47" r="9.5" fill="#fff"/><path d="M81.5 52.5a9.5 9.5 0 0 0 16 -1.5a11 11 0 0 1 -16 1.5Z" fill="#dfe6ea"/>
-        </svg>
+        <svg class="hat" aria-hidden="true"><use href="#i-hat"/></svg>
       </div>
     </div>
     <p class="xmas">
@@ -115,7 +122,7 @@
     </p>
     <nav class="menu" aria-label="Hauptmenü">
       <p class="notice" id="startError" role="alert" hidden>Die App konnte nicht ganz geladen werden. Prüf dein Internet und lade die Seite neu.</p>
-      <button class="primary two" id="btnResume" type="button" hidden><svg aria-hidden="true"><use href="#i-play"/></svg><span><b>Partie fortsetzen</b><small id="resumeInfo"></small></span></button>
+      <button class="primary two" id="btnResume" type="button" data-sound="start" hidden><svg aria-hidden="true"><use href="#i-play"/></svg><span><b>Partie fortsetzen</b><small id="resumeInfo"></small></span></button>
       <button class="primary" id="btnStart" type="button"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Spiel starten</span></button>
       <button class="menu-item" id="btnMusic" type="button"><svg aria-hidden="true"><use href="#i-music"/></svg><span><b>Musikauswahl</b><small id="menuMusic"></small></span><svg class="go" aria-hidden="true"><use href="#i-back"/></svg></button>
       <button class="menu-item" id="btnSettings" type="button"><svg aria-hidden="true"><use href="#i-gear"/></svg><span><b>Einstellungen</b><small id="menuSpotify"></small></span><svg class="go" aria-hidden="true"><use href="#i-back"/></svg></button>
@@ -184,7 +191,7 @@
     </div>
     <footer class="foot">
       <p class="foot-note" id="setupNote" role="status" hidden></p>
-      <button class="primary" id="btnGo" type="button"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Los geht’s</span></button>
+      <button class="primary" id="btnGo" type="button" data-sound="start"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Los geht’s</span></button>
     </footer>
   </section>
 
@@ -218,6 +225,10 @@
         <label class="opt"><input type="radio" name="startMode" value="random"><span>An einer zufälligen Stelle <small>Kein Intro, das alles verrät</small></span></label>
       </fieldset>
       <section class="card">
+        <h2>Toneffekte</h2>
+        <label class="opt switch"><span>Rascheln, Glöckchen und Trommelwirbel <small>Nichts zu hören? Dann ist das Handy vielleicht stumm geschaltet</small></span><input type="checkbox" role="switch" data-sfx></label>
+      </section>
+      <section class="card">
         <p class="small"><b>Hakt die Musik?</b><br><span class="muted">Das Protokoll zeigt, was zuletzt passiert ist. Es bleibt auf diesem Handy, bis du es selbst verschickst.</span></p>
         <button class="chip small-chip" id="btnProtocol" type="button">Technik-Protokoll kopieren</button>
         <pre class="protocol" id="protocolText" hidden></pre>
@@ -240,12 +251,12 @@
     <!-- Handy weitergeben -->
     <div class="phase" id="phase-handoff">
       <div class="handoff">
-        <span class="avatar" id="handAvatar"></span>
+        <div class="avatar-box" id="handBox"><span class="avatar" id="handAvatar"></span><svg class="hat" aria-hidden="true"><use href="#i-hat"/></svg></div>
         <p class="kicker" id="handKicker"></p>
         <h2 id="handName"></h2>
       </div>
       <ol class="board" id="board" aria-label="Punktestand"></ol>
-      <footer class="foot"><button class="primary" id="btnReady" type="button"><span id="readyText"></span></button></footer>
+      <footer class="foot"><button class="primary" id="btnReady" type="button" data-sound="none"><span id="readyText"></span></button></footer>
     </div>
 
     <!-- Kartenhaufen -->
@@ -258,6 +269,7 @@
     <!-- Plattenspieler -->
     <div class="phase" id="phase-listen">
       <div class="deck" id="deck" data-state="idle">
+        <span class="notes" aria-hidden="true"><i>♪</i><i>♫</i><i>♪</i><i>♬</i></span>
         <button class="vinyl" id="vinyl" type="button" aria-label="Pause" data-disc></button>
         <svg class="arm" viewBox="0 0 100 92" aria-hidden="true">
           <circle cx="87" cy="15" r="7.5" fill="#e9e2d3"/><circle cx="87" cy="15" r="4.6" fill="#dba520"/>
@@ -277,8 +289,8 @@
         </div>
       </div>
       <footer class="foot">
-        <button class="primary" id="btnPlace" type="button"><svg aria-hidden="true"><use href="#i-sort"/></svg><span>Einsortieren</span></button>
-        <button class="secondary" id="btnPass" type="button"><span>Weiß ich nicht</span></button>
+        <button class="primary" id="btnPlace" type="button" data-sound="slide"><svg aria-hidden="true"><use href="#i-sort"/></svg><span>Einsortieren</span></button>
+        <button class="secondary" id="btnPass" type="button" data-sound="none"><span>Weiß ich nicht</span></button>
       </footer>
     </div>
 
@@ -293,12 +305,12 @@
         <div class="mystery" id="dockCard" aria-hidden="true"><span class="q">?</span><span><b>Dein Song</b><small>Zieh ihn in die Zeitleiste oder tipp auf eine Lücke</small></span><svg aria-hidden="true"><use href="#i-grip"/></svg></div>
         <div class="foot-row">
           <button class="secondary round" id="btnBack" type="button" aria-label="Zurück zum Plattenspieler"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
-          <button class="primary" id="btnConfirm" type="button" disabled><span>Hier einsortieren</span></button>
+          <button class="primary" id="btnConfirm" type="button" data-sound="none" disabled><span>Hier einsortieren</span></button>
         </div>
       </footer>
       <footer class="foot verdict" id="verdict" aria-live="polite" hidden>
         <p class="verdict-text"><b id="verdictTitle"></b><span id="verdictText"></span></p>
-        <button class="primary" id="btnNext" type="button"><span id="nextText"></span></button>
+        <button class="primary" id="btnNext" type="button" data-sound="none"><span id="nextText"></span></button>
       </footer>
     </div>
   </section>
@@ -316,8 +328,8 @@
       <h2 class="end-h">Alle Ergebnisse</h2>
       <div class="table-wrap"><table class="table"><thead><tr><th>Platz</th><th>Name</th><th>Karten</th><th>Treffer</th><th>Ø Zeit</th></tr></thead><tbody id="endRows"></tbody></table></div>
       <div class="end-actions">
-        <button class="primary two" id="btnAgain" type="button"><svg aria-hidden="true"><use href="#i-refresh"/></svg><span><b>Nochmal spielen</b><small>Alle Karten sind wieder dabei</small></span></button>
-        <button class="menu-item" id="btnFresh" type="button"><svg aria-hidden="true"><use href="#i-shuffle"/></svg><span><b>Weiter mit neuen Karten</b><small id="freshInfo"></small></span></button>
+        <button class="primary two" id="btnAgain" type="button" data-sound="start"><svg aria-hidden="true"><use href="#i-refresh"/></svg><span><b>Nochmal spielen</b><small>Alle Karten sind wieder dabei</small></span></button>
+        <button class="menu-item" id="btnFresh" type="button" data-sound="start"><svg aria-hidden="true"><use href="#i-shuffle"/></svg><span><b>Weiter mit neuen Karten</b><small id="freshInfo"></small></span></button>
         <button class="menu-item" id="btnHome" type="button"><svg aria-hidden="true"><use href="#i-home"/></svg><span><b>Zum Hauptmenü</b></span></button>
       </div>
     </div>
@@ -354,6 +366,7 @@
       <div class="stack">
         <button class="primary" data-close type="button"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Weiterspielen</span></button>
         <button class="menu-item" data-sheet="sheet-rules" type="button"><svg aria-hidden="true"><use href="#i-help"/></svg><span><b>So wird gespielt</b></span></button>
+        <label class="menu-item switch"><svg aria-hidden="true"><use href="#i-bell"/></svg><span><b>Toneffekte</b></span><input type="checkbox" role="switch" data-sfx></label>
         <button class="menu-item" id="btnLeave" type="button"><svg aria-hidden="true"><use href="#i-home"/></svg><span><b>Zum Hauptmenü</b><small>Die Partie bleibt gespeichert</small></span></button>
         <button class="menu-item" id="btnFinish" type="button"><svg aria-hidden="true"><use href="#i-flag"/></svg><span><b>Partie jetzt beenden</b><small>Direkt zur Siegerehrung</small></span></button>
       </div>
