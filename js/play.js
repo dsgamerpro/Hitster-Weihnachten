@@ -1,11 +1,11 @@
 // Eine laufende Partie auf dem Bildschirm: Handy weitergeben, Päckchen aussuchen, Song hören,
 // einsortieren, auflösen. Die Regeln selbst stehen in game.js.
-import * as G from './game.js?v=4';
-import { $, h, animate, pause, calm, buzz, snowburst, fillDisc, plural, keepAwake, openSheet, closeSheet } from './ui.js?v=4';
-import { Pile, giftCard } from './pile.js?v=4';
-import { Timeline } from './timeline.js?v=4';
-import { formatTime } from './common.js?v=4';
-import * as lib from './library.js?v=4';
+import * as G from './game.js?v=5';
+import { $, h, animate, pause, calm, buzz, snowburst, fillDisc, plural, keepAwake } from './ui.js?v=5';
+import { Pile, giftCard } from './pile.js?v=5';
+import { Timeline } from './timeline.js?v=5';
+import { formatTime } from './common.js?v=5';
+import * as lib from './library.js?v=5';
 
 const SAVE_KEY = 'merryhits.partie';
 
@@ -56,12 +56,7 @@ export function initPlay(opts) {
   el.btnPass.addEventListener('click', onPass);
   el.btnConfirm.addEventListener('click', () => { if (!busy && g.current && g.current.slot !== null) resolve('place'); });
   el.btnNext.addEventListener('click', goNext);
-  $('#alertRetry').addEventListener('click', () => { player.unlock(); hideAlert(); player.play(currentSong()); });
-  $('#alertOpen').addEventListener('click', openMusicSheet);
-  $('#handMusic').addEventListener('click', openMusicSheet);
-  $('#musicRetry').addEventListener('click', () => { player.unlock(); retryMusic(); });
-  $('#musicBrowser').addEventListener('click', () => player.tryBrowser());
-  $('#btnMusicToggle').addEventListener('click', () => { player.toggle(); drawMusicToggle(); });
+  $('#alertRetry').addEventListener('click', () => { player.unlock(); hideAlert(); player.retry(); });
   el.alertSwap.addEventListener('click', swapCard);
 
   // Neues aus der Jahresprüfung übernehmen, solange die Karte noch nicht aufgelöst ist
@@ -96,13 +91,20 @@ export const currentGame = () => g;
 
 // ---------------------------------------------------------------- Partie öffnen und verlassen
 
-/** Neue oder gespeicherte Partie zeigen. */
-export function openGame(game) {
+/** Partie speichern, ohne sie zu zeigen: Gleich lädt die Seite neu. */
+export function storeGame(game) { g = null; localStorage.setItem(SAVE_KEY, JSON.stringify(game)); }
+
+/** Darf die Seite jetzt neu laden, ohne dass jemand etwas davon hat oder verliert? */
+export const canRenew = () => !!g && g.phase !== 'end' && !busy;
+
+/** Neue oder gespeicherte Partie zeigen. from: Stelle im Song (ms), an der es nach dem Neuladen weitergeht */
+export function openGame(game, from = 0) {
   leaveGame();
   g = game;
   run += 1;
   busy = false;
   keepAwake(true);
+  player.warmUp();
   save();
   drawHead();
   if (g.phase === 'handoff') showHandoff();
@@ -111,16 +113,9 @@ export function openGame(game) {
     // Nach einem Neuladen ist die Musik aus: weiter geht es am Plattenspieler
     g.phase = 'listen';
     showListen();
-    player.cue(currentSong());
+    player.cue(currentSong(), from);
     startTicker();
   } else if (g.phase === 'result') showResult(false);
-  if (g.phase !== 'listen') player.ensureMusic(knownSong());
-}
-
-/** Ein Song, den schon alle kennen: der zuletzt aufgelöste oder die Startkarte. Verrät also nichts. */
-export function knownSong() {
-  const id = g.log.length ? g.log[g.log.length - 1].id : me().cards[0].id;
-  return { id, d: g.songs[id].d };
 }
 
 export function leaveGame() {
@@ -128,8 +123,7 @@ export function leaveGame() {
   stopTicker();
   timeline.close();
   document.querySelectorAll('.unwrap').forEach((x) => x.remove());
-  closeSheet('sheet-music');
-  player.release();
+  if (g) player.stop();
   hideAlert();
   disarmPass();
   keepAwake(false);
@@ -314,7 +308,7 @@ async function unwrap(from, size, design, my) {
 function swapCard() {
   if (!g || !G.discardBroken(g)) return;
   hideAlert();
-  player.release();
+  player.stop();
   stopTicker();
   if (g.phase === 'end') { end(); return; }
   save();
@@ -328,7 +322,7 @@ const VIEW_TEXT = {
   tap: ['Fast geschafft', 'Tipp auf die Schallplatte', 'Start'],
   playing: ['Welches Jahr?', 'Der Song läuft', '♪'],
   paused: ['Pause', 'Tipp auf die Platte zum Weiterhören', 'Pause'],
-  ended: ['Nochmal von vorn', 'Der Song läuft', '♪'],
+  ended: ['Song zu Ende', 'Tipp auf die Platte: nochmal von vorn', 'Ende'],
   error: ['Oh je', 'Das hat nicht geklappt', '!'],
   idle: ['', '', ''],
 };
@@ -362,7 +356,7 @@ function updateListenButtons() {
 export function drawPlayer(view) {
   if (!g || !el.deck) return;
   const [kicker, status, label] = VIEW_TEXT[view] || VIEW_TEXT.idle;
-  const spin = view === 'playing' || view === 'ended';
+  const spin = view === 'playing';
   const remote = view === 'playing' && player.target && player.target.type === 'remote';
   el.deck.dataset.state = view;
   el.listenKicker.textContent = kicker;
@@ -378,49 +372,16 @@ export function drawPlayer(view) {
   drawNow();
 }
 
-// ---------------------------------------------------------------- Musik einrichten
-
-const retryMusic = () => { if (g) player.play(g.current && g.phase !== 'result' ? currentSong() : knownSong(), { bed: !(g.current && g.phase !== 'result') }); };
-
-function openMusicSheet() {
-  if (!g || !lastError) return;
-  $('#musicWhy').textContent = lastError.text;
-  $('#musicDetail').textContent = lastError.opts.detail ? `Technisch: ${lastError.opts.detail}` : '';
-  $('#musicOpen').href = `spotify:track:${knownSong().id}`; // ein Song, den schon alle kennen
-  drawMusic(player.mode);
-  openSheet('sheet-music');
-}
-
-/** Wie steht es um die Musik? Kommt bei jeder Änderung, auch bei der Hintergrundmusik. */
-export function drawMusic(mode) {
-  if (!el.deck) return;
-  if (mode === 'playing') closeSheet('sheet-music');
-  $('#handMusic').textContent = mode === 'loading' ? 'Musik wird verbunden …' : mode === 'error' ? 'Keine Musik. Tipp hier.' : '';
-  $('#handMusic').disabled = mode !== 'error';
-  $('#musicState').textContent = mode === 'loading' ? 'Einen Moment, ich suche die Musik …' : '';
-  $('#musicRetry').disabled = mode === 'loading';
-  drawMusicToggle();
-}
-function drawMusicToggle() {
-  const on = ['playing', 'ended'].includes(player.mode);
-  $('#btnMusicToggle').hidden = !on && player.mode !== 'paused';
-  $('#btnMusicToggle b').textContent = on ? 'Musik anhalten' : 'Musik weiterspielen';
-  $('#btnMusicToggle use').setAttribute('href', on ? '#i-pause' : '#i-play');
-}
-
 let lastError = null;
 export function showPlayError(text, opts) {
   lastError = { text, opts };
-  if (opts.openApp) openMusicSheet();
-  if (opts.bed) return; // ein anderes Problem zeigt sich beim nächsten Päckchen
   if (g && (g.phase === 'place')) { timeline.close(); g.phase = 'listen'; showListen(); } else showAlertAgain();
 }
 function showAlertAgain() {
   if (!lastError || !g || g.phase !== 'listen') return;
-  el.alertText.textContent = lastError.opts.openApp ? `${lastError.text} Einmal öffnen genügt.` : lastError.text;
+  el.alertText.textContent = lastError.text;
   el.alertDevices.hidden = !lastError.opts.devices;
   el.alertSwap.hidden = !lastError.opts.song;
-  $('#alertOpen').hidden = !lastError.opts.openApp;
   el.alert.hidden = false;
   el.alert.scrollIntoView({ block: 'nearest' });
 }
@@ -480,7 +441,7 @@ function drawNow() {
   const v = player.view;
   if (g.phase === 'result') return;
   el.nowTitle.textContent = 'Wo gehört der Song hin?';
-  el.nowInfo.textContent = v === 'paused' ? 'Angehalten. Tipp auf die Platte.' : v === 'loading' ? 'Wird geladen …' : v === 'tap' ? 'Tipp auf die Platte.' : `Der Song läuft weiter · ${formatTime(player.position())}`;
+  el.nowInfo.textContent = v === 'paused' ? 'Angehalten. Tipp auf die Platte.' : v === 'ended' ? 'Song zu Ende. Tipp auf die Platte.' : v === 'loading' ? 'Wird geladen …' : v === 'tap' ? 'Tipp auf die Platte.' : `Der Song läuft weiter · ${formatTime(player.position())}`;
 }
 
 // ---------------------------------------------------------------- 4. Einsortieren
@@ -630,7 +591,7 @@ function drawVerdict(res, song) {
 function goNext() {
   if (busy || !g || g.phase !== 'result') return;
   player.unlock();
-  player.release(); // die Musik läuft weiter, bis das nächste Päckchen ausgepackt ist
+  player.stop();
   G.nextTurn(g);
   if (g.phase === 'end') { end(); return; }
   save();
@@ -638,12 +599,16 @@ function goNext() {
   showHandoff();
 }
 
-/** Spielmenü offen oder zu: Die Uhr steht so lange, die Musik läuft weiter. */
+/** Spielmenü offen oder zu: Musik und Uhr halten so lange an. */
+let pausedByMenu = false;
 export function pauseForMenu() {
   if (g && g.phase === 'pile') pileMs += performance.now() - pileSince;
-  drawMusicToggle();
+  pausedByMenu = !!g && player.view === 'playing';
+  if (pausedByMenu) player.pause();
 }
 export function resumeFromMenu() {
   pileSince = performance.now();
   lastTick = 0;
+  if (pausedByMenu && g && player.song && player.view === 'paused') { player.unlock(); player.resume(); }
+  pausedByMenu = false;
 }

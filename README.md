@@ -38,8 +38,8 @@ Die App nutzt eine eigene Spotify-Developer-App. Die Client ID steht in [`js/con
 - Spotify gibt der App nur Playlists heraus, die dem angemeldeten Konto gehören oder die es mitbearbeitet. Andere zuerst in eine eigene Playlist kopieren.
 - Nach 6 Monaten will Spotify eine neue Anmeldung. Einfach nochmal verbinden.
 - **Falsches Konto verbunden?** *Einstellungen → Spotify-Verbindung löschen*, danach neu anmelden.
-- Unter *Einstellungen* lässt sich auch wählen, wo die Musik läuft (Handy, Spotify-App oder Lautsprecher) und ob Songs von vorn oder an einer zufälligen Stelle starten.
-- **Musik auf dem iPhone:** Das iPhone legt die Spotify-App kurz nach einer Pause schlafen, danach ist sie nicht mehr erreichbar. Deshalb hört die Musik während einer Partie nie auf: Der alte Song läuft weiter, bis der neue startet. Schläft Spotify beim Spielstart, bittet das Spiel einmal darum, die App zu öffnen und auf Play zu tippen.
+- Unter *Einstellungen* lässt sich auch wählen, wo die Musik läuft (dieses Handy, Computer oder Lautsprecher) und ob Songs von vorn oder an einer zufälligen Stelle starten.
+- **Musik auf dem iPhone:** Der Song läuft direkt in Safari, die Spotify-App wird nicht gebraucht. War das Handy zwischendurch in einer anderen App, kennt Spotify den Player der Seite oft nicht mehr. Dann lädt sich das Spiel an einer passenden Stelle selbst neu und macht genau dort weiter.
 - **Hakt die Musik trotzdem?** *Einstellungen → Technik-Protokoll kopieren* zeigt, was zuletzt passiert ist.
 
 ## Technik
@@ -59,6 +59,6 @@ Reine statische Seite ohne Server und ohne Build, gehostet über GitHub Pages au
 
 Playlists, Jahre, die laufende Partie und die Anmeldung liegen nur im `localStorage` des Handys unter dem Präfix `merryhits.`. Alle Seiten unter `dsgamerpro.github.io` teilen sich denselben Speicher, deshalb braucht jede App dort einen eigenen Präfix.
 
-GitHub Pages lässt Browser Dateien 10 Minuten zwischenspeichern. Deshalb hängt an allen CSS-, JS- und Icon-Verweisen eine Versionsnummer (`?v=4`). Bei jeder Änderung überall um eins erhöhen, dann laden Handys sofort die neuen Dateien.
+GitHub Pages lässt Browser Dateien 10 Minuten zwischenspeichern. Deshalb hängt an allen CSS-, JS- und Icon-Verweisen eine Versionsnummer (`?v=5`). Bei jeder Änderung überall um eins erhöhen, dann laden Handys sofort die neuen Dateien.
 
 Die frühere Fassung mit gedruckten Karten steckt in der Git-Historie (Commit `02bc33f`).

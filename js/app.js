@@ -1,23 +1,25 @@
 // Start der App: Bildschirme wechseln, Hauptmenü, Einstellungen, Spotify-Anmeldung.
-import * as sp from './spotify.js?v=4';
-import * as lib from './library.js?v=4';
-import * as G from './game.js?v=4';
-import * as play from './play.js?v=4';
-import { Player } from './player.js?v=4';
-import { initMusic, openMusic } from './music.js?v=4';
-import { initSetup, openSetup } from './setup.js?v=4';
-import { openFinale, stopFinale } from './finale.js?v=4';
-import { $, h, toast, snowburst, initSheets, openSheet, closeSheet, ask, fillDisc, plural } from './ui.js?v=4';
+import * as sp from './spotify.js?v=5';
+import * as lib from './library.js?v=5';
+import * as G from './game.js?v=5';
+import * as play from './play.js?v=5';
+import { Player } from './player.js?v=5';
+import { initMusic, openMusic } from './music.js?v=5';
+import { initSetup, openSetup } from './setup.js?v=5';
+import { openFinale, stopFinale } from './finale.js?v=5';
+import { $, h, toast, snowburst, initSheets, openSheet, closeSheet, ask, fillDisc, plural } from './ui.js?v=5';
 
 // ---------------------------------------------------------------- Einstellungen
 
 const SETTINGS_KEY = 'merryhits.settings';
-const settings = { startMode: 'zero', device: 'browser' }; // way: siehe player.js
+const settings = { startMode: 'zero', device: 'browser', v: 5 };
+let tidyRepeat = false; // Version 4 hat in Spotify „Song wiederholen“ eingeschaltet
 try {
   const s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
   if (s.startMode === 'random') settings.startMode = 'random';
-  if (s.device) settings.device = s.device;
-  if (s.way) settings.way = s.way;
+  // Ältere Versionen haben zum Wechsel auf die Spotify-App geraten. Damit fängt jeder wieder bei „Dieses Handy“ an.
+  if (s.v === 5 && s.device) settings.device = s.device;
+  tidyRepeat = s.v !== 5 || !!s.tidy;
 } catch { /* Standard */ }
 const saveSettings = () => localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
 localStorage.removeItem('merryhits.game');        // Zähler und Karten der alten Version
@@ -25,11 +27,41 @@ localStorage.removeItem('merryhits.pendingCard');
 
 const player = new Player({
   settings, saveSettings,
-  onView: (v) => play.drawPlayer(v),
+  onView: (v) => { play.drawPlayer(v); if (v === 'playing') tidyUp(); },
   onError: (text, opts) => play.showPlayError(text, opts),
   onNotice: toast,
-  onMusic: (mode) => play.drawMusic(mode),
+  onStale: () => { if (screen === 'game' && play.canRenew()) renew(player.position() * 1000, true); },
+  onRenew: renew,
 });
+
+// „Song wiederholen“ einmal ausschalten, dann nie wieder anfassen
+if (tidyRepeat) settings.tidy = true;
+saveSettings();
+function tidyUp() {
+  if (!tidyRepeat) return;
+  tidyRepeat = false;
+  sp.api('/me/player/repeat', { method: 'PUT', query: { state: 'off' } }).then(() => { delete settings.tidy; saveSettings(); }, () => {});
+}
+
+// ---------------------------------------------------------------- Frisch laden
+// Nur eine frisch geladene Seite hat sicher einen Player, den Spotify kennt. Die Partie geht danach genau dort weiter.
+
+const FRESH = 'merryhits.frisch'; // { from }: gleich nach dem Laden weiterspielen
+const FRESH_AT = 'merryhits.frischUm';
+
+/** Seite neu laden. force: auch kurz nach dem letzten Mal (App gewechselt oder „Nochmal versuchen“, das kann keine Schleife werden) */
+async function renew(from = 0, force = false) {
+  if (!play.savedGame()) return false;
+  if (!force && Date.now() - Number(sessionStorage.getItem(FRESH_AT) || 0) < 20_000) return false; // hat eben schon nicht geholfen
+  // Ohne Internet bliebe nur eine Fehlerseite übrig
+  const online = await Promise.race([fetch(location.pathname, { method: 'HEAD', cache: 'no-store' }).then((r) => r.ok, () => false), new Promise((r) => { setTimeout(r, 5000, false); })]);
+  if (!online) return false;
+  sp.note('Seite wird frisch geladen');
+  sessionStorage.setItem(FRESH_AT, Date.now());
+  sessionStorage.setItem(FRESH, JSON.stringify({ from: Math.floor(from) }));
+  location.reload();
+  return true;
+}
 
 // ---------------------------------------------------------------- Bildschirme
 
@@ -40,8 +72,6 @@ let backTo = 'menu'; // von der Musikauswahl zurück zum Menü oder zum Spielauf
 function show(name) {
   const from = screen;
   if (name !== from) {
-    // Bei der Siegerehrung und in der nächsten Partie läuft die Musik einfach weiter
-    if (name !== 'game' && name !== 'end') player.stop();
     if (from === 'game') play.leaveGame();
     if (from === 'end') stopFinale();
   }
@@ -107,10 +137,25 @@ $('#btnSettings').addEventListener('click', () => show('settings'));
 
 // ---------------------------------------------------------------- Spiel und Siegerehrung
 
-function startGame(game) {
+let starting = false;
+async function startGame(game) {
+  if (starting) return;
   player.unlock();
+  // Beim Aussuchen der Musik war man oft in Spotify: lieber mit einem frischen Player anfangen
+  if (player.playsHere && (player.stale || performance.now() > 60_000)) {
+    starting = true;
+    const wait = setTimeout(toast, 600, 'Einen Moment …');
+    play.storeGame(game);
+    const reloads = await renew(0, true);
+    clearTimeout(wait);
+    if (reloads) return;
+    starting = false;
+  }
+  openGame(game);
+}
+function openGame(game, from) {
   show('game');
-  play.openGame(game);
+  play.openGame(game, from);
 }
 
 /** Songs für den Neustart: aktuelle Auswahl der Playlist, sonst die Songs aus der Partie selbst. */
@@ -171,7 +216,7 @@ function drawDevices() {
   const prefId = pref && pref !== 'browser' ? pref.id : 'browser';
   const rows = [{ id: 'browser', name: 'Dieses Handy', sub: sp.sdkProblem || 'Der Song läuft direkt hier in der App' }];
   for (const d of devices) {
-    if (d.id !== sp.sdkId && d.name !== sp.PLAYER_NAME) rows.push({ id: d.id, name: d.name, sub: (DEVICE_TYPES[d.type] || d.type) + (d.is_active ? ' · gerade aktiv' : '') });
+    rows.push({ id: d.id, name: d.name, sub: (DEVICE_TYPES[d.type] || d.type) + (d.is_active ? ' · gerade aktiv' : '') });
   }
   if (!rows.some((r) => r.id === prefId)) rows.push({ id: prefId, name: pref.name, sub: 'gerade nicht erreichbar' });
   $('#deviceList').replaceChildren(...rows.map((r) => h('label', { class: 'opt' },
@@ -196,14 +241,13 @@ $('#btnDevices').addEventListener('click', findDevices);
 $('#screen-settings').addEventListener('change', (e) => {
   const t = e.target;
   if (t.name === 'startMode') settings.startMode = t.value;
-  else if (t.name === 'device') settings.device = t.value === 'browser' ? 'browser' : { id: t.value, name: t.dataset.name, type: (devices.find((d) => d.id === t.value) || {}).type };
+  else if (t.name === 'device') settings.device = t.value === 'browser' ? 'browser' : { id: t.value, name: t.dataset.name };
   else return;
-  player.forgetWay();
   saveSettings();
 });
 
 $('#btnProtocol').addEventListener('click', async () => {
-  const text = `Merry Hits, ${navigator.userAgent}\nGerät: ${settings.device === 'browser' ? 'dieses Handy' : settings.device.name}, Weg: ${settings.way || 'offen'}\n${sp.protocol() || 'noch leer'}`;
+  const text = `Merry Hits, ${navigator.userAgent}\nGerät: ${settings.device === 'browser' ? 'dieses Handy' : settings.device.name}\n${sp.protocol() || 'noch leer'}`;
   $('#protocolText').textContent = text;
   $('#protocolText').hidden = false;
   try { await navigator.clipboard.writeText(text); toast('Protokoll kopiert'); } catch { toast('Mach ein Foto vom Protokoll'); }
@@ -216,7 +260,6 @@ $('#btnForget').addEventListener('click', async () => {
   try { if (sp.sdkPlayer) sp.sdkPlayer.disconnect(); } catch { /* egal */ }
   sp.forgetConnection();
   settings.device = 'browser';
-  player.forgetWay();
   saveSettings();
   sessionStorage.setItem('merryhits.toast', 'Spotify-Verbindung gelöscht. Melde dich jetzt neu an.');
   location.reload();
@@ -230,6 +273,8 @@ play.initPlay({ player, onEnd: finish });
 initMusic();
 initSetup({ onGo: startGame, onMusic: () => { backTo = 'setup'; show('music'); } });
 lib.onLibraryChange(() => { if (screen === 'menu') drawMenu(); });
+// Handys erlauben Ton nur nach einer Berührung. Jeder Tipp zählt, auch wenn der Player erst später bereit ist.
+document.addEventListener('click', () => player.unlock(), true);
 window.addEventListener('online', () => lib.checker.resume());
 setInterval(() => lib.checker.resume(), 30_000); // nach einer Störung von selbst weiterprüfen
 
@@ -246,5 +291,9 @@ setInterval(() => lib.checker.resume(), 30_000); // nach einer Störung von selb
   const note = sessionStorage.getItem('merryhits.toast');
   if (note) { sessionStorage.removeItem('merryhits.toast'); toast(note); }
   if (sp.isLoggedIn()) player.warmUp();
+  const fresh = sessionStorage.getItem(FRESH);
+  sessionStorage.removeItem(FRESH);
+  const saved = fresh && sp.isLoggedIn() && play.savedGame();
+  if (saved) openGame(saved, JSON.parse(fresh).from);
   lib.resumeChecks();
 })();
