@@ -1,12 +1,12 @@
 // Eine Partie auf einem Handy, das im Kreis wandert: Handy weitergeben, Karte aussuchen, Song hören,
 // einsortieren, auflösen. Die Regeln stehen in game.js, die Anzeige in stage.js.
-import * as G from './game.js?v=7';
-import * as stage from './stage.js?v=7';
-import { buzz, keepAwake } from './ui.js?v=7';
-import { formatTime } from './common.js?v=7';
-import { sound } from './sound.js?v=7';
-import * as lib from './library.js?v=7';
-import { t } from './skin.js?v=7';
+import * as G from './game.js?v=8';
+import * as stage from './stage.js?v=8';
+import { buzz, keepAwake } from './ui.js?v=8';
+import { formatTime } from './common.js?v=8';
+import { sound } from './sound.js?v=8';
+import * as lib from './library.js?v=8';
+import { t } from './skin.js?v=8';
 
 const { el } = stage;
 const SAVE_KEY = 'merryhits.partie';
@@ -313,7 +313,7 @@ async function showResult(animated, cardsBefore, countsBefore) {
   const won = p.cards.length >= g.goal;
   const next = g.players[(g.turn + 1) % g.players.length];
   stage.verdict({
-    ok: res.ok, song: g.songs[res.id],
+    ok: res.ok, kind: res.kind, song: g.songs[res.id],
     title: stage.verdictTitle(res, g.log.length, won),
     text: stage.verdictText(res, { who: p.name, cards: p.cards.length, goal: g.goal, won }),
     next: won || !G.cardsLeft(g) ? 'Zur Siegerehrung' : g.players.length > 1 ? `Weiter an ${next.name}` : 'Nächste Karte',

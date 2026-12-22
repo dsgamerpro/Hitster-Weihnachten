@@ -183,6 +183,46 @@ ul, ol { list-style: none; padding: 0; }
 label.menu-item { cursor: pointer; position: relative; }
 label.menu-item:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
 
+/* ---------- Maskottchen ---------- */
+/* Nur Designs mit eigenen Bildern (pics in skin.js) haben eins, dann steht data-mascot an <html>. */
+.buddy { display: block; flex: none; aspect-ratio: 1; object-fit: contain; pointer-events: none; -webkit-user-drag: none; }
+.buddy.pet { pointer-events: auto; cursor: pointer; }
+.buddy[data-pic="playing"] { animation: groove 1.1s ease-in-out infinite; transform-origin: 50% 90%; }
+.buddy[data-pic="waiting"] { animation: snooze 3.6s ease-in-out infinite; transform-origin: 50% 92%; }
+.buddy[data-pic="thinking"], .buddy[data-pic="choose"], .buddy[data-pic="idle"], .buddy[data-pic="dj"] { animation: tilt 4.4s ease-in-out infinite; transform-origin: 50% 92%; }
+.buddy[data-pic="correct"], .buddy[data-pic="winner"] { animation: hop 0.62s cubic-bezier(.3,1.6,.5,1) 2 both; transform-origin: 50% 95%; }
+.buddy[data-pic="incorrect"] { animation: droop 0.7s ease-out both; transform-origin: 50% 95%; }
+@keyframes groove { 0%, 100% { transform: rotate(-3deg); } 25%, 75% { transform: translateY(-3%); } 50% { transform: rotate(3deg); } }
+@keyframes snooze { 50% { transform: scale(1.02, 1.05); } }
+@keyframes tilt { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+@keyframes hop { 0% { transform: scale(1.06, 0.9); } 45% { transform: translateY(-11%) scale(0.98, 1.04); } 100% { transform: none; } }
+@keyframes droop { 0% { transform: translateY(-6%); } 60% { transform: scale(1.03, 0.94); } 100% { transform: none; } }
+
+/* Hauptmenü: Es steht vor der Schallplatte */
+[data-mascot] .menu-disc { position: relative; --pic: min(68vw, 32svh, 290px); --disc: calc(var(--pic) * 0.8); width: var(--pic); height: var(--pic); padding: 0; }
+[data-mascot] #screen-menu:has(#btnResume:not([hidden])) .menu-disc { --pic: clamp(118px, 46svh - 186px, 230px); } /* ein Knopf mehr: Platz sparen */
+[data-mascot] .turntable { position: absolute; left: 10%; top: 1%; }
+.menu-disc .buddy { position: absolute; inset: 0; width: 100%; }
+/* Weitergeben: Es sitzt auf der Punktetafel */
+.buddy.sit { position: relative; align-self: center; width: clamp(84px, 17svh, 148px); margin: 0 0 -1.4svh; }
+.buddy.sit:not([hidden]) + .board { margin-top: 0; }
+[data-mascot] .pile-text { display: flex; align-items: center; justify-content: center; gap: 10px; text-align: left; padding: 4px 16px 0; }
+.pile-text .buddy { width: clamp(64px, 12svh, 104px); margin: -4px 0; }
+.deck .buddy { position: absolute; z-index: 3; right: -4%; bottom: -5%; width: 41%; filter: drop-shadow(0 6px 8px rgb(var(--shade) / 0.35)); }
+[data-mascot] .now p { flex: 1; }
+.now .buddy { width: 76px; margin: -6px -4px -6px -6px; }
+/* Auflösung: Es schaut über den Rand des Kastens */
+[data-mascot] .verdict { grid-template-columns: minmax(0, 1fr) auto; column-gap: 6px; }
+[data-mascot] .verdict > * { grid-column: 1 / -1; }
+[data-mascot] .verdict > .verdict-text { grid-area: 1 / 1; align-self: center; text-align: left; }
+[data-mascot] .verdict > .buddy { grid-area: 1 / 2; width: 112px; margin: -44px -4px -10px 0; }
+[data-mascot] .wait p { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.wait .buddy { width: 52px; margin: -8px 0; }
+.gold .buddy { position: absolute; left: 5%; bottom: -10%; width: 90%; filter: drop-shadow(0 8px 12px rgb(var(--shade) / 0.35)); }
+[data-mascot] .gold { --disc: min(56vw, 29svh, 250px); margin-bottom: 12px; }
+[data-mascot] .gold-rays { inset: -24%; }
+.sheet-body > .buddy { width: clamp(90px, 17svh, 140px); margin: -12px auto -4px; }
+
 /* ---------- Musikauswahl ---------- */
 .notice { background: var(--main-soft); border: 1px solid rgb(var(--main-rgb) / 0.2); border-radius: var(--radius); padding: 16px; display: grid; gap: 12px; justify-items: start; }
 .add label { font-weight: 800; display: block; margin-bottom: 8px; }
@@ -346,8 +386,8 @@ label.menu-item:focus-within { outline: 3px solid var(--accent); outline-offset:
 .timer circle { stroke: var(--track); }
 .timer .left { stroke: var(--second); stroke-dasharray: 100; transition: stroke-dashoffset 0.2s linear; }
 .timer b { font-variant-numeric: tabular-nums; font-size: 0.98rem; }
-.timer.hurry .left { stroke: var(--main); }
-.timer.hurry b { color: var(--main); font-weight: 900; }
+.timer.hurry .left { stroke: var(--bad, var(--main)); }
+.timer.hurry b { color: var(--bad, var(--main)); font-weight: 900; }
 .timer.hurry { animation: hurry 1s ease-in-out infinite; }
 @keyframes hurry { 50% { transform: scale(1.12); } }
 .scores { display: grid; grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr)); gap: 5px; margin-top: 6px; }
@@ -512,29 +552,29 @@ label.menu-item:focus-within { outline: 3px solid var(--accent); outline-offset:
 .tcard + .tcard { margin-top: 8px; }
 .tcard.secret { background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--stripes) border-box; border: 4px solid transparent; }
 .tcard.secret .tt, .tcard.secret .cover { visibility: hidden; }
-.tcard.ok { background: var(--ok-soft); border-color: var(--second); box-shadow: 0 0 0 2px var(--second), 0 14px 28px -14px rgb(var(--second-rgb) / 0.6); }
-.tcard.ok .ty { color: var(--second); }
-.tcard.bad { background: var(--main-soft); border-color: var(--main); box-shadow: 0 0 0 2px var(--main); }
+.tcard.ok { background: var(--ok-soft); border-color: var(--good, var(--second)); box-shadow: 0 0 0 2px var(--good, var(--second)), 0 14px 28px -14px rgb(var(--good-rgb, var(--second-rgb)) / 0.6); }
+.tcard.ok .ty { color: var(--good, var(--second)); }
+.tcard.bad { background: var(--bad-soft, var(--main-soft)); border-color: var(--bad, var(--main)); box-shadow: 0 0 0 2px var(--bad, var(--main)); }
 .tcard.missed { background: color-mix(in srgb, var(--surface) 60%, transparent); border: 2px dashed rgb(var(--ink-rgb) / 0.3); box-shadow: none; }
 .tcard.missed .ty { color: var(--muted); }
-.verdict { background: var(--surface) !important; border-top: 1px solid var(--line); padding-top: 14px; box-shadow: inset 0 4px 0 var(--main); }
-.verdict[data-ok="1"] { box-shadow: inset 0 4px 0 var(--second); }
+.verdict { background: var(--surface) !important; border-top: 1px solid var(--line); padding-top: 14px; box-shadow: inset 0 4px 0 var(--bad, var(--main)); }
+.verdict[data-ok="1"] { box-shadow: inset 0 4px 0 var(--good, var(--second)); }
 .verdict-text { text-align: center; display: grid; gap: 2px; }
 .verdict-all { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-.verdict-all li { display: inline-flex; align-items: center; gap: 6px; max-width: 46%; padding: 3px 10px 3px 4px; border-radius: 999px; background: var(--main-soft); font-size: 0.84rem; }
+.verdict-all li { display: inline-flex; align-items: center; gap: 6px; max-width: 46%; padding: 3px 10px 3px 4px; border-radius: 999px; background: var(--bad-soft, var(--main-soft)); font-size: 0.84rem; }
 .verdict-all li.ok { background: var(--ok-soft); }
 .verdict-all .face { width: 26px; height: 26px; font-size: 0.76rem; }
 .verdict-all .face.fig { font-size: 1rem; }
 .verdict-all span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.verdict-all li::after { content: "✕"; font-weight: 900; color: var(--main); }
-.verdict-all li.ok::after { content: "✓"; color: var(--second); }
+.verdict-all li::after { content: "✕"; font-weight: 900; color: var(--bad, var(--main)); }
+.verdict-all li.ok::after { content: "✓"; color: var(--good, var(--second)); }
 .verdict-wait { text-align: center; padding: 8px 0 4px; }
 .wait { flex: none; }
 .wait p { text-align: center; font-weight: 700; color: var(--soft-ink); padding: 6px 0; }
 .net-note { position: absolute; z-index: 40; left: 12px; right: 12px; top: calc(var(--deko-top) + 4px + var(--safe-top)); padding: 12px 16px; border-radius: 16px; background: var(--main); color: #fff; font-weight: 700; text-align: center; box-shadow: 0 12px 26px -12px rgb(var(--shade) / 0.6); }
 .verdict-text b { font-family: var(--font-display); font-weight: 900; font-size: 1.4rem; line-height: 1.25; letter-spacing: -0.02em; }
-.verdict-text b::before { content: "✕"; display: inline-grid; place-items: center; width: 1.25em; height: 1.25em; margin-right: 0.4em; border-radius: 50%; background: var(--main); color: #fff; font-size: 0.8em; vertical-align: 0.06em; }
-.verdict[data-ok="1"] .verdict-text b::before { content: "✓"; background: var(--second); }
+.verdict-text b::before { content: "✕"; display: inline-grid; place-items: center; width: 1.25em; height: 1.25em; margin-right: 0.4em; border-radius: 50%; background: var(--bad, var(--main)); color: #fff; font-size: 0.8em; vertical-align: 0.06em; }
+.verdict[data-ok="1"] .verdict-text b::before { content: "✓"; background: var(--good, var(--second)); }
 
 /* ---------- Siegerehrung ---------- */
 .content.end { justify-items: center; text-align: center; padding-top: calc(var(--deko-top) + 14px + var(--safe-top)); gap: 10px; }
@@ -626,12 +666,17 @@ dialog.ask { margin: auto; width: min(92vw, 400px); border-radius: 26px; }
 @media (prefers-reduced-motion: reduce) {
   .ring, .gold-rays, .deck .vinyl, .timer, .notes i, .avatar-box .hat { animation: none !important; }
   .notes { display: none; }
+  .buddy { animation: none !important; }
   .screen, dialog.sheet[open] { animation: none; }
 }
 
 /* Kleine Handys und Querformat */
 @media (max-height: 640px) {
   .menu-disc { --disc: min(40vw, 20svh, 150px); padding: 10px; }
+  [data-mascot] .menu-disc { --pic: min(50vw, 27svh, 190px); }
+  .buddy.sit, .sheet-body > .buddy { display: none; }
+  .now .buddy { width: 58px; }
+  [data-mascot] .verdict > .buddy { width: 84px; margin-top: -30px; }
   .logo h1 { font-size: 2.1rem; }
   .banner { padding: 4px 28px 6px; }
   .banner-text b { font-size: 1.2rem; }
@@ -659,6 +704,7 @@ dialog.ask { margin: auto; width: min(92vw, 400px); border-radius: 26px; }
   .pile-text { padding: 2px 20px 0; }
   .pile-text h2 { font-size: 1.1rem; }
   .pile-text p { display: none; }
+  .pile-text .buddy { width: 40px; }
   .pile { margin: 4px 14px; }
   .pile-count { padding-bottom: 6px; }
   .deck { --w: min(60vw, 46svh); }

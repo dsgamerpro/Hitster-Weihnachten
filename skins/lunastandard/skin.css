@@ -1,0 +1,103 @@
+/* Design „Luna Standard“: Luna im hellen Musikstudio. Porzellanweiß, Flieder und Graphit. */
+:root {
+  --bg: #f5f3fb;
+  --surface: #ffffff;
+  --panel: #f4f1fb;          /* leicht abgesetzte Flächen */
+  --track: #e3def0;          /* Balken und Schalter im Ruhezustand */
+  --off: #cbc5da;            /* gesperrter Knopf */
+  --ink: #211d2f;
+  --ink-rgb: 33 29 47;
+  --soft-ink: #4a445e;
+  --muted: #6c667e;
+  --line: rgb(46 41 66 / 0.1);
+  --shade: 52 38 92;         /* Schatten */
+  --main: #6a4bb0;           /* Hauptfarbe: weiße Schrift muss darauf lesbar sein */
+  --main-rgb: 106 75 176;
+  --main-dark: #4f3589;
+  --main-soft: #ede6fb;
+  --second: #2e2942;         /* zweite Farbe */
+  --second-rgb: 46 41 66;
+  --good: #1c7d5a;           /* richtig und falsch haben hier eigene Farben */
+  --good-rgb: 28 125 90;
+  --bad: #bf3358;
+  --bad-soft: #fde8ee;
+  --accent: #b79ae8;
+  --accent-ink: #6d5a99;     /* Akzentfarbe, dunkel genug für Schrift */
+  --star: #c9b3ec;
+  --ok-soft: #e2f4ec;
+  --ok-ink: #12533c;
+  --warn-soft: #fdf0d0;
+  --warn-ink: #6b4a00;
+  --stripes: linear-gradient(90deg, #6a4bb0, #c9b3ec 45%, #dcd9e6 60%, #8f6fd6);
+  --ring: conic-gradient(from 200deg, #c9b3ec, #8f6fd6, #efe8fc, #b79ae8, #c9b3ec);
+  --deck: linear-gradient(160deg, #ffffff, #e6e2f1);
+  --deck-edge: #d2ccdf;
+  --deko-top: 6px;
+  color-scheme: light;
+}
+
+/* ---------- Deko: Lichtschein, Funken und Tonspur (baut skin.js) ---------- */
+.glow { position: absolute; inset: 0; background: radial-gradient(90vmax 60vmax at 50% 24%, #fff 0, transparent 60%), radial-gradient(70vmax 50vmax at 96% 4%, rgb(201 179 236 / 0.42), transparent 62%), radial-gradient(70vmax 60vmax at 0 88%, rgb(201 179 236 / 0.5), transparent 64%); }
+.wave { position: absolute; left: 50%; bottom: calc(6px + var(--safe-bottom)); display: flex; align-items: center; justify-content: space-between; width: min(620px, 100vw); height: min(250px, 32svh); transform: translateX(-50%); opacity: 0.6; }
+body[data-screen="menu"] .wave { bottom: 56svh; height: 26svh; } /* Der Klang kommt von Luna */
+.wave i { width: 5px; height: calc(var(--h) * 100%); border-radius: 5px; background: linear-gradient(#c9b3ec, #a98be0 50%, #c9b3ec); transform: scaleY(0.34); }
+body[data-screen="menu"] .wave i, body[data-screen="game"]:has(#deck[data-state="playing"]) .wave i { animation: level var(--s) ease-in-out var(--d) infinite alternate; }
+@keyframes level { to { transform: scaleY(1); } }
+body:not([data-screen="menu"]) .wave { opacity: 0.2; }
+.sparks b { position: absolute; width: var(--z); height: var(--z); background: #b9b2cc; animation: glint 6s ease-in-out infinite; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath d='M0-10C.8-2.8 2.8-.8 10 0 2.8.8.8 2.8 0 10-.8 2.8-2.8.8-10 0-2.8-.8-.8-2.8 0-10Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath d='M0-10C.8-2.8 2.8-.8 10 0 2.8.8.8 2.8 0 10-.8 2.8-2.8.8-10 0-2.8-.8-.8-2.8 0-10Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+body:not([data-screen="menu"]) .sparks { opacity: 0.4; } /* hinter Text nur ganz leise */
+@keyframes glint { 0%, 100% { opacity: 0.12; transform: scale(0.7); } 50% { opacity: 0.75; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .wave i, .sparks b { animation: none !important; } }
+
+/* ---------- Flächen wie aus Porzellan ---------- */
+.card, .menu-item, .board, .awards li, .table-wrap { box-shadow: 0 14px 30px -22px rgb(var(--shade) / 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.9); }
+.primary { background: var(--main) linear-gradient(#8264c9, #5c3fa3); box-shadow: 0 14px 26px -14px rgb(var(--main-rgb) / 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+.banner { gap: 9px; padding-left: 22px; padding-right: 22px; background: linear-gradient(100deg, #2e2942, #4a3f63 60%, #2e2942); }
+.banner-text span { white-space: nowrap; }
+.menu-row { gap: 6px 8px; }
+.menu .text-btn { padding: 6px 13px; font-size: 0.92rem; border-radius: 999px; background: rgba(255, 255, 255, 0.86); }
+.menu-disc .vinyl { box-shadow: 0 18px 34px -16px rgb(var(--shade) / 0.6); }
+.ring { filter: saturate(1.1); }
+
+/* ---------- Schallplatte: fertiges Bild, es dreht sich um die Mitte ---------- */
+.vinyl { background: #17141a; }
+.vinyl .spin { background: url("img/vinyl.webp?v=8") center / 100% 100% no-repeat; }
+.vinyl .grooves, .vinyl .label { display: none; }
+.now .mini.pic .spin, .gold-disc .spin { background: none; }
+.now .mini.pic .grooves, .gold-disc .grooves { display: block; }
+/* Der Hinweis „Start“ oder „Pause“ steht sonst auf dem Etikett */
+.deck .vinyl::after { content: ""; position: absolute; inset: 0; border-radius: 50%; opacity: 0; transition: opacity 0.2s; background: rgba(0, 0, 0, 0.42) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23fff'/%3E%3C/svg%3E") center / 46% no-repeat; }
+.deck[data-state="tap"] .vinyl::after, .deck[data-state="paused"] .vinyl::after { opacity: 1; }
+
+/* ---------- Kopfhörer sitzen mittig auf dem Bild, Krone gerade ---------- */
+.menu-disc .hat { display: none; }
+.avatar-box .hat { width: 122%; right: -11%; top: -9%; animation: nod 1.2s ease-in-out infinite; transform: none; transform-origin: 50% 80%; }
+@keyframes nod { 50% { transform: translateY(2px) rotate(1.5deg); } }
+.pod-face .hat { width: 78%; right: 11%; top: -44%; transform: none; }
+
+/* ---------- Plattenhüllen: vier Bilder und zwei aus Luna und Muster ---------- */
+.ribbon, .gift .bow, .bow-box, .sleeve span { display: none; }
+.paper, .sleeve { border-radius: 10px; }
+.gift::before { content: ""; position: absolute; inset: 4%; left: 14%; right: -6%; border-radius: 50%; background: url("img/vinyl.webp?v=8") center / 100% 100%; } /* die Platte schaut heraus */
+.gift.half::before { display: none; }
+.g0 .paper, .sleeve.g0 { background: url("img/sleeve-sun.webp?v=8") center / cover; }
+.g1 .paper, .sleeve.g1 { background: url("img/sleeve-dots.webp?v=8") center / cover; }
+.g2 .paper, .sleeve.g2 { background: url("img/sleeve-waves.webp?v=8") center / cover; }
+.g3 .paper, .sleeve.g3 { background: url("img/sleeve-stripes.webp?v=8") center / cover; }
+.g4 .paper, .sleeve.g4 { background: url("img/waiting.webp?v=8") 50% 78% / 78% no-repeat, radial-gradient(circle at 50% 108%, #fff 0 22%, transparent 22.6%), repeating-radial-gradient(circle at 50% 108%, #cdb8f0 0 9%, #bfa5ea 9% 18%); }
+.g5 .paper, .sleeve.g5 { background: url("img/choose.webp?v=8") 50% 66% / 84% no-repeat, radial-gradient(circle at 50% 60%, rgba(255, 255, 255, 0.95) 0 8%, transparent 62%), repeating-linear-gradient(90deg, #b4a5d6 0 7%, #c6b9e2 7% 14%); }
+.g4 .paper::before, .sleeve.g4::before { content: "?"; position: absolute; right: 7%; top: 7%; width: 24%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: #2e2942; color: #fff; font: 900 calc(var(--card, 220px) * 0.15) / 1 var(--font-display); }
+.sleeve { box-shadow: 0 18px 40px -16px rgb(var(--shade) / 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.4); }
+/* Aufgerissen wird die Folie, die Hülle bleibt heil */
+.gift.half .paper { background: linear-gradient(112deg, rgb(201 179 236 / 0.5), rgba(255, 255, 255, 0.12) 26%, rgba(255, 255, 255, 0.85) 44%, rgb(201 179 236 / 0.22) 60%, rgba(255, 255, 255, 0.6)); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.9), 0 8px 20px -10px rgb(var(--shade) / 0.5); }
+.gift.half .paper::before { display: none; }
+
+/* ---------- Siegerehrung in Silber und Flieder ---------- */
+.gold-disc { background: #a7a3b8; box-shadow: 0 16px 34px -12px rgb(var(--shade) / 0.6), 0 0 0 5px #fff, 0 0 0 6px #c9b3ec; }
+.gold-disc .grooves { background: repeating-radial-gradient(circle, #f4eefe 0 1.4px, #c5b1ea 1.4px 3px); }
+.gold-rays { background: repeating-conic-gradient(rgb(183 154 232 / 0.36) 0 9deg, transparent 9deg 24deg); }
+
+/* ---------- Konfetti: Funke, Pfote, Punkt ---------- */
+.flake { width: 18px; height: 18px; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath d='M0-10C.8-2.8 2.8-.8 10 0 2.8.8.8 2.8 0 10-.8 2.8-2.8.8-10 0-2.8-.8-.8-2.8 0-10Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath d='M0-10C.8-2.8 2.8-.8 10 0 2.8.8.8 2.8 0 10-.8 2.8-2.8.8-10 0-2.8-.8-.8-2.8 0-10Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.flake.star { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 9.4c2.7 0 5.4 3.1 5.4 5.7 0 1.9-1.5 2.7-2.9 2.5-.9-.1-1.6-.4-2.5-.4s-1.6.3-2.5.4c-1.4.2-2.9-.6-2.9-2.5 0-2.6 2.7-5.7 5.4-5.7z'/%3E%3Cellipse cx='3.2' cy='9' rx='1.9' ry='2.6' transform='rotate(-24 3.2 9)'/%3E%3Cellipse cx='7.2' cy='4.7' rx='2' ry='2.9' transform='rotate(-8 7.2 4.7)'/%3E%3Cellipse cx='12.8' cy='4.7' rx='2' ry='2.9' transform='rotate(8 12.8 4.7)'/%3E%3Cellipse cx='16.8' cy='9' rx='1.9' ry='2.6' transform='rotate(24 16.8 9)'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 9.4c2.7 0 5.4 3.1 5.4 5.7 0 1.9-1.5 2.7-2.9 2.5-.9-.1-1.6-.4-2.5-.4s-1.6.3-2.5.4c-1.4.2-2.9-.6-2.9-2.5 0-2.6 2.7-5.7 5.4-5.7z'/%3E%3Cellipse cx='3.2' cy='9' rx='1.9' ry='2.6' transform='rotate(-24 3.2 9)'/%3E%3Cellipse cx='7.2' cy='4.7' rx='2' ry='2.9' transform='rotate(-8 7.2 4.7)'/%3E%3Cellipse cx='12.8' cy='4.7' rx='2' ry='2.9' transform='rotate(8 12.8 4.7)'/%3E%3Cellipse cx='16.8' cy='9' rx='1.9' ry='2.6' transform='rotate(24 16.8 9)'/%3E%3C/svg%3E") center / contain no-repeat; }
+.flake.dot { width: 9px; height: 9px; border-radius: 50%; -webkit-mask: none; mask: none; }

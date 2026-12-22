@@ -1,10 +1,12 @@
 // Designs: Welches ist gerade an, und was gehört dazu? Farben und Muster (skin.css), Texte, Bilder, Deko, Töne.
 // Neues Design: Ordner unter skins/ anlegen und hier in die Liste eintragen, siehe README.
-import weihnachten from '../skins/weihnachten/skin.js?v=7';
-import standard from '../skins/standard/skin.js?v=7';
+import weihnachten from '../skins/weihnachten/skin.js?v=8';
+import standard from '../skins/standard/skin.js?v=8';
+import lunastandard from '../skins/lunastandard/skin.js?v=8';
+import lunaretro from '../skins/lunaretro/skin.js?v=8';
 
-export const SKINS = [weihnachten, standard];
-const VERSION = '?v=7';
+export const SKINS = [weihnachten, standard, lunastandard, lunaretro];
+const VERSION = '?v=8';
 const KEY = 'merryhits.design'; // liest auch der Kopf von index.html, damit gleich die richtigen Farben da sind
 
 const byId = (id) => SKINS.find((s) => s.id === id);
@@ -22,6 +24,25 @@ const dig = (texts, key) => key.split('.').reduce((o, k) => (o === undefined ? o
 export function t(key, ...args) {
   const v = dig(skin.texts, key) ?? dig(standard.texts, key);
   return typeof v === 'function' ? v(...args) : v;
+}
+
+/**
+ * Maskottchen: Bild des Designs zeigen, z. B. showPic(img, 'correct'). Hat das Design keins, bleibt der Platz leer.
+ * Alle <img data-pic="…"> der Seite füllen sich beim Designwechsel von selbst.
+ */
+export function showPic(img, name = img.dataset.pic) {
+  img.dataset.pic = name;
+  const src = skin.pics && skin.pics[name] ? skin.pics[name] + VERSION : '';
+  if (!src) { img.hidden = true; img.removeAttribute('src'); return; }
+  if (img.getAttribute('src') !== src) img.src = src;
+  img.hidden = false;
+}
+
+/** Bilder des Designs schon laden, bevor sie gebraucht werden. Mitten im Spiel soll nichts nachkommen. */
+let loaded = [];
+function preload() {
+  const all = Object.values(skin.pics || {});
+  loaded = all.map((src) => { const i = new Image(); i.src = src + VERSION; return i; });
 }
 
 /** Eigener Ton des Designs oder keiner. */
@@ -47,6 +68,7 @@ const one = (s) => document.querySelector(s);
 function paint() {
   const art = { ...standard.art, ...skin.art };
   document.documentElement.dataset.skin = skin.id;
+  document.documentElement.toggleAttribute('data-mascot', !!skin.pics);
 
   const href = `skins/${skin.id}/skin.css${VERSION}`;
   const old = one('#skinCss');
@@ -65,6 +87,7 @@ function paint() {
   one('#tplBow').content.querySelector('svg').innerHTML = art.seal;
   one('#tplDisc').content.querySelector('.label-art').innerHTML = art.label;
   document.querySelectorAll('.label-art').forEach((x) => { x.innerHTML = art.label; });
+  document.querySelectorAll('[data-pic]').forEach((x) => showPic(x));
   document.querySelectorAll('[data-t]').forEach((x) => { x.textContent = t(x.dataset.t); });
 
   const title = `${t('name')} – ${t('edition')}`;
@@ -77,6 +100,7 @@ function paint() {
 
   skin.back(one('#dekoBack'));
   skin.top(one('#dekoTop'));
+  preload();
 }
 
 /** Einmal beim Start. */

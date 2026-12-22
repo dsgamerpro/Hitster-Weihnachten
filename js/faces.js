@@ -6,14 +6,21 @@
 //   'https://…'     Spotify-Bild von einem anderen Handy
 //   'data:image/…'  eigenes Foto, klein gerechnet
 //   'fig:🦊'         Figur
+//   'fig:luna'       gezeichnete Figur, Bild liegt bei der App (siehe DRAWN)
 //   'abc'           Buchstabe
-import * as sp from './spotify.js?v=7';
-import { newId } from './net.js?v=7';
-import { $, h, icon, toast, openSheet, closeSheet } from './ui.js?v=7';
+import * as sp from './spotify.js?v=8';
+import { newId } from './net.js?v=8';
+import { $, h, icon, toast, openSheet, closeSheet } from './ui.js?v=8';
 
 const KEY = 'merryhits.spotifybild'; // { url, name }
 const SIZE = 160;                    // Kantenlänge eigener Fotos
 const FIGURES = ['🦊', '🐻', '🐼', '🦁', '🐸', '🦉', '🐧', '🐙', '🦄', '🐝', '🦖', '🐳', '🎅', '🤶', '👑', '🎸', '🎧', '🕺', '💃', '🍪', '⭐', '🍀', '🔥', '🚀'];
+
+const DRAWN = { // gezeichnete Figuren
+  luna: ['skins/lunastandard/img/avatar.webp', 'Luna'],
+  lunaretro: ['skins/lunaretro/img/avatar.webp', 'Luna im Retro-Look'],
+};
+const drawn = (face) => (typeof face === 'string' && face.startsWith('fig:') && Object.hasOwn(DRAWN, face.slice(4)) ? DRAWN[face.slice(4)] : null);
 
 const ME = 'merryhits.ich'; // wer an diesem Handy sitzt: { id, name, face }
 
@@ -72,9 +79,9 @@ const initial = (name) => ([...String(name || '').trim()][0] || '?').toUpperCase
 /** Runder Kopf mit Bild, Figur oder Buchstabe. face: schon aufgelöst */
 export function faceEl(face, name, cls = 'face') {
   const box = h('i', { class: cls, 'aria-hidden': 'true' });
-  if (face && face.startsWith('fig:')) { box.textContent = face.slice(4); box.classList.add('fig'); return box; }
+  if (face && face.startsWith('fig:') && !drawn(face)) { box.textContent = face.slice(4); box.classList.add('fig'); return box; }
   box.textContent = initial(name);
-  const url = safe(face);
+  const url = drawn(face) ? `${drawn(face)[0]}?v=8` : safe(face);
   if (url) {
     const img = h('img', { src: url, alt: '', draggable: 'false', referrerpolicy: 'no-referrer' });
     img.addEventListener('error', () => img.remove()); // dann bleibt der Buchstabe
@@ -145,7 +152,7 @@ export function chooseFace({ name, face, color, login }) {
   $('#faceSpotify').replaceChildren(sf ? faceEl(sf.url, sf.name, 'face') : icon('music'), h('span', {}, h('b', { text: sf ? 'Spotify-Bild' : 'Mein Spotify-Bild holen' }), h('small', { text: sf ? `von ${sf.name}` : 'Kurz bei Spotify anmelden' })));
   $('#faceSpotify').onclick = () => { if (sf) pick('spotify'); else { pick(null); login(); } };
   box.style.setProperty('--c', color || 'var(--main)');
-  box.replaceChildren(choice('abc', 'abc', 'Buchstabe'), ...FIGURES.map((f) => choice(`fig:${f}`, `fig:${f}`, `Figur ${f}`)));
+  box.replaceChildren(choice('abc', 'abc', 'Buchstabe'), ...Object.entries(DRAWN).map(([k, [, label]]) => choice(`fig:${k}`, `fig:${k}`, `Figur ${label}`)), ...FIGURES.map((f) => choice(`fig:${f}`, `fig:${f}`, `Figur ${f}`)));
   openSheet('sheet-face');
   return new Promise((resolve) => { done = resolve; });
 }

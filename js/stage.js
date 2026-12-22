@@ -3,12 +3,12 @@
 //
 // Den Ablauf steuert, wer sich mit direct() anmeldet: play.js (ein Handy wandert) oder party.js (jeder am
 // eigenen Handy). Tippt jemand auf einen Knopf, ruft die Bühne dort die passende Funktion auf.
-import { $, h, animate, pause, calm, buzz, burst, fillDisc, plural } from './ui.js?v=7';
-import { Pile, giftCard } from './pile.js?v=7';
-import { Timeline } from './timeline.js?v=7';
-import { sound } from './sound.js?v=7';
-import { faceEl, fillFace } from './faces.js?v=7';
-import { t } from './skin.js?v=7';
+import { $, h, animate, pause, calm, buzz, burst, fillDisc, plural } from './ui.js?v=8';
+import { Pile, giftCard } from './pile.js?v=8';
+import { Timeline } from './timeline.js?v=8';
+import { sound } from './sound.js?v=8';
+import { faceEl, fillFace } from './faces.js?v=8';
+import { t, showPic } from './skin.js?v=8';
 
 export const el = {};
 const phases = ['handoff', 'pile', 'listen', 'place'];
@@ -23,7 +23,7 @@ const call = (name, ...args) => { if (ctrl && ctrl[name]) ctrl[name](...args); }
 export function initStage() {
   for (const id of ['screen-game', 'turnName', 'turnInfo', 'timer', 'timerText', 'scores', 'handBox', 'handAvatar', 'handKicker', 'handName', 'handSub', 'handFoot', 'board', 'readyText', 'pileCount', 'deck', 'vinyl', 'arm',
     'listenKicker', 'listenStatus', 'btnRestart', 'alert', 'alertText', 'alertDevices', 'alertSwap', 'btnPlace', 'btnPass', 'listenFoot', 'vinylMini', 'nowTitle', 'nowInfo', 'dock', 'btnConfirm', 'verdict',
-    'verdictTitle', 'verdictText', 'verdictAll', 'verdictWait', 'btnNext', 'nextText', 'tl', 'tlScroll', 'dockCard', 'btnBack', 'btnReady', 'pile', 'waitFoot', 'waitText', 'btnForce', 'forceText', 'netNote']) el[id] = document.getElementById(id);
+    'verdictTitle', 'verdictText', 'verdictAll', 'verdictWait', 'btnNext', 'nextText', 'tl', 'tlScroll', 'dockCard', 'btnBack', 'btnReady', 'pile', 'waitFoot', 'waitText', 'btnForce', 'forceText', 'netNote', 'handPic', 'deckPic', 'nowPic', 'verdictPic']) el[id] = document.getElementById(id);
 
   pile = new Pile(el.pile, { onPick: (id, card) => call('pick', id, card), onMove: (id, x, y) => call('move', id, x, y) });
   timeline = new Timeline({
@@ -113,6 +113,7 @@ export function handoff({ kicker, player, sub = '', button, players, goal, solo 
   el.handSub.hidden = !sub;
   el.handFoot.hidden = !button;
   el.readyText.textContent = button || '';
+  showPic(el.handPic, players.length > 5 ? '' : button ? 'idle' : 'waiting'); // bei vielen Namen wäre es zu eng
   const best = Math.max(...players.map((q) => q.n));
   el.board.replaceChildren(...players.map((q) => h('li', { class: `${q.on ? 'on' : ''} ${q.off ? 'off' : ''}`, style: `--c:${q.color}; --part:${Math.min(1, q.n / goal)}` },
     faceEl(q.face, q.name), h('span', { class: 'bn' }, h('b', { text: q.name }), h('em')),
@@ -142,7 +143,7 @@ export async function unwrap(from, size, design, gone) {
   const cy = H * 0.46;
 
   // Hülle mit Platte liegt schon unter der Verpackung
-  const sleeve = h('div', { class: 'sleeve' }, h('span', { text: '?' }));
+  const sleeve = h('div', { class: `sleeve g${design}` }, h('span', { text: '?' }));
   const disc = h('div', { class: 'vinyl flying' });
   fillDisc(disc, '?');
   const gift = giftCard(design);
@@ -216,6 +217,9 @@ export function clear() {
 
 // ---------------------------------------------------------------- Plattenspieler
 
+// Was das Maskottchen dabei macht (falls das Design eins hat)
+const VIEW_PIC = { loading: 'thinking', tap: 'idle', playing: 'playing', paused: 'waiting', ended: 'waiting', error: 'incorrect', idle: 'idle' };
+
 const VIEW_TEXT = {
   loading: ['Momentchen', 'Der Song wird geladen …', '· · ·'],
   tap: ['Fast geschafft', 'Tipp auf die Schallplatte', 'Start'],
@@ -230,6 +234,7 @@ const VIEW_TEXT = {
 export function deckView(view, status) {
   const [kicker, normal, label] = VIEW_TEXT[view] || VIEW_TEXT.idle;
   el.deck.dataset.state = view;
+  showPic(el.deckPic, VIEW_PIC[view]);
   el.listenKicker.textContent = kicker;
   el.listenStatus.textContent = status || normal;
   for (const v of [el.vinyl, el.vinylMini]) {
@@ -297,6 +302,7 @@ export function showPlace({ cards, slot, mine = true, from = null, label }) {
   disarmPass();
   pictureDisc(null);
   setPhase('place');
+  showPic(el.nowPic, 'thinking');
   el.verdict.hidden = true;
   el.dock.hidden = !mine;
   if (mine) timeline.open(cards, slot); else timeline.watch(cards, slot, label);
@@ -323,6 +329,7 @@ export function pictureDisc(url) {
 export async function reveal({ res, cards, animated, gone, onScore }) {
   pictureDisc(null);
   setPhase('place');
+  showPic(el.nowPic, 'thinking');
   hideAlert();
   el.dock.hidden = true;
   el.verdict.hidden = true;
@@ -406,12 +413,15 @@ export function verdictText(res, { who, cards, goal, won }) {
 
 /**
  * Kasten unter der Zeitleiste. next: Aufschrift des Knopfs, ohne ihn steht dort wait
+ * kind: 'place', 'pass' oder 'timeout', danach richtet sich das Maskottchen
  * all: Ergebnisse aller beim gleichzeitigen Spiel [{ name, face, color, ok, n: Karten }]
  */
-export function verdict({ ok, song, title, text, next, wait = '', all = null }) {
+export function verdict({ ok, kind = 'place', song, title, text, next, wait = '', all = null }) {
   now(song.t, song.a);
   pictureDisc(song.c);
   el.verdict.dataset.ok = ok ? '1' : '0';
+  showPic(el.nowPic, ''); // jetzt sitzt es unten im Kasten
+  showPic(el.verdictPic, ok ? 'correct' : kind === 'pass' ? 'thinking' : kind === 'timeout' ? 'waiting' : 'incorrect');
   el.verdictTitle.textContent = title;
   el.verdictText.textContent = text;
   el.verdictAll.hidden = !all;

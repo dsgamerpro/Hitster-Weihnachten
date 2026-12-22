@@ -11,15 +11,15 @@
   <meta name="apple-mobile-web-app-title" content="Merry Hits">
   <meta name="description" content="Musikspiel für Mama und Papa: Platte aussuchen, Song hören, in die Zeitleiste einsortieren.">
   <title>Merry Hits – Mama &amp; Papa Edition</title>
-  <link rel="manifest" href="manifest.webmanifest?v=7">
-  <link rel="icon" href="icons/icon.svg?v=7" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=7">
-  <link rel="stylesheet" href="css/app.css?v=7">
+  <link rel="manifest" href="manifest.webmanifest?v=8">
+  <link rel="icon" href="icons/icon.svg?v=8" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=8">
+  <link rel="stylesheet" href="css/app.css?v=8">
   <script>
     // Farben des gewählten Designs gleich mitladen, sonst blitzt beim Start das falsche auf
     (function () {
       var id = localStorage.getItem('merryhits.design');
-      document.write('<link rel="stylesheet" id="skinCss" href="skins/' + (/^[a-z]+$/.test(id || '') ? id : 'weihnachten') + '/skin.css?v=7">');
+      document.write('<link rel="stylesheet" id="skinCss" href="skins/' + (/^[a-z]+$/.test(id || '') ? id : 'weihnachten') + '/skin.css?v=8">');
     })();
   </script>
   <script>
@@ -32,7 +32,7 @@
       document.getElementById('startError').hidden = false;
     }
   </script>
-  <script type="module" src="js/app.js?v=7" onerror="startFailed()"></script>
+  <script type="module" src="js/app.js?v=8" onerror="startFailed()"></script>
 </head>
 <body data-screen="menu">
   <svg class="sprite" aria-hidden="true">
@@ -102,6 +102,7 @@
         <div class="vinyl" data-disc></div>
         <svg class="hat" aria-hidden="true"><use href="#i-hat"/></svg>
       </div>
+      <img class="buddy pet" data-pic="dj" alt="" draggable="false" hidden>
     </div>
     <p class="banner">
       <svg class="banner-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.5 7.1.7-5.3 4.8 1.5 7L12 17.2 5.8 20.8l1.5-7L2 9l7.1-.7z"/></svg>
@@ -273,13 +274,14 @@
         <h2 id="handName"></h2>
         <p class="hand-sub" id="handSub" hidden></p>
       </div>
+      <img class="buddy sit" id="handPic" data-pic="idle" alt="" draggable="false" hidden>
       <ol class="board" id="board" aria-label="Punktestand"></ol>
       <footer class="foot" id="handFoot"><button class="primary" id="btnReady" type="button" data-sound="none"><span id="readyText"></span></button></footer>
     </div>
 
     <!-- Kartenhaufen -->
     <div class="phase" id="phase-pile">
-      <div class="pile-text"><h2 data-t="pick.title"></h2><p data-t="pick.hint"></p></div>
+      <div class="pile-text"><img class="buddy " data-pic="choose" alt="" draggable="false" hidden><div><h2 data-t="pick.title"></h2><p data-t="pick.hint"></p></div></div>
       <div class="pile" id="pile"></div>
       <p class="pile-count muted small" id="pileCount"></p>
     </div>
@@ -294,6 +296,7 @@
           <g class="arm-move" id="arm"><path d="M87 15V52l-2.6 6" stroke="#b9bcc2" stroke-width="2.2" fill="none"/><path d="M87 15V52l-2.6 6" stroke="#f6f7f9" stroke-width=".7" fill="none"/><rect x="81.7" y="56.5" width="4.6" height="8" rx="1.2" fill="#1d1a1d" transform="rotate(20 84 60)"/><rect x="84.6" y="6" width="4.8" height="6" rx="1.5" fill="#8d9097"/></g>
           <circle cx="87" cy="80" r="3.6" style="fill:var(--main)"/><circle cx="87" cy="80" r="1.3" fill="#fff" opacity=".85"/>
         </svg>
+        <img class="buddy " id="deckPic" data-pic="playing" alt="" draggable="false" hidden>
       </div>
       <p class="kicker" id="listenKicker"></p>
       <p class="status" id="listenStatus"></p>
@@ -317,6 +320,7 @@
       <div class="now">
         <button class="vinyl mini" id="vinylMini" type="button" aria-label="Pause" data-disc></button>
         <p><b id="nowTitle"></b><small id="nowInfo"></small></p>
+        <img class="buddy " id="nowPic" data-pic="thinking" alt="" draggable="false" hidden>
       </div>
       <div class="tl-scroll" id="tlScroll"><ol class="tl" id="tl" aria-label="Zeitleiste"></ol></div>
       <footer class="foot dock" id="dock">
@@ -327,6 +331,7 @@
         </div>
       </footer>
       <footer class="foot verdict" id="verdict" aria-live="polite" hidden>
+        <img class="buddy " id="verdictPic" data-pic="correct" alt="" draggable="false" hidden>
         <p class="verdict-text"><b id="verdictTitle"></b><span id="verdictText"></span></p>
         <ul class="verdict-all" id="verdictAll" aria-label="Ergebnisse" hidden></ul>
         <button class="primary" id="btnNext" type="button" data-sound="none"><span id="nextText"></span></button>
@@ -336,7 +341,7 @@
 
     <!-- Mehrere Handys: warten, und Hinweis bei Verbindungsproblemen -->
     <footer class="foot wait" id="waitFoot" role="status" hidden>
-      <p id="waitText"></p>
+      <p><img class="buddy " data-pic="waiting" alt="" draggable="false" hidden><span id="waitText"></span></p>
       <button class="secondary" id="btnForce" type="button"><span id="forceText"></span></button>
     </footer>
     <p class="net-note" id="netNote" role="alert" hidden></p>
@@ -345,7 +350,7 @@
   <!-- Siegerehrung -->
   <section class="screen" id="screen-end" hidden>
     <div class="content end">
-      <div class="gold" aria-hidden="true"><div class="gold-rays"></div><div class="vinyl gold-disc" data-disc></div></div>
+      <div class="gold" aria-hidden="true"><div class="gold-rays"></div><div class="vinyl gold-disc" data-disc></div><img class="buddy pet" data-pic="winner" alt="" draggable="false" hidden></div>
       <p class="kicker" id="endKicker"></p>
       <h1 class="end-name" id="endName"></h1>
       <p class="muted" id="endInfo"></p>
@@ -427,6 +432,7 @@
   <dialog class="sheet" id="sheet-pause" aria-labelledby="sheet-pause-t">
     <header class="sheet-head"><h2 id="sheet-pause-t">Kurze Pause</h2><button class="icon-btn" data-close aria-label="Schließen"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
     <div class="sheet-body">
+      <img class="buddy pet" data-pic="waiting" alt="" draggable="false" hidden>
       <div class="stack">
         <button class="primary" data-close type="button"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Weiterspielen</span></button>
         <button class="menu-item" data-sheet="sheet-rules" type="button"><svg aria-hidden="true"><use href="#i-help"/></svg><span><b>So wird gespielt</b></span></button>

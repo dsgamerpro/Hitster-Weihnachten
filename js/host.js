@@ -7,13 +7,13 @@
 //
 // Nachrichten an die Gäste: state (ganzer Stand), live (Kleinkram, der sich oft ändert), beat (Lebenszeichen),
 // face (Bild), ack (Wunsch angekommen), no (nicht dabei), bye (Raum zu).
-import * as G from './game.js?v=7';
-import { Room, newCode, newId } from './net.js?v=7';
-import { faceKey, resolveFace } from './faces.js?v=7';
-import { storeSaved, clearSaved, newYear } from './play.js?v=7';
-import { calm, keepAwake } from './ui.js?v=7';
-import { onLibraryChange, checker } from './library.js?v=7';
-import { currentSkin, onSkin } from './skin.js?v=7';
+import * as G from './game.js?v=8';
+import { Room, newCode, newId } from './net.js?v=8';
+import { faceKey, resolveFace } from './faces.js?v=8';
+import { storeSaved, clearSaved, newYear } from './play.js?v=8';
+import { calm, keepAwake } from './ui.js?v=8';
+import { onLibraryChange, checker } from './library.js?v=8';
+import { currentSkin, onSkin } from './skin.js?v=8';
 
 export const PROTO = 1;      // ändert sich, wenn alte und neue Fassung nicht mehr zusammenpassen
 const KEY = 'merryhits.raum';

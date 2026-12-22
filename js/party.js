@@ -1,11 +1,11 @@
 // Ansicht beim Spiel mit mehreren Handys, auf jedem Handy dieselbe, auch auf dem des Gastgebers.
 // Sie bekommt den Stand (host.js oder guest.js) und zeigt daraus, was für dieses Handy gerade wichtig ist:
 // selbst spielen, den anderen zusehen oder warten. Tippt jemand, geht ein Wunsch an den Gastgeber.
-import * as stage from './stage.js?v=7';
-import { buzz, keepAwake, calm } from './ui.js?v=7';
-import { sound } from './sound.js?v=7';
-import { formatTime } from './common.js?v=7';
-import { t } from './skin.js?v=7';
+import * as stage from './stage.js?v=8';
+import { buzz, keepAwake, calm } from './ui.js?v=8';
+import { sound } from './sound.js?v=8';
+import { formatTime } from './common.js?v=8';
+import { t } from './skin.js?v=8';
 
 const { el } = stage;
 
@@ -299,7 +299,7 @@ async function showResult(animated, prev) {
   const press = link.host || myTurn();
   const nextText = over ? 'Zur Siegerehrung' : next.dev === link.dev && !shared() ? 'Weiter, du bist dran' : `Weiter an ${next.name}`;
   stage.verdict({
-    ok: res.ok, song: x.songs[x.last.id],
+    ok: res.ok, kind: res.kind, song: x.songs[x.last.id],
     title: stage.verdictTitle(res, x.n, won && res.ok && winners.includes(p)),
     text: stage.verdictText(res, { who: me ? null : p.name, cards: p.cards.length, goal: x.goal, won: winners.includes(p) }),
     next: press ? nextText : '',

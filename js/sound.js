@@ -5,7 +5,8 @@
 // Die Musik läuft im Player von Spotify und bleibt davon unberührt: Dieses Modul fasst weder den Player
 // noch die Audio-Einstellungen des Handys an. Klappt etwas nicht, bleibt es einfach still.
 
-import { skinSound } from './skin.js?v=7';
+import { skinSound } from './skin.js?v=8';
+import { animate } from './ui.js?v=8';
 
 let ctx = null;
 let kit = null;
@@ -27,35 +28,97 @@ export function makeKit(c) {
   const data = noise.getChannelData(0);
   for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
 
-  /** Lautstärke-Verlauf: schnell da, weich weg. */
-  const fade = (t, dur, gain, attack) => {
+  /** Lautstärke-Verlauf: schnell da, weich weg. hold: so lange bleibt der Ton voll stehen (0 bis 1, Anteil der Dauer) */
+  const fade = (t, dur, gain, attack, hold = 0) => {
     const g = c.createGain();
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(gain, t + attack);
+    if (hold) g.gain.setValueAtTime(gain, Math.max(t + attack, t + dur * hold));
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     g.connect(out);
     return g;
   };
   const run = (src, t, dur) => { src.start(t); src.stop(t + dur + 0.02); };
 
-  /** Ton, auf Wunsch gleitend (to) und gedämpft (cut) */
-  const tone = (t, freq, dur, { type = 'sine', gain = 0.2, attack = 0.004, to = freq, cut = 0 } = {}) => {
+  /** Ton, auf Wunsch gleitend (to), gedämpft (cut, gleitend bis cutTo, q: wie spitz), gehalten (hold) und bebend (vib: Stärke in Hz, rate: Tempo) */
+  const tone = (t, freq, dur, { type = 'sine', gain = 0.2, attack = 0.004, to = freq, cut = 0, cutTo = cut, q = 1, vib = 0, rate = 6, hold = 0 } = {}) => {
     const o = c.createOscillator();
     o.type = type;
     o.frequency.setValueAtTime(freq, t);
     if (to !== freq) o.frequency.exponentialRampToValueAtTime(to, t + dur);
-    const g = fade(t, dur, gain, attack);
+    if (vib) wave(t, dur, rate, vib, o.frequency);
+    const g = fade(t, dur, gain, attack, hold);
     if (cut) {
       const f = c.createBiquadFilter();
       f.type = 'lowpass';
-      f.frequency.value = cut;
+      f.Q.value = q;
+      f.frequency.setValueAtTime(cut, t);
+      if (cutTo !== cut) f.frequency.exponentialRampToValueAtTime(cutTo, t + dur);
       o.connect(f).connect(g);
     } else o.connect(g);
     run(o, t, dur);
   };
 
+  /** Schwingung, die einen anderen Regler bewegt */
+  const wave = (t, dur, freq, depth, param) => {
+    const o = c.createOscillator();
+    o.frequency.value = freq;
+    const g = c.createGain();
+    g.gain.value = depth;
+    o.connect(g).connect(param);
+    run(o, t, dur);
+    return g.gain;
+  };
+
+  /** Gezupft oder angeschlagen: Glas, E-Piano, Marimba. ratio: Klangfarbe, index: wie hell der Anschlag ist */
+  const pluck = (t, freq, dur, { ratio = 2, index = 2, gain = 0.16, attack = 0.003, soft = 0.25 } = {}) => {
+    const o = c.createOscillator();
+    o.frequency.value = freq;
+    const depth = wave(t, dur, freq * ratio, freq * index, o.frequency);
+    depth.setValueAtTime(freq * index, t);
+    depth.exponentialRampToValueAtTime(freq * index * 0.02 + 0.01, t + dur * soft);
+    o.connect(fade(t, dur, gain, attack));
+    run(o, t, dur);
+  };
+
+  /** Ein kleiner Hund bellt. pitch: höher als 1 klingt jünger, dur: Länge */
+  const bark = (t, { pitch = 1, gain = 0.5, dur = 0.15 } = {}) => {
+    // Stimme: springt hoch und fällt gleich wieder. Zwei Filter formen daraus das „Wa“
+    const o = c.createOscillator();
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(330 * pitch, t);
+    o.frequency.exponentialRampToValueAtTime(690 * pitch, t + dur * 0.28);
+    o.frequency.exponentialRampToValueAtTime(300 * pitch, t + dur);
+    wave(t, dur, 74, 46 * pitch, o.frequency); // etwas rau
+    const voice = fade(t, dur, gain * 1.9, dur * 0.12, 0.48); // die Filter schlucken viel
+    for (const [from, peak, to, q, vol] of [[620, 1250, 560, 3, 1], [1700, 2700, 1500, 4, 0.55]]) {
+      const f = c.createBiquadFilter();
+      f.type = 'bandpass';
+      f.Q.value = q;
+      f.frequency.setValueAtTime(from * pitch, t);
+      f.frequency.exponentialRampToValueAtTime(peak * pitch, t + dur * 0.32);
+      f.frequency.exponentialRampToValueAtTime(to * pitch, t + dur);
+      const v = c.createGain();
+      v.gain.value = vol;
+      o.connect(f).connect(v).connect(voice);
+    }
+    run(o, t, dur);
+    hiss(t, dur * 0.7, { freq: 1500 * pitch, q: 0.8, gain: gain * 0.4, attack: 0.006, hold: 0.4 });
+  };
+
+  /** Winseln: dünn, hoch, zittrig */
+  const whine = (t, { pitch = 1, gain = 0.1, dur = 0.5 } = {}) => {
+    tone(t, 760 * pitch, dur * 0.4, { type: 'triangle', gain, to: 1240 * pitch, attack: 0.05, vib: 14, rate: 9, hold: 0.8 });
+    tone(t + dur * 0.36, 1220 * pitch, dur * 0.64, { type: 'triangle', gain, to: 640 * pitch, attack: 0.03, vib: 20, rate: 8, hold: 0.5 });
+  };
+
+  /** Schnuppern: n kurze Atemzüge */
+  const sniff = (t, n = 3, gain = 0.3) => {
+    for (let i = 0; i < n; i++) hiss(t + i * 0.11, 0.085, { freq: 1500, to: 3600, q: 1.6, gain: gain * (0.75 + 0.25 * (i % 2)), attack: 0.03, hold: 0.5 });
+  };
+
   /** Rauschen durch einen Filter: Papier, Besen, Schellen */
-  const hiss = (t, dur, { type = 'bandpass', freq = 2000, to = freq, q = 1, gain = 0.1, attack = 0.004 } = {}) => {
+  const hiss = (t, dur, { type = 'bandpass', freq = 2000, to = freq, q = 1, gain = 0.1, attack = 0.004, hold = 0 } = {}) => {
     const s = c.createBufferSource();
     s.buffer = noise;
     s.loop = true;
@@ -64,7 +127,7 @@ export function makeKit(c) {
     f.Q.value = q;
     f.frequency.setValueAtTime(freq, t);
     if (to !== freq) f.frequency.exponentialRampToValueAtTime(to, t + dur);
-    s.connect(f).connect(fade(t, dur, gain, attack));
+    s.connect(f).connect(fade(t, dur, gain, attack, hold));
     s.start(t, Math.random() * 0.9);
     s.stop(t + dur + 0.02);
   };
@@ -80,7 +143,7 @@ export function makeKit(c) {
     for (const f of [5120, 6350, 7480]) tone(t, f, 0.18, { gain: gain * 0.22, attack: 0.002 });
   };
 
-  return { tone, hiss, bell, sleigh };
+  return { tone, hiss, bell, sleigh, pluck, bark, whine, sniff };
 }
 
 const rnd = (from, to) => from + Math.random() * (to - from);
@@ -88,6 +151,8 @@ const rnd = (from, to) => from + Math.random() * (to - from);
 // ---------------------------------------------------------------- Die Effekte
 
 export const EFFECTS = {
+  /** Das Maskottchen wird gestreichelt (nur in Designs, die eins haben) */
+  pet({ bark }, t) { bark(t); },
   /** Jemand ist dazugekommen: zwei Töne nach oben */
   join({ tone }, t) { tone(t, 587, 0.16, { type: 'triangle', gain: 0.2 }); tone(t + 0.11, 880, 0.3, { type: 'triangle', gain: 0.2 }); },
   /** Knopf */
@@ -207,5 +272,11 @@ export function initSound() {
     if (!b || b.disabled || (b.tagName === 'LABEL' && e.target.tagName !== 'INPUT')) return; // ein Tipp auf die Beschriftung klickt zweimal
     const name = b.dataset.sound || 'tap';
     if (name !== 'none') sound(name);
+  });
+  // Maskottchen streicheln
+  document.addEventListener('click', (e) => {
+    if (!e.target.matches('.buddy.pet')) return;
+    sound('pet');
+    animate(e.target, [0, -7, 6, -4, 2, 0].map((r, i) => ({ transform: `rotate(${r}deg) scale(${i && i < 5 ? 1.05 : 1})` })), { duration: 520, easing: 'ease-in-out', fill: 'none' });
   });
 }

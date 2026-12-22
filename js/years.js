@@ -4,7 +4,7 @@
 // spät. Deshalb wird jeder Song bei MusicBrainz nachgeschlagen: Gibt es eine ältere Aufnahme
 // desselben Songs vom selben Interpreten? Sind sich Spotify und MusicBrainz uneinig, entscheidet
 // der Apple-Music-Katalog mit. Bleibt es unklar, wird der Song als „unsicher“ markiert.
-import { sleep } from './common.js?v=7';
+import { sleep } from './common.js?v=8';
 
 const MB_URL = 'https://musicbrainz.org/ws/2/recording';
 const IT_URL = 'https://itunes.apple.com/search';

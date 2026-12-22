@@ -1,21 +1,21 @@
 // Start der App: Bildschirme wechseln, Hauptmenü, Einstellungen, Spotify-Anmeldung.
-import * as sp from './spotify.js?v=7';
-import * as lib from './library.js?v=7';
-import * as G from './game.js?v=7';
-import * as play from './play.js?v=7';
-import { Player } from './player.js?v=7';
-import { initMusic, openMusic } from './music.js?v=7';
-import { initSetup, openSetup, drawRoom, peopleChanged } from './setup.js?v=7';
-import * as host from './host.js?v=7';
-import * as party from './party.js?v=7';
-import { initStage } from './stage.js?v=7';
-import { initJoin, openJoin, leaveJoin, codeFromLink } from './join.js?v=7';
-import * as guest from './guest.js?v=7';
-import { initFaces, loadAccount, forgetAccount, spotifyFace, faceEl, me } from './faces.js?v=7';
-import { openFinale, stopFinale } from './finale.js?v=7';
-import { setSound, initSound, sound } from './sound.js?v=7';
-import { t, initSkin, onSkin, SKINS, currentSkin, useSkin } from './skin.js?v=7';
-import { $, h, toast, burst, initSheets, openSheet, closeSheet, ask, fillDisc, plural } from './ui.js?v=7';
+import * as sp from './spotify.js?v=8';
+import * as lib from './library.js?v=8';
+import * as G from './game.js?v=8';
+import * as play from './play.js?v=8';
+import { Player } from './player.js?v=8';
+import { initMusic, openMusic } from './music.js?v=8';
+import { initSetup, openSetup, drawRoom, peopleChanged } from './setup.js?v=8';
+import * as host from './host.js?v=8';
+import * as party from './party.js?v=8';
+import { initStage } from './stage.js?v=8';
+import { initJoin, openJoin, leaveJoin, codeFromLink } from './join.js?v=8';
+import * as guest from './guest.js?v=8';
+import { initFaces, loadAccount, forgetAccount, spotifyFace, faceEl, me } from './faces.js?v=8';
+import { openFinale, stopFinale } from './finale.js?v=8';
+import { setSound, initSound, sound } from './sound.js?v=8';
+import { t, initSkin, onSkin, SKINS, currentSkin, useSkin } from './skin.js?v=8';
+import { $, h, toast, burst, initSheets, openSheet, closeSheet, ask, fillDisc, plural } from './ui.js?v=8';
 
 // ---------------------------------------------------------------- Einstellungen
 
@@ -284,7 +284,7 @@ $('#btnDevices').addEventListener('click', findDevices);
 $('#screen-settings').addEventListener('change', (e) => {
   const t = e.target;
   if (t.name === 'startMode') settings.startMode = t.value;
-  else if (t.name === 'skin') { useSkin(t.value); return; }
+  else if (t.name === 'skin') { useSkin(t.value); sound('start'); return; } // so klingt das neue Design
   else if (t.name === 'device') settings.device = t.value === 'browser' ? 'browser' : { id: t.value, name: t.dataset.name };
   else return;
   saveSettings();
