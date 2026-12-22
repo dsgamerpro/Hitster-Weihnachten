@@ -1,8 +1,8 @@
-# Merry Hits – Mama & Papa Edition 🎄
+# HitSalomon 🎵
 
-Ein weihnachtliches Musikspiel fürs Handy: Päckchen auspacken, Song hören, Erscheinungsjahr schätzen und in die eigene Zeitleiste einsortieren. Gespielt wird mit einem Handy, das im Kreis wandert, oder jeder spielt am eigenen. Gedruckte Karten braucht es nicht. Frohe Weihnachten!
+Ein Musikspiel fürs Handy für die ganze Familie: Päckchen auspacken, Song hören, Erscheinungsjahr schätzen und in die eigene Zeitleiste einsortieren. Gespielt wird mit einem Handy, das im Kreis wandert, oder jeder spielt am eigenen. Gedruckte Karten braucht es nicht.
 
-Nach dem Fest auf das **Standard-Design** umschalten, dann passt das Spiel das ganze Jahr.
+Voreingestellt ist das Weihnachts-Design. Nach dem Fest in den Einstellungen auf ein anderes umschalten, dann passt das Spiel das ganze Jahr.
 
 Die Musik kommt von **Spotify (Premium)**, die Songs aus deinen eigenen Playlists.
 
@@ -51,7 +51,7 @@ Ein Tipp auf den runden Kopf neben dem Namen ändert das Bild: Spotify-Bild, eig
 
 ## Designs
 
-*Einstellungen → Design* wechselt Farben, Bilder, Texte und Töne auf einmal, auch mitten in einer Partie. Mit mehreren Handys sehen alle das Design des Gastgebers.
+*Einstellungen → Design* wechselt Farben, Bilder, Texte und Töne auf einmal, auch mitten in einer Partie. Die Wahl gilt nur für das eigene Handy: Spielen mehrere Handys zusammen, behält jeder das Design, das er sich ausgesucht hat.
 
 | Design | Ordner |
 |---|---|
@@ -69,7 +69,7 @@ In den Einstellungen ist das Design zuerst nur ein Schattenriss mit Schloss. Wer
 
 - Es zählt der Sieg in einer ganzen Partie: Ziel erreicht oder die meisten Karten, wenn der Haufen leer ist. Bei Gleichstand gewinnen alle, die vorn liegen.
 - Vorzeitig beendete Partien zählen erst, wenn der Sieger mindestens drei Songs richtig einsortiert hat. Wer allein spielt, muss das Ziel schaffen.
-- Mit einem Handy schaltet jeder Sieg das Design auf diesem Handy frei. Mit mehreren Handys bekommt es nur das Handy, an dem gewonnen wurde. Trägt der Gastgeber es schon, sehen es alle während der Partie.
+- Mit einem Handy schaltet jeder Sieg das Design auf diesem Handy frei. Mit mehreren Handys bekommt es nur das Handy, an dem gewonnen wurde.
 - Freigeschaltet bleibt es, solange die Browserdaten der Seite nicht gelöscht werden.
 
 Ein neues Design, zum Beispiel für Ostern:
@@ -131,6 +131,6 @@ Reine statische Seite ohne Server und ohne Build, gehostet über GitHub Pages au
 
 Playlists, Jahre, Profilbilder, freigespielte Designs, die laufende Partie und die Anmeldung liegen nur im `localStorage` des Handys unter dem Präfix `merryhits.`. Alle Seiten unter `dsgamerpro.github.io` teilen sich denselben Speicher, deshalb braucht jede App dort einen eigenen Präfix.
 
-GitHub Pages lässt Browser Dateien 10 Minuten zwischenspeichern. Deshalb hängt an allen CSS-, JS- und Icon-Verweisen eine Versionsnummer (`?v=9`). Bei jeder Änderung überall um eins erhöhen, dann laden Handys sofort die neuen Dateien.
+GitHub Pages lässt Browser Dateien 10 Minuten zwischenspeichern. Deshalb hängt an allen CSS-, JS- und Icon-Verweisen eine Versionsnummer (`?v=10`). Bei jeder Änderung überall um eins erhöhen, dann laden Handys sofort die neuen Dateien.
 
 Die frühere Fassung mit gedruckten Karten steckt in der Git-Historie (Commit `02bc33f`).

@@ -1,16 +1,15 @@
 // Bildschirm „Mitspielen“: Code eingeben, Name und Bild wählen, warten, bis der Gastgeber startet.
 // Verteilt danach, was vom Gastgeber kommt: Warteraum, Partie oder Siegerehrung.
-import * as guest from './guest.js?v=9';
-import * as party from './party.js?v=9';
-import * as sp from './spotify.js?v=9';
-import { openFinale } from './finale.js?v=9';
-import { claim, celebrate } from './reward.js?v=9';
-import { cleanCode } from './net.js?v=9';
-import { chooseFace, faceEl, resolveFace, loadAccount, spotifyFace, onAccount, me, saveMe } from './faces.js?v=9';
-import { playerColor } from './game.js?v=9';
-import { useSkin, ownSkin } from './skin.js?v=9';
-import { sound } from './sound.js?v=9';
-import { $, h, icon, toast, ask, keepAwake, plural } from './ui.js?v=9';
+import * as guest from './guest.js?v=10';
+import * as party from './party.js?v=10';
+import * as sp from './spotify.js?v=10';
+import { openFinale } from './finale.js?v=10';
+import { claim, celebrate } from './reward.js?v=10';
+import { cleanCode } from './net.js?v=10';
+import { chooseFace, faceEl, resolveFace, loadAccount, spotifyFace, onAccount, me, saveMe } from './faces.js?v=10';
+import { playerColor } from './game.js?v=10';
+import { sound } from './sound.js?v=10';
+import { $, h, icon, toast, ask, keepAwake, plural } from './ui.js?v=10';
 
 const KEY = 'merryhits.gast'; // { code, at }: Nach einem Neuladen geht es ohne Nachfrage weiter
 
@@ -97,7 +96,6 @@ function away() {
   if (location.hash) history.replaceState(history.state, '', location.pathname);
   keepAwake(false);
   app.show('menu');
-  ownSkin();
 }
 
 function onOut(why) {
@@ -110,7 +108,6 @@ const face = (f) => (f && f[0] === '#' ? guest.faceBlob(f) || 'abc' : f);
 
 let ended = 0; // diese Siegerehrung ist schon zu sehen
 function onState(s) {
-  useSkin(s.skin, { remember: false });
   const screen = app.screen();
   if (s.stage === 'game') {
     ended = 0;
@@ -126,7 +123,7 @@ function onState(s) {
     ended = key;
     if (screen !== 'end') app.show('end');
     claim(s.fin, me().id);
-    openFinale({ ...s.fin, players: s.fin.players.map((p) => ({ ...p, face: face(p.face) })) }, 0, { host: hostName() }).then((done) => { if (done) celebrate(guest.isJoined); });
+    openFinale({ ...s.fin, players: s.fin.players.map((p) => ({ ...p, face: face(p.face) })) }, 0, { host: hostName() }).then((done) => { if (done) celebrate(); });
   } else {
     if (screen === 'game') { app.show('join'); sound('tap'); }
     draw();

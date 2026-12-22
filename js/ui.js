@@ -1,5 +1,5 @@
 // Kleine Bausteine für die Oberfläche: Elemente bauen, Hinweise, Fenster, Konfetti.
-import { currentSkin } from './skin.js?v=9';
+import { currentSkin } from './skin.js?v=10';
 
 export const $ = (s, root = document) => root.querySelector(s);
 
@@ -86,6 +86,8 @@ export function closeSheet(id) {
   const d = document.getElementById(id);
   if (d.open) d.close();
 }
+/** Fenster ist zugegangen. Der Browser meldet das manchmal spät, dann kann es schon wieder offen sein: Das zählt nicht. */
+export function onClosed(d, fn) { d.addEventListener('close', () => { if (!d.open) fn(); }); }
 /** Fenster am Kopf nach unten wischen: Es folgt dem Finger und geht zu. */
 function swipeAway(d) {
   const head = $('.sheet-head', d);
@@ -134,10 +136,10 @@ export function ask({ title, text = '', yes = 'Ja', no = 'Abbrechen' }) {
   $('#askYes').textContent = yes;
   $('#askNo').textContent = no;
   return new Promise((resolve) => {
-    let answer = false;
-    $('#askYes').onclick = () => { answer = true; d.close(); };
-    $('#askNo').onclick = () => d.close();
-    d.addEventListener('close', () => resolve(answer), { once: true });
+    const reply = (answer) => { d.onclose = null; if (d.open) d.close(); resolve(answer); };
+    $('#askYes').onclick = () => reply(true);
+    $('#askNo').onclick = () => reply(false);
+    d.onclose = () => { if (!d.open) reply(false); }; // Esc-Taste, Wischen oder daneben tippen
     d.showModal();
   });
 }

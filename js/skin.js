@@ -1,13 +1,13 @@
 // Designs: Welches ist gerade an, und was gehört dazu? Farben und Muster (skin.css), Texte, Bilder, Deko, Töne.
 // Neues Design: Ordner unter skins/ anlegen und hier in die Liste eintragen, siehe README.
-import weihnachten from '../skins/weihnachten/skin.js?v=9';
-import standard from '../skins/standard/skin.js?v=9';
-import lunastandard from '../skins/lunastandard/skin.js?v=9';
-import lunaretro from '../skins/lunaretro/skin.js?v=9';
-import lunalegende from '../skins/lunalegende/skin.js?v=9';
+import weihnachten from '../skins/weihnachten/skin.js?v=10';
+import standard from '../skins/standard/skin.js?v=10';
+import lunastandard from '../skins/lunastandard/skin.js?v=10';
+import lunaretro from '../skins/lunaretro/skin.js?v=10';
+import lunalegende from '../skins/lunalegende/skin.js?v=10';
 
 export const SKINS = [weihnachten, standard, lunastandard, lunaretro, lunalegende];
-const VERSION = '?v=9';
+const VERSION = '?v=10';
 const KEY = 'merryhits.design'; // liest auch der Kopf von index.html, damit gleich die richtigen Farben da sind
 
 const byId = (id) => SKINS.find((s) => s.id === id);
@@ -63,21 +63,15 @@ function preload() {
 /** Eigener Ton des Designs oder keiner. */
 export const skinSound = (name) => (skin.sounds && skin.sounds[name]) || (standard.sounds && standard.sounds[name]);
 
-/** Design wechseln. remember: auch beim nächsten Start. Gäste übernehmen das Design des Gastgebers nur für die Partie. */
-export function useSkin(id, { remember = true } = {}) {
+/** Design wechseln, auch für den nächsten Start. Es gilt nur für dieses Handy: Spielen mehrere zusammen, behält jeder seins. */
+export function useSkin(id) {
   const next = byId(id) || SKINS[0];
-  if (remember) { try { localStorage.setItem(KEY, next.id); } catch { /* egal */ } }
+  try { localStorage.setItem(KEY, next.id); } catch { /* gilt dann bis zum Neuladen */ }
   if (next === skin && document.documentElement.dataset.skin === next.id) return;
   skin = next;
   paint();
   listeners.forEach((fn) => fn(skin));
 }
-
-/** Design für später merken, ohne jetzt zu wechseln (Gäste sehen gerade das des Gastgebers). */
-export function keepSkin(id) { try { localStorage.setItem(KEY, id); } catch { /* egal */ } }
-
-/** Nach einer Partie als Gast: wieder das eigene Design. */
-export const ownSkin = () => useSkin((chosen() || SKINS[0]).id, { remember: false });
 
 // ---------------------------------------------------------------- Anwenden
 
@@ -108,11 +102,8 @@ function paint() {
   document.querySelectorAll('[data-pic]').forEach((x) => showPic(x));
   document.querySelectorAll('[data-t]').forEach((x) => { x.textContent = t(x.dataset.t); });
 
-  const title = `${t('name')} – ${t('edition')}`;
-  document.title = title;
   one('meta[name="theme-color"]').content = skin.color;
   one('meta[name="apple-mobile-web-app-status-bar-style"]').content = skin.dark ? 'black' : 'default';
-  one('meta[name="apple-mobile-web-app-title"]').content = t('name');
   one('link[rel="manifest"]').setAttribute('href', skin.manifest + VERSION);
   one('link[rel="icon"]').setAttribute('href', `${skin.icons}/icon.svg${VERSION}`);
   one('link[rel="apple-touch-icon"]').setAttribute('href', `${skin.icons}/apple-touch-icon.png${VERSION}`);

@@ -8,10 +8,10 @@
 //   'fig:🦊'         Figur
 //   'fig:luna'       gezeichnete Figur, Bild liegt bei der App (siehe DRAWN)
 //   'abc'           Buchstabe
-import * as sp from './spotify.js?v=9';
-import { newId } from './net.js?v=9';
-import { $, h, icon, toast, openSheet, closeSheet } from './ui.js?v=9';
-import { SKINS, isLocked } from './skin.js?v=9';
+import * as sp from './spotify.js?v=10';
+import { newId } from './net.js?v=10';
+import { $, h, icon, toast, openSheet, closeSheet, onClosed } from './ui.js?v=10';
+import { SKINS, isLocked } from './skin.js?v=10';
 
 const KEY = 'merryhits.spotifybild'; // { url, name }
 const SIZE = 160;                    // Kantenlänge eigener Fotos
@@ -84,7 +84,7 @@ export function faceEl(face, name, cls = 'face') {
   const box = h('i', { class: cls, 'aria-hidden': 'true' });
   if (face && face.startsWith('fig:') && !drawn(face)) { box.textContent = face.slice(4); box.classList.add('fig'); return box; }
   box.textContent = initial(name);
-  const url = drawn(face) ? `${drawn(face)[0]}?v=9` : safe(face);
+  const url = drawn(face) ? `${drawn(face)[0]}?v=10` : safe(face);
   if (url) {
     const img = h('img', { src: url, alt: '', draggable: 'false', referrerpolicy: 'no-referrer' });
     img.addEventListener('error', () => img.remove()); // dann bleibt der Buchstabe
@@ -161,7 +161,7 @@ export function chooseFace({ name, face, color, login }) {
 }
 
 export function initFaces() {
-  $('#sheet-face').addEventListener('close', () => { const f = done; done = null; if (f) f(null); });
+  onClosed($('#sheet-face'), () => { const f = done; done = null; if (f) f(null); });
   $('#facePhoto').addEventListener('change', async (e) => {
     const file = e.target.files[0];
     e.target.value = '';

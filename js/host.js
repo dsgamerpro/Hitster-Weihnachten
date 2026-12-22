@@ -7,13 +7,12 @@
 //
 // Nachrichten an die Gäste: state (ganzer Stand), live (Kleinkram, der sich oft ändert), beat (Lebenszeichen),
 // face (Bild), ack (Wunsch angekommen), no (nicht dabei), bye (Raum zu).
-import * as G from './game.js?v=9';
-import { Room, newCode, newId } from './net.js?v=9';
-import { faceKey, resolveFace } from './faces.js?v=9';
-import { storeSaved, clearSaved, newYear } from './play.js?v=9';
-import { calm, keepAwake } from './ui.js?v=9';
-import { onLibraryChange, checker } from './library.js?v=9';
-import { currentSkin, onSkin } from './skin.js?v=9';
+import * as G from './game.js?v=10';
+import { Room, newCode, newId } from './net.js?v=10';
+import { faceKey, resolveFace } from './faces.js?v=10';
+import { storeSaved, clearSaved, newYear } from './play.js?v=10';
+import { calm, keepAwake } from './ui.js?v=10';
+import { onLibraryChange, checker } from './library.js?v=10';
 
 export const PROTO = 1;      // ändert sich, wenn alte und neue Fassung nicht mehr zusammenpassen
 const KEY = 'merryhits.raum';
@@ -59,7 +58,6 @@ export function initHost(opts) {
   player = opts.player;
   hooks = opts;
   onLibraryChange((what, id) => { if (what === 'year' && game && newYear(game, id)) save(); });
-  onSkin(() => { if (room && stage !== 'game') broadcast(); });
   const pageLeft = () => { if (isRunning()) save(); };
   document.addEventListener('visibilitychange', () => { lastTick = 0; if (document.visibilityState !== 'visible') pageLeft(); else if (room) beat(); });
   window.addEventListener('pagehide', pageLeft);
@@ -213,7 +211,7 @@ const pub = (face) => { const key = faceKey(face); if (key !== face) blobs.set(k
 
 export function publicState() {
   const s = {
-    t: 'state', p: PROTO, rev, stage, skin: currentSkin().id, host: myId, cfg,
+    t: 'state', p: PROTO, rev, stage, host: myId, cfg,
     people: people.map((p) => ({ id: p.id, name: p.name, f: pub(p.face), kind: p.kind, off: !!p.off })),
   };
   if (stage === 'end') s.fin = fin;

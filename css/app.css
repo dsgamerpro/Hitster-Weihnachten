@@ -140,7 +140,6 @@ ul, ol { list-style: none; padding: 0; }
 .logo { text-align: center; }
 .logo h1 { font-family: var(--font-display); font-weight: 900; font-size: clamp(2.3rem, 12vw, 3.2rem); letter-spacing: -0.035em; line-height: 1; color: var(--main); }
 .logo h1 span + span { color: var(--second); }
-.logo p { color: var(--accent-ink); font-weight: 800; font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; margin-top: 6px; }
 .menu-disc { --disc: min(58vw, 44svh - 126px, 270px); padding: 16px; }
 #screen-menu:has(#btnResume:not([hidden])) .menu-disc { --disc: clamp(104px, 72svh - 376px, 250px); } /* ein Knopf mehr: Platz sparen */
 .turntable { position: relative; width: var(--disc); height: var(--disc); }

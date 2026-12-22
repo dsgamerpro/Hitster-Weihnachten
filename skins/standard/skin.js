@@ -80,15 +80,12 @@ export default {
     /** Aufkleber auf der Plattenhülle (Ausschnitt −30 −20 60 46) */
     seal: '<circle class="b2" cx="0" cy="3" r="21"/><circle class="b1" cx="0" cy="3" r="17.5"/><path class="mark" d="M-6.4 -2.6C-6.4 -10.6 6.6 -10.4 6.4 -2.6C6.3 2.4 0 2.6 0 7.6M0 12.6V12.8"/>',
     /** Etikett der Schallplatte (200 × 200) */
-    label: '<defs><path id="lblPath" d="M100 100m-71 0a71 71 0 1 1 142 0a71 71 0 1 1-142 0"/></defs><circle cx="100" cy="100" r="100" fill="#c8420d"/><circle cx="100" cy="100" r="93" fill="none" stroke="#f2a922" stroke-width="4"/><text fill="#fff7ea" font-size="15" font-weight="800" font-family="system-ui, -apple-system, sans-serif"><textPath href="#lblPath" textLength="440" lengthAdjust="spacing">GUTE MUSIK ✦ GUTE LAUNE ✦ HAPPY HITS ✦</textPath></text><circle cx="100" cy="100" r="58" fill="#f2a922"/><circle cx="100" cy="100" r="50" fill="#0f6b6b"/><path d="M50 100A50 50 0 0 0 150 100Z" fill="#0a5252"/>',
+    label: '<defs><path id="lblPath" d="M100 100m-71 0a71 71 0 1 1 142 0a71 71 0 1 1-142 0"/></defs><circle cx="100" cy="100" r="100" fill="#c8420d"/><circle cx="100" cy="100" r="93" fill="none" stroke="#f2a922" stroke-width="4"/><text fill="#fff7ea" font-size="15" font-weight="800" font-family="system-ui, -apple-system, sans-serif"><textPath href="#lblPath" textLength="440" lengthAdjust="spacing">GUTE MUSIK ✦ GUTE LAUNE ✦ HITSALOMON ✦</textPath></text><circle cx="100" cy="100" r="58" fill="#f2a922"/><circle cx="100" cy="100" r="50" fill="#0f6b6b"/><path d="M50 100A50 50 0 0 0 150 100Z" fill="#0a5252"/>',
   },
 
   sounds,
 
   texts: {
-    name: 'Happy Hits',
-    edition: 'Mama & Papa Edition',
-    logo: ['Happy', 'Hits'],
     disc: 'Hits!',
     connected: 'Spotify ist verbunden. Musik ab!',
     sfx: 'Plattenknistern, Klatschen und Trommelwirbel',

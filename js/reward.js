@@ -2,10 +2,10 @@
 //
 // Freigespielt wird sofort am Ende der Partie, gefeiert erst nach der Siegerehrung. Wer vorher weitertippt oder die App
 // schließt, sieht die Feier beim nächsten Mal im Hauptmenü. Danach steht das Design in den Einstellungen zur Auswahl.
-import * as G from './game.js?v=9';
-import { $, buzz, burst, animate, pause, calm, toast } from './ui.js?v=9';
-import { SKINS, isLocked, setFree, unseen, useSkin, keepSkin } from './skin.js?v=9';
-import { sound } from './sound.js?v=9';
+import * as G from './game.js?v=10';
+import { $, onClosed, buzz, burst, animate, pause, calm, toast } from './ui.js?v=10';
+import { SKINS, isLocked, setFree, unseen, useSkin } from './skin.js?v=10';
+import { sound } from './sound.js?v=10';
 
 const GOLD = ['#ffd978', '#f2b93b', '#fff4cf', '#a35cff', '#d5b3ff', '#c98a1c'];
 
@@ -24,13 +24,13 @@ export function claim(g, dev = '') {
 
 let party = null; // gerade gefeiertes Design
 
-/** Feier zeigen, falls eine aussteht. isGuest(): Spielt dieses Handy gerade bei jemandem mit? Dann zeigt es solange dessen Design. */
-export async function celebrate(isGuest = () => false) {
+/** Feier zeigen, falls eine aussteht. */
+export async function celebrate() {
   const box = $('#reveal');
   const news = unseen();
   if (!news || document.querySelector('dialog[open]')) return;
   const { skin, who } = news;
-  party = { id: skin.id, label: skin.label, isGuest };
+  party = skin;
 
   // Zwei Bilder übereinander: Das bewegte ist groß und kommt erst dazu, wenn es ganz da ist
   const pic = $('.reveal-luna', box);
@@ -40,7 +40,6 @@ export async function celebrate(isGuest = () => false) {
   moving.hidden = true;
   $('#revealTitle').textContent = skin.label;
   $('#revealText').textContent = `${who ? `${who} hat gewonnen!` : 'Gewonnen!'} Zur Belohnung gibt es ein neues Design mit eigenen Bildern und Klängen, dazu ein neues Profilbild.`;
-  $('#revealGo').textContent = isGuest() ? 'Nach der Runde anziehen' : 'Gleich anziehen';
   box.classList.remove('open');
   box.showModal();
   sound('unlock');
@@ -61,21 +60,23 @@ export async function celebrate(isGuest = () => false) {
   if (box.open) burst(pic, 60, GOLD);
 }
 
-export function initReward() {
+/** Feier beenden. wear: das neue Design gleich anziehen */
+function finish(wear) {
+  if (!party) return;
+  const { id, label } = party;
+  party = null;
+  setFree(id, { seen: true }); // erst jetzt: Wer die App mitten in der Feier schließt, sieht sie noch einmal
   const box = $('#reveal');
-  let go = false;
-  $('#revealGo').addEventListener('click', () => { go = true; box.close(); });
-  $('#revealLater').addEventListener('click', () => box.close());
-  box.addEventListener('close', () => {
-    const { id, label, isGuest } = party;
-    setFree(id, { seen: true }); // erst jetzt: Wer die App mitten in der Feier schließt, sieht sie noch einmal
-    const wear = go;
-    go = false;
-    $('.reveal-luna', box).lastElementChild.removeAttribute('src'); // das bewegte Bild nicht weiterlaufen lassen
-    if (!wear) { toast('Du findest das neue Design unter Einstellungen → Design.'); return; }
-    if (isGuest()) { keepSkin(id); toast('Nach dieser Runde trägst du das neue Design.'); return; }
-    useSkin(id);
-    sound('start');
-    toast(`${label} ist jetzt dein Design.`);
-  });
+  if (box.open) box.close();
+  $('.reveal-luna', box).lastElementChild.removeAttribute('src'); // das bewegte Bild nicht weiterlaufen lassen
+  if (!wear) { toast('Du findest das neue Design unter Einstellungen → Design.'); return; }
+  useSkin(id);
+  sound('start');
+  toast(`${label} ist jetzt dein Design.`);
+}
+
+export function initReward() {
+  $('#revealGo').addEventListener('click', () => finish(true));
+  $('#revealLater').addEventListener('click', () => finish(false));
+  onClosed($('#reveal'), () => finish(false)); // Esc-Taste oder Zurück-Geste
 }

@@ -1,4 +1,7 @@
-// Spotify-Einstellungen für Merry Hits (Mama & Papa Edition).
+/** Name der App. Er steht außerdem im Kopf und im Hauptmenü von index.html und in den manifest.webmanifest-Dateien. */
+export const APP_NAME = 'HitSalomon';
+
+// Spotify-Einstellungen
 //
 // Trag hier die Client ID deiner Spotify-App ein (developer.spotify.com/dashboard).
 // Die Client ID ist kein Geheimnis und darf öffentlich im Repo stehen.

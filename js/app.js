@@ -1,22 +1,23 @@
 // Start der App: Bildschirme wechseln, Hauptmenü, Einstellungen, Spotify-Anmeldung.
-import * as sp from './spotify.js?v=9';
-import * as lib from './library.js?v=9';
-import * as G from './game.js?v=9';
-import * as play from './play.js?v=9';
-import { Player } from './player.js?v=9';
-import { initMusic, openMusic } from './music.js?v=9';
-import { initSetup, openSetup, drawRoom, peopleChanged } from './setup.js?v=9';
-import * as host from './host.js?v=9';
-import * as party from './party.js?v=9';
-import { initStage } from './stage.js?v=9';
-import { initJoin, openJoin, leaveJoin, codeFromLink } from './join.js?v=9';
-import * as guest from './guest.js?v=9';
-import { initFaces, loadAccount, forgetAccount, spotifyFace, faceEl, me } from './faces.js?v=9';
-import { openFinale, stopFinale } from './finale.js?v=9';
-import { setSound, initSound, sound } from './sound.js?v=9';
-import { t, initSkin, onSkin, SKINS, currentSkin, useSkin, isLocked } from './skin.js?v=9';
-import { initReward, claim, celebrate } from './reward.js?v=9';
-import { $, h, icon, toast, burst, animate, initSheets, openSheet, closeSheet, ask, fillDisc, plural } from './ui.js?v=9';
+import { APP_NAME } from './config.js?v=10';
+import * as sp from './spotify.js?v=10';
+import * as lib from './library.js?v=10';
+import * as G from './game.js?v=10';
+import * as play from './play.js?v=10';
+import { Player } from './player.js?v=10';
+import { initMusic, openMusic } from './music.js?v=10';
+import { initSetup, openSetup, drawRoom, peopleChanged } from './setup.js?v=10';
+import * as host from './host.js?v=10';
+import * as party from './party.js?v=10';
+import { initStage } from './stage.js?v=10';
+import { initJoin, openJoin, leaveJoin, codeFromLink } from './join.js?v=10';
+import * as guest from './guest.js?v=10';
+import { initFaces, loadAccount, forgetAccount, spotifyFace, faceEl, me } from './faces.js?v=10';
+import { openFinale, stopFinale } from './finale.js?v=10';
+import { setSound, initSound, sound } from './sound.js?v=10';
+import { t, initSkin, onSkin, SKINS, currentSkin, useSkin, isLocked } from './skin.js?v=10';
+import { initReward, claim, celebrate } from './reward.js?v=10';
+import { $, h, icon, toast, burst, animate, onClosed, initSheets, openSheet, closeSheet, ask, fillDisc, plural } from './ui.js?v=10';
 
 // ---------------------------------------------------------------- Einstellungen
 
@@ -214,7 +215,7 @@ function openPause() {
   openSheet('sheet-pause');
 }
 $('#btnPause').addEventListener('click', openPause);
-$('#sheet-pause').addEventListener('close', () => { if (screen === 'game') { play.resumeFromMenu(); host.resumeFromMenu(); } });
+onClosed($('#sheet-pause'), () => { if (screen === 'game') { play.resumeFromMenu(); host.resumeFromMenu(); } });
 $('#btnLeave').addEventListener('click', () => { if (guest.isJoined()) { closeSheet('sheet-pause'); leaveJoin(true); return; } show('menu'); closeSheet('sheet-pause'); });
 $('#btnFinish').addEventListener('click', async () => {
   if (!(await ask({ title: 'Partie jetzt beenden?', text: 'Es gewinnt, wer gerade die meisten Karten hat.', yes: 'Beenden' }))) return;
@@ -311,7 +312,7 @@ sfx.forEach((x) => x.addEventListener('change', () => {
 useSound();
 
 $('#btnProtocol').addEventListener('click', async () => {
-  const text = `${t('name')}, ${navigator.userAgent}\nGerät: ${settings.device === 'browser' ? 'dieses Handy' : settings.device.name}\n${sp.protocol() || 'noch leer'}`;
+  const text = `${APP_NAME}, ${navigator.userAgent}\nGerät: ${settings.device === 'browser' ? 'dieses Handy' : settings.device.name}\n${sp.protocol() || 'noch leer'}`;
   $('#protocolText').textContent = text;
   $('#protocolText').hidden = false;
   try { await navigator.clipboard.writeText(text); toast('Protokoll kopiert'); } catch { toast('Mach ein Foto vom Protokoll'); }

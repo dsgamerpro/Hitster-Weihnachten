@@ -8,18 +8,18 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Merry Hits">
-  <meta name="description" content="Musikspiel für Mama und Papa: Platte aussuchen, Song hören, in die Zeitleiste einsortieren.">
-  <title>Merry Hits – Mama &amp; Papa Edition</title>
-  <link rel="manifest" href="manifest.webmanifest?v=9">
-  <link rel="icon" href="icons/icon.svg?v=9" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=9">
-  <link rel="stylesheet" href="css/app.css?v=9">
+  <meta name="apple-mobile-web-app-title" content="HitSalomon">
+  <meta name="description" content="Musikspiel für die ganze Familie: Platte aussuchen, Song hören, in die Zeitleiste einsortieren.">
+  <title>HitSalomon</title>
+  <link rel="manifest" href="manifest.webmanifest?v=10">
+  <link rel="icon" href="icons/icon.svg?v=10" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=10">
+  <link rel="stylesheet" href="css/app.css?v=10">
   <script>
     // Farben des gewählten Designs gleich mitladen, sonst blitzt beim Start das falsche auf
     (function () {
       var id = localStorage.getItem('merryhits.design');
-      document.write('<link rel="stylesheet" id="skinCss" href="skins/' + (/^[a-z]+$/.test(id || '') ? id : 'weihnachten') + '/skin.css?v=9">');
+      document.write('<link rel="stylesheet" id="skinCss" href="skins/' + (/^[a-z]+$/.test(id || '') ? id : 'weihnachten') + '/skin.css?v=10">');
     })();
   </script>
   <script>
@@ -32,7 +32,7 @@
       document.getElementById('startError').hidden = false;
     }
   </script>
-  <script type="module" src="js/app.js?v=9" onerror="startFailed()"></script>
+  <script type="module" src="js/app.js?v=10" onerror="startFailed()"></script>
 </head>
 <body data-screen="menu">
   <svg class="sprite" aria-hidden="true">
@@ -94,8 +94,7 @@
   <!-- Hauptmenü -->
   <section class="screen" id="screen-menu">
     <header class="logo">
-      <h1><span data-t="logo.0"></span> <span data-t="logo.1"></span></h1>
-      <p data-t="edition"></p>
+      <h1><span>Hit</span><span>Salomon</span></h1>
     </header>
     <div class="menu-disc" aria-hidden="true">
       <div class="turntable" data-state="playing">
@@ -225,7 +224,7 @@
       <fieldset class="card" id="skinField">
         <legend>Design</legend>
         <div class="tiles skins" id="skins"></div>
-        <p class="muted small">Farben, Bilder, Texte und Töne wechseln sofort. Die Partie bleibt, wie sie ist.</p>
+        <p class="muted small">Farben, Bilder, Texte und Töne wechseln sofort. Die Partie bleibt, wie sie ist. Spielt ihr mit mehreren Handys, behält jeder sein eigenes Design.</p>
       </fieldset>
       <fieldset class="card" id="deviceField" hidden>
         <legend>Musik läuft auf</legend>
@@ -475,7 +474,7 @@
     <p class="reveal-kicker">Neues Design freigeschaltet</p>
     <h2 id="revealTitle"></h2>
     <p id="revealText"></p>
-    <button class="reveal-go" id="revealGo" type="button" data-sound="none"></button>
+    <button class="reveal-go" id="revealGo" type="button" data-sound="none">Gleich anziehen</button>
     <button class="reveal-later" id="revealLater" type="button">Später</button>
   </dialog>
 

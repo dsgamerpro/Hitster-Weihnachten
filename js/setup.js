@@ -1,11 +1,12 @@
 // Bildschirm „Neues Spiel“: ein Handy oder mehrere, Musik, Mitspieler samt Reihenfolge, Ziel und Zeitlimit.
-import * as G from './game.js?v=9';
-import * as lib from './library.js?v=9';
-import * as host from './host.js?v=9';
-import { qrSvg } from './qr.js?v=9';
-import { chooseFace, faceEl, resolveFace, spotifyFace, onAccount, me, saveMe } from './faces.js?v=9';
-import { t } from './skin.js?v=9';
-import { $, h, icon, cover, toast, plural, buzz, animate, ask } from './ui.js?v=9';
+import { APP_NAME } from './config.js?v=10';
+import * as G from './game.js?v=10';
+import * as lib from './library.js?v=10';
+import * as host from './host.js?v=10';
+import { qrSvg } from './qr.js?v=10';
+import { chooseFace, faceEl, resolveFace, spotifyFace, onAccount, me, saveMe } from './faces.js?v=10';
+import { t } from './skin.js?v=10';
+import { $, h, icon, cover, toast, plural, buzz, animate, ask } from './ui.js?v=10';
 
 const KEY = 'merryhits.aufbau';
 const GOALS = [5, 10, 15, 20, 30];
@@ -111,7 +112,7 @@ export function drawRoom() {
 }
 
 async function share() {
-  const data = { title: t('name'), text: `Spiel mit! Code: ${host.roomCode()}`, url: link() };
+  const data = { title: APP_NAME, text: `Spiel mit! Code: ${host.roomCode()}`, url: link() };
   try {
     if (navigator.share) { await navigator.share(data); return; }
     await navigator.clipboard.writeText(data.url);

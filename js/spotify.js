@@ -1,7 +1,7 @@
 // Spotify-Anbindung ohne eigenen Server: Login per Authorization Code + PKCE,
 // Web API für Wiedergabe und Playlists, Web Playback SDK für Musik direkt im Browser.
-import { SPOTIFY_CLIENT_ID } from './config.js?v=9';
-import { loadScript, sleep } from './common.js?v=9';
+import { APP_NAME, SPOTIFY_CLIENT_ID } from './config.js?v=10';
+import { loadScript, sleep } from './common.js?v=10';
 
 // Eigener Präfix: Alle Seiten unter dsgamerpro.github.io teilen sich denselben localStorage.
 const LS_TOKEN = 'merryhits.spotify.token';
@@ -236,7 +236,7 @@ export function explainError(e) {
 
 // ---------------------------------------------------------------- Web Playback SDK
 
-export const PLAYER_NAME = 'Merry Hits';
+export const PLAYER_NAME = APP_NAME;
 export let sdkPlayer = null;
 export let sdkProblem = '';
 export let sdkId = ''; // Geräte-ID. Nach einem Verbindungsabbruch kann Spotify eine neue vergeben, deshalb nie eine Kopie aufheben.
