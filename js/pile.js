@@ -1,13 +1,14 @@
 // Der Kartenhaufen: Karten lassen sich mit dem Finger wegziehen und bleiben liegen, wo man sie loslässt.
 // Ein Tipp wählt eine Karte aus.
-import { h, animate, buzz } from './ui.js?v=6';
-import { sound } from './sound.js?v=6';
-import { clamp } from './game.js?v=6';
+import { h, animate, buzz } from './ui.js?v=7';
+import { t } from './skin.js?v=7';
+import { sound } from './sound.js?v=7';
+import { clamp } from './game.js?v=7';
 
 const MOVE_START = 8;   // ab so vielen Pixeln ist es ein Ziehen und kein Tipp
 const TAP_MAX = 700;    // länger gedrückt halten heißt: doch nicht auswählen
 
-/** Geschenkkarte (Rückseite) mit einem der Geschenkpapiere und einer Schleife. */
+/** Verpackte Platte mit einem der sechs Muster des Designs. */
 export function giftCard(design, tag = 'div', attrs = {}) {
   const bow = h('span', { class: 'bow' });
   bow.append(document.getElementById('tplBow').content.cloneNode(true));
@@ -27,7 +28,7 @@ export class Pile {
     this.drag = null;
     this.locked = false;
     this.cards = cards.map((c, i) => {
-      const el = giftCard(c.d, 'button', { type: 'button', 'data-sound': 'none', 'aria-label': `Päckchen ${cards.length - i}` });
+      const el = giftCard(c.d, 'button', { type: 'button', 'data-sound': 'none', 'aria-label': t('pick.one', cards.length - i) });
       const item = { ...c, el };
       el.addEventListener('pointerdown', (e) => this.down(e, item));
       el.addEventListener('click', (e) => { if (e.detail === 0) this.pick(item); }); // Tastatur

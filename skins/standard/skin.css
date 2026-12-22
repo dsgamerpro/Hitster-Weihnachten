@@ -1,0 +1,103 @@
+/* Design „Standard“: Plattenladen in den Siebzigern. Orange, Senfgelb und Petrol auf warmem Papier. */
+:root {
+  --bg: #fff1dc;
+  --surface: #fffdf8;
+  --panel: #fdf3e2;          /* leicht abgesetzte Flächen */
+  --track: #ecdcc2;          /* Balken und Schalter im Ruhezustand */
+  --off: #dccab0;            /* gesperrter Knopf */
+  --ink: #2b1a10;
+  --ink-rgb: 43 26 16;
+  --soft-ink: #54402f;
+  --muted: #7a6350;
+  --line: rgb(43 26 16 / 0.12);
+  --shade: 70 30 5;          /* Schatten */
+  --main: #c8420d;           /* Hauptfarbe: weiße Schrift muss darauf lesbar sein */
+  --main-rgb: 200 66 13;
+  --main-dark: #99300a;
+  --main-soft: #fde3d3;
+  --second: #0f6b6b;         /* zweite Farbe, auch für „richtig“ */
+  --second-rgb: 15 107 107;
+  --accent: #f2a922;
+  --accent-ink: #8a5a00;     /* Akzentfarbe, dunkel genug für Schrift */
+  --star: #f2a922;
+  --ok-soft: #dff0ec;
+  --ok-ink: #0a4d4d;
+  --warn-soft: #ffeabf;
+  --warn-ink: #6b4400;
+  --brown: #5b2a12;
+  --stripes: linear-gradient(90deg, var(--brown) 0 25%, var(--main) 25% 50%, var(--accent) 50% 75%, var(--second) 75%);
+  --ring: conic-gradient(var(--main) 0 25%, var(--accent) 25% 50%, var(--second) 50% 75%, var(--brown) 75%);
+  --deck: linear-gradient(160deg, #b8713a, #8f4f22);
+  --deck-edge: #6d3a17;
+  --deko-top: 20px;          /* so viel Platz brauchen die Streifen */
+  color-scheme: light;
+}
+
+/* ---------- Deko: vier Streifen, Strahlen und schwebende Noten (baut skin.js) ---------- */
+.stripe-box {
+  position: fixed; top: 0; left: 0; right: 0; height: calc(var(--safe-top) + 12px); z-index: 12; pointer-events: none;
+  background: linear-gradient(var(--brown) 0 25%, var(--main) 25% 50%, var(--accent) 50% 75%, var(--second) 75%) 0 100% / 100% 12px no-repeat, var(--brown);
+}
+.rays {
+  position: absolute; left: 50%; top: 30%; width: 220vmax; height: 220vmax; transform: translate(-50%, -50%);
+  background: repeating-conic-gradient(rgb(242 169 34 / 0.13) 0 7.5deg, transparent 7.5deg 15deg);
+  -webkit-mask: radial-gradient(circle, #000, transparent 62%); mask: radial-gradient(circle, #000, transparent 62%);
+}
+.swoosh { position: absolute; inset: auto 0 0 0; width: 100%; height: min(420px, 62svh); fill: none; stroke-width: 23.5; stroke-linecap: butt; overflow: visible; }
+.menu .text-btn { justify-self: center; padding: 6px 20px; border-radius: 999px; background: rgb(255 253 248 / 0.92); }
+.swoosh .s1 { stroke: var(--brown); }
+.swoosh .s2 { stroke: var(--main); }
+.swoosh .s3 { stroke: var(--accent); }
+.swoosh .s4 { stroke: var(--second); }
+body:not([data-screen="menu"]) .swoosh { opacity: 0.12; }
+body:not([data-screen="menu"]) .rays { opacity: 0.5; }
+.float i { position: absolute; bottom: -40px; color: var(--main); font-style: normal; opacity: 0.3; animation: float 20s linear infinite; }
+.float i:nth-child(3n) { color: var(--second); }
+.float i:nth-child(3n+1) { color: var(--accent-ink); }
+@keyframes float { to { transform: translate(24px, calc(-100vh - 80px)) rotate(24deg); } }
+@media (prefers-reduced-motion: reduce) { .float { display: none; } }
+@media (max-height: 640px) { .stripe-box { opacity: 0.85; } }
+
+/* ---------- Kopfhörer sitzen mittig auf dem Bild, Krone gerade ---------- */
+.menu-disc .hat { display: none; }
+.avatar-box .hat { width: 122%; right: -11%; top: -9%; animation: nod 1.2s ease-in-out infinite; transform: none; transform-origin: 50% 80%; }
+@keyframes nod { 50% { transform: translateY(2px) rotate(1.5deg); } }
+.podium i .hat { width: 78%; right: 11%; top: -44%; transform: none; }
+
+/* ---------- Plattenspieler im Holzgehäuse ---------- */
+.deck::before { box-shadow: 0 0 0 1px rgb(43 26 16 / 0.25); }
+
+/* ---------- Plattenhüllen ---------- */
+.ribbon { display: none; }
+.paper { border-radius: 7px; }
+.sleeve { border-radius: 7px; }
+.gift::before { content: ""; position: absolute; inset: 5%; left: 17%; right: -7%; border-radius: 50%; background: repeating-radial-gradient(circle, #1f1b1f 0 1.4px, #141114 1.4px 3px); } /* die Platte schaut heraus */
+.gift.half::before { display: none; }
+.gift .bow, .bow-box .bow { top: 50%; width: 46%; }
+.bow svg { stroke: none; }
+.bow .b1 { fill: var(--band); }
+.bow .b2 { fill: var(--band2); }
+.bow .mark { fill: none; stroke: var(--band2); stroke-width: 4.6; stroke-linecap: round; }
+/* Orange Bögen */
+.g0 { --paper: repeating-radial-gradient(circle at 0 100%, #c8420d 0 9%, #f2a922 9% 18%, #fff1dc 18% 27%, #0f6b6b 27% 36%); --band: #fff7ea; --band2: #c8420d; }
+/* Kreise auf Petrol */
+.g1 { --paper: #0f6b6b radial-gradient(circle, #f2a922 0 24%, #c8420d 25% 40%, #fff1dc 41% 52%, transparent 53%) 0 0 / 46px 46px; --band: #ffedc8; --band2: #0f6b6b; }
+/* Streifen */
+.g2 { --paper: linear-gradient(90deg, #5b2a12 0 20%, #c8420d 20% 40%, #f2a922 40% 60%, #fff1dc 60% 80%, #0f6b6b 80%); --band: #fff7ea; --band2: #5b2a12; }
+/* Sonnenstrahlen */
+.g3 { --paper: repeating-conic-gradient(#f2a922 0 15deg, #ffd98a 15deg 30deg); --band: #c8420d; --band2: #fff7ea; }
+/* Rosa Karos */
+.g4 { --paper: conic-gradient(#e8788a 25%, #f7b9c0 0 50%, #e8788a 0 75%, #f7b9c0 0) 0 0 / 34px 34px; --band: #5b2a12; --band2: #ffe9ea; }
+/* Wellen auf Braun */
+.g5 { --paper: #5b2a12 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Cg fill='none' stroke-width='5'%3E%3Cpath d='M-12 6q12-12 24 0t24 0t24 0' stroke='%23f2a922'/%3E%3Cpath d='M-12 17q12-12 24 0t24 0t24 0' stroke='%23c8420d'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 44px; --band: #f2a922; --band2: #5b2a12; }
+
+/* ---------- Konfetti: Note, Stern, Punkt ---------- */
+.flake {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M6 14.2V3.6L16 1.6V12' fill='none' stroke='%23000' stroke-width='2.2'/%3E%3Cellipse cx='4' cy='14.4' rx='3.4' ry='2.7'/%3E%3Cellipse cx='14' cy='12.2' rx='3.4' ry='2.7'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M6 14.2V3.6L16 1.6V12' fill='none' stroke='%23000' stroke-width='2.2'/%3E%3Cellipse cx='4' cy='14.4' rx='3.4' ry='2.7'/%3E%3Cellipse cx='14' cy='12.2' rx='3.4' ry='2.7'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.flake.star {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-9 -9 18 18'%3E%3Cpath d='M0-8.5L2.4-2.9 8.4-2.6 3.8 1.3 5.3 7.2 0 3.9-5.3 7.2-3.8 1.3-8.4-2.6-2.4-2.9Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-9 -9 18 18'%3E%3Cpath d='M0-8.5L2.4-2.9 8.4-2.6 3.8 1.3 5.3 7.2 0 3.9-5.3 7.2-3.8 1.3-8.4-2.6-2.4-2.9Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.flake.dot { width: 9px; height: 9px; border-radius: 50%; -webkit-mask: none; mask: none; }

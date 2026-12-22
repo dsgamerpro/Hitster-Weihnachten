@@ -1,7 +1,7 @@
 // Spotify-Anbindung ohne eigenen Server: Login per Authorization Code + PKCE,
 // Web API für Wiedergabe und Playlists, Web Playback SDK für Musik direkt im Browser.
-import { SPOTIFY_CLIENT_ID } from './config.js?v=6';
-import { loadScript, sleep } from './common.js?v=6';
+import { SPOTIFY_CLIENT_ID } from './config.js?v=7';
+import { loadScript, sleep } from './common.js?v=7';
 
 // Eigener Präfix: Alle Seiten unter dsgamerpro.github.io teilen sich denselben localStorage.
 const LS_TOKEN = 'merryhits.spotify.token';
@@ -80,12 +80,15 @@ async function sha256Base64Url(text) {
   return btoa(String.fromCharCode(...new Uint8Array(hash))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
-/** Zur Spotify-Anmeldung weiterleiten. Nach dem Login landet man wieder in der App. */
-export async function login(returnTo = '') {
+/**
+ * Zur Spotify-Anmeldung weiterleiten. Nach dem Login landet man wieder in der App.
+ * returnTo: Anhang der Adresse, z. B. '#spiel=…'. faceOnly: nur Name und Bild, ohne weitere Rechte
+ */
+export async function login(returnTo = '', { faceOnly = false } = {}) {
   if (!isConfigured()) throw new SpotifyError('Spotify ist noch nicht eingerichtet.');
   const verifier = randomString(64);
   const state = randomString(16);
-  localStorage.setItem(LS_PKCE, JSON.stringify({ verifier, state, returnTo, at: Date.now() }));
+  localStorage.setItem(LS_PKCE, JSON.stringify({ verifier, state, returnTo, faceOnly, at: Date.now() }));
   const params = new URLSearchParams({
     client_id: getClientId(),
     response_type: 'code',
@@ -95,6 +98,7 @@ export async function login(returnTo = '') {
     scope: SCOPES,
     state,
   });
+  if (faceOnly) params.delete('scope');
   const authorizeUrl = 'https://accounts.spotify.com/authorize?' + params.toString();
   if (!needsFreshLogin()) { location.assign(authorizeUrl); return; }
   // Komplett neu: Spotify zeigt die Kontoauswahl, vorher wird Spotify in diesem Browser abgemeldet.
@@ -115,8 +119,9 @@ export async function handleRedirect() {
   localStorage.removeItem(LS_PKCE);
   history.replaceState(null, '', location.pathname + location.hash);
 
+  const returnTo = (saved && saved.returnTo) || '';
   if (q.get('error')) {
-    return { error: q.get('error') === 'access_denied' ? 'Anmeldung abgebrochen.' : 'Spotify-Fehler: ' + q.get('error') };
+    return { returnTo, error: q.get('error') === 'access_denied' ? 'Anmeldung abgebrochen.' : 'Spotify-Fehler: ' + q.get('error') };
   }
   if (!saved || saved.state !== q.get('state')) return { error: 'Anmeldung abgelaufen. Bitte nochmal verbinden.' };
 
@@ -132,7 +137,7 @@ export async function handleRedirect() {
     }),
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) return { error: 'Anmeldung fehlgeschlagen: ' + (data.error_description || data.error || res.status) };
+  if (!res.ok) return { returnTo, error: 'Anmeldung fehlgeschlagen: ' + (data.error_description || data.error || res.status) };
   saveToken({
     access_token: data.access_token,
     refresh_token: data.refresh_token,
@@ -141,7 +146,7 @@ export async function handleRedirect() {
     client_id: getClientId(),
   });
   localStorage.removeItem(LS_FRESH);
-  return { ok: true, returnTo: saved.returnTo || '' };
+  return { ok: true, returnTo, faceOnly: !!saved.faceOnly };
 }
 
 let refreshing = null;

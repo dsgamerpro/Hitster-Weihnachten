@@ -1,7 +1,7 @@
 // Die Zeitleiste: gelegte Karten mit Lücken dazwischen. Die neue Karte lässt sich in eine Lücke
 // ziehen oder per Tipp auf die Lücke legen.
-import { h, icon, cover, calm, buzz } from './ui.js?v=6';
-import { sound } from './sound.js?v=6';
+import { h, icon, cover, calm, buzz } from './ui.js?v=7';
+import { sound } from './sound.js?v=7';
 
 const DRAG_START = 6;
 const EDGE = 64; // so nah am Rand scrollt die Zeitleiste beim Ziehen mit
@@ -39,6 +39,22 @@ export class Timeline {
     });
   }
 
+  /** Nur zusehen: Karten und, wenn schon gewählt, die Karte in ihrer Lücke. */
+  watch(cards, slot = null, label = 'Dein Song') {
+    const before = this.enabled || !this.list.querySelector('.myst') ? null : this.slot;
+    this.cancelDrag();
+    this.cards = cards;
+    this.enabled = false;
+    this.slot = slot;
+    const rows = cards.map((c) => this.cardRow(c));
+    const row = slot === null ? null : this.mysteryRow(label);
+    if (row) rows.splice(slot, 0, row);
+    this.list.replaceChildren(...rows);
+    if (!row) return;
+    if (before !== slot && !calm()) row.animate([{ transform: 'scale(.92)', opacity: 0.4 }, { transform: 'none', opacity: 1 }], { duration: 220, easing: 'cubic-bezier(.2,1.4,.4,1)' });
+    this.scrollTo(row, before !== null);
+  }
+
   draw() {
     const kids = [];
     for (let i = 0; i <= this.cards.length; i++) {
@@ -61,10 +77,10 @@ export class Timeline {
       h('b', { class: 'ty', text: c.y }), h('span', { class: 'tt' }, h('b', { text: s.t }), h('small', { text: s.a })), cover(s.c));
   }
 
-  mysteryRow() {
+  mysteryRow(label = 'Dein Song') {
     const row = h('li', { class: 'myst', 'data-slot': this.slot },
       h('div', { class: 'mystery' }, h('span', { class: 'q', text: '?' }),
-        h('span', {}, h('b', { text: 'Dein Song' }), h('small', { text: slotLabel(this.cards, this.slot) })), icon('grip')));
+        h('span', {}, h('b', { text: label }), h('small', { text: slotLabel(this.cards, this.slot) })), this.enabled && icon('grip')));
     this.bindDrag(row.firstChild);
     return row;
   }

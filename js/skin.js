@@ -1,0 +1,95 @@
+// Designs: Welches ist gerade an, und was gehört dazu? Farben und Muster (skin.css), Texte, Bilder, Deko, Töne.
+// Neues Design: Ordner unter skins/ anlegen und hier in die Liste eintragen, siehe README.
+import weihnachten from '../skins/weihnachten/skin.js?v=7';
+import standard from '../skins/standard/skin.js?v=7';
+
+export const SKINS = [weihnachten, standard];
+const VERSION = '?v=7';
+const KEY = 'merryhits.design'; // liest auch der Kopf von index.html, damit gleich die richtigen Farben da sind
+
+const byId = (id) => SKINS.find((s) => s.id === id);
+const chosen = () => { try { return byId(localStorage.getItem(KEY)); } catch { return null; } };
+
+let skin = chosen() || SKINS[0];
+const listeners = [];
+
+export const currentSkin = () => skin;
+export const onSkin = (fn) => { listeners.push(fn); };
+
+const dig = (texts, key) => key.split('.').reduce((o, k) => (o === undefined ? o : o[k]), texts);
+
+/** Text des Designs, z. B. t('pick.title') oder t('pick.left', 12). Fehlt er dort, gilt der aus dem Standard-Design. */
+export function t(key, ...args) {
+  const v = dig(skin.texts, key) ?? dig(standard.texts, key);
+  return typeof v === 'function' ? v(...args) : v;
+}
+
+/** Eigener Ton des Designs oder keiner. */
+export const skinSound = (name) => (skin.sounds && skin.sounds[name]) || (standard.sounds && standard.sounds[name]);
+
+/** Design wechseln. remember: auch beim nächsten Start. Gäste übernehmen das Design des Gastgebers nur für die Partie. */
+export function useSkin(id, { remember = true } = {}) {
+  const next = byId(id) || SKINS[0];
+  if (remember) { try { localStorage.setItem(KEY, next.id); } catch { /* egal */ } }
+  if (next === skin && document.documentElement.dataset.skin === next.id) return;
+  skin = next;
+  paint();
+  listeners.forEach((fn) => fn(skin));
+}
+
+/** Nach einer Partie als Gast: wieder das eigene Design. */
+export const ownSkin = () => useSkin((chosen() || SKINS[0]).id, { remember: false });
+
+// ---------------------------------------------------------------- Anwenden
+
+const one = (s) => document.querySelector(s);
+
+function paint() {
+  const art = { ...standard.art, ...skin.art };
+  document.documentElement.dataset.skin = skin.id;
+
+  const href = `skins/${skin.id}/skin.css${VERSION}`;
+  const old = one('#skinCss');
+  if (old.getAttribute('href') !== href) {
+    // Erst laden, dann das alte wegnehmen: So steht die App nie ohne Farben da
+    const css = old.cloneNode();
+    css.setAttribute('href', href);
+    old.id = '';
+    css.addEventListener('load', () => old.remove());
+    css.addEventListener('error', () => old.remove());
+    old.after(css);
+  }
+
+  one('#i-hat').innerHTML = art.hat;
+  one('#i-crown').innerHTML = art.crown;
+  one('#tplBow').content.querySelector('svg').innerHTML = art.seal;
+  one('#tplDisc').content.querySelector('.label-art').innerHTML = art.label;
+  document.querySelectorAll('.label-art').forEach((x) => { x.innerHTML = art.label; });
+  document.querySelectorAll('[data-t]').forEach((x) => { x.textContent = t(x.dataset.t); });
+
+  const title = `${t('name')} – ${t('edition')}`;
+  document.title = title;
+  one('meta[name="theme-color"]').content = skin.color;
+  one('meta[name="apple-mobile-web-app-title"]').content = t('name');
+  one('link[rel="manifest"]').setAttribute('href', skin.manifest + VERSION);
+  one('link[rel="icon"]').setAttribute('href', `${skin.icons}/icon.svg${VERSION}`);
+  one('link[rel="apple-touch-icon"]').setAttribute('href', `${skin.icons}/apple-touch-icon.png${VERSION}`);
+
+  skin.back(one('#dekoBack'));
+  skin.top(one('#dekoTop'));
+}
+
+/** Einmal beim Start. */
+export function initSkin() {
+  paint();
+  let lastW = window.innerWidth;
+  let timer = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (Math.abs(window.innerWidth - lastW) < 8) return;
+      lastW = window.innerWidth;
+      skin.top(one('#dekoTop'));
+    }, 150);
+  });
+}

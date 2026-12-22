@@ -1,8 +1,13 @@
-// Spiellogik von Merry Hits, ganz ohne Oberfläche.
+// Spiellogik, ganz ohne Oberfläche.
 //
 // Eine Partie ist ein einfaches Objekt, das sich als JSON speichern lässt. Ablauf eines Zugs:
 //   handoff (Handy weitergeben) → pile (Karte aussuchen) → listen (Song hören)
 //   → place (einsortieren) → result (Auflösung) → nächster Zug … → end
+//
+// Zwei Spielarten (mode):
+//   turns     reihum: Wer dran ist, sucht aus und sortiert ein.
+//   together  alle gleichzeitig: Eine Person sucht aus, dann sortieren alle denselben Song in ihre eigene
+//             Zeitleiste ein. Geht nur, wenn jeder ein eigenes Handy hat.
 
 export const LIMITS = {
   goalMin: 2, goalMax: 50,
@@ -10,9 +15,11 @@ export const LIMITS = {
   playersMin: 1, playersMax: 10,
 };
 export const PILE_SIZE = 16;   // so viele Karten liegen gleichzeitig auf dem Haufen
-export const CARD_DESIGNS = 6; // verschiedene Geschenkpapiere
+export const CARD_DESIGNS = 6; // verschiedene Muster der verpackten Karten
 
 const PLAYER_COLORS = ['#b5152b', '#14573a', '#c98a00', '#2b6c99', '#8a3f8f', '#d2602a', '#3f7f7a', '#6b4b2a', '#c23b78', '#4a4f9c'];
+
+export const playerColor = (i) => PLAYER_COLORS[i % PLAYER_COLORS.length];
 
 export const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
 
@@ -32,14 +39,15 @@ export function shuffle(list, rng = Math.random) {
 export function minSongs(playerCount) { return playerCount * 2; }
 
 /** Mit so vielen Songs erreicht sicher jemand das Ziel, auch wenn die Hälfte danebengeht. */
-export function comfortableSongs(playerCount, goal) { return playerCount + playerCount * (goal - 1) * 2; }
+export function comfortableSongs(playerCount, goal, mode = 'turns') { return playerCount + (mode === 'together' ? 1 : playerCount) * (goal - 1) * 2; }
 
 /**
  * Neue Partie.
  * songs: [{ id, t: Titel, a: Interpret, y: Jahr, c: Cover, d: Länge in ms }]
+ * players: [{ name, face: Profilbild, dev: Handy, pid: Person (nur beim Spiel mit mehreren Handys) }]
  * used: IDs, die nicht mehr vorkommen sollen (Karten aus vorherigen Runden)
  */
-export function createGame({ players, songs, goal, timeLimit = 0, playlist = {}, used = [], rng = Math.random }) {
+export function createGame({ players, songs, goal, timeLimit = 0, playlist = {}, used = [], mode = 'turns', rng = Math.random }) {
   if (!players.length) throw new Error('Es fehlen Mitspieler.');
   const usedSet = new Set(used);
   const free = songs.filter((s) => s && s.id && Number.isInteger(s.y) && !usedSet.has(s.id));
@@ -48,13 +56,16 @@ export function createGame({ players, songs, goal, timeLimit = 0, playlist = {},
   const deck = shuffle(free.map((s) => s.id), rng);
   const g = {
     v: 1,
+    mode: mode === 'together' ? 'together' : 'turns',
     playlist: { id: playlist.id || '', name: playlist.name || '' },
     goal: clamp(Math.round(goal), LIMITS.goalMin, LIMITS.goalMax),
     timeLimit: timeLimit ? clamp(Math.round(timeLimit), LIMITS.timeMin, LIMITS.timeMax) : 0,
     songs: Object.fromEntries(free.map((s) => [s.id, { t: s.t, a: s.a, y: s.y, c: s.c || '', d: s.d || 0 }])),
     players: players.map((p, i) => ({
       name: String((p && p.name) || '').trim() || `Spieler ${i + 1}`,
-      color: PLAYER_COLORS[i % PLAYER_COLORS.length],
+      color: playerColor(i),
+      face: (p && p.face) || '',
+      ...(p && p.dev ? { dev: p.dev, pid: p.pid || p.dev } : {}),
       cards: [],
     })),
     used: [...usedSet],
@@ -123,7 +134,7 @@ export function pickCard(g, id, { pickMs = 0, moved = 0 } = {}, rng = Math.rando
   if (i < 0) return false;
   const [card] = g.pile.splice(i, 1);
   g.drawn.push(id);
-  g.current = { id, d: card.d, pickMs: Math.round(pickMs), moved, thinkMs: 0, started: false, slot: null };
+  g.current = { id, d: card.d, pickMs: Math.round(pickMs), moved, thinkMs: 0, started: false, slot: null, ...(g.mode === 'together' ? { answers: {} } : {}) };
   g.phase = 'listen';
   fillPile(g, rng);
   return true;
@@ -161,20 +172,16 @@ export function missBy(cards, slot, year) {
   return 0;
 }
 
-/**
- * Zug auflösen.
- * kind: 'place' (einsortiert), 'pass' (weiß ich nicht) oder 'timeout' (Zeit abgelaufen).
- * Läuft die Zeit ab und die Karte liegt schon in einer Lücke, zählt sie dort.
- */
-export function resolveTurn(g, kind, { slot = null, thinkMs = 0 } = {}) {
-  if (g.phase !== 'listen' && g.phase !== 'place') return null;
-  const p = activePlayer(g);
+/** Eine Antwort bewerten: Ergebnis festhalten, richtige Karte zur Zeitleiste legen. */
+function score(g, i, kind, { slot = null, thinkMs = 0 }) {
+  const p = g.players[i];
   const { id, pickMs, moved } = g.current;
   const year = g.songs[id].y;
   const placed = kind !== 'pass' && Number.isInteger(slot) && slot >= 0 && slot <= p.cards.length;
   const ok = placed && fits(p.cards, slot, year);
+  const picked = i === g.turn;
   const result = {
-    p: g.turn,
+    p: i,
     id,
     y: year,
     kind: placed ? 'place' : kind === 'timeout' ? 'timeout' : 'pass',
@@ -183,27 +190,73 @@ export function resolveTurn(g, kind, { slot = null, thinkMs = 0 } = {}) {
     slot: placed ? slot : null,
     right: rightSlot(p.cards, year),
     miss: placed && !ok ? missBy(p.cards, slot, year) : 0,
-    pickMs,
-    moved,
+    pickMs: picked ? pickMs : null,
+    moved: picked ? moved : 0,
     thinkMs: Math.round(thinkMs),
   };
   if (ok) p.cards.splice(slot, 0, { id, y: year });
   g.log.push(result);
-  g.last = result;
-  g.phase = 'result';
   return result;
+}
+
+/**
+ * Zug auflösen.
+ * kind: 'place' (einsortiert), 'pass' (weiß ich nicht) oder 'timeout' (Zeit abgelaufen).
+ * Läuft die Zeit ab und die Karte liegt schon in einer Lücke, zählt sie dort.
+ */
+export function resolveTurn(g, kind, { slot = null, thinkMs = 0 } = {}) {
+  if (g.phase !== 'listen' && g.phase !== 'place') return null;
+  g.last = score(g, g.turn, kind, { slot, thinkMs });
+  g.phase = 'result';
+  return g.last;
+}
+
+/** Alle gleichzeitig: Eine Person legt sich fest. Ändern geht danach nicht mehr. */
+export function lockAnswer(g, i, kind, { slot = null, thinkMs = 0 } = {}) {
+  if (g.mode !== 'together' || g.phase !== 'listen' || !g.players[i] || g.current.answers[i]) return false;
+  g.current.answers[i] = { kind, slot, thinkMs };
+  return true;
+}
+export const waitingFor = (g) => (g.mode === 'together' && g.phase === 'listen' ? g.players.map((_, i) => i).filter((i) => !g.current.answers[i]) : []);
+
+/**
+ * Alle gleichzeitig: Runde auflösen. Wer noch nichts abgegeben hat, bekommt rest ('timeout' oder 'pass')
+ * und bei Zeitablauf die Lücke, in der seine Karte gerade liegt (slots[i]).
+ */
+export function resolveRound(g, { rest = 'pass', slots = {}, thinkMs = 0 } = {}) {
+  if (g.mode !== 'together' || g.phase !== 'listen') return null;
+  const { id, answers } = g.current;
+  const results = g.players.map((_, i) => {
+    const a = answers[i] || { kind: rest, slot: rest === 'timeout' ? slots[i] ?? null : null, thinkMs };
+    return score(g, i, a.kind, a);
+  });
+  g.last = { id, y: g.songs[id].y, results };
+  g.phase = 'result';
+  return g.last;
 }
 
 /** Nach der Auflösung: nächste Person oder Spielende. */
 export function nextTurn(g) {
   if (g.phase !== 'result') return false;
   g.current = null;
-  if (activePlayer(g).cards.length >= g.goal) { finish(g, 'goal'); return true; }
+  const reached = g.mode === 'together' ? g.players.some((p) => p.cards.length >= g.goal) : activePlayer(g).cards.length >= g.goal;
+  if (reached) { finish(g, 'goal'); return true; }
   if (!cardsLeft(g)) { finish(g, 'empty'); return true; }
-  g.turn = (g.turn + 1) % g.players.length;
-  if (g.turn === 0) g.round += 1;
-  g.phase = 'handoff';
+  passOn(g);
   return true;
+}
+
+/** Wer dran ist, ist gerade nicht da: die nächste Person sucht aus. */
+export function skipPick(g) {
+  if (g.phase !== 'pile' && g.phase !== 'handoff') return false;
+  passOn(g);
+  return true;
+}
+
+function passOn(g) {
+  g.turn = (g.turn + 1) % g.players.length;
+  if (g.mode === 'together' || g.turn === 0) g.round += 1; // spielen alle gleichzeitig, ist jeder Song eine Runde
+  g.phase = 'handoff';
 }
 
 function finish(g, reason) {
@@ -215,12 +268,12 @@ function finish(g, reason) {
 
 /** Gleiche Runde nochmal: alle Karten sind wieder dabei. */
 export function restartSame(g, songs, rng = Math.random) {
-  return createGame({ players: g.players, songs, goal: g.goal, timeLimit: g.timeLimit, playlist: g.playlist, used: [], rng });
+  return createGame({ players: g.players, songs, goal: g.goal, timeLimit: g.timeLimit, playlist: g.playlist, mode: g.mode, used: [], rng });
 }
 
 /** Weiter in derselben Playlist, aber ohne alle Karten, die schon gezogen wurden. */
 export function restartFresh(g, songs, rng = Math.random) {
-  return createGame({ players: g.players, songs, goal: g.goal, timeLimit: g.timeLimit, playlist: g.playlist, used: spentIds(g), rng });
+  return createGame({ players: g.players, songs, goal: g.goal, timeLimit: g.timeLimit, playlist: g.playlist, mode: g.mode, used: spentIds(g), rng });
 }
 
 export const spentIds = (g) => [...new Set([...g.used, ...g.drawn])];
@@ -239,7 +292,7 @@ export function ranking(g) {
     const hits = turns.filter((l) => l.ok).length;
     const think = turns.reduce((s, l) => s + l.thinkMs, 0);
     return {
-      i, name: p.name, color: p.color, cards: p.cards.length, turns: turns.length, hits,
+      i, name: p.name, color: p.color, face: p.face || '', cards: p.cards.length, turns: turns.length, hits,
       rate: turns.length ? hits / turns.length : 0,
       avgMs: turns.length ? think / turns.length : 0,
     };
@@ -268,45 +321,46 @@ function streaks(g) {
 
 /**
  * Lustige Auszeichnungen. Es kommen nur die vor, für die es in der Partie Daten gibt.
- * Ergebnis: [{ key, icon, title, p, text }]
+ * Ergebnis: [{ key, p, d }], d sind die Angaben für den Text. Den Text dazu hat das Design (awards.<key>).
  */
 export function awards(g) {
   const out = [];
-  const add = (key, icon, title, p, text) => out.push({ key, icon, title, p, text });
+  const add = (key, p, d) => out.push({ key, p, d });
   const log = g.log;
   const placed = log.filter((l) => l.kind === 'place');
+  const picked = log.filter((l) => Number.isFinite(l.pickMs)); // spielen alle gleichzeitig, sucht je Runde nur eine Person aus
   const song = (l) => `„${g.songs[l.id].t}“`;
 
-  const fastPick = pickMin(log, 'pickMs');
-  const slowPick = pickMax(log, 'pickMs');
-  if (fastPick) add('fastPick', '🧤', 'Blind zugegriffen', fastPick.p, `Schnellste Auswahl: ${dur(fastPick.pickMs)}. Hauptsache, es ist ein Geschenk.`);
-  if (slowPick && slowPick !== fastPick) add('slowPick', '🎁', 'Geschenke-Schüttler', slowPick.p, `Langsamste Auswahl: ${dur(slowPick.pickMs)}. Jedes Päckchen wollte erst befühlt werden.`);
+  const fastPick = pickMin(picked, 'pickMs');
+  const slowPick = pickMax(picked, 'pickMs');
+  if (fastPick) add('fastPick', fastPick.p, { time: dur(fastPick.pickMs) });
+  if (slowPick && slowPick !== fastPick) add('slowPick', slowPick.p, { time: dur(slowPick.pickMs) });
 
   const fast = pickMin(placed, 'thinkMs');
   const slow = pickMax(placed, 'thinkMs');
-  if (fast) add('fast', '🦌', 'Rentier mit Raketenantrieb', fast.p, `In ${dur(fast.thinkMs)} einsortiert: ${song(fast)}${fast.ok ? '. Und auch noch richtig!' : '. Leider falsch, aber schnell!'}`);
-  if (slow && slow !== fast) add('slow', '🐌', 'Weihnachtsschnecke', slow.p, `${dur(slow.thinkMs)} überlegt bei ${song(slow)}. Der Braten war schneller fertig.`);
+  if (fast) add('fast', fast.p, { time: dur(fast.thinkMs), song: song(fast), ok: fast.ok });
+  if (slow && slow !== fast) add('slow', slow.p, { time: dur(slow.thinkMs), song: song(slow) });
 
   const rank = ranking(g).filter((r) => r.turns > 0);
   const ear = rank.slice().sort((a, b) => b.rate - a.rate || b.hits - a.hits)[0];
-  if (ear && ear.hits) add('ear', '👂', 'Das goldene Ohr', ear.i, `${ear.hits} von ${ear.turns} richtig. Hat heimlich als Radio gearbeitet.`);
+  if (ear && ear.hits) add('ear', ear.i, { hits: ear.hits, turns: ear.turns });
 
   const streak = pickMax(streaks(g), 'n');
-  if (streak && streak.n >= 2) add('streak', '🔥', 'Heißer als der Glühwein', streak.p, `${streak.n} richtige Karten in Folge.`);
+  if (streak && streak.n >= 2) add('streak', streak.p, { n: streak.n });
 
   const wrong = placed.filter((l) => !l.ok);
   const far = pickMax(wrong, 'miss');
   const near = pickMin(wrong, 'miss');
-  if (far && far.miss >= 5) add('far', '🕰️', 'Zeitreise-Unfall', far.p, `${far.miss} Jahre daneben bei ${song(far)}. Falsch abgebogen, irgendwo hinter ${far.y}.`);
-  if (near && near !== far && near.miss <= 3) add('near', '🎯', 'Knapp am Kamin vorbei', near.p, `Nur ${near.miss === 1 ? 'ein Jahr' : near.miss + ' Jahre'} daneben bei ${song(near)}.`);
+  if (far && far.miss >= 5) add('far', far.p, { miss: far.miss, song: song(far), year: far.y });
+  if (near && near !== far && near.miss <= 3) add('near', near.p, { years: near.miss === 1 ? 'ein Jahr' : `${near.miss} Jahre`, song: song(near) });
 
   const count = (fn) => pickMax(g.players.map((_, p) => ({ p, n: log.filter((l) => l.p === p).reduce((s, l) => s + fn(l), 0) })), 'n');
   const pass = count((l) => (l.kind === 'pass' ? 1 : 0));
-  if (pass && pass.n) add('pass', '🤷', 'Ehrlich währt am längsten', pass.p, `${times(pass.n)} „Weiß ich nicht“. Wenigstens nicht geschummelt.`);
+  if (pass && pass.n) add('pass', pass.p, { times: times(pass.n) });
   const late = count((l) => (l.late ? 1 : 0));
-  if (late && late.n) add('late', '⏳', 'Kommt auch zur Bescherung zu spät', late.p, `${times(late.n)} ist die Zeit abgelaufen.`);
-  const digger = count((l) => l.moved);
-  if (digger && digger.n >= 3) add('digger', '🐭', 'Der Wühlmaus-Preis', digger.p, `${digger.n} Karten zur Seite gelegt, bis die richtige dabei war.`);
+  if (late && late.n) add('late', late.p, { times: times(late.n) });
+  const digger = count((l) => l.moved || 0);
+  if (digger && digger.n >= 3) add('digger', digger.p, { n: digger.n });
   return out;
 }
 

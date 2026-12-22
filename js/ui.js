@@ -1,4 +1,5 @@
-// Kleine Bausteine für die Oberfläche: Elemente bauen, Hinweise, Fenster, Schneegestöber.
+// Kleine Bausteine für die Oberfläche: Elemente bauen, Hinweise, Fenster, Konfetti.
+import { currentSkin } from './skin.js?v=7';
 
 export const $ = (s, root = document) => root.querySelector(s);
 
@@ -141,17 +142,18 @@ export function ask({ title, text = '', yes = 'Ja', no = 'Abbrechen' }) {
   });
 }
 
-// ---------------------------------------------------------------- Schneegestöber
+// ---------------------------------------------------------------- Konfetti
 
-const FLAKE_COLORS = ['#b5152b', '#8fbfdd', '#dba520', '#17633f', '#ffffff', '#b5152b'];
-export function snowburst(anchor, count = 60) {
+/** Konfetti aus der Mitte eines Elements. Formen und Farben kommen aus dem Design. */
+export function burst(anchor, count = 60) {
   if (calm()) return;
+  const { shapes, colors } = currentSkin().burst;
   const r = (anchor || document.body).getBoundingClientRect();
   const x0 = r.left + r.width / 2;
   const y0 = r.top + r.height / 2;
   for (let i = 0; i < count; i++) {
-    const p = h('i', { class: 'flake' + ['', ' star', ' dot'][i % 3] }); // Schneeflocke, Stern, Schneeball
-    p.style.cssText = `background:${FLAKE_COLORS[i % FLAKE_COLORS.length]};left:${x0}px;top:${y0}px`;
+    const p = h('i', { class: `flake ${shapes[i % shapes.length]}` });
+    p.style.cssText = `background:${colors[i % colors.length]};left:${x0}px;top:${y0}px`;
     document.body.append(p);
     const angle = Math.random() * Math.PI * 2;
     const dist = 80 + Math.random() * 160;
@@ -161,7 +163,8 @@ export function snowburst(anchor, count = 60) {
       { transform: 'translate(-50%, -50%) rotate(0deg)', opacity: 1 },
       { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(${Math.random() * 540}deg)`, opacity: 1, offset: 0.55 },
       { transform: `translate(calc(-50% + ${dx * 1.1}px), calc(-50% + ${dy + 260}px)) rotate(${Math.random() * 900}deg)`, opacity: 0 },
-    ], { duration: 1400 + Math.random() * 700, easing: 'cubic-bezier(.2,.7,.4,1)' }).onfinish = () => p.remove();
+    ], { duration: 1400 + Math.random() * 700, easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'forwards' });
+    setTimeout(() => p.remove(), 2200); // nicht auf das Ende der Animation warten: Im Hintergrund meldet Safari es nicht
   }
 }
 

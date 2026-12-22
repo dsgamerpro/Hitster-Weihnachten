@@ -1,8 +1,11 @@
-// Toneffekte: Papierrascheln, Glöckchen, Trommelwirbel. Alles entsteht direkt im Browser (Web Audio),
-// es gibt keine Tondateien.
+// Toneffekte: Rascheln, Nadelknistern, Trommelwirbel. Alles entsteht direkt im Browser (Web Audio),
+// es gibt keine Tondateien. Hier stehen die Töne, die zu jedem Design passen. Eigene Klänge (Auspacken, Richtig,
+// Weiter, Start, Siegerehrung) bringt das Design mit und darf auch alle anderen ersetzen.
 //
 // Die Musik läuft im Player von Spotify und bleibt davon unberührt: Dieses Modul fasst weder den Player
 // noch die Audio-Einstellungen des Handys an. Klappt etwas nicht, bleibt es einfach still.
+
+import { skinSound } from './skin.js?v=7';
 
 let ctx = null;
 let kit = null;
@@ -81,30 +84,31 @@ export function makeKit(c) {
 }
 
 const rnd = (from, to) => from + Math.random() * (to - from);
-const C6 = 1046.5, D6 = 1174.7, E6 = 1318.5, G6 = 1568, C7 = 2093, E7 = 2637;
 
 // ---------------------------------------------------------------- Die Effekte
 
 export const EFFECTS = {
+  /** Jemand ist dazugekommen: zwei Töne nach oben */
+  join({ tone }, t) { tone(t, 587, 0.16, { type: 'triangle', gain: 0.2 }); tone(t + 0.11, 880, 0.3, { type: 'triangle', gain: 0.2 }); },
   /** Knopf */
   tap({ tone, hiss }, t) {
     tone(t, 640, 0.07, { type: 'triangle', gain: 0.15, to: 430 });
     hiss(t, 0.02, { freq: 3400, gain: 0.05 });
   },
-  /** Päckchen werden ausgeteilt */
+  /** Der Haufen wird ausgeteilt */
   deal({ hiss, tone }, t, count = 10) {
     for (let i = 0; i < Math.min(count, 14); i++) {
       hiss(t + i * 0.042, 0.07, { freq: rnd(1300, 2500), q: 0.8, gain: 0.3 });
       tone(t + i * 0.042, rnd(240, 320), 0.05, { gain: 0.12, to: 150 });
     }
   },
-  /** Päckchen angehoben und wieder abgelegt */
+  /** Karte vom Haufen angehoben und wieder abgelegt */
   lift({ hiss }, t) { hiss(t, 0.1, { freq: 1100, to: 2800, gain: 0.34, attack: 0.03 }); },
   drop({ hiss, tone }, t) {
     tone(t, 250, 0.12, { gain: 0.26, to: 110 });
     hiss(t, 0.08, { freq: 950, gain: 0.24 });
   },
-  /** Päckchen ausgesucht */
+  /** Karte ausgesucht */
   pick({ tone, hiss }, t) {
     tone(t, 360, 0.14, { type: 'triangle', gain: 0.18, to: 820 });
     hiss(t, 0.1, { freq: 1800, gain: 0.18 });
@@ -115,12 +119,6 @@ export const EFFECTS = {
       hiss(t + i * 0.07, 0.05, { freq: rnd(1500, 2400), q: 2, gain: 0.42 });
       tone(t + i * 0.07, rnd(280, 380), 0.05, { gain: 0.12, to: 190 });
     }
-  },
-  /** Papier reißt auf, es glitzert */
-  unwrap({ hiss, bell }, t) {
-    hiss(t, 0.42, { freq: 1500, to: 5200, q: 0.7, gain: 0.3, attack: 0.05 });
-    for (let i = 0; i < 16; i++) hiss(t + rnd(0, 0.42), rnd(0.012, 0.04), { type: 'highpass', freq: rnd(1800, 5000), gain: rnd(0.08, 0.24) });
-    [C6, E6, G6, C7, E7].forEach((f, i) => bell(t + 0.14 + i * 0.055, f, 0.07, 0.7));
   },
   /** Platte gleitet aus der Hülle */
   slide({ hiss }, t) { hiss(t, 0.5, { freq: 420, to: 2200, q: 0.8, gain: 0.45, attack: 0.22 }); },
@@ -143,11 +141,6 @@ export const EFFECTS = {
       tone(t + x, i % 2 ? 225 : 250, 0.05, { gain: loud * 0.4, to: 160 });
     }
   },
-  /** Richtig */
-  right({ bell, sleigh }, t) {
-    [C6, E6, G6, C7].forEach((f, i) => bell(t + i * 0.085, f, 0.17, i === 3 ? 1.5 : 0.8));
-    for (const x of [0, 0.17, 0.34, 0.5]) sleigh(t + x);
-  },
   /** Falsch: zwei müde Posaunentöne */
   wrong({ tone }, t) {
     tone(t, 311, 0.3, { type: 'sawtooth', gain: 0.24, to: 290, cut: 1300, attack: 0.03 });
@@ -165,31 +158,6 @@ export const EFFECTS = {
     tone(t, left % 2 ? 1050 : 840, 0.05, { gain: 0.22, attack: 0.002 });
     hiss(t, 0.015, { freq: 3600, gain: 0.09 });
   },
-  /** Handy weitergeben: Ding-dong */
-  handoff({ bell, sleigh }, t) {
-    bell(t, 988, 0.15, 0.9);
-    bell(t + 0.2, 784, 0.16, 1.3);
-    sleigh(t, 0.045);
-    sleigh(t + 0.2, 0.045);
-  },
-  /** Los geht’s: Schlittenglocken */
-  start({ bell, sleigh }, t) {
-    for (const x of [0, 0.14, 0.28, 0.42, 0.56]) sleigh(t + x, 0.08);
-    bell(t, G6, 0.11, 0.6);
-    bell(t + 0.28, C7, 0.13, 1.2);
-  },
-  /** Siegerehrung: „Jingle Bells“ (James Lord Pierpont, 1857, gemeinfrei) auf dem Glockenspiel */
-  finale({ bell, sleigh, tone }, t) {
-    const beat = 0.19;
-    let x = 0;
-    for (const [f, len] of [[E6, 1], [E6, 1], [E6, 2], [E6, 1], [E6, 1], [E6, 2], [E6, 1], [G6, 1], [C6, 1.5], [D6, 0.5], [E6, 4]]) {
-      bell(t + x * beat, f, 0.17, len > 1.5 ? 1.2 : 0.6);
-      x += len;
-    }
-    for (let i = 0; i < 16; i++) sleigh(t + i * beat, i % 4 ? 0.04 : 0.075);
-    [262, 262, 330, 262].forEach((f, i) => tone(t + i * 4 * beat, f, 0.5, { type: 'triangle', gain: 0.13 }));
-    [C6, G6, C7].forEach((f, i) => bell(t + 12.5 * beat + i * 0.05, f, 0.1, 1.6));
-  },
 };
 
 // ---------------------------------------------------------------- Abspielen
@@ -204,13 +172,13 @@ function open() {
   return ctx;
 }
 
-/** Effekt abspielen, z. B. sound('right'). Fehler bleiben still: Ein Geräusch darf das Spiel nie aufhalten. */
+/** Effekt abspielen, z. B. sound('right'). Hat das Design einen eigenen, dann den. Fehler bleiben still: Ein Geräusch darf das Spiel nie aufhalten. */
 export function sound(name, ...args) {
   if (!on || document.visibilityState !== 'visible') return;
   try {
     const c = open();
     if (!c) return;
-    const go = () => { if (c === ctx) EFFECTS[name](kit, c.currentTime + 0.01, ...args); };
+    const go = () => { if (c === ctx) (skinSound(name) || EFFECTS[name])(kit, c.currentTime + 0.01, ...args); };
     if (c.state === 'running') { go(); return; }
     const asked = performance.now();
     c.resume().then(() => { if (performance.now() - asked < LATE) go(); }, () => {});

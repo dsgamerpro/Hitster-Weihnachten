@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#fff1dc"/>
+  <g fill="none" stroke-width="37"><path d="M-20 404H250A150 150 0 0 0 400 254V-20" stroke="#5b2a12"/><path d="M-20 440H250A186 186 0 0 0 436 254V-20" stroke="#c8420d"/><path d="M-20 476H250A222 222 0 0 0 472 254V-20" stroke="#f2a922"/><path d="M-20 512H250A258 258 0 0 0 508 254V-20" stroke="#0f6b6b"/></g>
+  <circle cx="246" cy="246" r="176" fill="#fffdf8"/><circle cx="246" cy="246" r="164" fill="#1a161a"/>
+  <g fill="none" stroke="#3a343a" stroke-width="3"><circle cx="246" cy="246" r="146"/><circle cx="246" cy="246" r="128"/><circle cx="246" cy="246" r="110"/><circle cx="246" cy="246" r="92"/></g>
+  <circle cx="246" cy="246" r="74" fill="#c8420d"/><circle cx="246" cy="246" r="58" fill="#f2a922"/><circle cx="246" cy="246" r="10" fill="#fff1dc"/>
+  <path d="M232 276V214L270 205V264" fill="none" stroke="#5b2a12" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="222" cy="277" rx="13" ry="10" fill="#5b2a12"/><ellipse cx="260" cy="266" rx="13" ry="10" fill="#5b2a12"/>
+</svg>

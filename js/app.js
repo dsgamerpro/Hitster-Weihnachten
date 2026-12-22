@@ -1,14 +1,21 @@
 // Start der App: Bildschirme wechseln, Hauptmenü, Einstellungen, Spotify-Anmeldung.
-import * as sp from './spotify.js?v=6';
-import * as lib from './library.js?v=6';
-import * as G from './game.js?v=6';
-import * as play from './play.js?v=6';
-import { Player } from './player.js?v=6';
-import { initMusic, openMusic } from './music.js?v=6';
-import { initSetup, openSetup } from './setup.js?v=6';
-import { openFinale, stopFinale } from './finale.js?v=6';
-import { setSound, initSound, sound } from './sound.js?v=6';
-import { $, h, toast, snowburst, initSheets, openSheet, closeSheet, ask, fillDisc, plural } from './ui.js?v=6';
+import * as sp from './spotify.js?v=7';
+import * as lib from './library.js?v=7';
+import * as G from './game.js?v=7';
+import * as play from './play.js?v=7';
+import { Player } from './player.js?v=7';
+import { initMusic, openMusic } from './music.js?v=7';
+import { initSetup, openSetup, drawRoom, peopleChanged } from './setup.js?v=7';
+import * as host from './host.js?v=7';
+import * as party from './party.js?v=7';
+import { initStage } from './stage.js?v=7';
+import { initJoin, openJoin, leaveJoin, codeFromLink } from './join.js?v=7';
+import * as guest from './guest.js?v=7';
+import { initFaces, loadAccount, forgetAccount, spotifyFace, faceEl, me } from './faces.js?v=7';
+import { openFinale, stopFinale } from './finale.js?v=7';
+import { setSound, initSound, sound } from './sound.js?v=7';
+import { t, initSkin, onSkin, SKINS, currentSkin, useSkin } from './skin.js?v=7';
+import { $, h, toast, burst, initSheets, openSheet, closeSheet, ask, fillDisc, plural } from './ui.js?v=7';
 
 // ---------------------------------------------------------------- Einstellungen
 
@@ -29,10 +36,10 @@ localStorage.removeItem('merryhits.pendingCard');
 
 const player = new Player({
   settings, saveSettings,
-  onView: (v) => { play.drawPlayer(v); if (v === 'playing') tidyUp(); },
-  onError: (text, opts) => play.showPlayError(text, opts),
+  onView: (v) => { play.drawPlayer(v); host.onView(v); if (v === 'playing') tidyUp(); },
+  onError: (text, opts) => { if (host.isRunning()) party.showError(text, opts); else play.showPlayError(text, opts); },
   onNotice: toast,
-  onStale: () => { if (screen === 'game' && play.canRenew()) renew(player.position() * 1000, true); },
+  onStale: () => { if (screen === 'game' && (play.canRenew() || host.canRenew())) renew(player.position() * 1000, true); },
   onRenew: renew,
 });
 
@@ -67,15 +74,15 @@ async function renew(from = 0, force = false) {
 
 // ---------------------------------------------------------------- Bildschirme
 
-const SCREENS = ['menu', 'music', 'setup', 'settings', 'game', 'end'];
+const SCREENS = ['menu', 'music', 'setup', 'settings', 'game', 'end', 'join'];
 let screen = 'menu';
 let backTo = 'menu'; // von der Musikauswahl zurück zum Menü oder zum Spielaufbau
 
 function show(name) {
   const from = screen;
   if (name !== from) {
-    if (from === 'game') play.leaveGame();
-    if (from === 'end') stopFinale();
+    if (from === 'game') { play.leaveGame(); party.closeParty(); if (name !== 'end') host.suspend(); }
+    if (from === 'end') { stopFinale(); if (name !== 'game') host.toLobby(); }
   }
   screen = name;
   document.body.dataset.screen = name;
@@ -85,12 +92,14 @@ function show(name) {
   if (name === 'music') openMusic();
   if (name === 'setup') openSetup();
   if (name === 'settings') openSettings();
+  if (name === 'join') openJoin();
   // Damit die Zurück-Taste (Android) und Wischen in der App bleiben und sie nicht schließen
   if (name !== 'menu' && !(history.state && history.state.inside)) history.pushState({ inside: true }, '');
 }
 
 function goBack() {
   if (screen === 'music') show(backTo);
+  else if (screen === 'join') leaveJoin();
   else show('menu');
 }
 
@@ -99,6 +108,7 @@ window.addEventListener('popstate', () => {
   if (open) { open.close(); history.pushState({ inside: true }, ''); return; }
   if (screen === 'menu') return;
   if (screen === 'game') { history.pushState({ inside: true }, ''); openPause(); return; }
+  if (screen === 'join') history.pushState({ inside: true }, ''); // dort wird erst gefragt
   goBack();
 });
 
@@ -119,7 +129,7 @@ function drawMenu() {
   const list = lib.selectedPlaylist();
   const ready = sp.isLoggedIn();
   $('#btnResume').hidden = !saved || !ready;
-  if (saved) $('#resumeInfo').textContent = `Runde ${saved.round}, ${G.activePlayer(saved).name} ist dran`;
+  if (saved) $('#resumeInfo').textContent = `Runde ${saved.round}, ${G.activePlayer(saved).name} ist dran${saved.room ? ' · mehrere Handys' : ''}`;
   $('#btnStart').classList.toggle('calm', !$('#btnResume').hidden);
   $('#btnStart span').textContent = !ready ? 'Mit Spotify verbinden' : 'Spiel starten';
   $('#menuMusic').textContent = list ? `${list.name} · ${plural(lib.listStats(list).on, 'Song', 'Songs')}` : 'Playlist hinzufügen';
@@ -136,6 +146,7 @@ $('#btnStart').addEventListener('click', async () => {
 $('#btnResume').addEventListener('click', () => { player.unlock(); const saved = play.savedGame(); if (saved) startGame(saved); });
 $('#btnMusic').addEventListener('click', () => { backTo = 'menu'; show('music'); });
 $('#btnSettings').addEventListener('click', () => show('settings'));
+$('#btnJoin').addEventListener('click', () => show('join'));
 
 // ---------------------------------------------------------------- Spiel und Siegerehrung
 
@@ -156,8 +167,11 @@ async function startGame(game) {
   openGame(game);
 }
 function openGame(game, from) {
+  if (!game.room) { if (host.isOpen()) host.closeRoom(); show('game'); play.openGame(game, from); return; }
+  host.openRoom(me(), game.room);
   show('game');
-  play.openGame(game, from);
+  party.openParty({ dev: me().id, host: true, act: (a) => host.act(me().id, a), face: (f) => host.faceBlob(f) || f, unlock: () => player.unlock(), hostName: () => 'dir' });
+  host.openGame(game, from);
 }
 
 /** Songs für den Neustart: aktuelle Auswahl der Playlist, sonst die Songs aus der Partie selbst. */
@@ -173,19 +187,37 @@ function finish(game) {
   openFinale(game, G.freshSongCount(game, songsFor(game)));
 }
 function again(make) {
-  try { startGame(make(finished, songsFor(finished))); } catch (e) { toast(e.message); }
+  try {
+    if (!finished.room) { startGame(make(finished, songsFor(finished))); return; }
+    // Bei mehreren Handys spielt mit, wer jetzt da ist
+    const now = host.playersForGame();
+    const solo = now.filter((p) => p.dev === me().id).length;
+    if (!now.length) { toast('Gerade ist niemand verbunden.'); return; }
+    const next = make({ ...finished, players: now, mode: solo > 1 ? 'turns' : finished.mode }, songsFor(finished));
+    next.room = finished.room;
+    startGame(next);
+  } catch (e) { toast(e.message); }
 }
 $('#btnAgain').addEventListener('click', () => again(G.restartSame));
 $('#btnFresh').addEventListener('click', () => again(G.restartFresh));
-$('#btnHome').addEventListener('click', () => show('menu'));
+$('#btnHome').addEventListener('click', () => show(guest.isJoined() ? 'join' : 'menu'));
 
-function openPause() { play.pauseForMenu(); openSheet('sheet-pause'); }
+function openPause() {
+  const g = guest.isJoined();
+  play.pauseForMenu();
+  host.pauseForMenu();
+  $('#btnFinish').hidden = g;
+  $('#leaveText').textContent = g ? 'Runde verlassen' : 'Zum Hauptmenü';
+  $('#leaveInfo').textContent = g ? 'Mit dem Code kommst du wieder rein' : host.isRunning() ? 'Die Partie bleibt gespeichert, alle machen Pause' : 'Die Partie bleibt gespeichert';
+  openSheet('sheet-pause');
+}
 $('#btnPause').addEventListener('click', openPause);
-$('#sheet-pause').addEventListener('close', () => { if (screen === 'game') play.resumeFromMenu(); });
-$('#btnLeave').addEventListener('click', () => { show('menu'); closeSheet('sheet-pause'); });
+$('#sheet-pause').addEventListener('close', () => { if (screen === 'game') { play.resumeFromMenu(); host.resumeFromMenu(); } });
+$('#btnLeave').addEventListener('click', () => { if (guest.isJoined()) { closeSheet('sheet-pause'); leaveJoin(true); return; } show('menu'); closeSheet('sheet-pause'); });
 $('#btnFinish').addEventListener('click', async () => {
   if (!(await ask({ title: 'Partie jetzt beenden?', text: 'Es gewinnt, wer gerade die meisten Karten hat.', yes: 'Beenden' }))) return;
   play.finishNow();
+  host.finishNow();
   closeSheet('sheet-pause');
 });
 
@@ -205,11 +237,20 @@ function openSettings() {
   $('#spForget').hidden = !on;
   $('#deviceField').hidden = !on;
   drawSpotify();
+  drawSkins();
   if (on) { drawDevices(); findDevices(); }
 }
 
+function drawSkins() {
+  $('#skins').replaceChildren(...SKINS.map((s) => h('label', { class: 'tile skin' }, h('input', { type: 'radio', name: 'skin', value: s.id, checked: s === currentSkin() }),
+    h('span', {}, h('img', { src: `${s.icons}/icon.svg`, alt: '', width: 56, height: 56 }), h('b', { text: s.label }), h('small', { text: s.about })))));
+}
+
+const spLogo = $('#spLogo').cloneNode(true);
 function drawSpotify() {
   const name = profile && (profile.display_name || profile.id);
+  const face = sp.isLoggedIn() && spotifyFace();
+  $('#spLogo').replaceChildren(...(face ? [faceEl(face.url, face.name)] : spLogo.cloneNode(true).childNodes));
   $('#spStatus').textContent = sp.isLoggedIn() ? (name ? `Verbunden als ${name}` : 'Verbunden') : sp.needsFreshLogin() ? 'Verbindung gelöscht, bitte neu anmelden' : 'Nicht verbunden';
 }
 
@@ -230,7 +271,7 @@ async function findDevices() {
   btn.disabled = true;
   btn.textContent = 'Suche …';
   try {
-    if (!profile) profile = await sp.api('/me');
+    if (!profile) profile = await loadAccount();
     devices = await player.getDevices();
   } catch (e) { toast(sp.explainError(e)); }
   btn.disabled = false;
@@ -243,6 +284,7 @@ $('#btnDevices').addEventListener('click', findDevices);
 $('#screen-settings').addEventListener('change', (e) => {
   const t = e.target;
   if (t.name === 'startMode') settings.startMode = t.value;
+  else if (t.name === 'skin') { useSkin(t.value); return; }
   else if (t.name === 'device') settings.device = t.value === 'browser' ? 'browser' : { id: t.value, name: t.dataset.name };
   else return;
   saveSettings();
@@ -260,7 +302,7 @@ sfx.forEach((x) => x.addEventListener('change', () => {
 useSound();
 
 $('#btnProtocol').addEventListener('click', async () => {
-  const text = `Merry Hits, ${navigator.userAgent}\nGerät: ${settings.device === 'browser' ? 'dieses Handy' : settings.device.name}\n${sp.protocol() || 'noch leer'}`;
+  const text = `${t('name')}, ${navigator.userAgent}\nGerät: ${settings.device === 'browser' ? 'dieses Handy' : settings.device.name}\n${sp.protocol() || 'noch leer'}`;
   $('#protocolText').textContent = text;
   $('#protocolText').hidden = false;
   try { await navigator.clipboard.writeText(text); toast('Protokoll kopiert'); } catch { toast('Mach ein Foto vom Protokoll'); }
@@ -272,6 +314,7 @@ $('#btnForget').addEventListener('click', async () => {
   if (!(await ask({ title: 'Spotify-Verbindung löschen?', text: `${who ? `Verbunden ist „${who}“. ` : ''}Danach meldest du dich bei Spotify neu an und kannst ein anderes Konto wählen. Playlists und Jahre bleiben gespeichert.`, yes: 'Löschen' }))) return;
   try { if (sp.sdkPlayer) sp.sdkPlayer.disconnect(); } catch { /* egal */ }
   sp.forgetConnection();
+  forgetAccount();
   settings.device = 'browser';
   saveSettings();
   sessionStorage.setItem('merryhits.toast', 'Spotify-Verbindung gelöscht. Melde dich jetzt neu an.');
@@ -282,29 +325,59 @@ $('#btnForget').addEventListener('click', async () => {
 
 initSheets();
 initSound();
-document.querySelectorAll('.menu-disc [data-disc]').forEach((d) => fillDisc(d, 'Ho ho'));
+initSkin();
+const menuDisc = () => document.querySelectorAll('.menu-disc [data-disc]').forEach((d) => fillDisc(d, t('disc')));
+menuDisc();
+onSkin(menuDisc);
+initStage();
+initFaces();
 play.initPlay({ player, onEnd: finish });
+host.initHost({
+  player,
+  onState: (s) => { if (screen === 'game') party.showState(s); },
+  onLive: (l) => party.showLive(l),
+  onPeople: peopleChanged,
+  onJoin: (p) => { sound('join'); toast(`${p.name || 'Ein Handy'} ist dabei`); },
+  onLink: (on) => { drawRoom(); if (screen === 'game') party.setLost(!on); },
+  onEnd: finish,
+});
 initMusic();
-initSetup({ onGo: startGame, onMusic: () => { backTo = 'setup'; show('music'); } });
+initSetup({ onGo: startGame, onMusic: () => { backTo = 'setup'; show('music'); }, login, home: sp.redirectUri });
+initJoin({ show, screen: () => screen, leaveRoom: () => { if (host.isOpen()) host.closeRoom(); } });
 lib.onLibraryChange(() => { if (screen === 'menu') drawMenu(); });
+window.addEventListener('hashchange', () => { if (codeFromLink() && screen !== 'join') show('join'); });
 // Handys erlauben Ton nur nach einer Berührung. Jeder Tipp zählt, auch wenn der Player erst später bereit ist.
 document.addEventListener('click', () => player.unlock(), true);
 window.addEventListener('online', () => lib.checker.resume());
 setInterval(() => lib.checker.resume(), 30_000); // nach einer Störung von selbst weiterprüfen
+
+/** Ein Gast hat sich nur für sein Bild angemeldet: Bild holen und die Anmeldung gleich wieder wegwerfen. */
+async function fetchFace() {
+  try {
+    await loadAccount();
+    toast(spotifyFace() ? 'Spotify-Bild übernommen' : 'Dein Spotify-Konto hat kein Profilbild');
+  } catch (e) {
+    toast(e.status === 403 ? 'Dieses Spotify-Konto ist für die App nicht freigeschaltet. Nimm ein Foto oder eine Figur.' : 'Das Bild ließ sich nicht holen. Nimm ein Foto oder eine Figur.');
+  }
+  sp.logout();
+}
 
 (async function boot() {
   history.replaceState(null, '', location.href);
   sessionStorage.removeItem('merryhits.retry');
   show('menu');
   const r = await sp.handleRedirect().catch((e) => ({ error: e.message }));
+  if (r && r.returnTo) history.replaceState(null, '', location.pathname + r.returnTo);
   if (r) {
     drawMenu();
     if (r.error) toast(r.error);
-    else { toast('Ho ho ho! Spotify ist verbunden.'); snowburst($('.menu-disc'), 70); }
+    else if (r.faceOnly) await fetchFace();
+    else { toast(t('connected')); burst($('.menu-disc'), 70); }
   }
   const note = sessionStorage.getItem('merryhits.toast');
   if (note) { sessionStorage.removeItem('merryhits.toast'); toast(note); }
-  if (sp.isLoggedIn()) player.warmUp();
+  if (codeFromLink()) { show('join'); lib.resumeChecks(); return; }
+  if (sp.isLoggedIn()) { player.warmUp(); loadAccount().then((x) => { profile = x; }, () => {}); }
   const fresh = sessionStorage.getItem(FRESH);
   sessionStorage.removeItem(FRESH);
   const saved = fresh && sp.isLoggedIn() && play.savedGame();

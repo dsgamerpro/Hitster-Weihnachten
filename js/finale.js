@@ -1,7 +1,9 @@
 // Siegerehrung: goldene Schallplatte, Treppchen, lustige Preise, Tabelle.
-import * as G from './game.js?v=6';
-import { $, h, icon, animate, fillDisc, snowburst, buzz, pause, plural } from './ui.js?v=6';
-import { sound } from './sound.js?v=6';
+import * as G from './game.js?v=7';
+import { $, h, icon, animate, fillDisc, burst, buzz, pause, plural } from './ui.js?v=7';
+import { sound } from './sound.js?v=7';
+import { t } from './skin.js?v=7';
+import { faceEl } from './faces.js?v=7';
 
 const joinNames = (names) => (names.length < 2 ? names.join('') : names.slice(0, -1).join(', ') + ' und ' + names[names.length - 1]);
 const seconds = (ms) => (ms ? `${(ms / 1000).toFixed(ms < 9950 ? 1 : 0).replace('.', ',')} s` : '–');
@@ -9,8 +11,8 @@ const seconds = (ms) => (ms ? `${(ms / 1000).toFixed(ms < 9950 ? 1 : 0).replace(
 let show = 0;
 export function stopFinale() { show += 1; }
 
-/** freshCount: so viele ungespielte Karten sind in der Playlist noch übrig. */
-export async function openFinale(g, freshCount) {
+/** freshCount: so viele ungespielte Karten sind in der Playlist noch übrig. host: Name des Gastgebers, wenn dieses Handy nur Gast ist */
+export async function openFinale(g, freshCount, { host = '' } = {}) {
   const my = ++show;
   const rows = G.ranking(g);
   const winners = rows.filter((r) => r.rank === 1);
@@ -23,8 +25,8 @@ export async function openFinale(g, freshCount) {
   $('#endName').textContent = names;
   const cards = plural(winners[0].cards, 'Karte', 'Karten');
   $('#endInfo').textContent = {
-    goal: `${cards} in ${plural(g.round, 'Runde', 'Runden')}. Ho ho ho!`,
-    empty: `Der Haufen ist leer. ${winners.length > 1 ? 'Alle vorn haben' : 'Die meisten Karten:'} ${cards}.`,
+    goal: t('end.goal', cards, plural(g.round, 'Runde', 'Runden')),
+    empty: `${t('end.empty')} ${winners.length > 1 ? 'Alle vorn haben' : 'Die meisten Karten:'} ${cards}.`,
     stopped: `Partie vorzeitig beendet, Stand: ${cards}.`,
   }[g.end.reason];
 
@@ -34,15 +36,22 @@ export async function openFinale(g, freshCount) {
   const podium = $('#podium');
   podium.hidden = solo;
   podium.replaceChildren(...order.map((r) => h('li', { class: `p${r.rank}`, style: `--c:${r.color}`, 'aria-label': `Platz ${r.rank}: ${r.name}, ${plural(r.cards, 'Karte', 'Karten')}` },
-    h('i', { text: ([...r.name][0] || '?').toUpperCase() }, r.rank === 1 && icon('hat', 'hat')), h('b', { text: r.name }), h('small', { text: plural(r.cards, 'Karte', 'Karten') }), h('span', { class: 'step', text: `${r.rank}.` }))));
+    h('span', { class: 'pod-face' }, faceEl(r.face, r.name), r.rank === 1 && icon('crown', 'hat')), h('b', { text: r.name }), h('small', { text: plural(r.cards, 'Karte', 'Karten') }), h('span', { class: 'step', text: `${r.rank}.` }))));
 
   const prizes = G.awards(g);
-  $('#awards').replaceChildren(...prizes.map((a) => h('li', {}, h('span', { class: 'aw-icon', 'aria-hidden': 'true', text: a.icon }),
-    h('div', {}, h('b', { text: a.title }), h('span', { class: 'aw-name', style: `--c:${g.players[a.p].color}`, text: g.players[a.p].name }), h('p', { text: a.text })))));
+  $('#awards').replaceChildren(...prizes.map((a) => {
+    const say = t(`awards.${a.key}`);
+    return h('li', {}, h('span', { class: 'aw-icon', 'aria-hidden': 'true', text: say.icon }),
+      h('div', {}, h('b', { text: say.title }), h('span', { class: 'aw-name', style: `--c:${g.players[a.p].color}`, text: g.players[a.p].name }), h('p', { text: say.text(a.d) })));
+  }));
   document.querySelectorAll('.end-h')[0].hidden = !prizes.length;
 
   $('#endRows').replaceChildren(...rows.map((r) => h('tr', {}, h('td', { text: `${r.rank}.` }), h('td', { text: r.name }), h('td', { text: r.cards }), h('td', { text: r.turns ? `${r.hits}/${r.turns}` : '–' }), h('td', { text: seconds(r.avgMs) }))));
 
+  $('#btnAgain').hidden = $('#btnFresh').hidden = !!host;
+  $('#endWait').hidden = !host;
+  $('#endWait').textContent = host ? `Bleib dabei: Startet ${host} die nächste Runde, geht es hier von selbst weiter.` : '';
+  $('#homeText').textContent = host ? 'Zurück in den Raum' : 'Zum Hauptmenü';
   const need = G.minSongs(g.players.length);
   const spent = G.spentIds(g).length;
   const can = freshCount >= need;
@@ -58,7 +67,7 @@ export async function openFinale(g, freshCount) {
   animate(gold, [{ transform: 'translateY(-120vh) rotate(-540deg) scale(1.4)' }, { transform: 'translateY(0) rotate(0deg) scale(1)' }], { duration: 900, easing: 'cubic-bezier(.2,1.1,.4,1)', fill: 'none' });
   await pause(750);
   if (my !== show) return;
-  snowburst(gold, 90);
+  burst(gold, 90);
   // Erst Platz 3, dann 2, dann 1
   for (const s of steps.slice().sort((a, b) => Number(b.className.slice(1)) - Number(a.className.slice(1)))) {
     animate(s, [{ opacity: 0, transform: 'translateY(60px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,1.4,.4,1)' });
@@ -68,6 +77,6 @@ export async function openFinale(g, freshCount) {
   for (let i = 0; i < 3; i++) {
     await pause(700);
     if (my !== show) return;
-    snowburst(i % 2 ? $('#endName') : podium, 50);
+    burst(i % 2 ? $('#endName') : podium, 50);
   }
 }
