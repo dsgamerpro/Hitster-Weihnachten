@@ -165,7 +165,6 @@ export default {
   sounds,
 
   texts: {
-    bannerTop: 'Musikabend mit Luna,',
     connected: 'Wuff! Spotify ist verbunden.',
     sfx: 'Glasklänge, Schnuppern und ein kleines Wuff',
 

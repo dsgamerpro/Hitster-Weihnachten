@@ -302,6 +302,17 @@ export function ranking(g) {
   return rows;
 }
 
+/**
+ * Wer hat wirklich gewonnen? Dafür gibt es die Belohnung (js/reward.js). Ergebnis: Nummern der Personen, bei Gleichstand mehrere.
+ * Es zählt: Ziel erreicht oder Haufen leer. Vorzeitig beendet zählt erst ab drei richtigen Karten, sonst reichte Anfangen und Aufhören.
+ * Wer allein spielt, muss das Ziel schaffen.
+ */
+export function champions(g) {
+  const { reason } = g.end;
+  if (g.players.length === 1 && reason !== 'goal') return [];
+  return ranking(g).filter((r) => r.rank === 1 && r.hits >= (reason === 'stopped' ? 3 : 1)).map((r) => r.i);
+}
+
 const pickMin = (list, key) => list.reduce((best, x) => (best === null || x[key] < best[key] ? x : best), null);
 const pickMax = (list, key) => list.reduce((best, x) => (best === null || x[key] > best[key] ? x : best), null);
 

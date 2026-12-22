@@ -89,8 +89,6 @@ export default {
     name: 'Happy Hits',
     edition: 'Mama & Papa Edition',
     logo: ['Happy', 'Hits'],
-    bannerTop: 'Musikabend mit',
-    bannerMain: 'Mama und Papa',
     disc: 'Hits!',
     connected: 'Spotify ist verbunden. Musik ab!',
     sfx: 'Plattenknistern, Klatschen und Trommelwirbel',

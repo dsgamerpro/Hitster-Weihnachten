@@ -1,5 +1,5 @@
 // Kleine Bausteine für die Oberfläche: Elemente bauen, Hinweise, Fenster, Konfetti.
-import { currentSkin } from './skin.js?v=8';
+import { currentSkin } from './skin.js?v=9';
 
 export const $ = (s, root = document) => root.querySelector(s);
 
@@ -144,17 +144,18 @@ export function ask({ title, text = '', yes = 'Ja', no = 'Abbrechen' }) {
 
 // ---------------------------------------------------------------- Konfetti
 
-/** Konfetti aus der Mitte eines Elements. Formen und Farben kommen aus dem Design. */
-export function burst(anchor, count = 60) {
+/** Konfetti aus der Mitte eines Elements. Formen und Farben kommen aus dem Design, colors ersetzt die Farben. */
+export function burst(anchor, count = 60, colors = currentSkin().burst.colors) {
   if (calm()) return;
-  const { shapes, colors } = currentSkin().burst;
+  const { shapes } = currentSkin().burst;
+  const home = (anchor && anchor.closest('dialog')) || document.body; // ein offenes Fenster liegt über allem
   const r = (anchor || document.body).getBoundingClientRect();
   const x0 = r.left + r.width / 2;
   const y0 = r.top + r.height / 2;
   for (let i = 0; i < count; i++) {
     const p = h('i', { class: `flake ${shapes[i % shapes.length]}` });
     p.style.cssText = `background:${colors[i % colors.length]};left:${x0}px;top:${y0}px`;
-    document.body.append(p);
+    home.append(p);
     const angle = Math.random() * Math.PI * 2;
     const dist = 80 + Math.random() * 160;
     const dx = Math.cos(angle) * dist;

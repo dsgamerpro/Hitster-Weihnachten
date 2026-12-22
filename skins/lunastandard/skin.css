@@ -23,7 +23,6 @@
   --bad-soft: #fde8ee;
   --accent: #b79ae8;
   --accent-ink: #6d5a99;     /* Akzentfarbe, dunkel genug für Schrift */
-  --star: #c9b3ec;
   --ok-soft: #e2f4ec;
   --ok-ink: #12533c;
   --warn-soft: #fdf0d0;
@@ -52,8 +51,6 @@ body:not([data-screen="menu"]) .sparks { opacity: 0.4; } /* hinter Text nur ganz
 /* ---------- Flächen wie aus Porzellan ---------- */
 .card, .menu-item, .board, .awards li, .table-wrap { box-shadow: 0 14px 30px -22px rgb(var(--shade) / 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.9); }
 .primary { background: var(--main) linear-gradient(#8264c9, #5c3fa3); box-shadow: 0 14px 26px -14px rgb(var(--main-rgb) / 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
-.banner { gap: 9px; padding-left: 22px; padding-right: 22px; background: linear-gradient(100deg, #2e2942, #4a3f63 60%, #2e2942); }
-.banner-text span { white-space: nowrap; }
 .menu-row { gap: 6px 8px; }
 .menu .text-btn { padding: 6px 13px; font-size: 0.92rem; border-radius: 999px; background: rgba(255, 255, 255, 0.86); }
 .menu-disc .vinyl { box-shadow: 0 18px 34px -16px rgb(var(--shade) / 0.6); }
@@ -61,7 +58,7 @@ body:not([data-screen="menu"]) .sparks { opacity: 0.4; } /* hinter Text nur ganz
 
 /* ---------- Schallplatte: fertiges Bild, es dreht sich um die Mitte ---------- */
 .vinyl { background: #17141a; }
-.vinyl .spin { background: url("img/vinyl.webp?v=8") center / 100% 100% no-repeat; }
+.vinyl .spin { background: url("img/vinyl.webp?v=9") center / 100% 100% no-repeat; }
 .vinyl .grooves, .vinyl .label { display: none; }
 .now .mini.pic .spin, .gold-disc .spin { background: none; }
 .now .mini.pic .grooves, .gold-disc .grooves { display: block; }
@@ -78,14 +75,14 @@ body:not([data-screen="menu"]) .sparks { opacity: 0.4; } /* hinter Text nur ganz
 /* ---------- Plattenhüllen: vier Bilder und zwei aus Luna und Muster ---------- */
 .ribbon, .gift .bow, .bow-box, .sleeve span { display: none; }
 .paper, .sleeve { border-radius: 10px; }
-.gift::before { content: ""; position: absolute; inset: 4%; left: 14%; right: -6%; border-radius: 50%; background: url("img/vinyl.webp?v=8") center / 100% 100%; } /* die Platte schaut heraus */
+.gift::before { content: ""; position: absolute; inset: 4%; left: 14%; right: -6%; border-radius: 50%; background: url("img/vinyl.webp?v=9") center / 100% 100%; } /* die Platte schaut heraus */
 .gift.half::before { display: none; }
-.g0 .paper, .sleeve.g0 { background: url("img/sleeve-sun.webp?v=8") center / cover; }
-.g1 .paper, .sleeve.g1 { background: url("img/sleeve-dots.webp?v=8") center / cover; }
-.g2 .paper, .sleeve.g2 { background: url("img/sleeve-waves.webp?v=8") center / cover; }
-.g3 .paper, .sleeve.g3 { background: url("img/sleeve-stripes.webp?v=8") center / cover; }
-.g4 .paper, .sleeve.g4 { background: url("img/waiting.webp?v=8") 50% 78% / 78% no-repeat, radial-gradient(circle at 50% 108%, #fff 0 22%, transparent 22.6%), repeating-radial-gradient(circle at 50% 108%, #cdb8f0 0 9%, #bfa5ea 9% 18%); }
-.g5 .paper, .sleeve.g5 { background: url("img/choose.webp?v=8") 50% 66% / 84% no-repeat, radial-gradient(circle at 50% 60%, rgba(255, 255, 255, 0.95) 0 8%, transparent 62%), repeating-linear-gradient(90deg, #b4a5d6 0 7%, #c6b9e2 7% 14%); }
+.g0 .paper, .sleeve.g0 { background: url("img/sleeve-sun.webp?v=9") center / cover; }
+.g1 .paper, .sleeve.g1 { background: url("img/sleeve-dots.webp?v=9") center / cover; }
+.g2 .paper, .sleeve.g2 { background: url("img/sleeve-waves.webp?v=9") center / cover; }
+.g3 .paper, .sleeve.g3 { background: url("img/sleeve-stripes.webp?v=9") center / cover; }
+.g4 .paper, .sleeve.g4 { background: url("img/waiting.webp?v=9") 50% 78% / 78% no-repeat, radial-gradient(circle at 50% 108%, #fff 0 22%, transparent 22.6%), repeating-radial-gradient(circle at 50% 108%, #cdb8f0 0 9%, #bfa5ea 9% 18%); }
+.g5 .paper, .sleeve.g5 { background: url("img/choose.webp?v=9") 50% 66% / 84% no-repeat, radial-gradient(circle at 50% 60%, rgba(255, 255, 255, 0.95) 0 8%, transparent 62%), repeating-linear-gradient(90deg, #b4a5d6 0 7%, #c6b9e2 7% 14%); }
 .g4 .paper::before, .sleeve.g4::before { content: "?"; position: absolute; right: 7%; top: 7%; width: 24%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: #2e2942; color: #fff; font: 900 calc(var(--card, 220px) * 0.15) / 1 var(--font-display); }
 .sleeve { box-shadow: 0 18px 40px -16px rgb(var(--shade) / 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.4); }
 /* Aufgerissen wird die Folie, die Hülle bleibt heil */

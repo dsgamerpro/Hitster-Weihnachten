@@ -5,8 +5,8 @@
 // Die Musik läuft im Player von Spotify und bleibt davon unberührt: Dieses Modul fasst weder den Player
 // noch die Audio-Einstellungen des Handys an. Klappt etwas nicht, bleibt es einfach still.
 
-import { skinSound } from './skin.js?v=8';
-import { animate } from './ui.js?v=8';
+import { skinSound } from './skin.js?v=9';
+import { animate } from './ui.js?v=9';
 
 let ctx = null;
 let kit = null;
@@ -218,6 +218,20 @@ export const EFFECTS = {
   },
   /** Zeit um: ein Wecker */
   timeup({ bell }, t) { for (let i = 0; i < 9; i++) bell(t + i * 0.065, i % 2 ? 1661 : 1397, 0.12, 0.28); },
+  /** Neues Design freigespielt: Wirbel, dann Fanfare und Goldregen. Klingt in jedem Design gleich */
+  unlock({ tone, hiss, pluck, bark }, t) {
+    for (let x = 0, i = 0; x < 1.1; x += 0.05, i++) tone(t + x, i % 2 ? 104 : 98, 0.12, { gain: 0.08 + 0.28 * (x / 1.1) ** 2, to: 76, attack: 0.003 });
+    hiss(t, 1.15, { type: 'highpass', freq: 4800, gain: 0.12, attack: 1.08 });
+    const go = t + 1.15;
+    const chord = (at, notes, dur) => notes.forEach((f) => { for (const d of [0.997, 1.004]) tone(at, f * d, dur, { type: 'sawtooth', gain: 0.045, cut: 3000, cutTo: 1300, attack: 0.02, hold: 0.55 }); });
+    chord(go, [392, 587.3, 784], 0.16);
+    chord(go + 0.18, [392, 587.3, 784], 0.16);
+    chord(go + 0.36, [293.7, 440, 587.3, 740, 1174.7], 1.1);
+    for (const at of [go, go + 0.36]) { tone(at, 110, 0.4, { gain: 0.36, to: 72, attack: 0.003 }); hiss(at, 0.9, { type: 'highpass', freq: 5600, gain: 0.07 }); }
+    for (let i = 0; i < 18; i++) pluck(go + 0.4 + i * 0.055, 1174.7 * 2 ** ([0, 2, 4, 7, 9][i % 5] / 12) * (i > 9 ? 2 : 1), 0.4, { ratio: 2.76, index: 0.6, gain: 0.055 });
+    bark(go + 1.35, { pitch: 1, gain: 0.42, dur: 0.16 });
+    bark(go + 1.58, { pitch: 1.08, gain: 0.42, dur: 0.16 });
+  },
   /** Die letzten Sekunden */
   clock({ tone, hiss }, t, left = 1) {
     tone(t, left % 2 ? 1050 : 840, 0.05, { gain: 0.22, attack: 0.002 });

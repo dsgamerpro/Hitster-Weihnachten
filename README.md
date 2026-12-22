@@ -20,7 +20,7 @@ Am Ende gibt es eine Siegerehrung mit Statistik. Danach: nochmal mit allen Karte
 
 Kleine Regeln: Jeder startet mit einer Karte, die zum Ziel zählt. Bei gleichem Jahr sind beide Seiten richtig. Läuft die Zeit ab, zählt die gerade gewählte Lücke. Ist der Haufen leer, gewinnt, wer die meisten Karten hat.
 
-**Toneffekte:** Papier raschelt, Glöckchen klingeln, vor der Auflösung gibt es einen Trommelwirbel. Jedes Design klingt anders: Luna Standard nach Glas und E-Piano, Luna Retro nach Orgel, Bongos und Wah-Wah, beide mit Bellen, Schnuppern und Winseln. An- und ausschalten lassen sie sich im Spielmenü und in den Einstellungen. Ist das iPhone stumm geschaltet, sind sie unter Umständen nur zu hören, solange Musik läuft.
+**Toneffekte:** Papier raschelt, Glöckchen klingeln, vor der Auflösung gibt es einen Trommelwirbel. Jedes Design klingt anders: Luna Standard nach Glas und E-Piano, Luna Retro nach Orgel, Bongos und Wah-Wah, Luna Legendär nach Harfe, Fanfare und Applaus, alle drei mit Bellen, Schnuppern und Winseln. An- und ausschalten lassen sie sich im Spielmenü und in den Einstellungen. Ist das iPhone stumm geschaltet, sind sie unter Umständen nur zu hören, solange Musik läuft.
 
 Tipp: Auf dem Handy über „Zum Home-Bildschirm“ hinzufügen, dann startet die App wie eine normale App.
 
@@ -59,17 +59,28 @@ Ein Tipp auf den runden Kopf neben dem Namen ändert das Bild: Spotify-Bild, eig
 | Standard, ein Plattenladen in den Siebzigern | `skins/standard/` |
 | Luna Standard, hell und modern in Porzellanweiß und Flieder, mit Glasklängen | `skins/lunastandard/` |
 | Luna Retro, Zeichentrick aus den Siebzigern, mit Orgel, Bongos und Wah-Wah | `skins/lunaretro/` |
+| 👑 Luna Legendär, Weltstar in Schwarz und Gold, mit Harfe, Fanfare und Applaus (**erst nach einem Sieg**) | `skins/lunalegende/` |
 
 In den Luna-Designs spielt **Luna** mit, ein weißer Malteser mit Kopfhörern: Luna legt im Hauptmenü auf, grübelt beim Einsortieren, gibt bei richtigen Karten Pfote und schläft in der Pause. Wer Luna im Hauptmenü, in der Pause oder bei der Siegerehrung antippt, bekommt ein Wuff. Als Profilbild gibt es Luna in jedem Design.
+
+### Luna Legendär freispielen
+
+In den Einstellungen ist das Design zuerst nur ein Schattenriss mit Schloss. Wer eine Partie gewinnt, bekommt es nach der Siegerehrung mit einer kleinen Feier überreicht und kann es gleich anziehen. Das Profilbild von Luna mit Krone gibt es dazu.
+
+- Es zählt der Sieg in einer ganzen Partie: Ziel erreicht oder die meisten Karten, wenn der Haufen leer ist. Bei Gleichstand gewinnen alle, die vorn liegen.
+- Vorzeitig beendete Partien zählen erst, wenn der Sieger mindestens drei Songs richtig einsortiert hat. Wer allein spielt, muss das Ziel schaffen.
+- Mit einem Handy schaltet jeder Sieg das Design auf diesem Handy frei. Mit mehreren Handys bekommt es nur das Handy, an dem gewonnen wurde. Trägt der Gastgeber es schon, sehen es alle während der Partie.
+- Freigeschaltet bleibt es, solange die Browserdaten der Seite nicht gelöscht werden.
 
 Ein neues Design, zum Beispiel für Ostern:
 
 1. Ordner `skins/standard/` kopieren, etwa nach `skins/ostern/`. Der Name darf nur aus Kleinbuchstaben bestehen.
-2. `skin.css`: Farben und Muster oben in `:root` ändern. Weiße Schrift muss auf `--main` und `--second` lesbar sein.
+2. `skin.css`: Farben und Muster oben in `:root` ändern. Weiße Schrift muss auf `--main` und `--second` lesbar sein. Sind diese Farben hell, legen `--on-main`, `--on-second` und `--on-mark` eine dunkle Schrift fest, Vorlage dafür: `skins/lunalegende/`.
 3. `skin.js`: `id` (wie der Ordner), Name und Beschreibung, Texte, Bilder (SVG), Deko und Töne. Was fehlt, kommt automatisch aus dem Standard-Design.
 4. Wer ein Maskottchen möchte: Bilder als WebP in `img/` legen und in `skin.js` unter `pics` eintragen (`dj`, `idle`, `playing`, `choose`, `thinking`, `correct`, `incorrect`, `winner`, `waiting`). Die App zeigt sie von selbst an der passenden Stelle. Ohne `pics` bleibt alles wie im Standard-Design. Vorlage: `skins/lunastandard/`.
 5. Symbole in `icons/` und die Angaben in `manifest.webmanifest` anpassen.
 6. In `js/skin.js` importieren und in die Liste `SKINS` eintragen. Mehr ist nicht nötig, die Auswahl erscheint von selbst.
+7. Soll das Design eine Belohnung sein: in `skin.js` den Eintrag `lock` ergänzen, wie bei `skins/lunalegende/`.
 
 Welches Design neue Besucher sehen, bestimmt der erste Eintrag in `SKINS` und die gleiche Angabe im Kopf von `index.html`.
 
@@ -114,11 +125,12 @@ Reine statische Seite ohne Server und ohne Build, gehostet über GitHub Pages au
 | `js/faces.js` | Profilbilder |
 | `js/skin.js`, `skins/` | Designs |
 | `js/finale.js` | Siegerehrung |
+| `js/reward.js` | Belohnung: Design freispielen und feiern |
 | `js/player.js`, `js/spotify.js` | Wiedergabe und Spotify-Zugriff |
 | `js/sound.js` | Toneffekte, im Browser erzeugt, ohne Tondateien |
 
-Playlists, Jahre, Profilbilder, die laufende Partie und die Anmeldung liegen nur im `localStorage` des Handys unter dem Präfix `merryhits.`. Alle Seiten unter `dsgamerpro.github.io` teilen sich denselben Speicher, deshalb braucht jede App dort einen eigenen Präfix.
+Playlists, Jahre, Profilbilder, freigespielte Designs, die laufende Partie und die Anmeldung liegen nur im `localStorage` des Handys unter dem Präfix `merryhits.`. Alle Seiten unter `dsgamerpro.github.io` teilen sich denselben Speicher, deshalb braucht jede App dort einen eigenen Präfix.
 
-GitHub Pages lässt Browser Dateien 10 Minuten zwischenspeichern. Deshalb hängt an allen CSS-, JS- und Icon-Verweisen eine Versionsnummer (`?v=8`). Bei jeder Änderung überall um eins erhöhen, dann laden Handys sofort die neuen Dateien.
+GitHub Pages lässt Browser Dateien 10 Minuten zwischenspeichern. Deshalb hängt an allen CSS-, JS- und Icon-Verweisen eine Versionsnummer (`?v=9`). Bei jeder Änderung überall um eins erhöhen, dann laden Handys sofort die neuen Dateien.
 
 Die frühere Fassung mit gedruckten Karten steckt in der Git-Historie (Commit `02bc33f`).

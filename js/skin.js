@@ -1,16 +1,31 @@
 // Designs: Welches ist gerade an, und was gehört dazu? Farben und Muster (skin.css), Texte, Bilder, Deko, Töne.
 // Neues Design: Ordner unter skins/ anlegen und hier in die Liste eintragen, siehe README.
-import weihnachten from '../skins/weihnachten/skin.js?v=8';
-import standard from '../skins/standard/skin.js?v=8';
-import lunastandard from '../skins/lunastandard/skin.js?v=8';
-import lunaretro from '../skins/lunaretro/skin.js?v=8';
+import weihnachten from '../skins/weihnachten/skin.js?v=9';
+import standard from '../skins/standard/skin.js?v=9';
+import lunastandard from '../skins/lunastandard/skin.js?v=9';
+import lunaretro from '../skins/lunaretro/skin.js?v=9';
+import lunalegende from '../skins/lunalegende/skin.js?v=9';
 
-export const SKINS = [weihnachten, standard, lunastandard, lunaretro];
-const VERSION = '?v=8';
+export const SKINS = [weihnachten, standard, lunastandard, lunaretro, lunalegende];
+const VERSION = '?v=9';
 const KEY = 'merryhits.design'; // liest auch der Kopf von index.html, damit gleich die richtigen Farben da sind
 
 const byId = (id) => SKINS.find((s) => s.id === id);
-const chosen = () => { try { return byId(localStorage.getItem(KEY)); } catch { return null; } };
+
+// Manche Designs sind eine Belohnung (lock im Design). Gemerkt wird, wer sie freigespielt hat und ob die Feier dazu schon lief.
+const FREE_KEY = 'merryhits.frei'; // { lunalegende: { who: 'Mama', seen: true } }
+let free = {};
+try { free = JSON.parse(localStorage.getItem(FREE_KEY)) || {}; } catch { /* noch nichts */ }
+export const isLocked = (s) => !!s.lock && !free[s.id];
+/** Belohnung merken: { who } beim Freispielen, { seen: true } nach der Feier. */
+export function setFree(id, patch) {
+  free = { ...free, [id]: { ...free[id], ...patch } };
+  try { localStorage.setItem(FREE_KEY, JSON.stringify(free)); } catch { /* gilt dann bis zum Neuladen */ }
+}
+/** Freigespielt, aber noch nicht gefeiert: { skin, who } oder null */
+export const unseen = () => { const s = SKINS.find((x) => x.lock && free[x.id] && !free[x.id].seen); return s ? { skin: s, who: free[s.id].who || '' } : null; };
+
+const chosen = () => { try { const s = byId(localStorage.getItem(KEY)); return s && !isLocked(s) ? s : null; } catch { return null; } };
 
 let skin = chosen() || SKINS[0];
 const listeners = [];
@@ -58,6 +73,9 @@ export function useSkin(id, { remember = true } = {}) {
   listeners.forEach((fn) => fn(skin));
 }
 
+/** Design für später merken, ohne jetzt zu wechseln (Gäste sehen gerade das des Gastgebers). */
+export function keepSkin(id) { try { localStorage.setItem(KEY, id); } catch { /* egal */ } }
+
 /** Nach einer Partie als Gast: wieder das eigene Design. */
 export const ownSkin = () => useSkin((chosen() || SKINS[0]).id, { remember: false });
 
@@ -93,6 +111,7 @@ function paint() {
   const title = `${t('name')} – ${t('edition')}`;
   document.title = title;
   one('meta[name="theme-color"]').content = skin.color;
+  one('meta[name="apple-mobile-web-app-status-bar-style"]').content = skin.dark ? 'black' : 'default';
   one('meta[name="apple-mobile-web-app-title"]').content = t('name');
   one('link[rel="manifest"]').setAttribute('href', skin.manifest + VERSION);
   one('link[rel="icon"]').setAttribute('href', `${skin.icons}/icon.svg${VERSION}`);

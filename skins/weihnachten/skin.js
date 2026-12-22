@@ -166,8 +166,6 @@ export default {
   texts: {
     name: 'Merry Hits',
     logo: ['Merry', 'Hits'],
-    bannerTop: 'Frohe Weihnachten',
-    bannerMain: 'Mama und Papa',
     disc: 'Ho ho',
     connected: 'Ho ho ho! Spotify ist verbunden.',
     sfx: 'Rascheln, Glöckchen und Trommelwirbel',

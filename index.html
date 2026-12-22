@@ -11,15 +11,15 @@
   <meta name="apple-mobile-web-app-title" content="Merry Hits">
   <meta name="description" content="Musikspiel für Mama und Papa: Platte aussuchen, Song hören, in die Zeitleiste einsortieren.">
   <title>Merry Hits – Mama &amp; Papa Edition</title>
-  <link rel="manifest" href="manifest.webmanifest?v=8">
-  <link rel="icon" href="icons/icon.svg?v=8" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=8">
-  <link rel="stylesheet" href="css/app.css?v=8">
+  <link rel="manifest" href="manifest.webmanifest?v=9">
+  <link rel="icon" href="icons/icon.svg?v=9" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=9">
+  <link rel="stylesheet" href="css/app.css?v=9">
   <script>
     // Farben des gewählten Designs gleich mitladen, sonst blitzt beim Start das falsche auf
     (function () {
       var id = localStorage.getItem('merryhits.design');
-      document.write('<link rel="stylesheet" id="skinCss" href="skins/' + (/^[a-z]+$/.test(id || '') ? id : 'weihnachten') + '/skin.css?v=8">');
+      document.write('<link rel="stylesheet" id="skinCss" href="skins/' + (/^[a-z]+$/.test(id || '') ? id : 'weihnachten') + '/skin.css?v=9">');
     })();
   </script>
   <script>
@@ -32,7 +32,7 @@
       document.getElementById('startError').hidden = false;
     }
   </script>
-  <script type="module" src="js/app.js?v=8" onerror="startFailed()"></script>
+  <script type="module" src="js/app.js?v=9" onerror="startFailed()"></script>
 </head>
 <body data-screen="menu">
   <svg class="sprite" aria-hidden="true">
@@ -65,6 +65,7 @@
     <symbol id="i-phones" viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="8" height="13" rx="2"/><path d="M14.5 6.5a5 5 0 0 1 0 6M17.3 4.2a9 9 0 0 1 0 10.6M7 16.7h1"/></symbol>
     <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 14.5V4M8.5 7 12 3.8 15.5 7M7 11H5.5v9h13v-9H17"/></symbol>
     <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3.5l1.6-2.5h5.8L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2.4"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14v2.6"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.5 6.5H20M8.5 12H20M8.5 17.5H20M4.5 6.5h.1M4.5 12h.1M4.5 17.5h.1"/></symbol>
   </svg>
 
@@ -104,11 +105,6 @@
       </div>
       <img class="buddy pet" data-pic="dj" alt="" draggable="false" hidden>
     </div>
-    <p class="banner">
-      <svg class="banner-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.5 7.1.7-5.3 4.8 1.5 7L12 17.2 5.8 20.8l1.5-7L2 9l7.1-.7z"/></svg>
-      <span class="banner-text"><span data-t="bannerTop"></span> <b data-t="bannerMain"></b></span>
-      <svg class="banner-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l2.9 6.5 7.1.7-5.3 4.8 1.5 7L12 17.2 5.8 20.8l1.5-7L2 9l7.1-.7z"/></svg>
-    </p>
     <nav class="menu" aria-label="Hauptmenü">
       <p class="notice" id="startError" role="alert" hidden>Die App konnte nicht ganz geladen werden. Prüf dein Internet und lade die Seite neu.</p>
       <button class="primary two" id="btnResume" type="button" data-sound="start" hidden><svg aria-hidden="true"><use href="#i-play"/></svg><span><b>Partie fortsetzen</b><small id="resumeInfo"></small></span></button>
@@ -471,6 +467,16 @@
       <p class="muted small" id="mineNote" role="status"></p>
       <ul class="mine" id="mineList"></ul>
     </div>
+  </dialog>
+
+  <!-- Belohnung: neues Design freigespielt (js/reward.js) -->
+  <dialog class="reveal" id="reveal" aria-labelledby="revealTitle">
+    <div class="reveal-pic" aria-hidden="true"><div class="reveal-rays"></div><div class="reveal-luna"><img alt="" draggable="false"><img alt="" draggable="false" hidden></div></div>
+    <p class="reveal-kicker">Neues Design freigeschaltet</p>
+    <h2 id="revealTitle"></h2>
+    <p id="revealText"></p>
+    <button class="reveal-go" id="revealGo" type="button" data-sound="none"></button>
+    <button class="reveal-later" id="revealLater" type="button">Später</button>
   </dialog>
 
   <dialog class="sheet ask" id="sheet-ask" aria-labelledby="askTitle">

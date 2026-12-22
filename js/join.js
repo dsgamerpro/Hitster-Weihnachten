@@ -1,15 +1,16 @@
 // Bildschirm „Mitspielen“: Code eingeben, Name und Bild wählen, warten, bis der Gastgeber startet.
 // Verteilt danach, was vom Gastgeber kommt: Warteraum, Partie oder Siegerehrung.
-import * as guest from './guest.js?v=8';
-import * as party from './party.js?v=8';
-import * as sp from './spotify.js?v=8';
-import { openFinale } from './finale.js?v=8';
-import { cleanCode } from './net.js?v=8';
-import { chooseFace, faceEl, resolveFace, loadAccount, spotifyFace, onAccount, me, saveMe } from './faces.js?v=8';
-import { playerColor } from './game.js?v=8';
-import { useSkin, ownSkin } from './skin.js?v=8';
-import { sound } from './sound.js?v=8';
-import { $, h, icon, toast, ask, keepAwake, plural } from './ui.js?v=8';
+import * as guest from './guest.js?v=9';
+import * as party from './party.js?v=9';
+import * as sp from './spotify.js?v=9';
+import { openFinale } from './finale.js?v=9';
+import { claim, celebrate } from './reward.js?v=9';
+import { cleanCode } from './net.js?v=9';
+import { chooseFace, faceEl, resolveFace, loadAccount, spotifyFace, onAccount, me, saveMe } from './faces.js?v=9';
+import { playerColor } from './game.js?v=9';
+import { useSkin, ownSkin } from './skin.js?v=9';
+import { sound } from './sound.js?v=9';
+import { $, h, icon, toast, ask, keepAwake, plural } from './ui.js?v=9';
 
 const KEY = 'merryhits.gast'; // { code, at }: Nach einem Neuladen geht es ohne Nachfrage weiter
 
@@ -124,7 +125,8 @@ function onState(s) {
     if (ended === key) return;
     ended = key;
     if (screen !== 'end') app.show('end');
-    openFinale({ ...s.fin, players: s.fin.players.map((p) => ({ ...p, face: face(p.face) })) }, 0, { host: hostName() });
+    claim(s.fin, me().id);
+    openFinale({ ...s.fin, players: s.fin.players.map((p) => ({ ...p, face: face(p.face) })) }, 0, { host: hostName() }).then((done) => { if (done) celebrate(guest.isJoined); });
   } else {
     if (screen === 'game') { app.show('join'); sound('tap'); }
     draw();

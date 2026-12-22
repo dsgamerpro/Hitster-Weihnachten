@@ -170,7 +170,6 @@ export default {
   sounds,
 
   texts: {
-    bannerTop: 'Luna präsentiert:',
     connected: 'Wuff! Spotify ist verbunden.',
     sfx: 'Orgel, Bongos, Wah-Wah und ein kräftiges Wuff',
 

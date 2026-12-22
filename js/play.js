@@ -1,12 +1,12 @@
 // Eine Partie auf einem Handy, das im Kreis wandert: Handy weitergeben, Karte aussuchen, Song hören,
 // einsortieren, auflösen. Die Regeln stehen in game.js, die Anzeige in stage.js.
-import * as G from './game.js?v=8';
-import * as stage from './stage.js?v=8';
-import { buzz, keepAwake } from './ui.js?v=8';
-import { formatTime } from './common.js?v=8';
-import { sound } from './sound.js?v=8';
-import * as lib from './library.js?v=8';
-import { t } from './skin.js?v=8';
+import * as G from './game.js?v=9';
+import * as stage from './stage.js?v=9';
+import { buzz, keepAwake } from './ui.js?v=9';
+import { formatTime } from './common.js?v=9';
+import { sound } from './sound.js?v=9';
+import * as lib from './library.js?v=9';
+import { t } from './skin.js?v=9';
 
 const { el } = stage;
 const SAVE_KEY = 'merryhits.partie';

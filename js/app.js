@@ -1,21 +1,22 @@
 // Start der App: Bildschirme wechseln, Hauptmenü, Einstellungen, Spotify-Anmeldung.
-import * as sp from './spotify.js?v=8';
-import * as lib from './library.js?v=8';
-import * as G from './game.js?v=8';
-import * as play from './play.js?v=8';
-import { Player } from './player.js?v=8';
-import { initMusic, openMusic } from './music.js?v=8';
-import { initSetup, openSetup, drawRoom, peopleChanged } from './setup.js?v=8';
-import * as host from './host.js?v=8';
-import * as party from './party.js?v=8';
-import { initStage } from './stage.js?v=8';
-import { initJoin, openJoin, leaveJoin, codeFromLink } from './join.js?v=8';
-import * as guest from './guest.js?v=8';
-import { initFaces, loadAccount, forgetAccount, spotifyFace, faceEl, me } from './faces.js?v=8';
-import { openFinale, stopFinale } from './finale.js?v=8';
-import { setSound, initSound, sound } from './sound.js?v=8';
-import { t, initSkin, onSkin, SKINS, currentSkin, useSkin } from './skin.js?v=8';
-import { $, h, toast, burst, initSheets, openSheet, closeSheet, ask, fillDisc, plural } from './ui.js?v=8';
+import * as sp from './spotify.js?v=9';
+import * as lib from './library.js?v=9';
+import * as G from './game.js?v=9';
+import * as play from './play.js?v=9';
+import { Player } from './player.js?v=9';
+import { initMusic, openMusic } from './music.js?v=9';
+import { initSetup, openSetup, drawRoom, peopleChanged } from './setup.js?v=9';
+import * as host from './host.js?v=9';
+import * as party from './party.js?v=9';
+import { initStage } from './stage.js?v=9';
+import { initJoin, openJoin, leaveJoin, codeFromLink } from './join.js?v=9';
+import * as guest from './guest.js?v=9';
+import { initFaces, loadAccount, forgetAccount, spotifyFace, faceEl, me } from './faces.js?v=9';
+import { openFinale, stopFinale } from './finale.js?v=9';
+import { setSound, initSound, sound } from './sound.js?v=9';
+import { t, initSkin, onSkin, SKINS, currentSkin, useSkin, isLocked } from './skin.js?v=9';
+import { initReward, claim, celebrate } from './reward.js?v=9';
+import { $, h, icon, toast, burst, animate, initSheets, openSheet, closeSheet, ask, fillDisc, plural } from './ui.js?v=9';
 
 // ---------------------------------------------------------------- Einstellungen
 
@@ -88,7 +89,7 @@ function show(name) {
   document.body.dataset.screen = name;
   SCREENS.forEach((s) => { $('#screen-' + s).hidden = s !== name; });
   window.scrollTo(0, 0);
-  if (name === 'menu') drawMenu();
+  if (name === 'menu') { drawMenu(); setTimeout(() => { if (screen === 'menu') celebrate(); }, 700); } // falls die Feier noch aussteht
   if (name === 'music') openMusic();
   if (name === 'setup') openSetup();
   if (name === 'settings') openSettings();
@@ -184,7 +185,8 @@ let finished = null;
 function finish(game) {
   finished = game;
   show('end');
-  openFinale(game, G.freshSongCount(game, songsFor(game)));
+  claim(game, game.room ? me().id : '');
+  openFinale(game, G.freshSongCount(game, songsFor(game))).then((done) => { if (done) celebrate(); });
 }
 function again(make) {
   try {
@@ -242,8 +244,15 @@ function openSettings() {
 }
 
 function drawSkins() {
-  $('#skins').replaceChildren(...SKINS.map((s) => h('label', { class: 'tile skin' }, h('input', { type: 'radio', name: 'skin', value: s.id, checked: s === currentSkin() }),
-    h('span', {}, h('img', { src: `${s.icons}/icon.svg`, alt: '', width: 56, height: 56 }), h('b', { text: s.label }), h('small', { text: s.about })))));
+  $('#skins').replaceChildren(...SKINS.map((s) => (isLocked(s) ? lockedTile(s) : h('label', { class: s.lock ? 'tile skin prize' : 'tile skin' }, h('input', { type: 'radio', name: 'skin', value: s.id, checked: s === currentSkin() }),
+    h('span', {}, h('img', { src: `${s.icons}/icon.svg`, alt: '', width: 56, height: 56 }), h('b', { text: s.label }), h('small', { text: s.about }))))));
+}
+/** Noch gesperrt: Schattenriss mit Schloss und dem Hinweis, wie man das Design bekommt */
+function lockedTile(s) {
+  return h('button', { type: 'button', class: 'tile skin prize locked', 'data-sound': 'pass', 'aria-label': `${s.label}, noch gesperrt. ${s.lock.how}.`, onclick: (e) => {
+    toast(`Noch gesperrt. ${s.lock.how}.`);
+    animate(e.currentTarget, [0, -5, 5, -3, 3, 0].map((x) => ({ transform: `translateX(${x}px)` })), { duration: 380, fill: 'none' });
+  } }, h('span', {}, h('img', { src: s.lock.shadow, alt: '', width: 64, height: 64 }), h('b', { text: s.label }), h('small', { text: s.lock.how }), icon('lock')));
 }
 
 const spLogo = $('#spLogo').cloneNode(true);
@@ -331,6 +340,7 @@ menuDisc();
 onSkin(menuDisc);
 initStage();
 initFaces();
+initReward();
 play.initPlay({ player, onEnd: finish });
 host.initHost({
   player,
