@@ -93,7 +93,7 @@ dialog.sheet { box-shadow: 0 0 0 2.5px #071334, 0 -20px 60px rgb(var(--ink-rgb) 
 
 /* ---------- Schallplatte: fertiges Bild, es dreht sich um die Mitte ---------- */
 .vinyl { background: #071334; }
-.vinyl .spin { background: url("img/vinyl.webp?v=13") center / 100% 100% no-repeat; }
+.vinyl .spin { background: url("img/vinyl.webp?v=14") center / 100% 100% no-repeat; }
 .vinyl .grooves, .vinyl .label { display: none; }
 .now .mini.pic .spin, .gold-disc .spin { background: none; }
 .now .mini.pic .grooves, .gold-disc .grooves { display: block; }
@@ -116,14 +116,14 @@ dialog.sheet { box-shadow: 0 0 0 2.5px #071334, 0 -20px 60px rgb(var(--ink-rgb) 
 .paper, .sleeve { border-radius: 10px; }
 .paper { box-shadow: 0 4px 9px -2px rgb(var(--shade) / 0.5), 0 0 0 2px #071334; }
 .paper::after { opacity: 0.6; }
-.gift::before { content: ""; position: absolute; inset: 4%; left: 14%; right: -6%; border-radius: 50%; background: url("img/vinyl.webp?v=13") center / 100% 100%; } /* die Platte schaut heraus */
+.gift::before { content: ""; position: absolute; inset: 4%; left: 14%; right: -6%; border-radius: 50%; background: url("img/vinyl.webp?v=14") center / 100% 100%; } /* die Platte schaut heraus */
 .gift.half::before { display: none; }
-.g0 .paper, .sleeve.g0 { background: url("img/sleeve-sun.webp?v=13") center / cover; }
-.g1 .paper, .sleeve.g1 { background: url("img/sleeve-dots.webp?v=13") center / cover; }
-.g2 .paper, .sleeve.g2 { background: url("img/sleeve-waves.webp?v=13") center / cover; }
-.g3 .paper, .sleeve.g3 { background: url("img/sleeve-stripes.webp?v=13") center / cover; }
-.g4 .paper, .sleeve.g4 { background: url("img/waiting.webp?v=13") 50% 100% / 82% no-repeat, linear-gradient(115deg, transparent 62%, #fff 62% 65%, #f0142f 65% 82%, #fff 82% 85%, transparent 85%), radial-gradient(circle, #2f6bff 0 24%, transparent 27%) 0 0 / 9% 9%, #0b3bea; }
-.g5 .paper, .sleeve.g5 { background: url("img/choose.webp?v=13") 50% 100% / 88% no-repeat, repeating-conic-gradient(from 6deg at 50% 62%, #ffffff 0 9deg, #cfe0ff 9deg 18deg); }
+.g0 .paper, .sleeve.g0 { background: url("img/sleeve-sun.webp?v=14") center / cover; }
+.g1 .paper, .sleeve.g1 { background: url("img/sleeve-dots.webp?v=14") center / cover; }
+.g2 .paper, .sleeve.g2 { background: url("img/sleeve-waves.webp?v=14") center / cover; }
+.g3 .paper, .sleeve.g3 { background: url("img/sleeve-stripes.webp?v=14") center / cover; }
+.g4 .paper, .sleeve.g4 { background: url("img/waiting.webp?v=14") 50% 100% / 82% no-repeat, linear-gradient(115deg, transparent 62%, #fff 62% 65%, #f0142f 65% 82%, #fff 82% 85%, transparent 85%), radial-gradient(circle, #2f6bff 0 24%, transparent 27%) 0 0 / 9% 9%, #0b3bea; }
+.g5 .paper, .sleeve.g5 { background: url("img/choose.webp?v=14") 50% 100% / 88% no-repeat, repeating-conic-gradient(from 6deg at 50% 62%, #ffffff 0 9deg, #cfe0ff 9deg 18deg); }
 .g4 .paper::before, .sleeve.g4::before { content: "?"; position: absolute; right: 6%; top: 6%; width: 25%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: #fff; color: #f0142f; box-shadow: 0 0 0 2px #071334; font: italic 900 calc(var(--card, 220px) * 0.16) / 1 var(--font-display); }
 .sleeve { box-shadow: 0 18px 40px -16px rgb(var(--shade) / 0.6), 0 0 0 3px #071334; }
 /* Aufgerissen wird die Folie, die Hülle bleibt heil */

@@ -345,6 +345,9 @@ label.menu-item:focus-within { outline: 3px solid var(--accent); outline-offset:
 .tile.prize.holo small { color: #c9c4f2; }
 .tile.prize.holo svg { color: #40fcff; }
 .tile.prize.holo.locked img { filter: none; }
+.tile.prize.glas span { background: radial-gradient(circle at 12% 50%, #8a0f78, transparent 56%) padding-box, linear-gradient(#170a2b, #170a2b) padding-box, linear-gradient(110deg, #e20074, #ff5cc0 30%, #9d7bff 60%, #40fcff) border-box; }
+.tile.prize.glas small { color: #e6c6ea; }
+.tile.prize.glas em { background: linear-gradient(90deg, #ff2fa8, #40fcff) 0 0 / calc(var(--part) * 100%) 100% no-repeat, rgb(255 255 255 / 0.16); }
 .room { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; align-items: center; }
 .room .qr { width: min(38vw, 150px); aspect-ratio: 1; padding: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; }
 .room .qr svg { display: block; width: 100%; height: 100%; }
@@ -640,14 +643,19 @@ label.menu-item:focus-within { outline: 3px solid var(--accent); outline-offset:
 .end-actions { display: grid; gap: 10px; width: 100%; max-width: 440px; margin-top: 18px; }
 
 /* ---------- Werkstatt: Zeile unter den Ergebnissen, Wagen und Teileliste ---------- */
+#endParts { display: grid; justify-items: center; width: 100%; }
 .end-parts { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 440px; margin-top: 14px; padding: 8px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); text-align: left; }
 .end-parts img { flex: none; }
 .end-parts span { display: grid; min-width: 0; line-height: 1.3; }
 .end-parts small { color: var(--muted); font-size: 0.84rem; }
-.shop-car { padding: 14px 16px 10px; border: 2px solid transparent; border-radius: 22px; background: radial-gradient(75% 62% at 50% 92%, rgb(98 44 230 / 0.8), transparent) padding-box, linear-gradient(#0d0b2e, #0d0b2e) padding-box, linear-gradient(110deg, #40fcff, #8f7bff 35%, #fe4fd2 70%, #ffd9a8) border-box; }
-.shop-car div { position: relative; max-width: 420px; margin: 0 auto; }
-.shop-car :is(img, svg) { position: absolute; inset: 0; width: 100%; height: 100%; stroke: none; }
-.shop-car img { opacity: 0.42; filter: grayscale(1) brightness(0.7) contrast(1.15); } /* noch nicht eingebaut */
+.shop-pic { padding: 14px 16px 10px; border: 2px solid transparent; border-radius: 22px; background: radial-gradient(75% 62% at 50% 92%, rgb(98 44 230 / 0.8), transparent) padding-box, linear-gradient(#0d0b2e, #0d0b2e) padding-box, linear-gradient(110deg, #40fcff, #8f7bff 35%, #fe4fd2 70%, #ffd9a8) border-box; }
+.car { position: relative; max-width: 420px; aspect-ratio: 1792 / 800; margin: 0 auto; }
+.car :is(img, svg) { position: absolute; inset: 0; width: 100%; height: 100%; stroke: none; }
+.car img { opacity: 0.42; filter: grayscale(1) brightness(0.7) contrast(1.15); } /* noch nicht eingebaut */
+.shop-pic.glas { padding: 0; overflow: hidden; background: linear-gradient(#170a24, #170a24) padding-box, linear-gradient(110deg, #e20074, #ff5cc0 35%, #9d7bff 65%, #40fcff) border-box; }
+.street { display: block; width: 100%; height: auto; max-height: 42svh; stroke: none; }
+.street .pulse { stroke-dasharray: 9 91; animation: surge 1.9s linear infinite; }
+@keyframes surge { from { stroke-dashoffset: 9; } to { stroke-dashoffset: -91; } }
 .shop-info { margin: 10px 0 8px; font-family: var(--font-display); font-weight: 900; font-size: 1.1rem; text-align: center; }
 .shop-parts { display: grid; gap: 7px; margin-bottom: 12px; }
 .shop-parts li { display: flex; align-items: center; gap: 12px; position: relative; padding: 6px 12px 6px 10px; border: 1.5px solid transparent; border-radius: 16px; background: var(--panel); }
@@ -748,6 +756,22 @@ dialog.reveal[open] { display: flex; flex-direction: column; align-items: center
 .reveal.holo h2 { font-size: clamp(1.7rem, 8.6vw, 2.6rem); color: #9ff8ff; background-image: linear-gradient(100deg, #40fcff, #b3a6ff 34%, #ff8fe3 64%, #ffd9a8); }
 .holo #revealText { color: #d6d2f5; }
 .holo .reveal-go { color: #0b0a2e; background: linear-gradient(105deg, #8ffbff, #c0b6ff 34%, #ffa4ea 66%, #ffe3bd); box-shadow: 0 16px 30px -14px rgb(254 79 210 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -3px 0 rgb(66 33 205 / 0.3); }
+/* Glasfaser: Das Licht geht an, dahinter dreht sich der Lichtring */
+.reveal.glas { background: radial-gradient(circle at 50% 36%, #7a1596 0, #330f5c 42%, #100521 80%); }
+.reveal.glas.garage { background: radial-gradient(circle at 50% 40%, #2b1042 0, #14071f 50%, #080210 84%); }
+.glas .reveal-luna { filter: brightness(0) drop-shadow(0 0 10px rgb(255 47 168 / 0.8)) drop-shadow(0 0 16px rgb(64 252 255 / 0.5)); }
+.glas.open .reveal-luna { filter: drop-shadow(0 14px 22px rgb(0 0 0 / 0.5)); }
+.glas .reveal-rays { inset: -6%; border-radius: 0; background: url("../skins/darioglasfaser/img/halo.svg?v=14") center / contain no-repeat; -webkit-mask: none; mask: none; animation-duration: 24s; }
+.glas .reveal-kicker, .glas .reveal-later { color: #ffb3dc; }
+.reveal.glas h2 { color: #ff8fd0; background-image: linear-gradient(100deg, #ff6fbf, #ffc4e8 36%, #b9a8ff 64%, #40fcff); }
+.glas .reveal-go { color: #fff; background: linear-gradient(100deg, #e20074, #b30a9c 52%, #6421df); box-shadow: 0 16px 30px -14px rgb(255 47 168 / 0.9), 0 0 0 1.5px rgb(255 176 224 / 0.65), inset 0 1px 0 rgb(255 255 255 / 0.5), inset 0 -3px 0 rgb(30 0 60 / 0.35); }
+.glas .ignition { background: radial-gradient(circle at 50% 34%, #4a1a63, #12051f 72%) padding-box, conic-gradient(from 210deg, #e20074, #ff5cc0, #9d7bff, #40fcff, #e20074) border-box; box-shadow: 0 0 0 5px #0d0417, 0 0 34px rgb(255 47 168 / 0.6), inset 0 0 18px rgb(0 0 0 / 0.8); }
+.glas .ignition small { color: #8df8ff; }
+.glas .reveal-lights i { background: radial-gradient(circle, #fff 0 14%, rgb(160 253 255 / 0.8) 26%, rgb(255 47 168 / 0.4) 46%, transparent 70%); }
+.glas.garage .reveal-lights i { opacity: 0; }
+.glas.cranking .reveal-lights i { animation: crank 0.44s steps(2) 5 both; }
+.reveal-speed { min-height: 1.3em; color: #8df8ff; font-family: var(--font-display); font-size: 1.7rem !important; font-variant-numeric: tabular-nums; }
+.reveal-speed:empty { display: none; }
 
 /* ---------- Kurzer Hinweis ---------- */
 .toast {

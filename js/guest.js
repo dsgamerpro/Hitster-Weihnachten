@@ -1,7 +1,7 @@
 // Gast: schickt Wünsche an den Gastgeber und zeigt, was von dort kommt. Kennt keine Regeln.
-import { Room } from './net.js?v=13';
-import { PROTO } from './host.js?v=13';
-import { faceKey } from './faces.js?v=13';
+import { Room } from './net.js?v=14';
+import { PROTO } from './host.js?v=14';
+import { faceKey } from './faces.js?v=14';
 
 const HI = 4000;       // so oft ein Lebenszeichen
 const LOST = 9500;     // so lange nichts vom Gastgeber gehört: Verbindung hakt

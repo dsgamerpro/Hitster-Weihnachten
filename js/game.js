@@ -190,6 +190,7 @@ function score(g, i, kind, { slot = null, thinkMs = 0 }) {
     slot: placed ? slot : null,
     right: rightSlot(p.cards, year),
     miss: placed && !ok ? missBy(p.cards, slot, year) : 0,
+    gap: placed && slot > 0 && slot < p.cards.length ? p.cards[slot].y - p.cards[slot - 1].y : null, // so weit war die Lücke, in Jahren
     pickMs: picked ? pickMs : null,
     moved: picked ? moved : 0,
     thinkMs: Math.round(thinkMs),
@@ -322,6 +323,8 @@ export function feats(g, p) {
     streak: streaks(g)[p].n,
     fastest: Math.min(...hits.map((l) => l.thinkMs).filter((ms) => ms > 0)), // 0 heißt: Der Song lief noch gar nicht
     years: hits.map((l) => l.y),
+    times: hits.map((l) => l.thinkMs).filter((ms) => ms > 0),
+    tightest: Math.min(...hits.map((l) => l.gap).filter(Number.isInteger)), // engste Lücke zwischen zwei eigenen Karten
   };
 }
 

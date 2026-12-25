@@ -8,10 +8,10 @@
 //   'fig:🦊'         Figur
 //   'fig:luna'       gezeichnete Figur, Bild liegt bei der App (siehe DRAWN)
 //   'abc'           Buchstabe
-import * as sp from './spotify.js?v=13';
-import { newId } from './net.js?v=13';
-import { $, h, icon, toast, openSheet, closeSheet, onClosed } from './ui.js?v=13';
-import { SKINS, isLocked } from './skin.js?v=13';
+import * as sp from './spotify.js?v=14';
+import { newId } from './net.js?v=14';
+import { $, h, icon, toast, openSheet, closeSheet, onClosed } from './ui.js?v=14';
+import { SKINS, isLocked } from './skin.js?v=14';
 
 const KEY = 'merryhits.spotifybild'; // { url, name }
 const SIZE = 160;                    // Kantenlänge eigener Fotos
@@ -21,9 +21,11 @@ const DRAWN = { // gezeichnete Figuren
   luna: ['skins/lunastandard/img/avatar.webp', 'Luna'],
   lunaretro: ['skins/lunaretro/img/avatar.webp', 'Luna im Retro-Look'],
   fabio: ['skins/fabiostandard/img/avatar.webp', 'Fabio'],
+  dario: ['skins/dariostandard/img/avatar.webp', 'Dario'],
   // Diese gibt es erst mit dem Design zusammen
   lunalegende: ['skins/lunalegende/img/avatar.webp', 'Luna Legendär'],
   fabiomustang: ['skins/fabiomustang/img/avatar.webp', 'Fabio Mustang Holo'],
+  darioglasfaser: ['skins/darioglasfaser/img/avatar.webp', 'Dario Ultra Glasfaser'],
 };
 const lockedFigure = (k) => SKINS.some((s) => s.id === k && isLocked(s));
 const drawn = (face) => (typeof face === 'string' && face.startsWith('fig:') && Object.hasOwn(DRAWN, face.slice(4)) ? DRAWN[face.slice(4)] : null);
@@ -87,7 +89,7 @@ export function faceEl(face, name, cls = 'face') {
   const box = h('i', { class: cls, 'aria-hidden': 'true' });
   if (face && face.startsWith('fig:') && !drawn(face)) { box.textContent = face.slice(4); box.classList.add('fig'); return box; }
   box.textContent = initial(name);
-  const url = drawn(face) ? `${drawn(face)[0]}?v=13` : safe(face);
+  const url = drawn(face) ? `${drawn(face)[0]}?v=14` : safe(face);
   if (url) {
     const img = h('img', { src: url, alt: '', draggable: 'false', referrerpolicy: 'no-referrer' });
     img.addEventListener('error', () => img.remove()); // dann bleibt der Buchstabe

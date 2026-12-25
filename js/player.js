@@ -7,8 +7,8 @@
 // Sicher hilft nur eine frisch geladene Seite. Das erledigt onRenew: Seite neu laden, Partie geht dort weiter.
 //
 // Ansichten (view): idle, loading, tap (Handy verlangt einen Tipp), playing, paused, ended, error
-import * as sp from './spotify.js?v=13';
-import { sleep } from './common.js?v=13';
+import * as sp from './spotify.js?v=14';
+import { sleep } from './common.js?v=14';
 
 const AWAY = 2500; // ms im Hintergrund, ab denen der Player als verloren gilt
 

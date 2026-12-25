@@ -1,16 +1,16 @@
 // Bildschirm „Mitspielen“: Code eingeben, Name und Bild wählen, warten, bis der Gastgeber startet.
 // Verteilt danach, was vom Gastgeber kommt: Warteraum, Partie oder Siegerehrung.
-import * as guest from './guest.js?v=13';
-import * as party from './party.js?v=13';
-import * as sp from './spotify.js?v=13';
-import { openFinale } from './finale.js?v=13';
-import { claim, celebrate } from './reward.js?v=13';
-import { cleanCode } from './net.js?v=13';
-import { chooseFace, faceEl, resolveFace, loadAccount, spotifyFace, onAccount, me, saveMe } from './faces.js?v=13';
-import { playerColor } from './game.js?v=13';
-import { drawOffer } from './like.js?v=13';
-import { sound } from './sound.js?v=13';
-import { $, fx, h, icon, toast, ask, keepAwake, plural } from './ui.js?v=13';
+import * as guest from './guest.js?v=14';
+import * as party from './party.js?v=14';
+import * as sp from './spotify.js?v=14';
+import { openFinale } from './finale.js?v=14';
+import { claim, celebrate } from './reward.js?v=14';
+import { cleanCode } from './net.js?v=14';
+import { chooseFace, faceEl, resolveFace, loadAccount, spotifyFace, onAccount, me, saveMe } from './faces.js?v=14';
+import { playerColor } from './game.js?v=14';
+import { drawOffer } from './like.js?v=14';
+import { sound } from './sound.js?v=14';
+import { $, fx, h, icon, toast, ask, keepAwake, plural } from './ui.js?v=14';
 
 const KEY = 'merryhits.gast'; // { code, at }: Nach einem Neuladen geht es ohne Nachfrage weiter
 

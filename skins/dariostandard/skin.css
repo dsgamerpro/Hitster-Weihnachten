@@ -1,0 +1,157 @@
+/* Design „Dario Standard“: Comic am DJ-Pult. Magenta, Weiß und Schwarz, runde Knöpfe, ein Equalizer als Muster. */
+:root {
+  --bg: #fff5fa;
+  --surface: #ffffff;
+  --panel: #ffeaf4;          /* leicht abgesetzte Flächen */
+  --track: #f6d2e4;          /* Balken und Schalter im Ruhezustand */
+  --off: #c9afbd;            /* gesperrter Knopf */
+  --ink: #1a151f;
+  --ink-rgb: 26 21 31;
+  --soft-ink: #46394e;
+  --muted: #6d5c74;
+  --line: rgb(26 21 31 / 0.16);
+  --shade: 52 8 34;          /* Schatten */
+  --main: #cb0068;           /* Hauptfarbe: weiße Schrift muss darauf lesbar sein */
+  --main-rgb: 203 0 104;
+  --main-dark: #a00059;
+  --main-soft: #ffe0ef;
+  --second: #1a151f;         /* zweite Farbe */
+  --second-rgb: 26 21 31;
+  --good: #0b7a55;           /* richtig und falsch haben hier eigene Farben */
+  --good-rgb: 11 122 85;
+  --bad: #b83a00;
+  --bad-soft: #ffe9dc;
+  --accent: #e20074;
+  --accent-ink: #a00059;     /* Akzentfarbe, dunkel genug für Schrift */
+  --ok-soft: #dcf5ea;
+  --ok-ink: #0a4f38;
+  --warn-soft: #fff0cc;
+  --warn-ink: #664500;
+  --stripes: linear-gradient(105deg, #e20074 0 46%, #fff 46% 50%, #1a151f 50% 74%, #fff 74% 78%, #ff7abf 78%);
+  --ring: conic-gradient(from 30deg, #e20074 0 40%, #fff 40% 44%, #1a151f 44% 60%, #fff 60% 64%, #e20074 64%);
+  --deck: linear-gradient(160deg, #3b3244, #1a151f 72%);
+  --deck-edge: #e20074;
+  --deko-top: 8px;
+  --font-display: "Avenir Next", "Avenir", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+
+/* ---------- Deko: schräge Fläche, Punkte, Equalizer (baut skin.js) ---------- */
+.tape { position: fixed; z-index: 30; left: 0; right: 0; top: 0; height: calc(6px + var(--safe-top)); background: linear-gradient(90deg, #1a151f 0 30%, #e20074 30% 86%, #ff7abf 86%) bottom / 100% 6px no-repeat, var(--bg); pointer-events: none; }
+.slab { position: absolute; inset: 0; background: radial-gradient(circle, rgb(255 255 255 / 0.32) 0 22%, transparent 25%) 0 0 / 16px 16px, linear-gradient(115deg, #a00059, #e20074 34%); clip-path: polygon(64% 0, 100% 0, 100% 62%, 0 78%, 0 47%); }
+.raster { position: absolute; left: -10%; bottom: -8%; width: 80%; height: 44%; background: radial-gradient(circle, #1a151f 0 23%, transparent 26%) 0 0 / 15px 15px; opacity: 0.2; -webkit-mask: radial-gradient(closest-side, #000, transparent); mask: radial-gradient(closest-side, #000, transparent); }
+.lines { position: absolute; inset: 0; clip-path: polygon(52% 0, 100% 0, 100% 100%, 0 100%, 0 40%); }
+.lines i { position: absolute; left: -20%; width: 140%; height: 7px; background: #fff; transform: rotate(-52deg); top: 30%; }
+.lines i:nth-child(1) { translate: 38vw -4vh; }
+.lines i:nth-child(2) { translate: 45vw -4vh; height: 4px; }
+.lines i:nth-child(3) { translate: -34vw 9vh; background: #1a151f; }
+.eq { position: absolute; left: 4%; right: 4%; top: 12svh; height: 44svh; display: flex; align-items: center; justify-content: space-between; }
+.eq i { width: 4.4%; height: calc(var(--h) * 100%); border-radius: 99px; background: #ff8dc8; opacity: 0.85; }
+body[data-screen="menu"] .eq i, body[data-screen="end"] .eq i, body[data-screen="game"]:has(#deck[data-state="playing"]) .eq i { animation: beat 1.04s ease-in-out var(--d) infinite alternate; }
+@keyframes beat { from { transform: scaleY(0.42); } to { transform: none; } }
+body:not([data-screen="menu"]) :is(.slab, .lines) { opacity: 0.07; }
+body:not([data-screen="menu"]) .eq { opacity: 0.2; }
+body:not([data-screen="menu"]) .raster { opacity: 0.09; }
+@media (prefers-reduced-motion: reduce) { .eq i { animation: none !important; } }
+
+/* ---------- Schräge Schrift, schwarze Konturen, runde Knöpfe ---------- */
+.logo h1, .bar h1, .primary, .secondary, .handoff h2, .hand-sub, .end-name, .end-h, .verdict-text b, .pile-text h2, .status, .menu-item b, .sheet-head h2, .ask h2, .prose h3, .ty, .now p b, .podium .step, .tile b, .switcher b, .awards b, .scores b { font-style: italic; }
+.logo h1 { color: #fff; letter-spacing: -0.02em; text-shadow: 2.5px 0 #1a151f, -2.5px 0 #1a151f, 0 2.5px #1a151f, 0 -2.5px #1a151f, 1.8px 1.8px #1a151f, -1.8px 1.8px #1a151f, 1.8px -1.8px #1a151f, -1.8px -1.8px #1a151f, 4px 5px 0 #e20074, 5px 6px 0 #e20074; padding-right: 6px; }
+.logo h1 span + span { color: #fff; text-shadow: 2.5px 0 #1a151f, -2.5px 0 #1a151f, 0 2.5px #1a151f, 0 -2.5px #1a151f, 1.8px 1.8px #1a151f, -1.8px 1.8px #1a151f, 1.8px -1.8px #1a151f, -1.8px -1.8px #1a151f, 4px 5px 0 #1a151f, 5px 6px 0 #1a151f; }
+.card, .menu-item, .board, .awards li, .table-wrap, .icon-btn, .tcard { border: 2px solid #1a151f; }
+.card, .menu-item, .board, .awards li, .table-wrap { box-shadow: 4px 4px 0 rgb(226 0 116 / 0.22); }
+.icon-btn, .tcard { box-shadow: 2px 2px 0 rgb(226 0 116 / 0.22); }
+.primary, .secondary { border-radius: 999px; }
+.primary { border: 2.5px solid #1a151f; background: linear-gradient(100deg, #c50066, #e20074 60%); box-shadow: 0 5px 0 #1a151f; }
+.primary:active { background: var(--main-dark); transform: translateY(4px); box-shadow: 0 1px 0 #1a151f; }
+.primary:disabled { background: var(--off); border-color: rgb(26 21 31 / 0.3); }
+.primary.calm { background: #fff; box-shadow: 0 5px 0 #1a151f; }
+.secondary { background: #fff; border: 2.5px solid #1a151f; box-shadow: 0 5px 0 #1a151f; }
+.secondary:active { background: var(--panel); transform: translateY(4px); box-shadow: 0 1px 0 #1a151f; }
+.secondary.armed { background: #ffc2df; box-shadow: 0 5px 0 #1a151f; }
+.chip { border: 2px solid #1a151f; }
+.chip.strong { border-color: #1a151f; }
+.tile span, .switcher span { border-width: 2px; }
+.menu-item { background: linear-gradient(#fff, #fff4fa); }
+.menu-item > svg:first-child { color: #e20074; }
+.menu-row { gap: 6px 8px; }
+.menu .text-btn { padding: 6px 12px; font-size: 0.92rem; border-radius: 999px; background: #fff; border: 2px solid #1a151f; }
+.turntable::before { display: none; }
+.menu-disc .turntable .ring { display: none; }
+.scores li { box-shadow: 0 0 0 1.5px #1a151f; }
+.scores li.on { box-shadow: 0 0 0 1.5px #1a151f, 0 4px 0 #1a151f; }
+.scores li.done { box-shadow: 0 0 0 1.5px #1a151f, inset 0 0 0 3px var(--c); }
+.avatar { box-shadow: 0 0 0 5px #fff, 0 0 0 8px #1a151f, 6px 8px 0 5px rgb(226 0 116 / 0.4); }
+.pod-face { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #1a151f; }
+.dock, .verdict { border-top: 2.5px solid #1a151f; }
+dialog.sheet { box-shadow: 0 0 0 2.5px #1a151f, 0 -20px 60px rgb(var(--ink-rgb) / 0.3); }
+.tcard.ok { border-color: #1a151f; box-shadow: 0 0 0 3px var(--good), 5px 6px 0 1px rgb(11 122 85 / 0.35); }
+.tcard.bad { border-color: #1a151f; box-shadow: 0 0 0 3px var(--bad); }
+.tcard.secret { border: 4px solid transparent; box-shadow: 0 0 0 2px #1a151f; }
+.tcard.missed { border: 2.5px dashed rgb(26 21 31 / 0.45); box-shadow: none; }
+.mystery { box-shadow: 0 0 0 2px #1a151f, 0 4px 0 1px #1a151f; }
+
+/* ---------- Schallplatte: fertiges Bild, es dreht sich um die Mitte ---------- */
+.vinyl { background: #1a151f; }
+.vinyl .spin { background: url("img/vinyl.webp?v=14") center / 100% 100% no-repeat; }
+.vinyl .grooves, .vinyl .label { display: none; }
+.now .mini.pic .spin, .gold-disc .spin { background: none; }
+.now .mini.pic .grooves, .gold-disc .grooves { display: block; }
+.deck { box-shadow: 0 0 0 2.5px #1a151f, 6px 8px 0 2px rgb(226 0 116 / 0.35), inset 0 -6px 0 var(--deck-edge); }
+.deck::after { background: #3b3244 radial-gradient(circle, #ffd3e8 0 2.5%, transparent 3%); }
+/* Der Hinweis „Start“ oder „Pause“ steht sonst auf dem Etikett */
+.deck .vinyl::after { content: ""; position: absolute; inset: 0; border-radius: 50%; opacity: 0; transition: opacity 0.2s; background: rgba(26, 21, 31, 0.5) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23fff'/%3E%3C/svg%3E") center / 46% no-repeat; }
+.deck[data-state="tap"] .vinyl::after, .deck[data-state="paused"] .vinyl::after { opacity: 1; }
+.notes i { text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff, 0 0 5px #fff; }
+.notes i:nth-child(even) { color: #1a151f; }
+
+/* ---------- Kopfhörer sitzen mittig auf dem Bild, Krone gerade ---------- */
+.menu-disc .hat { display: none; }
+.avatar-box .hat { width: 126%; right: -13%; top: -10%; animation: nod 0.98s ease-in-out infinite; transform: none; transform-origin: 50% 80%; }
+@keyframes nod { 50% { transform: translateY(3px) rotate(2deg); } }
+.pod-face .hat { width: 78%; right: 11%; top: -44%; transform: none; }
+
+/* ---------- Plattenhüllen: vier Bilder und zwei aus Dario und Muster ---------- */
+.ribbon, .gift .bow, .bow-box, .sleeve span { display: none; }
+.paper, .sleeve { border-radius: 10px; }
+.paper { box-shadow: 0 4px 9px -2px rgb(var(--shade) / 0.5), 0 0 0 2px #1a151f; }
+.paper::after { opacity: 0.6; }
+.gift::before { content: ""; position: absolute; inset: 4%; left: 14%; right: -6%; border-radius: 50%; background: url("img/vinyl.webp?v=14") center / 100% 100%; } /* die Platte schaut heraus */
+.gift.half::before { display: none; }
+.g0 .paper, .sleeve.g0 { background: url("img/sleeve-sun.webp?v=14") center / cover; }
+.g1 .paper, .sleeve.g1 { background: url("img/sleeve-dots.webp?v=14") center / cover; }
+.g2 .paper, .sleeve.g2 { background: url("img/sleeve-waves.webp?v=14") center / cover; }
+.g3 .paper, .sleeve.g3 { background: url("img/sleeve-stripes.webp?v=14") center / cover; }
+.g4 .paper, .sleeve.g4 { background: url("img/waiting.webp?v=14") 50% 100% / 82% no-repeat, linear-gradient(115deg, transparent 62%, #fff 62% 65%, #1a151f 65% 82%, #fff 82% 85%, transparent 85%), radial-gradient(circle, #ff5eb0 0 24%, transparent 27%) 0 0 / 9% 9%, #e20074; }
+.g5 .paper, .sleeve.g5 { background: url("img/choose.webp?v=14") 50% 100% / 88% no-repeat, repeating-conic-gradient(from 6deg at 50% 62%, #ffffff 0 9deg, #ffb3d9 9deg 18deg); }
+.g4 .paper::before, .sleeve.g4::before { content: "?"; position: absolute; right: 6%; top: 6%; width: 25%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: #fff; color: #e20074; box-shadow: 0 0 0 2px #1a151f; font: italic 900 calc(var(--card, 220px) * 0.16) / 1 var(--font-display); }
+.sleeve { box-shadow: 0 18px 40px -16px rgb(var(--shade) / 0.6), 0 0 0 3px #1a151f; }
+/* Aufgerissen wird die Folie, die Hülle bleibt heil */
+.gift.half .paper { background: linear-gradient(112deg, rgb(226 0 116 / 0.45), rgba(255, 255, 255, 0.15) 26%, rgba(255, 255, 255, 0.9) 44%, rgb(255 122 191 / 0.4) 60%, rgba(255, 255, 255, 0.65)); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.9), 0 8px 20px -10px rgb(var(--shade) / 0.5); }
+.gift.half .paper::before { display: none; }
+
+/* ---------- Siegerehrung ---------- */
+.gold-disc { background: #e20074; box-shadow: 0 0 0 5px #fff, 0 0 0 8px #1a151f, 8px 10px 0 5px rgb(26 21 31 / 0.5); }
+.gold-disc .grooves { background: repeating-radial-gradient(circle, #ffc4e1 0 1.4px, #ff7abf 1.4px 3px); }
+.gold-rays { background: repeating-conic-gradient(rgb(226 0 116 / 0.3) 0 9deg, transparent 9deg 15deg, rgb(26 21 31 / 0.26) 15deg 24deg, transparent 24deg 30deg); }
+.podium .step { border: 2.5px solid #1a151f; background: linear-gradient(#ff7abf, #d8006f); }
+.podium .p1 .step { background: linear-gradient(#f2138a, #b30060); }
+.podium .p2 .step { background: linear-gradient(#51455c, #1a151f); }
+.podium .p3 .step { background: linear-gradient(#8a7a95, #5d4f68); }
+
+
+/* ---------- Equalizer bei der Auflösung (fx in skin.js), immer hinter den Karten ---------- */
+.bars > div { position: absolute; left: 4%; right: 4%; display: flex; align-items: flex-end; justify-content: space-between; }
+.bars i { width: 3.4%; height: calc(var(--h) * 100%); border-radius: 99px 99px 0 0; background: linear-gradient(#ff7abf, #e20074); transform-origin: 50% 100%; }
+.bars.up > div { animation: eqin 1.4s ease both; }
+.bars.up i { animation: jump 0.3s ease-in-out var(--d) infinite alternate; }
+@keyframes eqin { 0% { opacity: 0; transform: translateY(40%); } 16%, 72% { opacity: 0.62; transform: none; } 100% { opacity: 0; transform: translateY(24%); } }
+@keyframes jump { from { transform: scaleY(0.25); } to { transform: none; } }
+/* Falsch: Die Leitung ist tot, alle Balken sacken ab */
+.bars.flat i { background: linear-gradient(#9d8fa6, #6d5c74); animation: slump 1.4s cubic-bezier(.5,0,.6,1) both; animation-delay: calc(var(--d) * -0.5); }
+@keyframes slump { 0% { opacity: 0; transform: none; } 14% { opacity: 0.5; transform: none; } 58% { opacity: 0.5; transform: scaleY(0.05); } 100% { opacity: 0; transform: scaleY(0.05); } }
+
+/* ---------- Konfetti: Note, Stern, Punkt ---------- */
+.flake { width: 19px; height: 21px; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpath d='M6 3l13-3v15.5a3.6 3.1 0 1 1-2.6-3V5.3L8.6 7.1v11.4a3.6 3.1 0 1 1-2.6-3z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpath d='M6 3l13-3v15.5a3.6 3.1 0 1 1-2.6-3V5.3L8.6 7.1v11.4a3.6 3.1 0 1 1-2.6-3z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.flake.star { width: 18px; height: 18px; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.8l2.9 6.5 7.1.7-5.3 4.8 1.5 7L12 17.2 5.8 20.8l1.5-7L2 9l7.1-.7z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.8l2.9 6.5 7.1.7-5.3 4.8 1.5 7L12 17.2 5.8 20.8l1.5-7L2 9l7.1-.7z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.flake.dot { width: 9px; height: 9px; border-radius: 50%; -webkit-mask: none; mask: none; }

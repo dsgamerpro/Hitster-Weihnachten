@@ -1,16 +1,17 @@
 // Belohnungen: Manche Designs muss man sich verdienen (lock im Design). Es gibt zwei Wege:
 //
 //   Sieg       An diesem Handy hat jemand eine Partie gewonnen.
-//   Werkstatt  Mit lock.parts: Für jedes Teil gibt es eine kleine Aufgabe. Sind alle beisammen, darf man den Motor starten.
+//   Baustelle  Mit lock.parts: Für jedes Teil gibt es eine kleine Aufgabe. Sind alle beisammen, darf man selbst starten.
+//              So entstehen der Mustang in der Werkstatt und Darios Glasfaser-Leitung. Bild und Worte dazu bringt das Design mit.
 //
 // Abgerechnet wird erst, wenn eine Partie zu Ende ist. Während des Spiels ist davon nichts zu sehen. Gefeiert wird nach
 // der Siegerehrung. Wer vorher weitertippt oder die App schließt, sieht die Feier beim nächsten Mal im Hauptmenü.
 // Danach steht das Design in den Einstellungen zur Auswahl.
 // Wer den geheimen Code kennt, bekommt alles sofort, ohne Feier.
-import * as G from './game.js?v=13';
-import { $, h, icon, onClosed, openSheet, buzz, burst, fx, animate, pause, calm, toast } from './ui.js?v=13';
-import { SKINS, isLocked, setFree, unseen, useSkin } from './skin.js?v=13';
-import { sound } from './sound.js?v=13';
+import * as G from './game.js?v=14';
+import { $, h, icon, onClosed, openSheet, buzz, burst, fx, animate, pause, calm, toast } from './ui.js?v=14';
+import { SKINS, isLocked, setFree, unseen, useSkin } from './skin.js?v=14';
+import { sound } from './sound.js?v=14';
 
 const GOLD = ['#ffd978', '#f2b93b', '#fff4cf', '#a35cff', '#d5b3ff', '#c98a1c'];
 
@@ -29,50 +30,51 @@ export function claim(g, dev = '') {
   collect(g, mine);
 }
 
-// ---------------------------------------------------------------- Werkstatt
+// ---------------------------------------------------------------- Baustellen
 
-const PER_GAME = 2; // mehr Teile gibt es auf einmal nicht, sonst wäre der Wagen oft schon nach einer Partie fertig
-const SHOP_KEY = 'merryhits.werkstatt'; // { fabiomustang: ['reifen', 'lack'], last: zuletzt abgerechnete Partie }
+const PER_GAME = 2; // mehr Teile je Design gibt es auf einmal nicht, sonst wäre oft schon nach einer Partie alles fertig
+const SHOP_KEY = 'merryhits.werkstatt'; // { fabiomustang: ['reifen', 'lack'], darioglasfaser: ['verteiler'], last: zuletzt abgerechnete Partie }
 let shop = {};
 try { shop = JSON.parse(localStorage.getItem(SHOP_KEY)) || {}; } catch { /* noch keine Teile */ }
 
 /** Teile, die an diesem Handy schon verdient sind */
 export const built = (s) => s.lock.parts.filter((p) => Array.isArray(shop[s.id]) && shop[s.id].includes(p.id));
 
-/** Partie zu Ende: neue Teile einbauen. Zu sehen ist davon nur eine Zeile unter den Ergebnissen, und die nur, wenn etwas dazukam. */
+/** Partie zu Ende: neue Teile einbauen. Zu sehen ist davon nur eine Zeile je Design unter den Ergebnissen, und die nur, wenn etwas dazukam. */
 function collect(g, mine) {
-  const line = $('#endParts');
-  line.hidden = true;
-  const skin = SKINS.find((s) => s.lock && s.lock.parts && isLocked(s));
-  if (!skin) return;
+  const box = $('#endParts');
+  box.replaceChildren();
   const last = g.log.map((l) => `${l.p}${l.id}`).join();
   if (shop.last === last) return; // Seite bei der Siegerehrung neu geladen
   const did = mine.map((i) => G.feats(g, i));
-  const had = built(skin);
-  const fresh = skin.lock.parts.filter((p) => !had.includes(p) && did.some(p.got)).slice(0, PER_GAME);
-  if (!fresh.length) return;
-  shop = { ...shop, [skin.id]: [...had, ...fresh].map((p) => p.id), last };
+  for (const skin of SKINS.filter((s) => s.lock && s.lock.parts && isLocked(s))) {
+    const { parts, words } = skin.lock;
+    const had = built(skin);
+    const fresh = parts.filter((p) => !had.includes(p) && did.some(p.got)).slice(0, PER_GAME);
+    if (!fresh.length) continue;
+    shop = { ...shop, [skin.id]: [...had, ...fresh].map((p) => p.id), last };
+    const n = had.length + fresh.length;
+    if (n === parts.length) { setFree(skin.id, { who: '', seen: false }); continue; } // gleich wird gefeiert
+    box.append(h('button', { class: 'end-parts', type: 'button', onclick: () => openShop(skin) },
+      h('img', { src: fresh[0].pic, alt: '', width: 44, height: 44 }),
+      h('span', {}, h('b', { text: `${words.fresh}: ${fresh.map((p) => p.name).join(' und ')}` }), h('small', { text: `${n} von ${parts.length} ${words.many} für ${skin.label}` }))));
+  }
+  if (shop.last !== last) return;
   try { localStorage.setItem(SHOP_KEY, JSON.stringify(shop)); } catch { /* gilt dann bis zum Neuladen */ }
-  const all = skin.lock.parts.length;
-  const n = had.length + fresh.length;
-  if (n === all) { setFree(skin.id, { who: '', seen: false }); return; } // gleich geht es in die Garage
-  line.replaceChildren(h('img', { src: fresh[0].pic, alt: '', width: 44, height: 44 }),
-    h('span', {}, h('b', { text: `Neu in der Werkstatt: ${fresh.map((p) => p.name).join(' und ')}` }), h('small', { text: `${n} von ${all} Teilen für ${skin.label}` })));
-  line.onclick = () => openShop(skin);
-  line.hidden = false;
 }
 
-/** Werkstatt zeigen: Der Wagen ist nur dort in Farbe, wo das Teil schon eingebaut ist. */
+/** Baustelle zeigen: Was ist schon da, was fehlt noch? */
 export function openShop(skin) {
-  const { parts, car } = skin.lock;
+  const { parts, words, picture, look } = skin.lock;
   const done = built(skin);
-  const [w, height] = car.size;
-  const clip = done.map((p) => `<path clip-rule="evenodd" d="${p.area}"/>`).join('');
-  $('#shopCar').innerHTML = `<div style="aspect-ratio:${w}/${height}"><img src="${car.src}" alt=""><svg viewBox="0 0 ${w} ${height}"><clipPath id="shopClip">${clip}</clipPath><image href="${car.src}" width="${w}" height="${height}" clip-path="url(#shopClip)"/></svg></div>`;
-  $('#shopInfo').textContent = done.length ? `${done.length} von ${parts.length} Teilen sind eingebaut.` : 'Noch fehlt alles. Hol dir das erste Teil!';
+  $('#sheet-shop-t').textContent = words.place;
+  $('#shopPic').className = `shop-pic ${look}`;
+  $('#shopPic').innerHTML = picture(done.map((p) => p.id));
+  $('#shopInfo').textContent = words.status(done.length);
+  $('#shopRule').textContent = words.rule;
   $('#shopParts').replaceChildren(...parts.map((p) => {
     const ok = done.includes(p);
-    return h('li', { class: ok ? 'done' : '' }, h('img', { src: p.pic, alt: '', width: 44, height: 44 }), h('div', {}, h('b', { text: p.name }), h('small', { text: p.how })), ok ? icon('check') : null, h('span', { class: 'sr', text: ok ? ' eingebaut' : ' fehlt noch' }));
+    return h('li', { class: ok ? 'done' : '' }, h('img', { src: p.pic, alt: '', width: 44, height: 44 }), h('div', {}, h('b', { text: p.name }), h('small', { text: p.how })), ok ? icon('check') : null, h('span', { class: 'sr', text: ok ? ' geschafft' : ' fehlt noch' }));
   }));
   openSheet('sheet-shop');
 }
@@ -116,11 +118,18 @@ export async function celebrate() {
   $('#revealTitle').textContent = skin.label;
   $('#revealText').textContent = lock.text ? lock.text : `${who ? `${who} hat gewonnen!` : 'Gewonnen!'} Zur Belohnung gibt es ein neues Design mit eigenen Bildern und Klängen, dazu ein neues Profilbild.`;
   box.className = `reveal ${lock.look || ''} ${lock.parts ? 'garage' : ''}`;
-  $('#revealStart').hidden = !lock.parts;
-  $('#revealNote').textContent = lock.parts ? 'Alle Teile sind eingebaut' : '';
+  const start = $('#revealStart');
+  start.hidden = !lock.parts;
+  $('#revealSpeed').textContent = lock.ticker ? lock.ticker[0] : '';
+  if (lock.parts) {
+    const [big, small, aria] = lock.words.start;
+    $('#revealNote').textContent = lock.words.ready;
+    start.replaceChildren(h('b', { text: big }), h('small', { text: small }));
+    start.setAttribute('aria-label', aria);
+  }
   box.showModal();
 
-  // Fertig gebaut: Den Motor startet man selbst
+  // Fertig gebaut: Den Motor oder das Licht macht man selbst an
   if (lock.parts) {
     if (!(await started(box))) return;
     box.classList.add('cranking');
@@ -128,8 +137,11 @@ export async function celebrate() {
   sound(lock.sound || 'unlock');
 
   // Erst ein Schattenriss, der wackelt, dann geht das Licht an
-  const shake = animate(pic, [0, -2, 2, -3, 3, -4, 4, 0].map((r, i) => ({ transform: lock.parts ? `scale(${0.94 + i * 0.004}) translate(${r * 0.7}px, ${i % 2 ? 2 : -1}px)` : `scale(${0.8 + i * 0.012}) rotate(${r}deg)` })), { duration: 1150, easing: 'ease-in', fill: 'none' });
-  await Promise.race([shake, pause(1300)]);
+  const { dark = 1150, tremble = 0.7 } = lock;
+  animate(pic, [0, -2, 2, -3, 3, -4, 4, 0].map((r, i) => ({ transform: lock.parts ? `scale(${0.94 + i * 0.004}) translate(${r * tremble}px, ${(i % 2 ? 2 : -1) * tremble}px)` : `scale(${0.8 + i * 0.012}) rotate(${r}deg)` })), { duration: dark, easing: 'ease-in', fill: 'none' });
+  const ticks = (lock.ticker || []).slice(1).map((v, i, all) => setTimeout(() => { $('#revealSpeed').textContent = v; }, dark * (0.5 + (0.45 * i) / (all.length - 1))));
+  await new Promise((done) => { setTimeout(done, dark); });
+  ticks.forEach(clearTimeout);
   if (!box.open) return;
   box.classList.remove('garage', 'cranking');
   box.classList.add('open');

@@ -1,24 +1,24 @@
 // Start der App: Bildschirme wechseln, Hauptmenü, Einstellungen, Spotify-Anmeldung.
-import { APP_NAME } from './config.js?v=13';
-import * as sp from './spotify.js?v=13';
-import * as lib from './library.js?v=13';
-import * as G from './game.js?v=13';
-import * as play from './play.js?v=13';
-import { Player } from './player.js?v=13';
-import { initMusic, openMusic } from './music.js?v=13';
-import { initSetup, openSetup, drawRoom, peopleChanged } from './setup.js?v=13';
-import * as host from './host.js?v=13';
-import * as party from './party.js?v=13';
-import { initStage } from './stage.js?v=13';
-import { initJoin, openJoin, leaveJoin, codeFromLink } from './join.js?v=13';
-import * as guest from './guest.js?v=13';
-import { initFaces, loadAccount, forgetAccount, spotifyFace, faceEl, me } from './faces.js?v=13';
-import { openFinale, stopFinale } from './finale.js?v=13';
-import { setSound, initSound, sound } from './sound.js?v=13';
-import { t, initSkin, onSkin, SKINS, currentSkin, useSkin, isLocked } from './skin.js?v=13';
-import { initReward, claim, celebrate, built, openShop, redeem } from './reward.js?v=13';
-import { initLike, drawOffer } from './like.js?v=13';
-import { $, h, icon, toast, burst, fx, animate, onClosed, initSheets, openSheet, closeSheet, ask, fillDisc, plural } from './ui.js?v=13';
+import { APP_NAME } from './config.js?v=14';
+import * as sp from './spotify.js?v=14';
+import * as lib from './library.js?v=14';
+import * as G from './game.js?v=14';
+import * as play from './play.js?v=14';
+import { Player } from './player.js?v=14';
+import { initMusic, openMusic } from './music.js?v=14';
+import { initSetup, openSetup, drawRoom, peopleChanged } from './setup.js?v=14';
+import * as host from './host.js?v=14';
+import * as party from './party.js?v=14';
+import { initStage } from './stage.js?v=14';
+import { initJoin, openJoin, leaveJoin, codeFromLink } from './join.js?v=14';
+import * as guest from './guest.js?v=14';
+import { initFaces, loadAccount, forgetAccount, spotifyFace, faceEl, me } from './faces.js?v=14';
+import { openFinale, stopFinale } from './finale.js?v=14';
+import { setSound, initSound, sound } from './sound.js?v=14';
+import { t, initSkin, onSkin, SKINS, currentSkin, useSkin, isLocked } from './skin.js?v=14';
+import { initReward, claim, celebrate, built, openShop, redeem } from './reward.js?v=14';
+import { initLike, drawOffer } from './like.js?v=14';
+import { $, h, icon, toast, burst, fx, animate, onClosed, initSheets, openSheet, closeSheet, ask, fillDisc, plural } from './ui.js?v=14';
 
 // ---------------------------------------------------------------- Einstellungen
 
@@ -253,12 +253,12 @@ function drawSkins() {
   $('#skins').replaceChildren(...SKINS.map((s) => (isLocked(s) ? lockedTile(s) : h('label', { class: `tile skin ${s.lock ? `prize ${s.lock.look || ''}` : ''}` }, h('input', { type: 'radio', name: 'skin', value: s.id, checked: s === currentSkin() }),
     h('span', {}, h('img', { src: `${s.icons}/icon.svg`, alt: '', width: 56, height: 56 }), h('b', { text: s.label }), h('small', { text: s.about }))))));
 }
-/** Noch gesperrt: Schattenriss mit Schloss und dem Hinweis, wie man das Design bekommt. Mit Werkstatt geht es dorthin. */
+/** Noch gesperrt: Schattenriss mit Schloss und dem Hinweis, wie man das Design bekommt. Mit einer Baustelle (Werkstatt, Leitung) geht es dorthin. */
 function lockedTile(s) {
-  const { how, look = '', shadow, parts } = s.lock;
+  const { how, look = '', shadow, parts, words } = s.lock;
   const got = parts ? built(s).length : 0;
-  const state = parts ? `${got} von ${parts.length} Teilen` : '';
-  return h('button', { type: 'button', class: `tile skin prize locked ${look}`, 'data-sound': parts ? 'tap' : 'pass', 'aria-label': `${s.label}, noch gesperrt. ${how}.${parts ? ` Bisher ${state}. Werkstatt öffnen` : ''}`, onclick: (e) => {
+  const state = parts ? `${got} von ${parts.length} ${words.many}` : '';
+  return h('button', { type: 'button', class: `tile skin prize locked ${look}`, 'data-sound': parts ? 'tap' : 'pass', 'aria-label': `${s.label}, noch gesperrt. ${how}.${parts ? ` Bisher ${state}. ${words.open}` : ''}`, onclick: (e) => {
     if (parts) { openShop(s); return; }
     toast(`Noch gesperrt. ${how}.`);
     animate(e.currentTarget, [0, -5, 5, -3, 3, 0].map((x) => ({ transform: `translateX(${x}px)` })), { duration: 380, fill: 'none' });
@@ -296,7 +296,7 @@ $('#codeForm').addEventListener('submit', async (e) => {
   prize.scrollIntoView({ block: 'center' });
   sound('unlock');
   burst(prize);
-  toast(`Freigeschaltet: ${news.join(' und ')}`);
+  toast(`Freigeschaltet: ${news.join(', ').replace(/, ([^,]*)$/, ' und $1')}`);
 });
 
 const spLogo = $('#spLogo').cloneNode(true);

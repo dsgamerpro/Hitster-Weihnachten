@@ -20,7 +20,7 @@ Am Ende gibt es eine Siegerehrung mit Statistik. Danach: nochmal mit allen Karte
 
 Kleine Regeln: Jeder startet mit einer Karte, die zum Ziel zählt. Bei gleichem Jahr sind beide Seiten richtig. Läuft die Zeit ab, zählt die gerade gewählte Lücke. Ist der Haufen leer, gewinnt, wer die meisten Karten hat.
 
-**Toneffekte:** Papier raschelt, Glöckchen klingeln, vor der Auflösung gibt es einen Trommelwirbel. Jedes Design klingt anders: Luna Standard nach Glas und E-Piano, Luna Retro nach Orgel, Bongos und Wah-Wah, Luna Legendär nach Harfe, Fanfare und Applaus, alle drei mit Bellen, Schnuppern und Winseln. Fabio Standard klingt nach DJ-Pult, Fabio Mustang Holo nach V8 und Synthesizer. An- und ausschalten lassen sie sich im Spielmenü und in den Einstellungen. Ist das iPhone stumm geschaltet, sind sie unter Umständen nur zu hören, solange Musik läuft.
+**Toneffekte:** Papier raschelt, Glöckchen klingeln, vor der Auflösung gibt es einen Trommelwirbel. Jedes Design klingt anders: Luna Standard nach Glas und E-Piano, Luna Retro nach Orgel, Bongos und Wah-Wah, Luna Legendär nach Harfe, Fanfare und Applaus, alle drei mit Bellen, Schnuppern und Winseln. Fabio Standard klingt nach DJ-Pult, Fabio Mustang Holo nach V8 und Synthesizer. Dario Standard klingt nach Wähltönen, Piano und Fingerschnipsen, Dario Ultra Glasfaser nach Glas, Lichtimpulsen und einem alten Modem. An- und ausschalten lassen sie sich im Spielmenü und in den Einstellungen. Ist das iPhone stumm geschaltet, sind sie unter Umständen nur zu hören, solange Musik läuft.
 
 Tipp: Auf dem Handy über „Zum Home-Bildschirm“ hinzufügen, dann startet die App wie eine normale App.
 
@@ -71,12 +71,16 @@ Ein Tipp auf den runden Kopf neben dem Namen ändert das Bild: Spotify-Bild, eig
 | Luna Standard, hell und modern in Porzellanweiß und Flieder, mit Glasklängen | `skins/lunastandard/` |
 | Luna Retro, Zeichentrick aus den Siebzigern, mit Orgel, Bongos und Wah-Wah | `skins/lunaretro/` |
 | Fabio Standard, Comic am DJ-Pult in Kobaltblau, Weiß und Rot, mit Scratches, Beats und Lufthupe | `skins/fabiostandard/` |
+| Dario Standard, Comic am DJ-Pult in Magenta, Weiß und Schwarz, mit Wähltönen, Piano und Fingerschnipsen | `skins/dariostandard/` |
 | 👑 Luna Legendär, Weltstar in Schwarz und Gold, mit Harfe, Fanfare und Applaus (**erst nach einem Sieg**) | `skins/lunalegende/` |
 | 🏁 Fabio Mustang Holo, Neonnacht mit Holo-Folie, V8, Hupe und Synthesizer (**erst mit allen fünf Teilen aus der Werkstatt**) | `skins/fabiomustang/` |
+| 🌐 Dario Ultra Glasfaser, Lichtfasern in Magenta und Türkis mit Holo-Folie, Laser und Modem (**erst mit allen fünf Abschnitten der Leitung**) | `skins/darioglasfaser/` |
 
 In den Luna-Designs spielt **Luna** mit, ein weißer Malteser mit Kopfhörern: Luna legt im Hauptmenü auf, grübelt beim Einsortieren, gibt bei richtigen Karten Pfote und schläft in der Pause. Wer Luna im Hauptmenü, in der Pause oder bei der Siegerehrung antippt, bekommt ein Wuff. Als Profilbild gibt es Luna in jedem Design.
 
 In den Fabio-Designs steht **Fabio** am Pult und macht dasselbe: auflegen, grübeln, Daumen hoch, Nickerchen in der Pause. Antippen lohnt sich auch hier. Fabio gibt es ebenfalls in jedem Design als Profilbild.
+
+In den Dario-Designs legt **Dario** auf, mal im Sakko, mal in der leuchtenden Jacke. Auch Dario lässt sich antippen und ist in jedem Design als Profilbild dabei.
 
 ### Luna Legendär freispielen
 
@@ -107,6 +111,24 @@ Der Mustang steht zerlegt in der Werkstatt (**Einstellungen → Design**, auf di
 
 Im Design selbst fährt der Mustang bei richtigen Songs unter der Zeitleiste vorbei, bei falschen steigt etwas Qualm auf, und zur Siegerehrung fährt er vor und gibt Lichthupe. Die Straße im Hintergrund rollt im Spiel nur, solange Musik läuft. Die Holo-Folie schimmert unter dem Finger und beim Kippen des Handys. iPhones fragen dafür einmal nach der Erlaubnis für Bewegungsdaten; wer ablehnt, sieht die Folie von selbst schimmern. Mit der Systemeinstellung „Bewegung reduzieren“ bleiben die Effekte aus.
 
+### Dario Ultra Glasfaser freispielen
+
+Dario hängt noch an einem alten Modem mit 56 kbit/s. Unter **Einstellungen → Design** führt die gesperrte Kachel zum Glasfaser-Ausbau: eine Straße bei Nacht, in der fünf Abschnitte vom Verteilerkasten bis zu Darios Fenster fehlen. Jeder geschaffte Abschnitt leuchtet, und bei Dario wird es heller.
+
+| Abschnitt | Aufgabe |
+| --- | --- |
+| Verteiler | Vier richtige Songs in einer Partie (Ziel also mindestens 5 Karten) |
+| Fernstrecke | Zwei richtige Songs, zwischen denen mindestens 30 Jahre liegen |
+| Nadelöhr | Song richtig zwischen zwei eigene Karten legen, die höchstens 10 Jahre auseinanderliegen |
+| Modemkeller | Richtiger Song aus den Neunzigern (1990 bis 1999) |
+| Speedtest | Zwei richtige Songs in je unter 15 Sekunden |
+
+- Es gelten dieselben Regeln wie in der Werkstatt: eine Person, eine Partie, Abrechnung danach, höchstens zwei Abschnitte auf einmal. Ein Sieg ist nicht nötig.
+- Werkstatt und Leitung laufen nebeneinander. Eine Partie kann für beide etwas bringen.
+- Liegt die ganze Leitung, sitzt Dario nach der Siegerehrung noch im Dunkeln. Ein Druck auf **Licht an** startet die Einwahl, die Geschwindigkeit klettert bis 10 Gbit/s, dann geht das Licht an. Das Profilbild mit der leuchtenden Jacke gibt es dazu.
+
+Im Design selbst schießen bei richtigen Songs Lichtimpulse unter der Zeitleiste durch, bei falschen reißt die Leitung, und zur Siegerehrung wächst ein Strauß aus Glasfasern. Die Lichter im Hintergrund laufen im Spiel nur, solange Musik läuft. Für Folie und „Bewegung reduzieren“ gilt dasselbe wie beim Mustang.
+
 ### Alles auf einmal freischalten
 
 Für einzelne Personen gibt es einen geheimen Code. In **Einstellungen → Design** fünfmal schnell auf das Wort „Design“ tippen, dann erscheint ein kleines Feld. Stimmt der Code, sind auf diesem Handy alle Belohnungen frei, auch spätere. Im Projekt steht nur sein Fingerabdruck (`CODE` in `js/reward.js`), nicht der Code selbst.
@@ -123,7 +145,7 @@ Ein neues Design, zum Beispiel für Ostern:
 4. Wer ein Maskottchen möchte: Bilder als WebP in `img/` legen und in `skin.js` unter `pics` eintragen (`dj`, `idle`, `playing`, `choose`, `thinking`, `correct`, `incorrect`, `winner`, `waiting`). Die App zeigt sie von selbst an der passenden Stelle. Ohne `pics` bleibt alles wie im Standard-Design. Vorlage: `skins/lunastandard/`.
 5. Symbole in `icons/` und die Angaben in `manifest.webmanifest` anpassen.
 6. In `js/skin.js` importieren und in die Liste `SKINS` eintragen. Mehr ist nicht nötig, die Auswahl erscheint von selbst.
-7. Soll das Design eine Belohnung sein: in `skin.js` den Eintrag `lock` ergänzen, wie bei `skins/lunalegende/` (nach einem Sieg) oder `skins/fabiomustang/` (Teile für die Werkstatt, `lock.parts`). Belohnungen stehen in `SKINS` am Ende.
+7. Soll das Design eine Belohnung sein: in `skin.js` den Eintrag `lock` ergänzen, wie bei `skins/lunalegende/` (nach einem Sieg) oder mit einer Baustelle wie bei `skins/fabiomustang/` und `skins/darioglasfaser/`: `lock.parts` sind die Aufgaben (`got` bekommt, was eine Person geschafft hat, siehe `feats` in `js/game.js`), `lock.picture` zeichnet den Stand, `lock.words` sind die Texte dazu. Belohnungen stehen in `SKINS` am Ende.
 8. Soll etwas durchs Bild fliegen: in `skin.js` unter `fx` Funktionen für `right`, `wrong`, `roll`, `finale`, `start`, `worn` oder `pet` eintragen. Während einer Partie (`start`, `roll`, `right`, `wrong`) liegen sie immer hinter Karten, Texten und Knöpfen. Vorlage: `skins/fabiomustang/`.
 
 Welches Design neue Besucher sehen, bestimmt der erste Eintrag in `SKINS` und die gleiche Angabe im Kopf von `index.html`.
@@ -170,12 +192,12 @@ Reine statische Seite ohne Server und ohne Build, gehostet über GitHub Pages au
 | `js/like.js` | Gehörten Song zu den eigenen Lieblingssongs hinzufügen |
 | `js/skin.js`, `skins/` | Designs |
 | `js/finale.js` | Siegerehrung |
-| `js/reward.js` | Belohnungen: Designs mit Sieg, Werkstatt oder Code freischalten, Feier |
+| `js/reward.js` | Belohnungen: Designs mit Sieg, Baustelle (Werkstatt, Leitung) oder Code freischalten, Feier |
 | `js/player.js`, `js/spotify.js` | Wiedergabe und Spotify-Zugriff |
 | `js/sound.js` | Toneffekte, im Browser erzeugt, ohne Tondateien |
 
 Playlists, Jahre, Profilbilder, freigespielte Designs, die laufende Partie und die Anmeldung liegen nur im `localStorage` des Handys unter dem Präfix `merryhits.`. Alle Seiten unter `dsgamerpro.github.io` teilen sich denselben Speicher, deshalb braucht jede App dort einen eigenen Präfix.
 
-GitHub Pages lässt Browser Dateien 10 Minuten zwischenspeichern. Deshalb hängt an allen CSS-, JS- und Icon-Verweisen eine Versionsnummer (`?v=13`). Bei jeder Änderung überall um eins erhöhen, dann laden Handys sofort die neuen Dateien.
+GitHub Pages lässt Browser Dateien 10 Minuten zwischenspeichern. Deshalb hängt an allen CSS-, JS- und Icon-Verweisen eine Versionsnummer (`?v=14`). Bei jeder Änderung überall um eins erhöhen, dann laden Handys sofort die neuen Dateien.
 
 Die frühere Fassung mit gedruckten Karten steckt in der Git-Historie (Commit `02bc33f`).
