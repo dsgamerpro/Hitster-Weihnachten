@@ -1,13 +1,13 @@
 // Bildschirm „Neues Spiel“: ein Handy oder mehrere, Musik, Mitspieler samt Reihenfolge, Ziel und Zeitlimit.
-import { APP_NAME } from './config.js?v=14';
-import * as G from './game.js?v=14';
-import * as lib from './library.js?v=14';
-import * as host from './host.js?v=14';
-import { qrSvg } from './qr.js?v=14';
-import { chooseFace, faceEl, resolveFace, spotifyFace, onAccount, me, saveMe } from './faces.js?v=14';
-import { t } from './skin.js?v=14';
-import { drawOffer } from './like.js?v=14';
-import { $, h, icon, cover, toast, plural, buzz, animate, ask } from './ui.js?v=14';
+import * as G from './game.js?v=15';
+import * as lib from './library.js?v=15';
+import * as host from './host.js?v=15';
+import { qrSvg } from './qr.js?v=15';
+import { nice, roomLink, shareRoom } from './room.js?v=15';
+import { chooseFace, faceEl, resolveFace, spotifyFace, onAccount, me, saveMe } from './faces.js?v=15';
+import { t } from './skin.js?v=15';
+import { drawOffer } from './like.js?v=15';
+import { $, h, icon, cover, toast, plural, buzz, animate, ask } from './ui.js?v=15';
 
 const KEY = 'merryhits.aufbau';
 const GOALS = [5, 10, 15, 20, 30];
@@ -49,7 +49,7 @@ export function initSetup(o) {
   $('#goalPresets').replaceChildren(...GOALS.map((n) => h('button', { type: 'button', 'data-v': n, text: n, onclick: () => setGoal(n) })));
   $('#timePresets').replaceChildren(...TIMES.map((n) => h('button', { type: 'button', 'data-v': n, text: n ? (n < 120 ? `${n} s` : '2 min') : 'Ohne', onclick: () => setTime(n) })));
   $('#qr').addEventListener('click', () => $('#roomCard').classList.toggle('big'));
-  $('#btnShare').addEventListener('click', share);
+  $('#btnShare').addEventListener('click', () => shareRoom(host.roomCode()));
   $('#btnNewCode').addEventListener('click', async () => {
     if (!(await ask({ title: 'Neuen Code erzeugen?', text: 'Wer schon verbunden ist, fliegt raus und muss neu scannen.', yes: 'Neuer Code' }))) return;
     await host.freshRoom(profile());
@@ -86,6 +86,9 @@ export function openSetup() {
   drawMusic();
 }
 
+/** Dieses Handy hat eine Runde übernommen: Der Aufbau zeigt ab jetzt „Mehrere Handys“. */
+export function hostMany() { state.phones = 'many'; save(); }
+
 function setPhones(v) {
   state.phones = v;
   save();
@@ -101,25 +104,15 @@ function openRoom() {
   tellGuests();
   drawRoom();
 }
-const link = () => `${opts.home()}#spiel=${host.roomCode()}`;
 
 export function drawRoom() {
   if (!many() || !host.isOpen()) return;
   const code = host.roomCode();
-  if (code !== shownCode) { shownCode = code; $('#qr').innerHTML = qrSvg(link()); $('#roomCode').textContent = `${code.slice(0, 3)} ${code.slice(3)}`; }
+  if (code !== shownCode) { shownCode = code; $('#qr').innerHTML = qrSvg(roomLink(code)); $('#roomCode').textContent = nice(code); }
   const here = host.roster().filter((p) => p.kind === 'guest' && !p.off).length;
   const box = $('#roomState');
   box.classList.toggle('on', host.linked());
   box.textContent = !host.linked() ? 'Verbindung wird aufgebaut …' : here ? `${plural(here, 'Handy ist', 'Handys sind')} verbunden` : 'Bereit. Noch ist niemand dazugekommen.';
-}
-
-async function share() {
-  const data = { title: APP_NAME, text: `Spiel mit! Code: ${host.roomCode()}`, url: link() };
-  try {
-    if (navigator.share) { await navigator.share(data); return; }
-    await navigator.clipboard.writeText(data.url);
-    toast('Link kopiert');
-  } catch (e) { if (e.name !== 'AbortError') toast('Teilen klappt hier nicht. Nehmt den QR-Code.'); }
 }
 
 function tellGuests() {

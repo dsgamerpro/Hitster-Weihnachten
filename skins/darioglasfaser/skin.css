@@ -58,7 +58,7 @@ body[data-screen="game"][data-phase="listen"] .mesh { opacity: 0.4; }
 body[data-screen="game"][data-phase="listen"] .lights { opacity: 0.8; }
 
 /* ---------- Dunkles Glas, leuchtende Kanten ---------- */
-.logo h1, .bar h1, .primary, .secondary, .handoff h2, .hand-sub, .end-name, .end-h, .verdict-text b, .pile-text h2, .status, .menu-item b, .sheet-head h2, .ask h2, .prose h3, .ty, .now p b, .podium .step, .tile b, .switcher b, .awards b, .scores b { font-style: italic; }
+.logo h1, .bar h1, .primary, .secondary, .handoff h2, .hand-sub, .end-name, .end-h, .verdict-text b, .pile-text h2, .status, .menu-item b, .sheet-head h2, .ask h2, .prose h3, .ty, .now p b, .podium .step, .tile b, .switcher b, .awards b, .scores b, .hero-text h2, .skin-tile b, .news b { font-style: italic; }
 .logo h1 { letter-spacing: -0.02em; filter: drop-shadow(3px 4px 0 #7a0a5c) drop-shadow(0 0 16px rgb(255 47 168 / 0.55)); }
 .logo h1 span { color: #fff; padding-right: 0.05em; }
 .logo h1 span + span { color: #ff6fbf; background: linear-gradient(100deg, #ff5cb4, #ffb0e0 40%, #b6a4ff 66%, #40fcff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-right: 0.08em; }
@@ -96,15 +96,15 @@ dialog.sheet::backdrop { background: rgb(10 2 20 / 0.7); }
 
 /* ---------- Schallplatte und Pult: schwarzes Glas, Licht von unten ---------- */
 .vinyl { background: #12061f; }
-.vinyl .spin { background: url("img/vinyl.webp?v=14") center / 100% 100% no-repeat; }
+.vinyl .spin { background: url("img/vinyl.webp?v=15") center / 100% 100% no-repeat; }
 .vinyl .grooves, .vinyl .label { display: none; }
 .now .mini.pic .spin { background: none; }
 .now .mini.pic .grooves { display: block; }
 .turntable::before { display: none; }
 /* Der Lichtring dreht sich hinter Dario */
-.menu-disc::before { content: ""; position: absolute; z-index: -1; inset: -7%; background: url("img/halo.svg?v=14") center / contain no-repeat; animation: spin 26s linear infinite; }
+.menu-disc::before { content: ""; position: absolute; z-index: -1; inset: -7%; background: url("img/halo.svg?v=15") center / contain no-repeat; animation: spin 26s linear infinite; }
 .menu-disc { isolation: isolate; }
-.menu-disc .foil { -webkit-mask-image: url("img/dj-folie.webp?v=14"); mask-image: url("img/dj-folie.webp?v=14"); }
+.menu-disc .foil { -webkit-mask-image: url("img/dj-folie.webp?v=15"); mask-image: url("img/dj-folie.webp?v=15"); }
 .menu-disc .foil, .menu-disc .buddy[data-pic="dj"] { animation: none; } /* Folie und Bild müssen genau übereinanderliegen */
 .deck { box-shadow: 0 0 0 2px #0d0418, 0 0 0 3.5px rgb(255 111 191 / 0.7), 0 18px 46px 2px rgb(255 47 168 / 0.32), 0 26px 60px 6px rgb(64 252 255 / 0.18), inset 0 -5px 0 var(--deck-edge), inset 0 1px 0 rgb(255 200 235 / 0.5); }
 .deck[data-state="playing"]::before { animation: spin 2.4s linear infinite; }
@@ -125,14 +125,14 @@ dialog.sheet::backdrop { background: rgb(10 2 20 / 0.7); }
 .ribbon, .gift .bow, .bow-box, .sleeve span { display: none; }
 .paper, .sleeve { border-radius: 10px; }
 .paper { box-shadow: 0 5px 12px -2px rgb(0 0 0 / 0.75), inset 0 0 0 1px rgb(255 205 238 / 0.55); }
-.gift::before { content: ""; position: absolute; inset: 4%; left: 14%; right: -6%; border-radius: 50%; background: url("img/vinyl.webp?v=14") center / 100% 100%; } /* die Platte schaut heraus */
+.gift::before { content: ""; position: absolute; inset: 4%; left: 14%; right: -6%; border-radius: 50%; background: url("img/vinyl.webp?v=15") center / 100% 100%; } /* die Platte schaut heraus */
 .gift.half::before { display: none; }
-.g0 .paper, .sleeve.g0 { background: url("img/sleeve-sun.webp?v=14") center / cover; }
-.g1 .paper, .sleeve.g1 { background: url("img/sleeve-dots.webp?v=14") center / cover; }
-.g2 .paper, .sleeve.g2 { background: url("img/sleeve-waves.webp?v=14") center / cover; }
-.g3 .paper, .sleeve.g3 { background: url("img/sleeve-stripes.webp?v=14") center / cover; }
-.g4 .paper, .sleeve.g4 { background: url("img/waiting.webp?v=14") 50% 100% / 80% no-repeat, radial-gradient(circle at 50% 58%, rgb(255 47 168 / 0.65), transparent 60%), repeating-radial-gradient(circle at 0 100%, #240c44 0 6%, #6421df 6% 6.8%, #240c44 6.8% 12%, #e20074 12% 12.8%); }
-.g5 .paper, .sleeve.g5 { background: url("img/choose.webp?v=14") 50% 100% / 84% no-repeat, linear-gradient(118deg, #40fcff, #9d7bff 34%, #ff2fa8 66%, #ffd0ee); }
+.g0 .paper, .sleeve.g0 { background: url("img/sleeve-sun.webp?v=15") center / cover; }
+.g1 .paper, .sleeve.g1 { background: url("img/sleeve-dots.webp?v=15") center / cover; }
+.g2 .paper, .sleeve.g2 { background: url("img/sleeve-waves.webp?v=15") center / cover; }
+.g3 .paper, .sleeve.g3 { background: url("img/sleeve-stripes.webp?v=15") center / cover; }
+.g4 .paper, .sleeve.g4 { background: url("img/waiting.webp?v=15") 50% 100% / 80% no-repeat, radial-gradient(circle at 50% 58%, rgb(255 47 168 / 0.65), transparent 60%), repeating-radial-gradient(circle at 0 100%, #240c44 0 6%, #6421df 6% 6.8%, #240c44 6.8% 12%, #e20074 12% 12.8%); }
+.g5 .paper, .sleeve.g5 { background: url("img/choose.webp?v=15") 50% 100% / 84% no-repeat, linear-gradient(118deg, #40fcff, #9d7bff 34%, #ff2fa8 66%, #ffd0ee); }
 .g4 .paper::before, .sleeve.g4::before, .g5 .paper::before, .sleeve.g5::before { content: "?"; position: absolute; right: 7%; top: 7%; width: 25%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: #160726; color: #fff; box-shadow: 0 0 0 2px #40fcff; font: italic 900 calc(var(--card, 220px) * 0.15) / 1 var(--font-display); }
 .sleeve { box-shadow: 0 18px 40px -16px #000, 0 0 34px rgb(255 47 168 / 0.5), inset 0 0 0 1px rgb(255 205 238 / 0.55); }
 /* Aufgerissen wird die Holo-Folie, die Hülle bleibt heil */
@@ -146,8 +146,8 @@ dialog.sheet::backdrop { background: rgb(10 2 20 / 0.7); }
 
 /* ---------- Siegerehrung ---------- */
 .gold { isolation: isolate; }
-.gold::before { content: ""; position: absolute; z-index: -1; left: 50%; bottom: -6%; width: 116%; aspect-ratio: 1; margin-left: -58%; background: url("img/halo.svg?v=14") center / contain no-repeat; animation: spin 22s linear infinite; }
-.gold .foil { inset: auto; left: 5%; bottom: -10%; width: 90%; aspect-ratio: 1; -webkit-mask-image: url("img/winner-folie.webp?v=14"); mask-image: url("img/winner-folie.webp?v=14"); }
+.gold::before { content: ""; position: absolute; z-index: -1; left: 50%; bottom: -6%; width: 116%; aspect-ratio: 1; margin-left: -58%; background: url("img/halo.svg?v=15") center / contain no-repeat; animation: spin 22s linear infinite; }
+.gold .foil { inset: auto; left: 5%; bottom: -10%; width: 90%; aspect-ratio: 1; -webkit-mask-image: url("img/winner-folie.webp?v=15"); mask-image: url("img/winner-folie.webp?v=15"); }
 .gold .buddy[data-pic="winner"] { animation: none; }
 .gold-disc { box-shadow: 0 16px 34px -12px #000, 0 0 0 4px #160726, 0 0 0 6px #ff6fbf, 0 0 40px 6px rgb(64 252 255 / 0.45); }
 .gold-disc .grooves { display: none; }

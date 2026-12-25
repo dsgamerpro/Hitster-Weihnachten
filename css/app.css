@@ -156,8 +156,8 @@ ul, ol { list-style: none; padding: 0; }
 }
 .hat { position: absolute; width: 34%; height: auto; aspect-ratio: 5 / 4; right: 2%; top: -12%; transform: rotate(30deg); stroke: none; pointer-events: none; filter: drop-shadow(0 4px 6px rgb(var(--shade) / 0.25)); }
 .menu { width: min(420px, 100%); display: grid; gap: 10px; }
-.menu-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; }
-.menu-row .text-btn { display: inline-flex; align-items: center; gap: 7px; }
+.menu-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 8px; }
+.menu-row .text-btn { display: inline-flex; align-items: center; gap: 7px; font-size: 0.93rem; }
 .menu-row svg { width: 19px; height: 19px; }
 
 /* ---------- Profilbilder ---------- */
@@ -171,7 +171,7 @@ ul, ol { list-style: none; padding: 0; }
 .face-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 10px; justify-items: center; }
 .face-choice { border: 0; background: none; padding: 2px; border-radius: 50%; }
 .face-choice.on { box-shadow: 0 0 0 3px var(--second); }
-.sr { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; white-space: nowrap; opacity: 0; pointer-events: none; }
 label.menu-item { cursor: pointer; position: relative; }
 label.menu-item:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
 
@@ -317,37 +317,75 @@ label.menu-item:focus-within { outline: 3px solid var(--accent); outline-offset:
 .tile { cursor: pointer; }
 .tile span { display: grid; gap: 3px; align-content: start; height: 100%; padding: 12px 14px; background: var(--panel); border: 1px solid transparent; border-radius: 16px; }
 .tile b { font-family: var(--font-display); font-weight: 900; }
-.tile img { border-radius: 13px; margin-bottom: 6px; box-shadow: 0 3px 8px -3px rgb(var(--shade) / 0.4); }
-.skins { clear: both; }
-.skins + p { margin-top: 10px; }
-/* Geheimer Code: Die Zeile „Design“ ist etwas höher, damit man sie gut trifft */
-#skinTitle { padding: 10px 0; margin: -10px 0 -4px; }
+/* Geheimer Code: Die Überschrift „Skins“ ist etwas höher, damit man sie gut trifft */
+#skinTitle { padding: 10px 0; }
 .code-form { display: flex; gap: 8px; }
 .code-form input { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; font-size: max(16px, 1rem); border: 1px solid rgb(var(--ink-rgb) / 0.18); border-radius: 12px; background: var(--surface); }
-/* Belohnung: eigene breite Kachel, solange gesperrt mit Schattenriss */
-/* Bei ungerader Zahl nimmt das letzte freie Design die ganze Zeile */
-.tile.skin:nth-child(odd):not(.prize):has(+ .prize) { grid-column: 1 / -1; }
-.tile.skin:nth-child(odd):not(.prize):has(+ .prize) span { grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; }
-.tile.skin:nth-child(odd):not(.prize):has(+ .prize) img { grid-row: 1 / span 2; margin: 0; }
-.tile.skin:nth-child(odd):not(.prize):has(+ .prize) b { align-self: end; }
-.tile.prize { grid-column: 1 / -1; padding: 0; border: 0; background: none; text-align: left; }
-.tile.prize span { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 14px; align-items: center; background: radial-gradient(circle at 12% 50%, #6d2fc0, transparent 52%), #140d24; border-color: #d9a53a; color: #fff3cd; }
-.tile.prize img { grid-row: 1 / span 2; width: 64px; height: 64px; margin: 0; }
-.tile.prize b { align-self: end; }
-.tile.prize small { grid-column: 2; align-self: start; color: #cfc2e6; }
-.tile.prize svg { grid-area: 1 / 3 / span 2; width: 26px; height: 26px; color: #f2c35a; }
-.tile.prize.locked img { object-fit: contain; border-radius: 0; box-shadow: none; filter: brightness(0) drop-shadow(0 0 5px rgb(242 195 90 / 0.8)); }
-.tile.prize.locked:active { transform: scale(0.98); }
-.tile.prize em { display: block; height: 7px; margin: 7px 0 3px; border-radius: 7px; background: linear-gradient(90deg, #40fcff, #fe4fd2) 0 0 / calc(var(--part) * 100%) 100% no-repeat, rgb(255 255 255 / 0.16); }
-.tile.prize strong { color: #fff; font-variant-numeric: tabular-nums; }
-/* Mit Regenbogenrand */
-.tile.prize.holo span { border: 2px solid transparent; color: #fff; background: radial-gradient(circle at 12% 50%, #4b2bd0, transparent 56%) padding-box, linear-gradient(#0d0b2e, #0d0b2e) padding-box, linear-gradient(110deg, #40fcff, #8f7bff 30%, #fe4fd2 60%, #ffd9a8 80%, #40fcff) border-box; }
-.tile.prize.holo small { color: #c9c4f2; }
-.tile.prize.holo svg { color: #40fcff; }
-.tile.prize.holo.locked img { filter: none; }
-.tile.prize.glas span { background: radial-gradient(circle at 12% 50%, #8a0f78, transparent 56%) padding-box, linear-gradient(#170a2b, #170a2b) padding-box, linear-gradient(110deg, #e20074, #ff5cc0 30%, #9d7bff 60%, #40fcff) border-box; }
-.tile.prize.glas small { color: #e6c6ea; }
-.tile.prize.glas em { background: linear-gradient(90deg, #ff2fa8, #40fcff) 0 0 / calc(var(--part) * 100%) 100% no-repeat, rgb(255 255 255 / 0.16); }
+
+/* ---------- Skins ---------- */
+/* Jede Stufe hat ihre Randfarbe, sie steht aber auch immer als Wort dabei */
+:is(.skin-hero, .skin-tile) { --rank: #8d99a8; --rank-ink: #10151c; }
+.rank-figur { --rank: #4aa3ff; --rank-ink: #04162b; }
+.rank-legende { --rank: #f2c35a; --rank-ink: #2a1a00; }
+.rank-holo { --rank: #ff6fd0; --rank-ink: #2a0520; --edge: linear-gradient(110deg, #40fcff, #8f7bff 30%, #fe4fd2 60%, #ffd9a8 80%, #40fcff); }
+.skin-count { margin-left: auto; padding: 5px 12px; border-radius: 999px; background: var(--panel); font-weight: 800; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.skin-hero { padding: 3px; border-radius: 28px; background: var(--edge, var(--rank)); box-shadow: 0 14px 30px -18px rgb(var(--shade) / 0.6); }
+.hero-stage { position: relative; display: grid; place-items: center; height: clamp(190px, 38svh, 330px); border-radius: 25px 25px 0 0; overflow: hidden; background: var(--scene); touch-action: pan-y; }
+.hero-stage::before { content: ""; position: absolute; left: 50%; top: 50%; width: 150%; aspect-ratio: 1; transform: translate(-50%, -50%); background: repeating-conic-gradient(rgb(255 255 255 / 0.1) 0 9deg, transparent 9deg 24deg); -webkit-mask: radial-gradient(closest-side, #000 20%, transparent 78%); mask: radial-gradient(closest-side, #000 20%, transparent 78%); }
+.hero-stage img { position: relative; height: 94%; width: auto; max-width: 84%; object-fit: contain; pointer-events: none; filter: drop-shadow(0 12px 14px rgb(0 0 0 / 0.38)); }
+.plain .hero-stage img { height: 62%; border-radius: 26%; }
+.locked.rank-legende .hero-stage img { filter: brightness(0) drop-shadow(0 0 12px rgb(242 195 90 / 0.85)); }
+.hero-rank { position: absolute; z-index: 1; left: 12px; top: 12px; padding: 5px 12px; border-radius: 999px; background: var(--rank); color: var(--rank-ink); font-family: var(--font-display); font-weight: 900; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.hero-turn { position: absolute; z-index: 1; left: 6px; top: 50%; width: 44px; height: 44px; margin-top: -22px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; color: #fff; background: rgb(0 0 0 / 0.34); }
+.hero-turn.next { left: auto; right: 6px; transform: rotate(180deg); }
+.hero-turn:active { background: rgb(0 0 0 / 0.55); }
+.hero-text { display: grid; gap: 8px; padding: 14px 16px 16px; border-radius: 0 0 25px 25px; background: var(--surface); }
+.hero-text h2 { font-family: var(--font-display); font-weight: 900; font-size: 1.6rem; line-height: 1.1; letter-spacing: -0.02em; }
+#heroAbout { color: var(--muted); }
+.hero-extras { display: flex; flex-wrap: wrap; gap: 6px; }
+.hero-extras li { padding: 3px 10px; border-radius: 999px; background: var(--panel); font-size: 0.82rem; font-weight: 700; }
+.hero-text .primary { margin-top: 4px; }
+.hero-bar { display: flex; align-items: center; gap: 10px; font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+.hero-bar i { flex: 1; height: 9px; border-radius: 9px; background: linear-gradient(90deg, #22b8c9, #d63bb0) 0 0 / calc(var(--part) * 100%) 100% no-repeat, var(--track); }
+.skin-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 10px; }
+.skin-tile { display: grid; gap: 6px; align-content: start; padding: 0; border: 0; background: none; color: var(--ink); text-align: center; }
+.skin-tile .pic { position: relative; display: block; aspect-ratio: 1; border: 3px solid transparent; border-radius: 20px; overflow: hidden; background: var(--scene) padding-box, var(--edge, linear-gradient(var(--rank), var(--rank))) border-box; }
+.skin-tile img { width: 100%; height: 100%; object-fit: contain; }
+.skin-tile.plain img { padding: 18%; }
+.skin-tile.locked.rank-legende img { filter: brightness(0) drop-shadow(0 0 6px rgb(242 195 90 / 0.9)); }
+.skin-tile b { font-family: var(--font-display); font-weight: 800; font-size: 0.86rem; line-height: 1.2; text-wrap: balance; }
+.skin-tile[aria-pressed="true"] .pic { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--main); }
+.skin-tile:active .pic { transform: scale(0.96); }
+.skin-tile .pic svg { position: absolute; right: 5px; top: 5px; width: 28px; height: 28px; padding: 5px; border-radius: 50%; background: rgb(0 0 0 / 0.6); color: #fff; }
+.skin-tile.on .pic svg { background: #fff; color: #14733f; stroke-width: 3; }
+.skin-tile .pic i { position: absolute; right: 5px; top: 5px; padding: 3px 9px; border-radius: 999px; background: #ffdf3d; color: #241a00; font-style: normal; font-weight: 900; font-size: 0.74rem; }
+.skin-tile em { position: absolute; left: 8px; right: 8px; bottom: 7px; height: 7px; border-radius: 7px; background: linear-gradient(90deg, #40fcff, #fe4fd2) 0 0 / calc(var(--part) * 100%) 100% no-repeat, rgb(255 255 255 / 0.28); }
+@media (min-width: 600px) { .skin-grid { grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); } }
+/* Handy quer: Vorschau und Text nebeneinander */
+@media (max-height: 480px) and (min-width: 560px) {
+  .skin-hero { display: grid; grid-template-columns: 1fr 1fr; }
+  .hero-stage { height: auto; min-height: 210px; border-radius: 25px 0 0 25px; }
+  .hero-text { align-content: center; border-radius: 0 25px 25px 0; }
+}
+/* ---------- Neuigkeiten ---------- */
+.news { display: grid; gap: 16px; }
+.news li { display: flex; gap: 14px; align-items: flex-start; }
+.news svg { flex: none; width: 42px; height: 42px; padding: 9px; border-radius: 13px; background: var(--panel); color: var(--main); }
+.news div { display: grid; gap: 2px; min-width: 0; }
+.news b { font-family: var(--font-display); font-weight: 800; font-size: 1.04rem; line-height: 1.25; }
+.news small { color: var(--muted); font-size: 0.9rem; line-height: 1.4; }
+.news-v { padding-top: 4px; font-weight: 800; }
+.notice.update { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; text-align: left; font-size: 0.95rem; }
+.notice.update svg { flex: none; width: 22px; height: 22px; }
+/* Zwei Knöpfe nebeneinander im Hauptmenü */
+.menu-pair { display: grid; grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr); gap: 10px; }
+.menu-pair .menu-item { position: relative; gap: 9px; padding: 8px 11px; }
+.menu-pair .menu-item b { font-size: 0.97rem; }
+.menu-pair .menu-item small { font-size: 0.8rem; }
+.menu-pair .menu-item img { flex: none; border-radius: 10px; }
+.dot { position: absolute; right: 9px; top: 9px; width: 13px; height: 13px; border-radius: 50%; background: #e3173a; box-shadow: 0 0 0 3px var(--surface); }
+@media (max-width: 374px) { .skin-tile b { font-size: 0.76rem; } .menu-pair .menu-item small { font-size: 0.71rem; letter-spacing: -0.01em; } .menu-pair { gap: 8px; } .menu-pair .menu-item { gap: 7px; padding: 6px 9px; } .menu-pair .menu-item > svg:first-child { width: 22px; height: 22px; } .menu-pair .menu-item img { width: 28px; height: 28px; } .menu-pair .menu-item b { font-size: 0.86rem; letter-spacing: -0.02em; } }
+
 .room { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; align-items: center; }
 .room .qr { width: min(38vw, 150px); aspect-ratio: 1; padding: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; }
 .room .qr svg { display: block; width: 100%; height: 100%; }
@@ -357,6 +395,17 @@ label.menu-item:focus-within { outline: 3px solid var(--accent); outline-offset:
 .room-text { display: grid; gap: 4px; min-width: 0; }
 .code { font-family: var(--font-display); font-weight: 900; font-size: min(1.75rem, 12.5vw - 20px); letter-spacing: 0.08em; color: var(--main); white-space: nowrap; } /* passt auch auf 320 Punkte neben den QR-Code */
 .room.big .code { font-size: 1.75rem; }
+/* Code der Runde, auf jedem Handy zu sehen */
+.code-row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; padding: 8px 18px; text-align: left; border: 2px dashed rgb(var(--main-rgb) / 0.45); border-radius: 18px; background: var(--surface); }
+.code-row svg { width: 26px; height: 26px; color: var(--main); }
+.code-row span { flex: 1; display: grid; min-width: 0; line-height: 1.2; }
+.code-row small { color: var(--muted); font-size: 0.8rem; }
+.code-row .code { font-size: 1.35rem; }
+.code-row em { font-style: normal; font-weight: 700; font-size: 0.86rem; color: var(--second); }
+.room-sheet { justify-items: center; text-align: center; }
+.room-sheet .qr { width: min(70vw, 42svh, 300px); aspect-ratio: 1; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; }
+.room-sheet .qr svg { display: block; width: 100%; height: 100%; }
+.room-sheet .code { font-size: 2rem; }
 .room-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; }
 .room-state { grid-column: 1 / -1; width: 100%; margin-top: 8px; padding: 8px 12px; border-radius: 12px; background: var(--panel); font-size: 0.88rem; font-weight: 700; text-align: center; }
 .room-state.on { background: var(--ok-soft); color: var(--ok-ink); }
@@ -407,7 +456,7 @@ label.menu-item:focus-within { outline: 3px solid var(--accent); outline-offset:
 .timer { position: relative; width: 48px; height: 48px; display: grid; place-items: center; }
 .timer svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); stroke-width: 4; }
 .timer circle { stroke: var(--track); }
-.timer .left { stroke: var(--second); stroke-dasharray: 100; transition: stroke-dashoffset 0.2s linear; }
+.timer .left { stroke: var(--second); stroke-dasharray: 100; }
 .timer b { font-variant-numeric: tabular-nums; font-size: 0.98rem; }
 .timer.hurry .left { stroke: var(--bad, var(--main)); }
 .timer.hurry b { color: var(--bad, var(--main)); font-weight: 900; }
@@ -598,7 +647,9 @@ label.menu-item:focus-within { outline: 3px solid var(--accent); outline-offset:
 .like[data-state="saved"], .like[data-state="had"] { background: var(--ok-soft); color: var(--ok-ink); opacity: 1; }
 .wait { flex: none; }
 .wait p { text-align: center; font-weight: 700; color: var(--soft-ink); padding: 6px 0; }
-.net-note { position: absolute; z-index: 40; left: 12px; right: 12px; top: calc(var(--deko-top) + 4px + var(--safe-top)); padding: 12px 16px; border-radius: 16px; background: var(--main); color: var(--on-main, #fff); font-weight: 700; text-align: center; box-shadow: 0 12px 26px -12px rgb(var(--shade) / 0.6); }
+.net-note { position: absolute; z-index: 40; left: 12px; right: 12px; top: calc(var(--deko-top) + 4px + var(--safe-top)); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; padding: 12px 16px; border-radius: 16px; background: var(--main); color: var(--on-main, #fff); font-weight: 700; text-align: center; box-shadow: 0 12px 26px -12px rgb(var(--shade) / 0.6); }
+.net-note.soft { background: var(--ink); color: var(--bg); padding: 7px 16px; font-size: 0.88rem; }
+.net-note .chip { color: var(--ink); }
 .verdict-text b { font-family: var(--font-display); font-weight: 900; font-size: 1.4rem; line-height: 1.25; letter-spacing: -0.02em; }
 .verdict-text b::before { content: "✕"; display: inline-grid; place-items: center; width: 1.25em; height: 1.25em; margin-right: 0.4em; border-radius: 50%; background: var(--bad, var(--main)); color: var(--on-mark, #fff); font-size: 0.8em; vertical-align: 0.06em; }
 .verdict[data-ok="1"] .verdict-text b::before { content: "✓"; background: var(--good, var(--second)); }
@@ -761,7 +812,7 @@ dialog.reveal[open] { display: flex; flex-direction: column; align-items: center
 .reveal.glas.garage { background: radial-gradient(circle at 50% 40%, #2b1042 0, #14071f 50%, #080210 84%); }
 .glas .reveal-luna { filter: brightness(0) drop-shadow(0 0 10px rgb(255 47 168 / 0.8)) drop-shadow(0 0 16px rgb(64 252 255 / 0.5)); }
 .glas.open .reveal-luna { filter: drop-shadow(0 14px 22px rgb(0 0 0 / 0.5)); }
-.glas .reveal-rays { inset: -6%; border-radius: 0; background: url("../skins/darioglasfaser/img/halo.svg?v=14") center / contain no-repeat; -webkit-mask: none; mask: none; animation-duration: 24s; }
+.glas .reveal-rays { inset: -6%; border-radius: 0; background: url("../skins/darioglasfaser/img/halo.svg?v=15") center / contain no-repeat; -webkit-mask: none; mask: none; animation-duration: 24s; }
 .glas .reveal-kicker, .glas .reveal-later { color: #ffb3dc; }
 .reveal.glas h2 { color: #ff8fd0; background-image: linear-gradient(100deg, #ff6fbf, #ffc4e8 36%, #b9a8ff 64%, #40fcff); }
 .glas .reveal-go { color: #fff; background: linear-gradient(100deg, #e20074, #b30a9c 52%, #6421df); box-shadow: 0 16px 30px -14px rgb(255 47 168 / 0.9), 0 0 0 1.5px rgb(255 176 224 / 0.65), inset 0 1px 0 rgb(255 255 255 / 0.5), inset 0 -3px 0 rgb(30 0 60 / 0.35); }
@@ -785,6 +836,23 @@ dialog.reveal[open] { display: flex; flex-direction: column; align-items: center
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes pulse { 50% { opacity: 0.45; } }
 @keyframes up { from { transform: translateY(40px); opacity: 0; } }
+
+/* ---------- Akku schonen ---------- */
+/* Die Deko bewegt sich nur im Hauptmenü und bei der Siegerehrung. Sonst steht sie still, wo sie gerade ist. */
+body:not([data-screen="menu"], [data-screen="skins"], [data-screen="end"]) :is(.deko, #dekoTop) *,
+body:not([data-screen="menu"], [data-screen="skins"], [data-screen="end"]) :is(.deko, #dekoTop) *::before,
+body:not([data-screen="menu"], [data-screen="skins"], [data-screen="end"]) :is(.deko, #dekoTop) *::after { animation-play-state: paused !important; }
+/* Seit einigen Sekunden keine Berührung: Auch alles andere ruht, bis wieder etwas passiert (stir in js/ui.js).
+   Nur die Platte, die gerade spielt, dreht sich weiter. */
+:root[data-rest] :is(.deko, #dekoTop) *, :root[data-rest] :is(.deko, #dekoTop) *::before, :root[data-rest] :is(.deko, #dekoTop) *::after,
+:root[data-rest] :is(.buddy, .hat, .foil, .ring, .gold-rays, .reveal-rays, .street *, .notes i, .deck .vinyl, .ignition, .reveal-lights i, .turntable .spin, .gold-disc .spin),
+:root[data-rest] :is(.foil, .buddy, .avatar-box, .deck, .gold, .menu-disc)::before, :root[data-rest] :is(.foil, .buddy, .avatar-box, .deck, .gold, .menu-disc)::after { animation-play-state: paused !important; }
+/* Akku sparen (Einstellungen): von vornherein nichts, was sich endlos bewegt */
+:root[data-saver] :is(.deko, #dekoTop) *, :root[data-saver] :is(.deko, #dekoTop) *::before, :root[data-saver] :is(.deko, #dekoTop) *::after,
+:root[data-saver] :is(.spin, .buddy, .hat, .foil, .ring, .gold-rays, .reveal-rays, .street *, .deck .vinyl, .timer),
+:root[data-saver] .foil::before { animation-play-state: paused !important; }
+:root[data-saver] .notes { display: none; }
+:root[data-saver] .arm-move { transition: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .ring, .gold-rays, .reveal-rays, .deck .vinyl, .timer, .notes i, .avatar-box .hat { animation: none !important; }

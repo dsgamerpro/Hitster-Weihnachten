@@ -35,6 +35,12 @@ export function shuffle(list, rng = Math.random) {
 
 // ---------------------------------------------------------------- Partie anlegen
 
+/** Gemischter Stapel. Gezogen wird hinten: Songs mit unsicherem Jahr (u) liegen vorn und kommen nur dran, wenn die anderen nicht reichen. */
+export function makeDeck(songs, rng = Math.random) {
+  const part = (u) => shuffle(songs.filter((s) => !!s.u === u).map((s) => s.id), rng);
+  return [...part(true), ...part(false)];
+}
+
 /** So viele Songs braucht eine Partie mindestens: pro Person eine Startkarte und ein Zug. */
 export function minSongs(playerCount) { return playerCount * 2; }
 
@@ -43,7 +49,7 @@ export function comfortableSongs(playerCount, goal, mode = 'turns') { return pla
 
 /**
  * Neue Partie.
- * songs: [{ id, t: Titel, a: Interpret, y: Jahr, c: Cover, d: Länge in ms }]
+ * songs: [{ id, t: Titel, a: Interpret, y: Jahr, c: Cover, d: Länge in ms, u: Jahr unsicher }]
  * players: [{ name, face: Profilbild, dev: Handy, pid: Person (nur beim Spiel mit mehreren Handys) }]
  * used: IDs, die nicht mehr vorkommen sollen (Karten aus vorherigen Runden)
  */
@@ -53,14 +59,14 @@ export function createGame({ players, songs, goal, timeLimit = 0, playlist = {},
   const free = songs.filter((s) => s && s.id && Number.isInteger(s.y) && !usedSet.has(s.id));
   if (free.length < minSongs(players.length)) throw new Error('Zu wenige Songs für diese Runde.');
 
-  const deck = shuffle(free.map((s) => s.id), rng);
+  const deck = makeDeck(free, rng);
   const g = {
     v: 1,
     mode: mode === 'together' ? 'together' : 'turns',
     playlist: { id: playlist.id || '', name: playlist.name || '' },
     goal: clamp(Math.round(goal), LIMITS.goalMin, LIMITS.goalMax),
     timeLimit: timeLimit ? clamp(Math.round(timeLimit), LIMITS.timeMin, LIMITS.timeMax) : 0,
-    songs: Object.fromEntries(free.map((s) => [s.id, { t: s.t, a: s.a, y: s.y, c: s.c || '', d: s.d || 0 }])),
+    songs: Object.fromEntries(free.map((s) => [s.id, { t: s.t, a: s.a, y: s.y, c: s.c || '', d: s.d || 0, ...(s.u ? { u: 1 } : {}) }])),
     players: players.map((p, i) => ({
       name: String((p && p.name) || '').trim() || `Spieler ${i + 1}`,
       color: playerColor(i),

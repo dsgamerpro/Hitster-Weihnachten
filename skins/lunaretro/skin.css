@@ -1,4 +1,5 @@
 /* Design „Luna Retro“: Zeichentrick aus den Siebzigern. Dicke braune Konturen, Sonnenstrahlen und Wellen. */
+@import url("../../css/comic.css?v=15");
 :root {
   --bg: #ffe4ab;
   --surface: #fffaf0;
@@ -24,12 +25,27 @@
   --warn-soft: #ffe39a;
   --warn-ink: #6b4400;
   --brown: #5b2a12;
-  --outline: #3a1a0a;      /* die Tuschelinie um alles */
+  --outline: #3a1a0a;
   --stripes: linear-gradient(90deg, var(--brown) 0 25%, #c8420d 25% 50%, var(--accent) 50% 75%, var(--second) 75%);
   --ring: conic-gradient(#c8420d 0 25%, var(--accent) 25% 50%, var(--second) 50% 75%, var(--brown) 75%);
-  --deck: linear-gradient(#fff0d2 0 58%, #c8420d 58% 66%, #f2a922 66% 74%, #0f6b6b 74%);
-  --deck-edge: #0a4d4d;
+  --deck: linear-gradient(#5b2a12 0 62%, #c8420d 62% 69%, #f2a922 69% 76%, #0f6b6b 76%);
+  --deck-edge: #0a4040;
   --deko-top: 24px;          /* so viel Platz braucht die Welle oben */
+  --outline-rgb: 58 26 10;
+  --pop: rgb(15 100 100 / 0.34);
+  --good: #1a7443;
+  --good-rgb: 26 116 67;
+  --bad: #c4231f;
+  --bad-soft: #ffdfd6;
+  --sash1: #fff0d2;
+  --sash2: #f2a922;
+  --logo1: #ff9a2e;
+  --logo2: #ffd05a;
+  --logo-pop1: #b93c0b;
+  --logo-pop2: #0f6464;
+  --knob: #5a3a28;
+  --shout: #ffc83d;
+  --shout-oops: #d5efe6;
   color-scheme: light;
 }
 
@@ -48,41 +64,15 @@ body:not([data-screen="menu"]) .sun { opacity: 0.6; }
 body:not([data-screen="menu"]) .waves { opacity: 0.16; bottom: calc(min(150px, 20svh) - 250px); animation: none; }
 @media (prefers-reduced-motion: reduce) { .waves { animation: none; } }
 
-/* ---------- Alles mit Tuschelinie ---------- */
-.logo h1 { letter-spacing: -0.01em; color: #e2661a; text-shadow: 2.5px 0 var(--outline), -2.5px 0 var(--outline), 0 2.5px var(--outline), 0 -2.5px var(--outline), 1.8px 1.8px var(--outline), -1.8px 1.8px var(--outline), 1.8px -1.8px var(--outline), -1.8px -1.8px var(--outline), 0 6px var(--outline), 2px 5px var(--outline), -2px 5px var(--outline); }
-.logo h1 span + span { color: #f2a922; }
-.primary { border: 2.5px solid var(--outline); box-shadow: 0 4px 0 var(--outline), inset 0 2px 0 rgba(255, 255, 255, 0.28); }
-.primary:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--outline); }
-.primary:disabled { border-color: rgb(58 26 10 / 0.35); }
-.primary.calm { box-shadow: 0 4px 0 var(--outline); }
-.secondary { background: var(--surface); border: 2.5px solid var(--outline); box-shadow: 0 4px 0 var(--outline); }
-.secondary:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--outline); }
-.secondary.armed { background: var(--accent); box-shadow: 0 4px 0 var(--outline); }
-.card, .menu-item, .board, .awards li, .table-wrap, .icon-btn, .chip, .tcard { border: 2px solid var(--outline); box-shadow: 0 3px 0 var(--outline); }
-.chip.strong { border-color: var(--outline); }
-.tile span, .switcher span { border-width: 2px; border-color: rgb(58 26 10 / 0.3); }
-.tcard.ok { border-color: var(--outline); box-shadow: 0 0 0 3px var(--second), 0 6px 0 3px var(--outline); }
-.tcard.bad { border-color: var(--outline); box-shadow: 0 0 0 3px var(--main), 0 6px 0 3px var(--outline); }
-.tcard.secret { border: 4px solid transparent; box-shadow: 0 0 0 2px var(--outline); }
-.tcard.missed { border: 2.5px dashed rgb(58 26 10 / 0.5); box-shadow: none; }
-.scores li { box-shadow: 0 0 0 2px var(--outline); }
-.scores li.on { box-shadow: 0 0 0 2px var(--outline), 0 5px 0 var(--outline); }
-.scores li.done { box-shadow: 0 0 0 2px var(--outline), inset 0 0 0 3px var(--c); }
-.mystery, .podium .step { box-shadow: 0 0 0 2px var(--outline), 0 5px 0 1px var(--outline); }
-.avatar { box-shadow: 0 0 0 5px var(--surface), 0 0 0 8px var(--outline); }
-.pod-face { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--outline); }
-.deck { box-shadow: 0 0 0 3px var(--outline), 0 8px 0 3px var(--outline), inset 0 -5px 0 var(--deck-edge); }
-.deck::before, .turntable .ring { box-shadow: 0 0 0 2.5px var(--outline); }
-.menu-row { gap: 6px 8px; }
-.menu .text-btn { padding: 6px 10px; font-size: 0.9rem; border-radius: 999px; background: var(--surface); border: 2px solid var(--outline); }
-.turntable::before { display: none; }
-.menu-disc .turntable .ring { display: none; }
-dialog.sheet { box-shadow: 0 0 0 3px var(--outline), 0 -20px 60px rgb(var(--ink-rgb) / 0.3); }
-.dock, .verdict { border-top: 3px solid var(--outline); }
+/* ---------- Farben der Siebziger ---------- */
+.notes i:nth-child(even) { color: #0f6464; }
+.podium .step { background: linear-gradient(#3fa39b, #0f6464); }
+.podium .p1 .step { background: linear-gradient(#ffc658, #f2a922); color: var(--outline); }
+.podium .p2 .step { background: linear-gradient(#e8672f, #b93c0b); }
 
 /* ---------- Schallplatte: fertiges Bild, es dreht sich um die Mitte ---------- */
 .vinyl { background: #17141a; }
-.vinyl .spin { background: url("img/vinyl.webp?v=14") center / 100% 100% no-repeat; }
+.vinyl .spin { background: url("img/vinyl.webp?v=15") center / 100% 100% no-repeat; }
 .vinyl .grooves, .vinyl .label { display: none; }
 .now .mini.pic .spin, .gold-disc .spin { background: none; }
 .now .mini.pic .grooves, .gold-disc .grooves { display: block; }
@@ -91,31 +81,26 @@ dialog.sheet { box-shadow: 0 0 0 3px var(--outline), 0 -20px 60px rgb(var(--ink-
 .deck[data-state="tap"] .vinyl::after, .deck[data-state="paused"] .vinyl::after { opacity: 1; }
 
 /* ---------- Kopfhörer sitzen mittig auf dem Bild, Krone gerade ---------- */
-.menu-disc .hat { display: none; }
 .avatar-box .hat { width: 122%; right: -11%; top: -9%; animation: nod 1.2s ease-in-out infinite; transform: none; transform-origin: 50% 80%; }
-@keyframes nod { 50% { transform: translateY(2px) rotate(1.5deg); } }
 .pod-face .hat { width: 78%; right: 11%; top: -44%; transform: none; }
 
 /* ---------- Plattenhüllen: vier Bilder und zwei aus Luna und Muster ---------- */
 .ribbon, .gift .bow, .bow-box, .sleeve span { display: none; }
 .paper, .sleeve { border-radius: 9px; }
-.gift::before { content: ""; position: absolute; inset: 4%; left: 14%; right: -6%; border-radius: 50%; background: url("img/vinyl.webp?v=14") center / 100% 100%; } /* die Platte schaut heraus */
+.gift::before { content: ""; position: absolute; inset: 4%; left: 14%; right: -6%; border-radius: 50%; background: url("img/vinyl.webp?v=15") center / 100% 100%; } /* die Platte schaut heraus */
 .gift.half::before { display: none; }
-.g0 .paper, .sleeve.g0 { background: url("img/sleeve-sun.webp?v=14") center / cover; }
-.g1 .paper, .sleeve.g1 { background: url("img/sleeve-dots.webp?v=14") center / cover; }
-.g2 .paper, .sleeve.g2 { background: url("img/sleeve-waves.webp?v=14") center / cover; }
-.g3 .paper, .sleeve.g3 { background: url("img/sleeve-stripes.webp?v=14") center / cover; }
-.g4 .paper, .sleeve.g4 { background: url("img/waiting.webp?v=14") 50% 84% / 80% no-repeat, repeating-conic-gradient(from 0deg at 50% 62%, #0f6b6b 0 15deg, #2f8c84 15deg 30deg); }
-.g5 .paper, .sleeve.g5 { background: url("img/choose.webp?v=14") 50% 62% / 86% no-repeat, repeating-radial-gradient(circle at 50% 55%, #fff0d2 0 7%, #f2a922 7% 14%, #c8420d 14% 21%, #5b2a12 21% 28%); }
+.g0 .paper, .sleeve.g0 { background: url("img/sleeve-sun.webp?v=15") center / cover; }
+.g1 .paper, .sleeve.g1 { background: url("img/sleeve-dots.webp?v=15") center / cover; }
+.g2 .paper, .sleeve.g2 { background: url("img/sleeve-waves.webp?v=15") center / cover; }
+.g3 .paper, .sleeve.g3 { background: url("img/sleeve-stripes.webp?v=15") center / cover; }
+.g4 .paper, .sleeve.g4 { background: url("img/waiting.webp?v=15") 50% 84% / 80% no-repeat, repeating-conic-gradient(from 0deg at 50% 62%, #0f6b6b 0 15deg, #2f8c84 15deg 30deg); }
+.g5 .paper, .sleeve.g5 { background: url("img/choose.webp?v=15") 50% 62% / 86% no-repeat, repeating-radial-gradient(circle at 50% 55%, #fff0d2 0 7%, #f2a922 7% 14%, #c8420d 14% 21%, #5b2a12 21% 28%); }
 .g4 .paper::before, .sleeve.g4::before { content: "?"; position: absolute; left: 50%; top: 9%; width: 25%; margin-left: -12.5%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: #c8420d; color: #fff0d2; box-shadow: 0 0 0 2px #fff0d2; font: 900 calc(var(--card, 220px) * 0.16) / 1 var(--font-display); }
-.paper, .gift.held .paper, .gift.drag .paper { box-shadow: 0 0 0 2px var(--outline), 0 6px 10px -2px rgb(var(--shade) / 0.5); }
-.sleeve { box-shadow: 0 0 0 2.5px var(--outline), 0 18px 40px -16px rgb(var(--shade) / 0.5); }
 /* Aufgerissen wird das Packpapier, die Hülle bleibt heil */
 .gift.half .paper { background: repeating-linear-gradient(-45deg, #e8c78f 0 9px, #dfb977 9px 18px); }
 .gift.half .paper::before { display: none; }
 
 /* ---------- Siegerehrung ---------- */
-.gold-disc { box-shadow: 0 0 0 5px #fffaf0, 0 0 0 8px var(--outline); }
 .gold-rays { background: repeating-conic-gradient(rgb(200 66 13 / 0.3) 0 9deg, transparent 9deg 24deg); }
 .end-name { color: var(--main); }
 

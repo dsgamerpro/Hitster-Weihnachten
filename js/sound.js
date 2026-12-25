@@ -5,8 +5,8 @@
 // Die Musik läuft im Player von Spotify und bleibt davon unberührt: Dieses Modul fasst weder den Player
 // noch die Audio-Einstellungen des Handys an. Klappt etwas nicht, bleibt es einfach still.
 
-import { skinSound } from './skin.js?v=14';
-import { animate, fx } from './ui.js?v=14';
+import { skinSound } from './skin.js?v=15';
+import { animate, fx } from './ui.js?v=15';
 
 let ctx = null;
 let kit = null;
@@ -268,6 +268,9 @@ export function setSound(v) {
   on = !!v;
   if (!on) close();
 }
+
+/** Der offene Tonausgang kostet Strom, auch wenn nichts zu hören ist. Beim nächsten Effekt geht er von selbst wieder an. */
+export function restSound() { if (ctx && ctx.state === 'running') ctx.suspend().catch(() => {}); }
 
 function close() {
   if (!ctx) return;

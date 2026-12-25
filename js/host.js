@@ -6,24 +6,31 @@
 // bei der Auflösung.
 //
 // Nachrichten an die Gäste: state (ganzer Stand), live (Kleinkram, der sich oft ändert), beat (Lebenszeichen),
-// face (Bild), ack (Wunsch angekommen), no (nicht dabei), bye (Raum zu).
-import * as G from './game.js?v=14';
-import { Room, newCode, newId } from './net.js?v=14';
-import { faceKey, resolveFace } from './faces.js?v=14';
-import { storeSaved, clearSaved, newYear } from './play.js?v=14';
-import { calm, keepAwake } from './ui.js?v=14';
-import { onLibraryChange, checker } from './library.js?v=14';
+// face (Bild), ack (Wunsch angekommen), no (nicht dabei), bye (Raum zu), away (gleich wieder da), songs und bak
+// (Sicherung der Partie, siehe backup.js), heir (du übernimmst).
+//
+// Gastgeber kann jedes Handy werden. In jeder Nachricht steht deshalb, in welcher Amtszeit (e) und von wem (h) sie
+// kommt. Taucht der frühere Gastgeber wieder auf, erkennt er an der höheren Amtszeit den Wechsel und spielt als Gast mit.
+import * as G from './game.js?v=15';
+import { Room, canZip, newCode, newId } from './net.js?v=15';
+import { songPieces, gameRest, heirs } from './backup.js?v=15';
+import { faceKey, resolveFace } from './faces.js?v=15';
+import { storeSaved, savedGame, clearSaved, newYear } from './play.js?v=15';
+import { calm, keepAwake } from './ui.js?v=15';
+import { onLibraryChange, checker } from './library.js?v=15';
 
-export const PROTO = 1;      // ändert sich, wenn alte und neue Fassung nicht mehr zusammenpassen
+export const PROTO = 2;      // ändert sich, wenn alte und neue Fassung nicht mehr zusammenpassen
 const KEY = 'merryhits.raum';
 const KEEP = 12 * 3600_000;  // so lange gilt ein Raumcode weiter
 const BEAT = 3000;
 const GONE = 14_000;         // so lange ohne Lebenszeichen, dann gilt ein Handy als weg
+const GRACE = 700;           // Zeit um: so lange noch auf Antworten warten, die gerade unterwegs sind
 const UNWRAP = 2800;         // so lange packen alle aus, dann startet der Song
 
 let room = null;
 let code = '';
-let people = [];             // { id, name, face, kind: 'host' | 'guest' | 'local', seen, off }
+let term = 1;                // Amtszeit, siehe oben
+let people = [];             // { id, name, face, kind: 'host' | 'guest' | 'local', seen, off, sp: hat Spotify, zip, bv: hat diese Sicherung }
 let banned = [];
 let cfg = { mode: 'turns', goal: 10, time: 0, list: '', n: 0 };
 let stage = 'lobby';         // lobby, game, pause, end
@@ -32,7 +39,7 @@ let fin = null;              // gekürzte Partie für die Siegerehrung der Gäst
 let rev = 0;
 let seq = 0;
 let player = null;
-let hooks = {};              // onState(state), onLive(live), onPeople(), onLink(an), onEnd(partie), onError(text, opts)
+let hooks = {};              // onState(state), onLive(live), onPeople(), onLink(an), onEnd(partie), onError(text, opts), onReplaced(code, id)
 let myId = '';
 let held = false;            // Spielmenü offen
 let slots = {};              // gerade gewählte Lücke je Person (Partie-Nummer)
@@ -50,6 +57,8 @@ export const isOpen = () => !!room;
 export const isRunning = () => !!game && stage === 'game';
 export const roomCode = () => code;
 export const linked = () => !!room && room.online;
+/** Alles, was rausgeht, trägt Amtszeit und Kennung. */
+const say = (msg) => (room ? room.send({ ...msg, e: term, h: myId }) : Promise.resolve(false));
 export const roster = () => people;
 export const currentGame = () => game;
 export const faceBlob = (key) => blobs.get(key) || '';
@@ -57,9 +66,9 @@ export const faceBlob = (key) => blobs.get(key) || '';
 export function initHost(opts) {
   player = opts.player;
   hooks = opts;
-  onLibraryChange((what, id) => { if (what === 'year' && game && newYear(game, id)) save(); });
+  onLibraryChange((what, id) => { if (what === 'year' && game && newYear(game, id)) { save(); backup(); } });
   const pageLeft = () => { if (isRunning()) save(); };
-  document.addEventListener('visibilitychange', () => { lastTick = 0; if (document.visibilityState !== 'visible') pageLeft(); else if (room) beat(); });
+  document.addEventListener('visibilitychange', () => { lastTick = 0; if (document.visibilityState !== 'visible') { pageLeft(); say({ t: 'away' }); } else if (room) { announce(); beat(); } });
   window.addEventListener('pagehide', pageLeft);
 }
 
@@ -67,33 +76,96 @@ export function initHost(opts) {
 
 const readRoom = () => { try { const r = JSON.parse(localStorage.getItem(KEY) || 'null'); return r && Date.now() - r.at < KEEP ? r : null; } catch { return null; } };
 function keepRoom() {
-  try { localStorage.setItem(KEY, JSON.stringify({ code, at: Date.now(), banned, people: people.map(({ id, name, face, kind }) => ({ id, name, face, kind })) })); } catch { /* egal */ }
+  try { localStorage.setItem(KEY, JSON.stringify({ code, term, at: Date.now(), banned, people: people.map(({ id, name, face, kind, sp }) => ({ id, name, face, kind, sp })) })); } catch { /* egal */ }
 }
 
 /** Raum öffnen. me: { id, name, face } dieses Handys. want: Diesen Code weiterverwenden (Partie fortsetzen) */
 export function openRoom(me, want = '') {
   myId = me.id;
   if (room && (!want || want === code)) return;
-  if (room) shut();
+  shut();
   const old = readRoom();
   const use = old && (!want || old.code === want) ? old : null;
   code = want || (use ? use.code : newCode());
+  term = use ? use.term || 1 : 1;
   banned = use ? use.banned || [] : [];
   people = use ? use.people.map((p) => ({ ...p, seen: 0, off: p.kind === 'guest' })) : [];
   if (!people.length) people = [{ id: me.id, name: me.name, face: resolveFace(me.face, true), kind: 'host' }];
   people.forEach((p) => { if (p.kind === 'host') p.id = me.id; });
   rev = Date.now();
+  start();
+}
+
+function start() {
   seq = 0;
   lastDo = {};
   bootAt = Date.now();
   stage = 'lobby';
-  room = new Room({ code, host: true, onMessage: receive, onLink: (on) => { if (on) { rev += 1; sendState(); } hooks.onLink(on); } });
+  shape = '';
+  room = new Room({ code, host: true, onMessage: receive, onLink: (on) => { if (on) { announce(); rev += 1; sendState(); } hooks.onLink(on); } });
+  clearInterval(beatTimer);
   beatTimer = setInterval(beat, BEAT);
   keepRoom();
 }
 
+/** Der bisherige Gastgeber ist weg: Dieses Handy führt den Raum weiter. will: siehe heritage() in guest.js */
+export function inherit(me, will) {
+  shut();
+  const { state: s, game: g } = will;
+  myId = me.id;
+  code = will.code;
+  term = will.term + 1;
+  banned = [];
+  cfg = { ...cfg, ...s.cfg };
+  people = s.people.map((p) => ({
+    id: p.id, name: p.name, face: will.face(p.f), sp: p.sp, seen: p.id === s.host ? 0 : Date.now(),
+    kind: p.id === me.id ? 'host' : p.kind === 'local' ? 'local' : 'guest', off: p.id === s.host || (p.id !== me.id && !!p.off),
+  }));
+  if (!people.some((p) => p.id === me.id)) people.unshift({ id: me.id, name: me.name, face: resolveFace(me.face, true), kind: 'host' });
+  // Wer kein eigenes Handy hat, spielt immer am Handy des Gastgebers mit
+  if (g) for (const p of g.players) if (p.dev === s.host && p.pid !== s.host) p.dev = me.id;
+  rev = Math.max(Date.now(), (s.rev || 0) + 1);
+  start();
+}
+
+/** Anderen Gastgebern im selben Raum Bescheid sagen: Es kann nur einen geben. */
+function announce() { if (room) room.send({ t: 'boss', id: myId, e: term }); }
+
+/** Ein anderes Handy ist inzwischen Gastgeber. Hier ist Schluss, ohne dass jemand rausfliegt. */
+function stepDown(by) {
+  if (!room) return;
+  const was = code;
+  clearTimeout(startTimer);
+  stopTicker();
+  if (game && stage === 'game') { player.stop(); keepAwake(false); }
+  const saved = savedGame();
+  if (saved && saved.room === was) clearSaved(); // die Partie läuft jetzt woanders weiter
+  shut();
+  game = null;
+  fin = null;
+  stage = 'lobby';
+  people = [];
+  localStorage.removeItem(KEY);
+  hooks.onReplaced(was, by);
+}
+
+/** Wer könnte sofort übernehmen? Nur wer verbunden ist und beim Spielen die neueste Sicherung hat. */
+export const nextHost = () => heirs(people).find((p) => !game || stage === 'end' || p.bv === bv) || null;
+/** Selbst abgeben. Der andere meldet sich als neuer Gastgeber, erst dann ist hier Schluss. Liefert false, wenn das nicht klappt. */
+export async function handOver() {
+  const heir = nextHost();
+  if (!room || !heir) return false;
+  const mine = room;
+  if (isRunning()) { save(); player.stop(); }
+  for (let i = 0; i < 6 && room === mine; i++) { say({ t: 'heir', id: heir.id }); await new Promise((r) => { setTimeout(r, 900); }); }
+  return room !== mine;
+}
+
 function shut() {
   clearInterval(beatTimer);
+  clearTimeout(resend);
+  clearTimeout(waiting);
+  waiting = 0;
   if (room) room.close();
   room = null;
 }
@@ -102,7 +174,7 @@ function shut() {
 export async function closeRoom() {
   if (!room) return;
   const r = room;
-  await r.send({ t: 'bye' });
+  await say({ t: 'bye' });
   setTimeout(() => r.close(), 300);
   clearInterval(beatTimer);
   room = null;
@@ -113,16 +185,23 @@ export async function closeRoom() {
 /** Neuer Code, alle Gäste müssen neu dazukommen. */
 export async function freshRoom(me) { await closeRoom(); openRoom(me); }
 
+/** Sieht der Stand noch so aus, wie er zuletzt verschickt wurde? Sonst haben die Gäste etwas verpasst. */
+let shape = '';
+const shapeNow = () => JSON.stringify({ ...publicState(false), rev: 0 });
+
 function beat() {
   if (!room) return;
-  let changed = false;
+  let changed = shape !== '' && shapeNow() !== shape;
   for (const p of people) {
     if (p.kind !== 'guest') continue;
     const off = Date.now() - Math.max(p.seen, bootAt) > GONE || !p.seen;
     if (off !== p.off) { p.off = off; changed = true; }
   }
+  const away = people.filter((p) => p.kind === 'guest' && p.off).length;
+  if (away) room.reinforce(); // vielleicht erreicht das fehlende Handy nur den Ersatz-Vermittler
+  if (away && !people.some((p) => p.kind === 'guest' && !p.off)) room.poke(); // niemand mehr zu hören: Liegt es an mir?
   if (changed) broadcast();
-  else room.send({ t: 'beat', rev, live: isRunning() ? live() : null });
+  else say({ t: 'beat', rev, live: isRunning() ? live() : null });
 }
 
 // ---------------------------------------------------------------- Mitspieler
@@ -133,7 +212,7 @@ export function removePerson(id) {
   const p = people.find((x) => x.id === id);
   if (!p) return;
   people = people.filter((x) => x !== p);
-  if (p.kind === 'guest') { banned.push(id); room.send({ t: 'no', id, why: 'kick' }); }
+  if (p.kind === 'guest') { banned.push(id); say({ t: 'no', id, why: 'kick' }); }
   peopleChanged();
 }
 export function changePerson(id, what) {
@@ -164,8 +243,12 @@ export const playersForGame = () => people.filter((p) => !p.off).map((p) => ({ n
 
 // ---------------------------------------------------------------- Post von den Gästen
 
+const above = (e, id) => e > term || (e === term && !!id && id < myId);
 function receive(m) {
+  if (m.t === 'boss') { if (m.id === myId) return; if (above(m.e, m.id)) stepDown(m.id); else announce(); return; }
+  if (m.t === 'hi' && m.h && m.h !== myId && above(m.e, m.h)) { stepDown(m.h); return; } // die Gäste hören längst auf jemand anderen
   if (m.t === 'hi') hello(m);
+  else if (m.t === 'seat') seatFor(m);
   else if (m.t === 'me') {
     const p = people.find((x) => x.id === m.id && x.kind === 'guest');
     if (!p) return;
@@ -173,7 +256,7 @@ function receive(m) {
     p.face = resolveFace(m.face);
     peopleChanged();
   } else if (m.t === 'do') {
-    room.send({ t: 'ack', id: m.id, n: m.n });
+    say({ t: 'ack', id: m.id, n: m.n });
     const p = people.find((x) => x.id === m.id);
     if (!p || !(m.n > (lastDo[m.id] || 0))) return; // kennen wir schon
     lastDo[m.id] = m.n;
@@ -188,31 +271,88 @@ function receive(m) {
 
 function hello(m) {
   if (typeof m.id !== 'string' || !/^[0-9a-f]{16}$/.test(m.id) || m.id === myId) return;
-  if (m.p !== PROTO) { room.send({ t: 'no', id: m.id, why: 'version' }); return; }
+  if (m.p !== PROTO) { say({ t: 'no', id: m.id, why: 'version' }); return; }
   let p = people.find((x) => x.id === m.id);
   if (!p) {
-    if (banned.includes(m.id) && !m.again) { room.send({ t: 'no', id: m.id, why: 'kick' }); return; }
-    if (people.length >= G.LIMITS.playersMax) { room.send({ t: 'no', id: m.id, why: 'full' }); return; }
+    if (banned.includes(m.id) && !m.again) { say({ t: 'no', id: m.id, why: 'kick' }); return; }
+    const name = String(m.name || '').slice(0, 16);
+    // Gleicher Name und das andere Handy ist weg: Das ist dieselbe Person mit einem neuen Handy oder Browser
+    const twin = people.find((x) => x.kind === 'guest' && x.off && name && plain(x.name) === plain(name));
+    if (!twin && people.length >= G.LIMITS.playersMax) { say({ t: 'no', id: m.id, why: 'full' }); return; }
     banned = banned.filter((x) => x !== m.id);
-    p = { id: m.id, name: String(m.name || '').slice(0, 16), face: 'abc', kind: 'guest', seen: Date.now(), off: false };
+    p = { id: m.id, name, face: 'abc', kind: 'guest', seen: Date.now(), off: false };
     people.push(p);
+    if (twin) { swapSeat(twin, p); if (game) save(); }
     peopleChanged();
     hooks.onJoin(p);
   }
   p.seen = Date.now();
+  p.zip = !!m.z;
+  room.zip = canZip && people.every((x) => x.kind !== 'guest' || x.off || x.zip);
+  if (p.sp !== !!m.sp) { p.sp = !!m.sp; keepRoom(); } // die anderen erfahren es mit dem nächsten Lebenszeichen
+  p.bv = m.sg && game && m.sg === game.gid ? m.bv : 0;
   if (p.off) { p.off = false; broadcast(); hooks.onPeople(); }
   if (m.rev === rev) confirmed.add(m.id); else later();
-  for (const key of Array.isArray(m.need) ? m.need.slice(0, 12) : []) if (blobs.has(key)) room.send({ t: 'face', k: key, v: blobs.get(key) });
+  for (const key of Array.isArray(m.need) ? m.need.slice(0, 12) : []) if (blobs.has(key)) say({ t: 'face', k: key, v: blobs.get(key) });
+  if (game && stage !== 'end') { if (m.sg !== game.gid) sendSongs(Array.isArray(m.miss) ? m.miss : null); if (m.bv !== bv) sendRest(); }
 }
+const plain = (s) => String(s || '').trim().toLowerCase();
+
+/** Person neu mit dem Platz von old weiterspielen lassen. */
+function swapSeat(old, p) {
+  if (game) for (const q of game.players) if (q.pid === old.id) { q.pid = p.id; q.dev = p.id; }
+  const i = people.indexOf(old);
+  people = people.filter((x) => x !== p);
+  people[i] = p; // die Reihenfolge bleibt
+  if (p.face === 'abc') p.face = old.face;
+  if (!p.name) p.name = old.name;
+}
+/** Jemand ist mit einem anderen Handy zurück und tippt an, wer er war. Geht nur, solange das alte Handy weg ist. */
+function seatFor(m) {
+  const p = people.find((x) => x.id === m.id && x.kind === 'guest');
+  const old = people.find((x) => x.id === m.pid && x.kind === 'guest' && x.off);
+  if (!p || !old || !game || game.players.some((q) => q.dev === p.id)) return;
+  p.name = old.name;
+  p.face = old.face;
+  swapSeat(old, p);
+  save();
+  peopleChanged();
+}
+
+// ---------------------------------------------------------------- Sicherung für die Gäste
+
+let bv = 0;                  // laufende Nummer der Sicherung
+let songsAt = 0;
+let restAt = 0;
+let restTimer = 0;
+let pieces = { gid: '', list: [] };
+
+function sendSongs(missing) {
+  if (Date.now() - songsAt < 2500) return;
+  songsAt = Date.now();
+  if (pieces.gid !== game.gid) pieces = { gid: game.gid, list: songPieces(game) };
+  const { gid, list } = pieces;
+  // In Ruhe hintereinander, damit die Leitung für das Spiel frei bleibt
+  (missing || list.map((_, i) => i)).forEach((i, k) => setTimeout(() => { if (list[i] !== undefined && game && game.gid === gid) say({ t: 'songs', gid, i, n: list.length, s: list[i] }); }, k * 90));
+}
+function sendRest(now = false) {
+  if (!room || !game || !people.some((p) => p.kind === 'guest' && !p.off)) return;
+  clearTimeout(restTimer);
+  if (!now && Date.now() - restAt < 1200) { restTimer = setTimeout(sendRest, 1300, true); return; }
+  restAt = Date.now();
+  say({ t: 'bak', v: bv, g: gameRest(game, pub) });
+}
+/** Etwas hat sich getan: neue Sicherung verteilen. */
+function backup() { bv += 1; sendRest(true); }
 
 // ---------------------------------------------------------------- Öffentlicher Stand
 
 const pub = (face) => { const key = faceKey(face); if (key !== face) blobs.set(key, face); return key; };
 
-export function publicState() {
+export function publicState(withLive = true) {
   const s = {
     t: 'state', p: PROTO, rev, stage, host: myId, cfg,
-    people: people.map((p) => ({ id: p.id, name: p.name, f: pub(p.face), kind: p.kind, off: !!p.off })),
+    people: people.map((p) => ({ id: p.id, name: p.name, f: pub(p.face), kind: p.kind, off: !!p.off, sp: !!p.sp })),
   };
   if (stage === 'end') s.fin = fin;
   if (!game || stage !== 'game') return s;
@@ -223,13 +363,14 @@ export function publicState() {
   if (g.phase === 'result') tell(g.last.id);
   s.g = {
     k: g.k, phase: g.phase, mode: g.mode, turn: g.turn, round: g.round, goal: g.goal, timeLimit: g.timeLimit, left: G.cardsLeft(g), n: g.log.length,
-    players: g.players.map((p) => ({ name: p.name, color: p.color, f: pub(p.face), dev: p.dev, off: people.some((x) => x.id === p.pid && x.off), cards: p.cards })),
+    players: g.players.map((p) => ({ name: p.name, color: p.color, f: pub(p.face), dev: p.dev, pid: p.pid, off: people.some((x) => x.id === p.pid && x.off), cards: p.cards })),
     pile: g.phase === 'pile' ? g.pile : null,
     d: g.current ? g.current.d : 0,
     last: g.phase === 'result' ? g.last : null,
     songs,
+    art: g.phase === 'listen' ? g.songs[g.current.id].c : '', // Cover schon laden, gezeigt wird es erst bei der Auflösung
   };
-  s.live = live();
+  if (withLive) s.live = live();
   return s;
 }
 
@@ -246,6 +387,7 @@ function live() {
 
 function broadcast() {
   rev += 1;
+  shape = shapeNow();
   confirmed.clear();
   if (isRunning()) hooks.onState(publicState());
   sendState();
@@ -257,11 +399,11 @@ let resend = 0;
 function recheck(tries) {
   if (!room || !people.some((p) => p.kind === 'guest' && !p.off && !confirmed.has(p.id))) return;
   sendState();
-  if (tries < 2) resend = setTimeout(recheck, 1300, tries + 1);
+  resend = setTimeout(recheck, Math.min(4000, 1300 * (tries + 1)), tries + 1); // bis es alle bestätigt haben oder als weg gelten
 }
 let sentAt = 0;
 let waiting = 0;
-function sendState() { clearTimeout(waiting); waiting = 0; sentAt = Date.now(); if (room) room.send(publicState()); }
+function sendState() { clearTimeout(waiting); waiting = 0; sentAt = Date.now(); if (room) { if (!shape) shape = shapeNow(); say(publicState()); } }
 /** Mehrere Nachfragen auf einmal beantworten */
 function later() { if (!waiting) waiting = setTimeout(sendState, Math.max(20, 400 - (Date.now() - sentAt))); }
 
@@ -270,24 +412,28 @@ function pushLive(wait = 0) {
   if (!isRunning()) return;
   hooks.onLive(live());
   if (liveTimer) return;
-  liveTimer = setTimeout(() => { liveTimer = 0; if (isRunning() && room) room.send(live()); }, wait);
+  liveTimer = setTimeout(() => { liveTimer = 0; if (isRunning() && room) say(live()); }, wait);
 }
 
 // ---------------------------------------------------------------- Partie
 
-const save = () => storeSaved(game);
+/** Auf diesem Handy merken, samt der Stelle im Song. */
+const save = () => { if (game.current && ['playing', 'paused', 'ended'].includes(player.view)) game.current.pos = Math.round(player.position() * 1000); storeSaved(game); };
 /** Es ist etwas Wesentliches passiert: merken und allen sagen. */
 function step() {
   game.k += 1;
   slots = {};
+  if (game.phase === 'pile') checker.need(game.pile.map((c) => c.id)); // bis jemand auspackt, stehen die Jahre fest
   save();
   broadcast();
+  backup();
 }
 
 /** Partie beginnen oder fortsetzen. from: Stelle im Song (ms), an der es nach dem Neuladen weitergeht */
 export function openGame(g, from = 0) {
   game = g;
   g.room = code;
+  if (!g.gid) g.gid = newId();
   if (!g.k) g.k = (Date.now() % 1e9) * 10; // Partien sollen sich nicht verwechseln lassen
   fin = null;
   stage = 'game';
@@ -298,9 +444,12 @@ export function openGame(g, from = 0) {
   startTicker();
   if (g.phase === 'handoff' && autoOpen()) g.k += 1;
   if (g.phase === 'place') g.phase = 'listen';
-  if (g.phase === 'listen') player.cue(song(), from);
+  if (g.phase === 'listen') player.cue(song(), from || g.current.pos || 0);
   save();
+  keepRoom();
   broadcast();
+  bv = Date.now(); // höher als alles, was die Gäste von früher haben
+  backup();
 }
 
 /** Partie anhalten: Der Gastgeber geht ins Menü, der Stand bleibt gespeichert. */
@@ -364,7 +513,7 @@ export function act(dev, a) {
   else if (a.do === 'slot' && at >= 0 && g.phase === 'listen') {
     slots[at] = Number.isInteger(a.slot) ? a.slot : null;
     if (g.mode === 'turns') { g.current.place = !!a.place; g.current.slot = slots[at]; pushLive(60); }
-  } else if ((a.do === 'lock' || a.do === 'pass') && at >= 0 && g.phase === 'listen') answer(at, a.do === 'lock' ? 'place' : 'pass', a.slot);
+  } else if ((a.do === 'lock' || a.do === 'pass') && at >= 0 && g.phase === 'listen') answer(at, a.do === 'lock' ? 'place' : 'pass', a.slot, a.ms);
   else if (a.do === 'toggle' && (mine || boss) && g.phase === 'listen') player.toggle();
   else if (a.do === 'restart' && (mine || boss) && g.phase === 'listen') player.restart();
   else if (a.do === 'next' && (mine || boss)) next();
@@ -384,16 +533,16 @@ function pick(a) {
   startTimer = setTimeout(() => { if (isRunning() && game === g && g.phase === 'listen') player.play(song()); }, calm() ? 60 : UNWRAP);
 }
 
-function answer(i, kind, slot) {
+function answer(i, kind, slot, ms) {
   const g = game;
-  tick();
-  if (g.phase !== 'listen') return; // gerade ist die Zeit abgelaufen
+  // Es zählt der Moment des Tipps, nicht der, in dem die Nachricht hier ankommt
+  const thinkMs = Math.round(Number.isFinite(ms) ? G.clamp(ms, Math.max(0, g.current.thinkMs - 4000), g.current.thinkMs) : g.current.thinkMs);
   const where = Number.isInteger(slot) ? slot : null;
   if (kind === 'place' && where === null) return;
-  if (g.mode === 'turns') { if (G.resolveTurn(g, kind, { slot: where, thinkMs: g.current.thinkMs })) step(); return; }
-  if (!G.lockAnswer(g, i, kind, { slot: where, thinkMs: g.current.thinkMs })) return;
+  if (g.mode === 'turns') { if (G.resolveTurn(g, kind, { slot: where, thinkMs })) step(); return; }
+  if (!G.lockAnswer(g, i, kind, { slot: where, thinkMs })) return;
   save();
-  if (!G.waitingFor(g).length) { G.resolveRound(g); step(); } else pushLive();
+  if (!G.waitingFor(g).length) { G.resolveRound(g); step(); } else { pushLive(); backup(); }
 }
 
 /** Zeit um, oder der Gastgeber will nicht länger warten. In beiden Fällen zählt die Karte dort, wo sie schon liegt. */
@@ -444,7 +593,7 @@ export function onView(view) {
 
 const counting = () => !!(game && game.phase === 'listen' && game.current && game.current.started && !held && ['playing', 'paused', 'ended'].includes(player.view) && document.visibilityState === 'visible');
 
-function startTicker() { clearInterval(ticker); lastTick = 0; ticker = setInterval(tick, 200); }
+function startTicker() { clearInterval(ticker); lastTick = 0; ticker = setInterval(tick, 250); }
 function stopTicker() { clearInterval(ticker); ticker = 0; }
 function tick() {
   if (!isRunning()) return;
@@ -454,7 +603,10 @@ function tick() {
   lastTick = on ? now : 0;
   if (!on) return;
   if (now - lastSave > 4000) { lastSave = now; save(); }
-  if (game.timeLimit && game.current.thinkMs >= game.timeLimit * 1000) closeRound(true);
+  if (!game.timeLimit) return;
+  const over = game.current.thinkMs - game.timeLimit * 1000;
+  const others = game.mode === 'turns' ? active() !== myId : G.waitingFor(game).some((i) => game.players[i].dev !== myId);
+  if (over >= (others ? GRACE : 0)) closeRound(true);
 }
 
 let pausedByMenu = false;

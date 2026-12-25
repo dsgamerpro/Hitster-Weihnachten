@@ -150,7 +150,7 @@ function ignition(kit, t) {
 // ---------------------------------------------------------------- Effekte: Der Mustang fährt durchs Bild
 
 const IMG = 'skins/fabiomustang/img/';
-const CAR = `<img src="${IMG}mustang.webp?v=14" alt="">`;
+const CAR = `<img src="${IMG}mustang.webp?v=15" alt="">`;
 const LAMPS = [[5.9, 51, 11], [40.9, 52.6, 11], [18.2, 67.4, 9], [23.4, 67.4, 9]].map(([x, y, r]) => `<b class="lamp" style="left:${x}%;top:${y}%;--r:${r}%"></b>`).join('');
 const PUFFS = [0, 1, 2, 3, 4].map((i) => `<b class="puff" style="--i:${i}"></b>`).join('');
 /** Von rechts nach links quer durchs Bild. y: Mitte des Wagens, w: Breite in Punkten */
@@ -210,9 +210,15 @@ function wake() {
   const set = (v) => { want = Math.max(-1, Math.min(1, v)); if (!due) due = requestAnimationFrame(show); };
   const tilt = (e) => { if (e.gamma !== null) set(e.gamma / 32); };
   const move = (e) => set((e.clientX / innerWidth) * 2 - 1);
-  window.addEventListener('deviceorientation', tilt);
-  window.addEventListener('pointermove', move, { passive: true });
-  return () => { window.removeEventListener('deviceorientation', tilt); window.removeEventListener('pointermove', move); cancelAnimationFrame(due); want = 0; show(); };
+  // Der Sensor meldet sich 60-mal in der Sekunde. Er läuft nur, wo die Folie zu sehen ist (js/ui.js meldet „lebendig“)
+  const listen = (on) => {
+    window[on ? 'addEventListener' : 'removeEventListener']('deviceorientation', tilt);
+    window[on ? 'addEventListener' : 'removeEventListener']('pointermove', move);
+  };
+  const mood = (e) => listen(e.detail);
+  document.addEventListener('lebendig', mood);
+  listen(['menu', 'end', 'skins'].includes(document.body.dataset.screen));
+  return () => { document.removeEventListener('lebendig', mood); listen(false); cancelAnimationFrame(due); want = 0; show(); };
 }
 
 // ---------------------------------------------------------------- Das Design
@@ -229,11 +235,11 @@ const PARTS = [
     area: 'M30 376L85 340C130 305 200 282 262 275L355 265L400 237L560 230L640 230L1000 272L960 292C880 300 810 320 790 345L792 362L640 340L590 372L162 368Z' },
   { id: 'schluessel', name: 'Schlüssel', how: 'Fünf richtige Songs in einer Partie', got: (f) => f.hits >= 5,
     area: 'M560 234L650 120L700 98C850 82 1050 88 1168 102L1150 180L1100 275L1000 272L640 230ZM1132 284L1190 118C1260 110 1370 118 1392 150L1402 276L1240 284Z' },
-].map((p) => ({ ...p, pic: `${IMG}teil-${p.id}.svg?v=14` }));
+].map((p) => ({ ...p, pic: `${IMG}teil-${p.id}.svg?v=15` }));
 
 /** Der Wagen ist nur dort in Farbe, wo das Teil schon eingebaut ist. */
 function garage(done) {
-  const src = `${IMG}mustang.webp?v=14`; // 1792 × 800
+  const src = `${IMG}mustang.webp?v=15`; // 1792 × 800
   const clip = PARTS.filter((p) => done.includes(p.id)).map((p) => `<path clip-rule="evenodd" d="${p.area}"/>`).join('');
   return `<div class="car"><img src="${src}" alt=""><svg viewBox="0 0 1792 800"><clipPath id="shopClip">${clip}</clipPath><image href="${src}" width="1792" height="800" clip-path="url(#shopClip)"/></svg></div>`;
 }
@@ -243,6 +249,8 @@ export default {
   label: 'Fabio Mustang Holo',
   about: 'Neonnacht, Holo-Folie und ein V8',
   color: '#090929',
+  rank: 'holo',
+  scene: 'radial-gradient(circle at 50% 34%, #5a35e0, transparent 60%), linear-gradient(#14114a, #06051a)', // Hintergrund im Skins-Bereich
   dark: true,
   foil: true,
   icons: 'skins/fabiomustang/icons',
@@ -266,7 +274,7 @@ export default {
     how: 'Bau den Wagen in der Werkstatt zusammen',
     shadow: `${IMG}locked.webp`,
     still: `${IMG}unlock.webp`,
-    foil: `${IMG}unlock-folie.webp?v=14`,
+    foil: `${IMG}unlock-folie.webp?v=15`,
     lights: [[6.1, 77.4, 15], [41, 78.2, 15], [18.6, 84.4, 13], [23.9, 84.4, 13]], // Scheinwerfer im Bild: links, oben, Größe in Prozent
     colors: ['#40fcff', '#fe4fd2', '#8f7bff', '#ffffff', '#ffd9a8', '#4221cd'],
     sound: ignition,

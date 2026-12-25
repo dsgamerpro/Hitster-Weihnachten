@@ -1,34 +1,38 @@
 // Start der App: Bildschirme wechseln, Hauptmenü, Einstellungen, Spotify-Anmeldung.
-import { APP_NAME } from './config.js?v=14';
-import * as sp from './spotify.js?v=14';
-import * as lib from './library.js?v=14';
-import * as G from './game.js?v=14';
-import * as play from './play.js?v=14';
-import { Player } from './player.js?v=14';
-import { initMusic, openMusic } from './music.js?v=14';
-import { initSetup, openSetup, drawRoom, peopleChanged } from './setup.js?v=14';
-import * as host from './host.js?v=14';
-import * as party from './party.js?v=14';
-import { initStage } from './stage.js?v=14';
-import { initJoin, openJoin, leaveJoin, codeFromLink } from './join.js?v=14';
-import * as guest from './guest.js?v=14';
-import { initFaces, loadAccount, forgetAccount, spotifyFace, faceEl, me } from './faces.js?v=14';
-import { openFinale, stopFinale } from './finale.js?v=14';
-import { setSound, initSound, sound } from './sound.js?v=14';
-import { t, initSkin, onSkin, SKINS, currentSkin, useSkin, isLocked } from './skin.js?v=14';
-import { initReward, claim, celebrate, built, openShop, redeem } from './reward.js?v=14';
-import { initLike, drawOffer } from './like.js?v=14';
-import { $, h, icon, toast, burst, fx, animate, onClosed, initSheets, openSheet, closeSheet, ask, fillDisc, plural } from './ui.js?v=14';
+import { initNews, newsDue, menuNews } from './news.js?v=15'; // zuerst: sieht nach, ob die App hier schon in Gebrauch war
+import { APP_NAME } from './config.js?v=15';
+import * as sp from './spotify.js?v=15';
+import * as lib from './library.js?v=15';
+import * as G from './game.js?v=15';
+import * as play from './play.js?v=15';
+import { Player } from './player.js?v=15';
+import { initMusic, openMusic } from './music.js?v=15';
+import { initSetup, openSetup, drawRoom, peopleChanged, hostMany, wantsRoom } from './setup.js?v=15';
+import * as host from './host.js?v=15';
+import * as party from './party.js?v=15';
+import { initStage } from './stage.js?v=15';
+import { initJoin, openJoin, leaveJoin, codeFromLink, autoReturn, followUp, lastRoom, rejoin } from './join.js?v=15';
+import { nice, drawRoomCode } from './room.js?v=15';
+import * as guest from './guest.js?v=15';
+import { initFaces, loadAccount, forgetAccount, spotifyFace, faceEl, me } from './faces.js?v=15';
+import { openFinale, stopFinale } from './finale.js?v=15';
+import { setSound, initSound, sound, restSound } from './sound.js?v=15';
+import { t, initSkin, onSkin, currentSkin } from './skin.js?v=15';
+import { initReward, claim, celebrate } from './reward.js?v=15';
+import { initSkins, openSkins, newSkins } from './skins.js?v=15';
+import { initLike, drawOffer } from './like.js?v=15';
+import { $, h, icon, toast, burst, fx, animate, onClosed, initSheets, openSheet, closeSheet, ask, fillDisc, plural, stir, mood, onRest, setSaver } from './ui.js?v=15';
 
 // ---------------------------------------------------------------- Einstellungen
 
 const SETTINGS_KEY = 'merryhits.settings';
-const settings = { startMode: 'zero', device: 'browser', sound: true, v: 5 };
+const settings = { startMode: 'zero', device: 'browser', sound: true, saver: false, v: 5 };
 let tidyRepeat = false; // Version 4 hat in Spotify „Song wiederholen“ eingeschaltet
 try {
   const s = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
   if (s.startMode === 'random') settings.startMode = 'random';
   if (s.sound === false) settings.sound = false;
+  settings.saver = s.saver === true;
   // Ältere Versionen haben zum Wechsel auf die Spotify-App geraten. Damit fängt jeder wieder bei „Dieses Handy“ an.
   if (s.v === 5 && s.device) settings.device = s.device;
   tidyRepeat = s.v !== 5 || !!s.tidy;
@@ -77,7 +81,7 @@ async function renew(from = 0, force = false) {
 
 // ---------------------------------------------------------------- Bildschirme
 
-const SCREENS = ['menu', 'music', 'setup', 'settings', 'game', 'end', 'join'];
+const SCREENS = ['menu', 'music', 'setup', 'skins', 'settings', 'game', 'end', 'join'];
 let screen = 'menu';
 let backTo = 'menu'; // von der Musikauswahl zurück zum Menü oder zum Spielaufbau
 
@@ -88,16 +92,36 @@ function show(name) {
     if (from === 'end') { stopFinale(); if (name !== 'game') host.toLobby(); }
   }
   screen = name;
+  remember();
   document.body.dataset.screen = name;
+  if (name === 'menu') lib.resumeChecks();
+  stir();
+  mood();
+  lib.checker.hush(name === 'game'); // im Spiel nur die Songs prüfen, die gerade gebraucht werden
   SCREENS.forEach((s) => { $('#screen-' + s).hidden = s !== name; });
   window.scrollTo(0, 0);
-  if (name === 'menu') { drawMenu(); setTimeout(() => { if (screen === 'menu') celebrate(); }, 700); } // falls die Feier noch aussteht
+  if (name === 'menu') { drawMenu(); menuNews(); setTimeout(() => { if (screen === 'menu' && !newsDue()) celebrate(); }, 700); } // nach einem Update zuerst die Neuigkeiten, dann eine Feier, die noch aussteht
   if (name === 'music') openMusic();
   if (name === 'setup') openSetup();
   if (name === 'settings') openSettings();
+  if (name === 'skins') openSkins();
   if (name === 'join') openJoin();
   // Damit die Zurück-Taste (Android) und Wischen in der App bleiben und sie nicht schließen
   if (name !== 'menu' && !(history.state && history.state.inside)) history.pushState({ inside: true }, '');
+}
+
+// iPhones werfen Seiten im Hintergrund gern weg und laden sie beim Zurückkommen neu. Wer mitten im Spiel war, soll dann
+// wieder im Spiel sein und nicht im Hauptmenü. Gäste merken sich das in join.js.
+const WHERE = 'merryhits.wo'; // { s: 'game' | 'setup', at }
+const BACK_WITHIN = 45 * 60_000;
+function remember() {
+  const s = guest.isJoined() ? '' : screen === 'game' ? 'game' : screen === 'setup' && wantsRoom() ? 'setup' : '';
+  if (s) localStorage.setItem(WHERE, JSON.stringify({ s, at: Date.now() })); else localStorage.removeItem(WHERE);
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') remember(); });
+/** Nach dem Neuladen dorthin zurück, wo dieses Handy eben noch war. */
+function whereWasI() {
+  try { const x = JSON.parse(localStorage.getItem(WHERE) || 'null'); return x && Date.now() - x.at < BACK_WITHIN ? x.s : ''; } catch { return ''; }
 }
 
 function goBack() {
@@ -137,7 +161,13 @@ function drawMenu() {
   $('#btnStart').classList.toggle('calm', !$('#btnResume').hidden);
   $('#btnStart span').textContent = !ready ? 'Mit Spotify verbinden' : 'Spiel starten';
   $('#menuMusic').textContent = list ? `${list.name} · ${plural(lib.listStats(list).on, 'Song', 'Songs')}` : 'Playlist hinzufügen';
-  $('#menuSpotify').textContent = ready ? 'Spotify ist verbunden' : 'Spotify ist nicht verbunden';
+  const room = lastRoom();
+  $('#btnRejoin').hidden = !room;
+  if (room) $('#rejoinInfo').textContent = `${room.host ? `Bei ${room.host} · ` : ''}${nice(room.code)}`;
+  $('#menuSpotify').textContent = ready ? 'Mit Spotify' : 'Ohne Spotify';
+  $('#menuSkin').textContent = currentSkin().label;
+  $('#menuSkinPic').src = `${currentSkin().icons}/icon.svg`;
+  $('#skinDot').hidden = !newSkins().length;
 }
 
 $('#btnStart').addEventListener('click', async () => {
@@ -148,8 +178,10 @@ $('#btnStart').addEventListener('click', async () => {
   show('setup');
 });
 $('#btnResume').addEventListener('click', () => { player.unlock(); const saved = play.savedGame(); if (saved) startGame(saved); });
+$('#btnRejoin').addEventListener('click', () => { player.unlock(); const room = lastRoom(); if (room) rejoin(room.code); });
 $('#btnMusic').addEventListener('click', () => { backTo = 'menu'; show('music'); });
 $('#btnSettings').addEventListener('click', () => show('settings'));
+$('#btnSkins').addEventListener('click', () => show('skins'));
 $('#btnJoin').addEventListener('click', () => show('join'));
 
 // ---------------------------------------------------------------- Spiel und Siegerehrung
@@ -177,6 +209,16 @@ function openGame(game, from) {
   show('game');
   party.openParty({ dev: me().id, host: true, act: (a) => host.act(me().id, a), face: (f) => host.faceBlob(f) || f, unlock: () => player.unlock(), hostName: () => 'dir' });
   host.openGame(game, from);
+}
+
+/** Der bisherige Gastgeber ist weg, ab jetzt läuft die Runde auf diesem Handy. will: heritage() aus guest.js */
+function becomeHost(will) {
+  hostMany();
+  host.inherit(me(), will);
+  if (!will.game) { show('setup'); return; }
+  will.game.room = will.code;
+  openGame(will.game, will.from);
+  if (!sp.isLoggedIn()) party.showError('Du bist jetzt Gastgeber. Damit die Musik weiterläuft, verbinde dieses Handy mit Spotify (Premium).', { login: true });
 }
 
 /** Songs für den Neustart: aktuelle Auswahl der Playlist, sonst die Songs aus der Partie selbst. */
@@ -213,13 +255,27 @@ function openPause() {
   play.pauseForMenu();
   host.pauseForMenu();
   $('#btnFinish').hidden = g;
+  const code = g ? guest.roomCode() : host.isRunning() ? host.roomCode() : '';
+  $('#pauseCode').hidden = !code;
+  if (code) drawRoomCode($('#pauseCode'), code);
+  const heir = !g && host.isRunning() && host.nextHost();
+  $('#btnHandOver').hidden = !heir;
+  if (heir) $('#handOverText').textContent = `${heir.name || 'Ein anderes Handy'} zum Gastgeber machen`;
   $('#leaveText').textContent = g ? 'Runde verlassen' : 'Zum Hauptmenü';
-  $('#leaveInfo').textContent = g ? 'Mit dem Code kommst du wieder rein' : host.isRunning() ? 'Die Partie bleibt gespeichert, alle machen Pause' : 'Die Partie bleibt gespeichert';
+  $('#leaveInfo').textContent = g ? 'Mit dem Code kommst du wieder rein' : host.isRunning() ? 'Alle warten, nichts geht verloren' : 'Die Partie bleibt gespeichert';
   openSheet('sheet-pause');
 }
 $('#btnPause').addEventListener('click', openPause);
 onClosed($('#sheet-pause'), () => { if (screen === 'game') { play.resumeFromMenu(); host.resumeFromMenu(); } });
 $('#btnLeave').addEventListener('click', () => { if (guest.isJoined()) { closeSheet('sheet-pause'); leaveJoin(true); return; } show('menu'); closeSheet('sheet-pause'); });
+$('#btnHandOver').addEventListener('click', async () => {
+  const heir = host.nextHost();
+  if (!heir) { toast('Gerade kann niemand übernehmen.'); return; }
+  if (!(await ask({ title: 'Runde übergeben?', text: `${heir.name || 'Das andere Handy'} wird Gastgeber, dort läuft dann die Musik.${heir.sp ? '' : ' Dafür muss sich das Handy noch mit Spotify verbinden.'} Du spielst weiter mit.`, yes: 'Übergeben' }))) return;
+  closeSheet('sheet-pause');
+  if (!(await host.handOver())) toast('Das andere Handy hat sich nicht gemeldet. Du bleibst Gastgeber.');
+});
+$('#alertLogin').addEventListener('click', () => login());
 $('#btnFinish').addEventListener('click', async () => {
   if (!(await ask({ title: 'Partie jetzt beenden?', text: 'Es gewinnt, wer gerade die meisten Karten hat.', yes: 'Beenden' }))) return;
   play.finishNow();
@@ -244,60 +300,8 @@ function openSettings() {
   $('#spLike').hidden = drawOffer($('#spLike'), () => login()) || !on;
   $('#deviceField').hidden = !on;
   drawSpotify();
-  $('#codeForm').hidden = true;
-  drawSkins();
   if (on) { drawDevices(); findDevices(); }
 }
-
-function drawSkins() {
-  $('#skins').replaceChildren(...SKINS.map((s) => (isLocked(s) ? lockedTile(s) : h('label', { class: `tile skin ${s.lock ? `prize ${s.lock.look || ''}` : ''}` }, h('input', { type: 'radio', name: 'skin', value: s.id, checked: s === currentSkin() }),
-    h('span', {}, h('img', { src: `${s.icons}/icon.svg`, alt: '', width: 56, height: 56 }), h('b', { text: s.label }), h('small', { text: s.about }))))));
-}
-/** Noch gesperrt: Schattenriss mit Schloss und dem Hinweis, wie man das Design bekommt. Mit einer Baustelle (Werkstatt, Leitung) geht es dorthin. */
-function lockedTile(s) {
-  const { how, look = '', shadow, parts, words } = s.lock;
-  const got = parts ? built(s).length : 0;
-  const state = parts ? `${got} von ${parts.length} ${words.many}` : '';
-  return h('button', { type: 'button', class: `tile skin prize locked ${look}`, 'data-sound': parts ? 'tap' : 'pass', 'aria-label': `${s.label}, noch gesperrt. ${how}.${parts ? ` Bisher ${state}. ${words.open}` : ''}`, onclick: (e) => {
-    if (parts) { openShop(s); return; }
-    toast(`Noch gesperrt. ${how}.`);
-    animate(e.currentTarget, [0, -5, 5, -3, 3, 0].map((x) => ({ transform: `translateX(${x}px)` })), { duration: 380, fill: 'none' });
-  } }, h('span', {}, h('img', { src: shadow, alt: '', width: 64, height: 64 }), h('b', { text: s.label }),
-    h('small', {}, how, parts && h('em', { style: `--part:${got / parts.length}` }), parts && h('strong', { text: state })), icon('lock')));
-}
-
-// Geheimer Code: Fünfmal schnell auf „Design“ tippen, dann erscheint ein kleines Feld
-let taps = 0;
-let lastTap = 0;
-$('#skinTitle').addEventListener('click', () => {
-  taps = Date.now() - lastTap < 900 ? taps + 1 : 1;
-  lastTap = Date.now();
-  if (taps < 5) return;
-  taps = 0;
-  if (!SKINS.some(isLocked)) { toast('Hier ist schon alles freigeschaltet.'); return; }
-  $('#codeText').value = '';
-  $('#codeForm').hidden = false;
-  $('#codeText').focus();
-});
-$('#codeForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const field = $('#codeText');
-  if (!field.value.trim()) return;
-  const news = SKINS.filter(isLocked).map((s) => s.label);
-  if (!(await redeem(field.value))) {
-    toast('Der Code stimmt nicht.');
-    animate(field, [0, -5, 5, -3, 3, 0].map((x) => ({ transform: `translateX(${x}px)` })), { duration: 380, fill: 'none' });
-    return;
-  }
-  field.blur();
-  $('#codeForm').hidden = true;
-  drawSkins();
-  const prize = $('#skins .prize');
-  prize.scrollIntoView({ block: 'center' });
-  sound('unlock');
-  burst(prize);
-  toast(`Freigeschaltet: ${news.join(', ').replace(/, ([^,]*)$/, ' und $1')}`);
-});
 
 const spLogo = $('#spLogo').cloneNode(true);
 function drawSpotify() {
@@ -337,7 +341,6 @@ $('#btnDevices').addEventListener('click', findDevices);
 $('#screen-settings').addEventListener('change', (e) => {
   const t = e.target;
   if (t.name === 'startMode') settings.startMode = t.value;
-  else if (t.name === 'skin') { useSkin(t.value); sound('start'); fx('worn'); return; } // so klingt das neue Design
   else if (t.name === 'device') settings.device = t.value === 'browser' ? 'browser' : { id: t.value, name: t.dataset.name };
   else return;
   saveSettings();
@@ -353,6 +356,14 @@ sfx.forEach((x) => x.addEventListener('change', () => {
   sound('right'); // Hörprobe, wenn sie gerade eingeschaltet wurden
 }));
 useSound();
+
+// „Akku sparen“: fast keine Bewegung mehr. Wirkt sofort und nur auf diesem Handy.
+const saver = $('#saver');
+saver.checked = settings.saver;
+setSaver(settings.saver);
+saver.addEventListener('change', () => { settings.saver = saver.checked; saveSettings(); setSaver(settings.saver); });
+// Läuft hier gerade Musik, ist der Tonausgang sowieso an. Dann bleibt er in Ruhe
+onRest((on) => { if (on && player.view !== 'playing' && player.view !== 'loading') restSound(); });
 
 $('#btnProtocol').addEventListener('click', async () => {
   const text = `${APP_NAME}, ${navigator.userAgent}\nGerät: ${settings.device === 'browser' ? 'dieses Handy' : settings.device.name}\n${sp.protocol() || 'noch leer'}`;
@@ -385,6 +396,8 @@ onSkin(menuDisc);
 initStage();
 initFaces();
 initReward();
+initSkins();
+initNews(() => { if (screen === 'menu') celebrate(); });
 initLike();
 play.initPlay({ player, onEnd: finish });
 host.initHost({
@@ -395,10 +408,11 @@ host.initHost({
   onJoin: (p) => { sound('join'); toast(`${p.name || 'Ein Handy'} ist dabei`); },
   onLink: (on) => { drawRoom(); if (screen === 'game') party.setLost(!on); },
   onEnd: finish,
+  onReplaced: (code) => { closeSheet('sheet-pause'); followUp(code); },
 });
 initMusic();
-initSetup({ onGo: startGame, onMusic: () => { backTo = 'setup'; show('music'); }, login: () => login(), allowLike: () => login(TO_SETUP), home: sp.redirectUri });
-initJoin({ show, screen: () => screen, leaveRoom: () => { if (host.isOpen()) host.closeRoom(); } });
+initSetup({ onGo: startGame, onMusic: () => { backTo = 'setup'; show('music'); }, login: () => login(), allowLike: () => login(TO_SETUP) });
+initJoin({ show, screen: () => screen, becomeHost, leaveRoom: () => { if (host.isOpen()) host.closeRoom(); } });
 lib.onLibraryChange(() => { if (screen === 'menu') drawMenu(); });
 window.addEventListener('hashchange', () => { if (codeFromLink() && screen !== 'join') show('join'); });
 // Handys erlauben Ton nur nach einer Berührung. Jeder Tipp zählt, auch wenn der Player erst später bereit ist.
@@ -431,6 +445,7 @@ async function welcome(asGuest) {
 }
 
 (async function boot() {
+  const was = whereWasI(); // gleich merken, show() überschreibt es
   history.replaceState(null, '', location.href);
   sessionStorage.removeItem('merryhits.retry');
   show('menu');
@@ -452,5 +467,10 @@ async function welcome(asGuest) {
   sessionStorage.removeItem(FRESH);
   const saved = fresh && sp.isLoggedIn() && play.savedGame();
   if (saved) openGame(saved, JSON.parse(fresh).from);
+  else if (!autoReturn()) {
+    const running = was === 'game' && play.savedGame();
+    if (running && (sp.isLoggedIn() || running.room)) openGame(running);
+    else if (was === 'setup' && sp.isLoggedIn()) show('setup');
+  }
   lib.resumeChecks();
 })();

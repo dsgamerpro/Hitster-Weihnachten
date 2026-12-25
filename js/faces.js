@@ -8,16 +8,18 @@
 //   'fig:🦊'         Figur
 //   'fig:luna'       gezeichnete Figur, Bild liegt bei der App (siehe DRAWN)
 //   'abc'           Buchstabe
-import * as sp from './spotify.js?v=14';
-import { newId } from './net.js?v=14';
-import { $, h, icon, toast, openSheet, closeSheet, onClosed } from './ui.js?v=14';
-import { SKINS, isLocked } from './skin.js?v=14';
+import * as sp from './spotify.js?v=15';
+import { newId } from './net.js?v=15';
+import { $, h, icon, toast, openSheet, closeSheet, onClosed } from './ui.js?v=15';
+import { SKINS, isLocked } from './skin.js?v=15';
 
 const KEY = 'merryhits.spotifybild'; // { url, name }
 const SIZE = 160;                    // Kantenlänge eigener Fotos
 const FIGURES = ['🦊', '🐻', '🐼', '🦁', '🐸', '🦉', '🐧', '🐙', '🦄', '🐝', '🦖', '🐳', '🎅', '🤶', '👑', '🎸', '🎧', '🕺', '💃', '🍪', '⭐', '🍀', '🔥', '🚀'];
 
 const DRAWN = { // gezeichnete Figuren
+  schneemann: ['skins/weihnachten/img/avatar.svg', 'Schneemann'],
+  platte: ['skins/standard/img/avatar.svg', 'Singende Schallplatte'],
   luna: ['skins/lunastandard/img/avatar.webp', 'Luna'],
   lunaretro: ['skins/lunaretro/img/avatar.webp', 'Luna im Retro-Look'],
   fabio: ['skins/fabiostandard/img/avatar.webp', 'Fabio'],
@@ -89,7 +91,7 @@ export function faceEl(face, name, cls = 'face') {
   const box = h('i', { class: cls, 'aria-hidden': 'true' });
   if (face && face.startsWith('fig:') && !drawn(face)) { box.textContent = face.slice(4); box.classList.add('fig'); return box; }
   box.textContent = initial(name);
-  const url = drawn(face) ? `${drawn(face)[0]}?v=14` : safe(face);
+  const url = drawn(face) ? `${drawn(face)[0]}?v=15` : safe(face);
   if (url) {
     const img = h('img', { src: url, alt: '', draggable: 'false', referrerpolicy: 'no-referrer' });
     img.addEventListener('error', () => img.remove()); // dann bleibt der Buchstabe

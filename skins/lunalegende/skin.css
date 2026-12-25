@@ -87,7 +87,7 @@ dialog.sheet::backdrop { background: rgb(5 2 14 / 0.68); }
 
 /* ---------- Schallplatte: goldenes Bild, es dreht sich um die Mitte ---------- */
 .vinyl { background: #8a5a10; }
-.vinyl .spin { background: url("img/vinyl.webp?v=14") center / 100% 100% no-repeat; }
+.vinyl .spin { background: url("img/vinyl.webp?v=15") center / 100% 100% no-repeat; }
 .vinyl .grooves, .vinyl .label { display: none; }
 .now .mini.pic .spin { background: none; }
 .now .mini.pic .grooves { display: block; }
@@ -99,7 +99,7 @@ dialog.sheet::backdrop { background: rgb(5 2 14 / 0.68); }
 .deck[data-state="tap"] .vinyl::after, .deck[data-state="paused"] .vinyl::after { opacity: 1; }
 
 /* ---------- Glitzer über Luna ---------- */
-.menu-disc::after, .gold::after { content: ""; position: absolute; inset: 0; background: url("img/spark.webp?v=14") center / contain no-repeat; pointer-events: none; }
+.menu-disc::after, .gold::after { content: ""; position: absolute; inset: 0; background: url("img/spark.webp?v=15") center / contain no-repeat; pointer-events: none; }
 .gold::after { inset: -6%; }
 
 /* ---------- Kopfhörer sitzen mittig auf dem Bild, Krone gerade ---------- */
@@ -112,14 +112,14 @@ dialog.sheet::backdrop { background: rgb(5 2 14 / 0.68); }
 .ribbon, .gift .bow, .bow-box, .sleeve span { display: none; }
 .paper, .sleeve { border-radius: 10px; }
 .paper { box-shadow: 0 5px 12px -2px rgb(0 0 0 / 0.7), inset 0 0 0 1px rgb(255 226 150 / 0.5); }
-.gift::before { content: ""; position: absolute; inset: 4%; left: 14%; right: -6%; border-radius: 50%; background: url("img/vinyl.webp?v=14") center / 100% 100%; } /* die Platte schaut heraus */
+.gift::before { content: ""; position: absolute; inset: 4%; left: 14%; right: -6%; border-radius: 50%; background: url("img/vinyl.webp?v=15") center / 100% 100%; } /* die Platte schaut heraus */
 .gift.half::before { display: none; }
-.g0 .paper, .sleeve.g0 { background: url("img/sleeve-sun.webp?v=14") center / cover; }
-.g1 .paper, .sleeve.g1 { background: url("img/sleeve-dots.webp?v=14") center / cover; }
-.g2 .paper, .sleeve.g2 { background: url("img/sleeve-waves.webp?v=14") center / cover; }
-.g3 .paper, .sleeve.g3 { background: url("img/sleeve-stripes.webp?v=14") center / cover; }
-.g4 .paper, .sleeve.g4 { background: url("img/waiting.webp?v=14") 50% 78% / 78% no-repeat, radial-gradient(circle at 50% 60%, rgb(163 92 255 / 0.6), transparent 60%), repeating-radial-gradient(circle at 50% 108%, #1c1230 0 9%, #2d1c4e 9% 18%); }
-.g5 .paper, .sleeve.g5 { background: url("img/choose.webp?v=14") 50% 66% / 84% no-repeat, radial-gradient(circle at 50% 62%, rgb(255 226 150 / 0.65), transparent 58%), repeating-linear-gradient(90deg, #8f5d14 0 7%, #a9731d 7% 14%); }
+.g0 .paper, .sleeve.g0 { background: url("img/sleeve-sun.webp?v=15") center / cover; }
+.g1 .paper, .sleeve.g1 { background: url("img/sleeve-dots.webp?v=15") center / cover; }
+.g2 .paper, .sleeve.g2 { background: url("img/sleeve-waves.webp?v=15") center / cover; }
+.g3 .paper, .sleeve.g3 { background: url("img/sleeve-stripes.webp?v=15") center / cover; }
+.g4 .paper, .sleeve.g4 { background: url("img/waiting.webp?v=15") 50% 78% / 78% no-repeat, radial-gradient(circle at 50% 60%, rgb(163 92 255 / 0.6), transparent 60%), repeating-radial-gradient(circle at 50% 108%, #1c1230 0 9%, #2d1c4e 9% 18%); }
+.g5 .paper, .sleeve.g5 { background: url("img/choose.webp?v=15") 50% 66% / 84% no-repeat, radial-gradient(circle at 50% 62%, rgb(255 226 150 / 0.65), transparent 58%), repeating-linear-gradient(90deg, #8f5d14 0 7%, #a9731d 7% 14%); }
 .g4 .paper::before, .sleeve.g4::before { content: "?"; position: absolute; right: 7%; top: 7%; width: 24%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: #1c0f36; color: #ffe09a; box-shadow: inset 0 0 0 2px #f2c35a; font: 900 calc(var(--card, 220px) * 0.15) / 1 var(--font-display); }
 .sleeve { box-shadow: 0 18px 40px -16px #000, inset 0 0 0 1px rgb(255 226 150 / 0.5); }
 /* Aufgerissen wird die Goldfolie, die Hülle bleibt heil */

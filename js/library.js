@@ -1,7 +1,7 @@
 // Musikauswahl: gespeicherte Playlists, an- und abgewählte Songs, geprüfte Erscheinungsjahre.
 // Alles liegt nur auf diesem Gerät (localStorage).
-import * as sp from './spotify.js?v=14';
-import { YearChecker, baseTitle, norm } from './years.js?v=14';
+import * as sp from './spotify.js?v=15';
+import { YearChecker, useSpotify, baseTitle, norm } from './years.js?v=15';
 
 const LS_LISTS = 'merryhits.playlists';
 const LS_YEARS = 'merryhits.jahre';
@@ -10,8 +10,12 @@ const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(k
 
 /** { sel: ID der gewählten Playlist, lists: [{ id, name, img, at, songs, off }] } */
 const state = read(LS_LISTS, { sel: '', lists: [] });
-/** Song-ID → [Jahr, Status]; Status: ok, fix, unsure, manual */
+/** Song-ID → [Jahr, Status, Stand der Prüfung]; Status: ok, fix, unsure, manual */
 const years = read(LS_YEARS, {});
+// Unsichere Jahre aus einem älteren Stand werden im Hintergrund neu geprüft. Fehlte eine Quelle, steht hier 0.
+const CHECK = 2;
+useSpotify((q) => (sp.isLoggedIn() ? sp.searchTracks(q) : null));
+const isDue = (id) => !years[id] || (years[id][1] === 'unsure' && years[id][2] !== CHECK);
 
 const listeners = new Set();
 export function onLibraryChange(fn) { listeners.add(fn); return () => listeners.delete(fn); }
@@ -39,14 +43,14 @@ export function yearInfo(song) {
 
 export const isOff = (list, id) => list.off.includes(id);
 
-/** Songs, mit denen gespielt wird: angewählt und mit Jahr. */
+/** Songs, mit denen gespielt wird: angewählt und mit Jahr. u: Das Jahr ist nicht sicher, der Song kommt möglichst nicht dran. */
 export function playableSongs(list) {
   const off = new Set(list.off);
   const out = [];
   for (const s of list.songs) {
     if (off.has(s.id)) continue;
-    const { y } = yearInfo(s);
-    if (y) out.push({ id: s.id, t: s.t, a: s.a, y, c: s.c, d: s.d });
+    const { y, st } = yearInfo(s);
+    if (y) out.push({ id: s.id, t: s.t, a: s.a, y, c: s.c, d: s.d, ...(st === 'unsure' || st === 'open' ? { u: 1 } : {}) });
   }
   return out;
 }
@@ -149,7 +153,7 @@ export const checker = new YearChecker({
     // Von Hand gesetzte Jahre und inzwischen entfernte Songs nicht anfassen
     if (years[song.id] && years[song.id][1] === 'manual') return;
     if (!state.lists.some((l) => l.songs.some((s) => s.id === song.id))) return;
-    years[song.id] = [r.y, r.st];
+    years[song.id] = [r.y, r.st, r.part ? 0 : CHECK];
     try { write(LS_YEARS, years); } catch { /* dann beim nächsten Mal wieder prüfen */ }
     emit('year', song.id);
   },
@@ -162,11 +166,14 @@ export function checkYears(list, again = false) {
     for (const s of list.songs) if (years[s.id] && years[s.id][1] !== 'manual') delete years[s.id];
     write(LS_YEARS, years);
   }
-  checker.add(list.songs.filter((s) => !years[s.id]));
+  checker.add(list.songs.filter((s) => isDue(s.id)));
 }
 
-/** Beim Start der App: Unterbrochene Prüfungen fortsetzen, die gewählte Playlist zuerst. */
+/** Beim Start der App und später im Hauptmenü: Unterbrochene und unsichere Prüfungen fortsetzen, die gewählte Playlist zuerst. */
+let resumed = 0;
 export function resumeChecks() {
+  if (Date.now() - resumed < 300_000) return;
+  resumed = Date.now();
   const sel = selectedPlaylist();
   if (sel) checkYears(sel);
   for (const l of state.lists) if (l !== sel) checkYears(l);

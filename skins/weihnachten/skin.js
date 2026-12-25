@@ -2,6 +2,8 @@
 // Texte, Bilder, Deko und Töne hier, Farben und Muster in skin.css.
 // Was hier fehlt, kommt aus dem Standard-Design.
 
+import { shouts } from '../comic.js?v=15';
+
 // ---------------------------------------------------------------- Deko
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -140,10 +142,16 @@ const sounds = {
 export default {
   id: 'weihnachten',
   label: 'Weihnachten',
-  about: 'Päckchen, Schnee und Glöckchen',
+  about: 'Ein Schneemann legt auf: Päckchen, Schnee und Glöckchen',
   color: '#f7f4ec',            // Farbe der Statusleiste
+  rank: 'basis',
+  scene: 'radial-gradient(circle at 50% 30%, #e0475a, transparent 62%), linear-gradient(#a3132a, #5e0a18)', // Hintergrund im Skins-Bereich
   icons: 'icons',              // App-Symbole
   manifest: 'manifest.webmanifest',
+
+  /** Der Schneemann in allen Lebenslagen */
+  pics: Object.fromEntries(['dj', 'idle', 'playing', 'choose', 'thinking', 'correct', 'incorrect', 'winner', 'waiting'].map((x) => [x, `skins/weihnachten/img/${x}.svg`])),
+  fx: shouts(['Ho ho!', 'Juhu!', 'Hurra!', 'Bimmel!'], ['Ups!', 'Brrr!', 'Oje!']),
 
   back(box) {
     box.innerHTML = `<div class="snow-bg"></div><div class="snowfall"></div>${VILLAGE}`;

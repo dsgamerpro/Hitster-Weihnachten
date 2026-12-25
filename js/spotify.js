@@ -1,7 +1,7 @@
 // Spotify-Anbindung ohne eigenen Server: Login per Authorization Code + PKCE,
 // Web API für Wiedergabe und Playlists, Web Playback SDK für Musik direkt im Browser.
-import { APP_NAME, SPOTIFY_CLIENT_ID } from './config.js?v=14';
-import { loadScript, sleep } from './common.js?v=14';
+import { APP_NAME, SPOTIFY_CLIENT_ID } from './config.js?v=15';
+import { loadScript, sleep } from './common.js?v=15';
 
 // Eigener Präfix: Alle Seiten unter dsgamerpro.github.io teilen sich denselben localStorage.
 const LS_TOKEN = 'merryhits.spotify.token';
@@ -375,6 +375,12 @@ export function explainPlaylistError(e) {
 /** „Song - Remastered 2011“, „Song (2009 Remaster)“ → „Song“: Der Zusatz stört auf den Karten nur. */
 const REMASTER = /\s*(?:[-–—]\s*|[([]\s*)(?:\d{4}\s+)?(?:digital(?:ly)?\s+)?remaster(?:ed)?(?:\s+(?:version|\d{4}))*\s*[)\]]?\s*$/i;
 
+/** Im Katalog suchen, z. B. track:"…" artist:"…" year:1900-1990 */
+export async function searchTracks(q) {
+  const r = await api('/search', { query: { q, type: 'track', limit: '10' } });
+  return (r && r.tracks && r.tracks.items) || [];
+}
+
 export function toSong(track) {
   const images = (track.album && track.album.images) || [];
   const mid = images.find((i) => i.width && i.width <= 320) || images[1] || images[0];
@@ -384,6 +390,7 @@ export function toSong(track) {
     a: (track.artists || []).map((a) => a.name).filter(Boolean).join(', '),
     s: parseInt(track.album && track.album.release_date, 10) || 0,
     d: track.duration_ms || 0,
+    ...(track.external_ids && track.external_ids.isrc ? { i: track.external_ids.isrc } : {}), // verrät oft das Jahr der Aufnahme, siehe years.js
     c: (mid && mid.url) || '',
   };
 }

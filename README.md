@@ -2,7 +2,7 @@
 
 Ein Musikspiel fürs Handy für die ganze Familie: Päckchen auspacken, Song hören, Erscheinungsjahr schätzen und in die eigene Zeitleiste einsortieren. Gespielt wird mit einem Handy, das im Kreis wandert, oder jeder spielt am eigenen. Gedruckte Karten braucht es nicht.
 
-Voreingestellt ist das Weihnachts-Design. Nach dem Fest in den Einstellungen auf ein anderes umschalten, dann passt das Spiel das ganze Jahr.
+Voreingestellt ist der Skin Weihnachten. Nach dem Fest im Hauptmenü unter *Skins* einen anderen anziehen, dann passt das Spiel das ganze Jahr.
 
 Die Musik kommt von **Spotify (Premium)**, die Songs aus deinen eigenen Playlists.
 
@@ -36,7 +36,10 @@ Ein Handy ist **Gastgeber**: Dort läuft die Musik, und nur dort braucht es Spot
 - **Alle gleichzeitig:** Eine Person sucht aus, dann sortieren alle denselben Song in die eigene Zeitleiste ein. In einer Runde können mehrere eine Karte gewinnen.
 - **Kein eigenes Handy?** *Mitspieler hinzufügen* beim Gastgeber. Diese Person spielt am Gastgeber-Handy mit (nur bei *Reihum*).
 - **Nur Musikbox:** Der Gastgeber kann sich selbst aus der Liste nehmen und lässt sein Handy nur die Musik spielen.
-- **Jemand ist kurz weg** (Anruf, Akku, neu geladen)? Der Platz bleibt frei, nach dem Öffnen der Seite geht es weiter. Der Gastgeber kann den Zug sonst überspringen. Wer mitten in der Partie dazukommt, sieht zu und spielt in der nächsten mit.
+- **Rausgeflogen** (Anruf, Akku, neu geladen)? Im Hauptmenü auf *Zurück in die Runde* tippen oder den Code unter *Mit Code mitspielen* neu eingeben. Platz und Karten bleiben erhalten. Das klappt auch mit einem anderen Handy: gleichen Namen eingeben und den eigenen Platz auswählen. Der Gastgeber kann den Zug sonst überspringen. Wer mitten in der Partie neu dazukommt, sieht zu und spielt in der nächsten mit.
+- **Wo steht der Code?** Auf jedem Handy im Spielmenü (die drei Striche oben links), im Warteraum und im Aufbau.
+- **Der Gastgeber fällt aus?** Nach etwa 20 Sekunden übernimmt von selbst ein anderes Handy, möglichst eins, das mit Spotify verbunden ist. Dort läuft dann die Musik. Kommt das alte Gastgeber-Handy zurück, spielt es als Gast weiter. Im Spielmenü lässt sich der Gastgeber auch von Hand übergeben. Für Musik nach dem Wechsel sollte sich also ein zweites Handy mit Spotify Premium verbinden. Ohne eins geht die Partie weiter, nur eben stumm.
+- **Alle brauchen dieselbe Version.** Nach einem Update lädt jedes Handy die Seite einmal neu.
 - **Startet ein Song nicht von selbst**, einmal auf dem Gastgeber-Handy auf die Schallplatte tippen. Das Gastgeber-Handy sollte während der Partie an bleiben und die Seite zeigen.
 
 ### Lieblingssongs
@@ -50,7 +53,7 @@ Gefällt jemandem ein Song, reicht nach der Auflösung ein Tipp auf *＋ Zu Lieb
 
 ### So sind die Handys verbunden
 
-Eine Webseite darf andere Geräte im WLAN nicht direkt ansprechen. Deshalb laufen die Nachrichten über zwei öffentliche MQTT-Vermittler (EMQX und HiveMQ) gleichzeitig, fällt einer aus, reicht der andere. Alle Handys brauchen also Internet, müssen dafür aber nicht im selben WLAN sein. Namen, Bilder und Spielzüge sind Ende-zu-Ende verschlüsselt (AES-GCM), der Schlüssel entsteht aus dem Raumcode. Die Vermittler sehen nur Datensalat. Beide Dienste sind kostenlos und ohne Garantie. Stehen sie einmal nicht zur Verfügung, geht das Spiel mit einem Handy trotzdem.
+Eine Webseite darf andere Geräte im WLAN nicht direkt ansprechen. Deshalb laufen die Nachrichten über zwei öffentliche MQTT-Vermittler (EMQX und HiveMQ) gleichzeitig. Fällt einer aus, reicht der andere, sind beide weg, springt ein dritter ein. Jeder Spielstand trägt eine laufende Nummer: Fehlt einem Handy etwas, holt es sich den ganzen Stand nach. Außerdem hält jedes Handy eine Sicherung der Partie, damit ein anderes übernehmen kann. Alle Handys brauchen also Internet, müssen dafür aber nicht im selben WLAN sein. Namen, Bilder und Spielzüge sind Ende-zu-Ende verschlüsselt (AES-GCM), der Schlüssel entsteht aus dem Raumcode. Die Vermittler sehen nur Datensalat. Beide Dienste sind kostenlos und ohne Garantie. Stehen sie einmal nicht zur Verfügung, geht das Spiel mit einem Handy trotzdem.
 
 ## Profilbilder
 
@@ -60,14 +63,14 @@ Ein Tipp auf den runden Kopf neben dem Namen ändert das Bild: Spotify-Bild, eig
 - Mit mehreren Handys kann jede Person ihr eigenes Spotify-Bild holen. Das geht nur mit Konten, die im Spotify-Dashboard eingetragen sind (siehe unten). Alle anderen nehmen ein Foto oder eine Figur.
 - Eigene Fotos werden auf dem Handy klein gerechnet und nur an die Mitspieler im Raum geschickt.
 
-## Designs
+## Skins
 
-*Einstellungen → Design* wechselt Farben, Bilder, Texte und Töne auf einmal, auch mitten in einer Partie. Die Wahl gilt nur für das eigene Handy: Spielen mehrere Handys zusammen, behält jeder das Design, das er sich ausgesucht hat.
+Im Hauptmenü führt *Skins* in einen eigenen Bereich: oben die große Vorschau zum Blättern und Wischen, darunter die ganze Sammlung. *Anziehen* wechselt Farben, Bilder, Texte und Töne auf einmal. Gesperrte Skins zeigen, wie man sie bekommt, neue tragen ein Schild. Die Wahl gilt nur für das eigene Handy: Spielen mehrere Handys zusammen, behält jeder den Skin, den er sich ausgesucht hat.
 
-| Design | Ordner |
+| Skin | Ordner |
 |---|---|
-| Weihnachten (voreingestellt) | `skins/weihnachten/` |
-| Standard, ein Plattenladen in den Siebzigern | `skins/standard/` |
+| Weihnachten (voreingestellt), ein Schneemann legt Päckchen auf | `skins/weihnachten/` |
+| Standard, ein Plattenladen in den Siebzigern mit einer singenden Schallplatte | `skins/standard/` |
 | Luna Standard, hell und modern in Porzellanweiß und Flieder, mit Glasklängen | `skins/lunastandard/` |
 | Luna Retro, Zeichentrick aus den Siebzigern, mit Orgel, Bongos und Wah-Wah | `skins/lunaretro/` |
 | Fabio Standard, Comic am DJ-Pult in Kobaltblau, Weiß und Rot, mit Scratches, Beats und Lufthupe | `skins/fabiostandard/` |
@@ -80,11 +83,13 @@ In den Luna-Designs spielt **Luna** mit, ein weißer Malteser mit Kopfhörern: L
 
 In den Fabio-Designs steht **Fabio** am Pult und macht dasselbe: auflegen, grübeln, Daumen hoch, Nickerchen in der Pause. Antippen lohnt sich auch hier. Fabio gibt es ebenfalls in jedem Design als Profilbild.
 
+In Weihnachten legt ein **Schneemann** auf, in Standard eine **singende Schallplatte**. Beide sind für dieses Spiel gezeichnet und ebenfalls Profilbilder.
+
 In den Dario-Designs legt **Dario** auf, mal im Sakko, mal in der leuchtenden Jacke. Auch Dario lässt sich antippen und ist in jedem Design als Profilbild dabei.
 
 ### Luna Legendär freispielen
 
-In den Einstellungen ist das Design zuerst nur ein Schattenriss mit Schloss. Wer eine Partie gewinnt, bekommt es nach der Siegerehrung mit einer kleinen Feier überreicht und kann es gleich anziehen. Das Profilbild von Luna mit Krone gibt es dazu.
+Unter *Skins* ist Luna zuerst nur ein Schattenriss mit Schloss. Wer eine Partie gewinnt, bekommt es nach der Siegerehrung mit einer kleinen Feier überreicht und kann es gleich anziehen. Das Profilbild von Luna mit Krone gibt es dazu.
 
 - Es zählt der Sieg in einer ganzen Partie: Ziel erreicht oder die meisten Karten, wenn der Haufen leer ist. Bei Gleichstand gewinnen alle, die vorn liegen.
 - Vorzeitig beendete Partien zählen erst, wenn der Sieger mindestens drei Songs richtig einsortiert hat. Wer allein spielt, muss das Ziel schaffen.
@@ -93,7 +98,7 @@ In den Einstellungen ist das Design zuerst nur ein Schattenriss mit Schloss. Wer
 
 ### Fabio Mustang Holo freispielen
 
-Der Mustang steht zerlegt in der Werkstatt (**Einstellungen → Design**, auf die gesperrte Kachel tippen). Fünf Teile fehlen, über beliebig viele Partien verteilt:
+Der Mustang steht zerlegt in der Werkstatt (**Skins**, den gesperrten Mustang ansehen und die Werkstatt öffnen). Fünf Teile fehlen, über beliebig viele Partien verteilt:
 
 | Teil | Aufgabe |
 | --- | --- |
@@ -113,7 +118,7 @@ Im Design selbst fährt der Mustang bei richtigen Songs unter der Zeitleiste vor
 
 ### Dario Ultra Glasfaser freispielen
 
-Dario hängt noch an einem alten Modem mit 56 kbit/s. Unter **Einstellungen → Design** führt die gesperrte Kachel zum Glasfaser-Ausbau: eine Straße bei Nacht, in der fünf Abschnitte vom Verteilerkasten bis zu Darios Fenster fehlen. Jeder geschaffte Abschnitt leuchtet, und bei Dario wird es heller.
+Dario hängt noch an einem alten Modem mit 56 kbit/s. Unter **Skins** führt der gesperrte Dario zum Glasfaser-Ausbau: eine Straße bei Nacht, in der fünf Abschnitte vom Verteilerkasten bis zu Darios Fenster fehlen. Jeder geschaffte Abschnitt leuchtet, und bei Dario wird es heller.
 
 | Abschnitt | Aufgabe |
 | --- | --- |
@@ -131,7 +136,7 @@ Im Design selbst schießen bei richtigen Songs Lichtimpulse unter der Zeitleiste
 
 ### Alles auf einmal freischalten
 
-Für einzelne Personen gibt es einen geheimen Code. In **Einstellungen → Design** fünfmal schnell auf das Wort „Design“ tippen, dann erscheint ein kleines Feld. Stimmt der Code, sind auf diesem Handy alle Belohnungen frei, auch spätere. Im Projekt steht nur sein Fingerabdruck (`CODE` in `js/reward.js`), nicht der Code selbst.
+Für einzelne Personen gibt es einen geheimen Code. Unter **Skins** fünfmal schnell auf die Überschrift „Skins“ tippen, dann erscheint ein kleines Feld. Stimmt der Code, sind auf diesem Handy alle Belohnungen frei, auch spätere. Im Projekt steht nur sein Fingerabdruck (`CODE` in `js/reward.js`), nicht der Code selbst.
 
 Neuer Code (nur Kleinbuchstaben ohne Umlaute und Ziffern, ohne Leerzeichen): `printf 'merryhits-code-1:neuercode' | shasum -a 256` ausführen und das Ergebnis dort eintragen. Handys, die schon alles frei haben, behalten es.
 
@@ -142,19 +147,22 @@ Ein neues Design, zum Beispiel für Ostern:
 1. Ordner `skins/standard/` kopieren, etwa nach `skins/ostern/`. Der Name darf nur aus Kleinbuchstaben bestehen.
 2. `skin.css`: Farben und Muster oben in `:root` ändern. Weiße Schrift muss auf `--main` und `--second` lesbar sein. Sind diese Farben hell, legen `--on-main`, `--on-second` und `--on-mark` eine dunkle Schrift fest, Vorlage dafür: `skins/lunalegende/`.
 3. `skin.js`: `id` (wie der Ordner), Name und Beschreibung, Texte, Bilder (SVG), Deko und Töne. Was fehlt, kommt automatisch aus dem Standard-Design.
-4. Wer ein Maskottchen möchte: Bilder als WebP in `img/` legen und in `skin.js` unter `pics` eintragen (`dj`, `idle`, `playing`, `choose`, `thinking`, `correct`, `incorrect`, `winner`, `waiting`). Die App zeigt sie von selbst an der passenden Stelle. Ohne `pics` bleibt alles wie im Standard-Design. Vorlage: `skins/lunastandard/`.
-5. Symbole in `icons/` und die Angaben in `manifest.webmanifest` anpassen.
-6. In `js/skin.js` importieren und in die Liste `SKINS` eintragen. Mehr ist nicht nötig, die Auswahl erscheint von selbst.
-7. Soll das Design eine Belohnung sein: in `skin.js` den Eintrag `lock` ergänzen, wie bei `skins/lunalegende/` (nach einem Sieg) oder mit einer Baustelle wie bei `skins/fabiomustang/` und `skins/darioglasfaser/`: `lock.parts` sind die Aufgaben (`got` bekommt, was eine Person geschafft hat, siehe `feats` in `js/game.js`), `lock.picture` zeichnet den Stand, `lock.words` sind die Texte dazu. Belohnungen stehen in `SKINS` am Ende.
-8. Soll etwas durchs Bild fliegen: in `skin.js` unter `fx` Funktionen für `right`, `wrong`, `roll`, `finale`, `start`, `worn` oder `pet` eintragen. Während einer Partie (`start`, `roll`, `right`, `wrong`) liegen sie immer hinter Karten, Texten und Knöpfen. Vorlage: `skins/fabiomustang/`.
+4. Den Comic-Look der anderen (schräge Schrift, dunkle Konturen, versetzte Schatten) bringt `@import url("../../css/comic.css?v=…")` am Anfang der `skin.css`. Welche Farben er braucht, steht oben in `css/comic.css`. Die Sprechblasen dazu („Bäm!“) kommen aus `skins/comic.js`.
+5. Wer ein Maskottchen möchte: Bilder als WebP oder SVG in `img/` legen und in `skin.js` unter `pics` eintragen (`dj`, `idle`, `playing`, `choose`, `thinking`, `correct`, `incorrect`, `winner`, `waiting`). Die App zeigt sie von selbst an der passenden Stelle. Ohne `pics` bleibt alles wie im Standard-Design. Vorlage: `skins/lunastandard/`.
+6. `rank` (`basis`, `figur`, `legende` oder `holo`) und `scene` (Hintergrund der Vorschau) für den Skins-Bereich setzen, Symbole in `icons/` und die Angaben in `manifest.webmanifest` anpassen.
+7. In `js/skin.js` importieren und in die Liste `SKINS` eintragen. Mehr ist nicht nötig, die Auswahl erscheint von selbst.
+8. Soll das Design eine Belohnung sein: in `skin.js` den Eintrag `lock` ergänzen, wie bei `skins/lunalegende/` (nach einem Sieg) oder mit einer Baustelle wie bei `skins/fabiomustang/` und `skins/darioglasfaser/`: `lock.parts` sind die Aufgaben (`got` bekommt, was eine Person geschafft hat, siehe `feats` in `js/game.js`), `lock.picture` zeichnet den Stand, `lock.words` sind die Texte dazu. Belohnungen stehen in `SKINS` am Ende.
+9. Soll etwas durchs Bild fliegen: in `skin.js` unter `fx` Funktionen für `right`, `wrong`, `roll`, `finale`, `start`, `worn` oder `pet` eintragen. Während einer Partie (`start`, `roll`, `right`, `wrong`) liegen sie immer hinter Karten, Texten und Knöpfen. Vorlage: `skins/fabiomustang/`.
 
 Welches Design neue Besucher sehen, bestimmt der erste Eintrag in `SKINS` und die gleiche Angabe im Kopf von `index.html`.
 
 ## Erscheinungsjahre
 
-Spotify kennt nur das Jahr des Albums. Bei Best-of- und Remaster-Alben ist das oft viel zu spät. Deshalb prüft die App nach dem Hinzufügen jeden Song automatisch bei [MusicBrainz](https://musicbrainz.org) und im Zweifel bei Apple. Übertragen werden dabei nur Titel und Interpret.
+Spotify kennt nur das Jahr des Albums. Bei Best-of- und Remaster-Alben ist das oft viel zu spät. Deshalb prüft die App jeden Song automatisch bei mehreren Quellen und lässt sie gegeneinander antreten: [MusicBrainz](https://musicbrainz.org), ältere Alben mit demselben Song bei Spotify, die Kennnummer der Aufnahme (ISRC), Apple und, wenn es dann noch unklar ist, Wikidata. Übertragen werden dabei nur Titel und Interpret.
 
-- Die Prüfung dauert ungefähr 1 bis 3 Sekunden pro Song und läuft im Hintergrund, solange die App offen ist. Ergebnisse werden gespeichert.
+- Sicher ist ein Jahr erst, wenn zwei Quellen zusammenpassen. Unsichere Songs kommen nur dran, wenn die sicheren nicht reichen.
+- War eine Quelle nicht erreichbar, prüft die App den Song später von selbst noch einmal. Songs, die im Haufen liegen, sind zuerst dran.
+- Die Prüfung dauert ungefähr 1 bis 3 Sekunden pro Song und läuft im Hintergrund, solange die App offen ist. Während einer Partie ruht sie bis auf die Songs, die gleich gebraucht werden. Ergebnisse werden gespeichert.
 - Klappt man eine Playlist auf, stehen die Jahre neben den Songs: gelb ist korrigiert, rot mit Fragezeichen ist unsicher. Ein Tipp auf das Jahr ändert es von Hand.
 - Dort lassen sich Songs auch suchen und an- oder abwählen.
 
@@ -172,6 +180,24 @@ Die App nutzt eine eigene Spotify-Developer-App. Die Client ID steht in [`js/con
 - **Musik auf dem iPhone:** Der Song läuft direkt in Safari, die Spotify-App wird nicht gebraucht. War das Handy zwischendurch in einer anderen App, kennt Spotify den Player der Seite oft nicht mehr. Dann lädt sich das Spiel an einer passenden Stelle selbst neu und macht genau dort weiter.
 - **Hakt die Musik trotzdem?** *Einstellungen → Technik-Protokoll kopieren* zeigt, was zuletzt passiert ist.
 
+## Akku
+
+Früher haben Schnee, Lichter und die drehende Platte dauernd gezeichnet, dazu lief der Tonausgang durch. Jetzt gilt:
+
+- Im Spiel steht die Deko still. Es bewegt sich nur, was zum Spiel gehört, und nach 10 Sekunden ohne Berührung auch davon fast nichts mehr.
+- Ohne Ton ist der Tonausgang zu, Nachfragen bei Spotify werden seltener.
+- *Einstellungen → Akku sparen* schaltet auch im Menü fast alle Bewegung ab.
+
+Neue Skins halten sich von selbst daran, solange ihre Deko in den Kästen von `back` und `top` steckt.
+
+## Neue Version herausbringen
+
+1. Versionsnummer überall um eins erhöhen: `?v=…` in allen Dateien, `VERSION` in `js/skin.js` und `VERSION` in `js/news.js`.
+2. In `js/news.js` unter `NEWS` eintragen, was neu ist. Jedes Handy zeigt das beim ersten Start nach dem Update einmal als Banner. Nachlesen geht unter *Einstellungen → Was ist neu?*.
+3. Ändert sich, was die Handys einander schicken: `PROTO` in `js/host.js` erhöhen.
+
+Liegt auf der Webseite schon eine neuere Version, bietet das Hauptmenü sie zum Laden an.
+
 ## Technik
 
 Reine statische Seite ohne Server und ohne Build, gehostet über GitHub Pages aus dem Branch `main`. Spotify-Login per Authorization Code mit PKCE, Wiedergabe über die Spotify Web API und das Web Playback SDK.
@@ -179,6 +205,8 @@ Reine statische Seite ohne Server und ohne Build, gehostet über GitHub Pages au
 | Datei | Aufgabe |
 |---|---|
 | `js/app.js` | Start, Hauptmenü, Einstellungen |
+| `js/news.js` | Versionsnummer, Neuigkeiten nach einem Update |
+| `js/skins.js` | Skins-Bereich |
 | `js/music.js`, `js/library.js` | Musikauswahl und gespeicherte Playlists |
 | `js/years.js` | Prüfung der Erscheinungsjahre |
 | `js/setup.js` | Mitspieler, Ziel, Zeitlimit |
@@ -186,11 +214,13 @@ Reine statische Seite ohne Server und ohne Build, gehostet über GitHub Pages au
 | `js/stage.js`, `js/pile.js`, `js/timeline.js` | Spielbildschirm, Päckchenhaufen, Zeitleiste |
 | `js/play.js` | Ablauf mit einem Handy |
 | `js/host.js`, `js/guest.js`, `js/party.js` | Mehrere Handys: Gastgeber (führt Regie), Gast, gemeinsame Ansicht |
+| `js/backup.js`, `js/room.js` | Sicherung der Partie und Übernahme, wenn der Gastgeber ausfällt; Raumcode und Rückkehr |
 | `js/join.js` | Beitreten mit Code und Warteraum |
 | `js/net.js`, `js/qr.js` | Verschlüsselte Verbindung, QR-Code |
 | `js/faces.js` | Profilbilder |
 | `js/like.js` | Gehörten Song zu den eigenen Lieblingssongs hinzufügen |
 | `js/skin.js`, `skins/` | Designs |
+| `css/comic.css`, `skins/comic.js` | Comic-Look und Sprechblasen für Weihnachten, Standard, Luna Standard und Luna Retro |
 | `js/finale.js` | Siegerehrung |
 | `js/reward.js` | Belohnungen: Designs mit Sieg, Baustelle (Werkstatt, Leitung) oder Code freischalten, Feier |
 | `js/player.js`, `js/spotify.js` | Wiedergabe und Spotify-Zugriff |
@@ -198,6 +228,6 @@ Reine statische Seite ohne Server und ohne Build, gehostet über GitHub Pages au
 
 Playlists, Jahre, Profilbilder, freigespielte Designs, die laufende Partie und die Anmeldung liegen nur im `localStorage` des Handys unter dem Präfix `merryhits.`. Alle Seiten unter `dsgamerpro.github.io` teilen sich denselben Speicher, deshalb braucht jede App dort einen eigenen Präfix.
 
-GitHub Pages lässt Browser Dateien 10 Minuten zwischenspeichern. Deshalb hängt an allen CSS-, JS- und Icon-Verweisen eine Versionsnummer (`?v=14`). Bei jeder Änderung überall um eins erhöhen, dann laden Handys sofort die neuen Dateien.
+GitHub Pages lässt Browser Dateien 10 Minuten zwischenspeichern. Deshalb hängt an allen CSS-, JS- und Icon-Verweisen eine Versionsnummer (`?v=15`). Bei jeder Änderung überall um eins erhöhen (siehe „Neue Version herausbringen“), dann laden Handys sofort die neuen Dateien.
 
 Die frühere Fassung mit gedruckten Karten steckt in der Git-Historie (Commit `02bc33f`).

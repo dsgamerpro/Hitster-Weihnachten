@@ -7,8 +7,8 @@
 // Sicher hilft nur eine frisch geladene Seite. Das erledigt onRenew: Seite neu laden, Partie geht dort weiter.
 //
 // Ansichten (view): idle, loading, tap (Handy verlangt einen Tipp), playing, paused, ended, error
-import * as sp from './spotify.js?v=14';
-import { sleep } from './common.js?v=14';
+import * as sp from './spotify.js?v=15';
+import { sleep } from './common.js?v=15';
 
 const AWAY = 2500; // ms im Hintergrund, ab denen der Player als verloren gilt
 
@@ -254,7 +254,9 @@ export class Player {
       if (token !== this.token) return;
       if (e.status === 401 && !sp.isLoggedIn()) { this.fail(e); return; }
     }
-    let interval = this.target && this.target.type === 'sdk' ? 1000 : 2000;
+    // Der Player auf diesem Handy meldet Änderungen selbst. Läuft der Song erst einmal, reicht seltenes Nachsehen.
+    const steady = this.hasPlayed && performance.now() - this.playedAt > 8000;
+    let interval = this.target && this.target.type === 'sdk' ? (steady ? 2500 : 1000) : steady ? 3000 : 2000;
     if (this.view !== 'playing' && this.view !== 'loading') interval = 4000;
     if (document.visibilityState !== 'visible') interval = 6000;
     clearTimeout(this.pollTimer);

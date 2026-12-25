@@ -1,24 +1,54 @@
 // Bildschirm „Mitspielen“: Code eingeben, Name und Bild wählen, warten, bis der Gastgeber startet.
 // Verteilt danach, was vom Gastgeber kommt: Warteraum, Partie oder Siegerehrung.
-import * as guest from './guest.js?v=14';
-import * as party from './party.js?v=14';
-import * as sp from './spotify.js?v=14';
-import { openFinale } from './finale.js?v=14';
-import { claim, celebrate } from './reward.js?v=14';
-import { cleanCode } from './net.js?v=14';
-import { chooseFace, faceEl, resolveFace, loadAccount, spotifyFace, onAccount, me, saveMe } from './faces.js?v=14';
-import { playerColor } from './game.js?v=14';
-import { drawOffer } from './like.js?v=14';
-import { sound } from './sound.js?v=14';
-import { $, fx, h, icon, toast, ask, keepAwake, plural } from './ui.js?v=14';
+import * as guest from './guest.js?v=15';
+import * as party from './party.js?v=15';
+import * as sp from './spotify.js?v=15';
+import { openFinale } from './finale.js?v=15';
+import { claim, celebrate } from './reward.js?v=15';
+import { cleanCode } from './net.js?v=15';
+import { chooseFace, faceEl, resolveFace, loadAccount, spotifyFace, onAccount, me, saveMe } from './faces.js?v=15';
+import { playerColor } from './game.js?v=15';
+import { drawOffer } from './like.js?v=15';
+import { sound } from './sound.js?v=15';
+import { nice, drawRoomCode } from './room.js?v=15';
+import { $, fx, h, icon, toast, ask, keepAwake, plural, openSheet, closeSheet } from './ui.js?v=15';
 
-const KEY = 'merryhits.gast'; // { code, at }: Nach einem Neuladen geht es ohne Nachfrage weiter
+const KEY = 'merryhits.gast'; // { code, at, in: noch dabei, host: Name }: Nach einem Neuladen geht es ohne Nachfrage weiter
+const BACK = 12 * 3600_000;   // so lange steht „Zurück in die Runde“ im Hauptmenü
+const SOON = 45 * 60_000;     // so lange geht es nach einem Neuladen ganz von selbst zurück
 
 let app;
 let code = '';
 let status = '';
 
-const last = () => { try { const x = JSON.parse(localStorage.getItem(KEY) || 'null'); return x && Date.now() - x.at < 12 * 3600_000 ? x.code : ''; } catch { return ''; } };
+/** Letzte Runde, in der dieses Handy war, oder null */
+export const lastRoom = () => { try { const x = JSON.parse(localStorage.getItem(KEY) || 'null'); return x && cleanCode(x.code) && Date.now() - x.at < BACK ? x : null; } catch { return null; } };
+let keptAt = 0;
+function keep(patch = {}) {
+  if (patch.in === undefined && Date.now() - keptAt < 20_000) return;
+  keptAt = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify({ code, in: true, ...lastRoom(), ...patch, at: Date.now() })); } catch { /* egal */ }
+}
+export const forgetRoom = () => { keptAt = 0; localStorage.removeItem(KEY); };
+/** War dieses Handy eben noch dabei? Dann nach dem Neuladen sofort zurück. */
+export function autoReturn() {
+  const x = lastRoom();
+  if (!x || !x.in || Date.now() - x.at > SOON || !me().name.trim()) return false;
+  rejoin(x.code);
+  return true;
+}
+/** Zurück in eine Runde, ohne den Code einzutippen. */
+export function rejoin(c) {
+  if (!me().name.trim()) { app.show('join'); $('#joinCode').value = nice(c); return; }
+  code = c;
+  direct = true;
+  app.show('join');
+  enter(c);
+}
+let direct = false;    // openJoin soll nichts vorbereiten, es geht gleich weiter
+let replaced = false;  // eben war dieses Handy noch Gastgeber
+/** Ein anderes Handy ist Gastgeber geworden: hier als Gast weiterspielen */
+export function followUp(c) { replaced = true; rejoin(c); }
 /** Code aus der Adresse, wenn jemand den QR-Code gescannt hat */
 export const codeFromLink = () => cleanCode((/[#&]spiel=([^&]+)/.exec(location.hash) || [])[1]);
 
@@ -46,6 +76,8 @@ export function initJoin(opts) {
     if (guest.isJoined()) guest.setProfile(profile());
   });
   $('#btnJoinGo').addEventListener('click', go);
+  $('#btnJoinTake').addEventListener('click', () => takeOver('asked'));
+  $('#btnJustWatch').addEventListener('click', () => closeSheet('sheet-seat'));
   onAccount(() => { drawMe(); if (guest.isJoined()) guest.setProfile(profile()); });
 }
 
@@ -62,13 +94,15 @@ async function getSpotifyFace() {
 }
 
 export function openJoin() {
+  if (direct) { direct = false; draw(); return; }
   const fromLink = codeFromLink();
   if (fromLink && guest.isJoined() && guest.roomCode() !== fromLink) guest.leave();
   $('#joinName').value = me().name;
   if (!guest.isJoined()) {
     code = fromLink || '';
-    $('#joinCode').value = code ? `${code.slice(0, 3)} ${code.slice(3)}` : '';
-    if (code && code === last() && me().name.trim()) { enter(code); return; }
+    const known = lastRoom();
+    $('#joinCode').value = nice(code);
+    if (code && known && code === known.code && me().name.trim()) { enter(code); return; }
   }
   draw();
 }
@@ -84,9 +118,11 @@ function go() {
 function enter(c) {
   code = c;
   app.leaveRoom(); // Gast und Gastgeber zugleich geht nicht
-  localStorage.setItem(KEY, JSON.stringify({ code, at: Date.now() }));
+  localStorage.removeItem(KEY);
+  seatAsked = '';
+  keep({ in: true });
   if (codeFromLink() !== code) history.replaceState(history.state, '', `${location.pathname}#spiel=${code}`);
-  guest.join(code, profile(), { onState, onLive: (l) => party.showLive(l), onStatus, onOut });
+  guest.join(code, profile(), { onState, onLive: (l) => party.showLive(l), onStatus, onOut, onHeir: takeOver });
   keepAwake(true);
   draw();
 }
@@ -94,17 +130,18 @@ function enter(c) {
 /** Zurück oder verlassen. quiet: nicht nachfragen */
 export async function leaveJoin(quiet = false) {
   if (guest.isJoined() && !quiet && !(await ask({ title: 'Runde verlassen?', text: 'Mit dem Code kommst du jederzeit wieder rein.', yes: 'Verlassen' }))) return;
+  keep({ in: false }); // im Hauptmenü steht dann „Zurück in die Runde“
   guest.leave();
   away();
 }
 function away() {
-  localStorage.removeItem(KEY);
   if (location.hash) history.replaceState(history.state, '', location.pathname);
   keepAwake(false);
   app.show('menu');
 }
 
 function onOut(why) {
+  forgetRoom();
   away();
   toast({ kick: 'Du bist nicht mehr in dieser Runde.', full: 'Diese Runde ist schon voll.', bye: 'Der Gastgeber hat die Runde geschlossen.', version: 'Eure Apps sind verschieden alt. Ladet auf beiden Handys die Seite neu.' }[why] || 'Die Runde ist zu Ende.');
 }
@@ -112,18 +149,52 @@ function onOut(why) {
 const hostName = () => { const s = guest.currentState(); const p = s && s.people.find((x) => x.id === s.host); return (p && p.name) || 'Gastgeber'; };
 const face = (f) => (f && f[0] === '#' ? guest.faceBlob(f) || 'abc' : f);
 
+// ---------------------------------------------------------------- Gastgeber ausgefallen
+
+/** Dieses Handy macht als Gastgeber weiter. why: 'gone' von selbst, 'asked' auf Wunsch */
+function takeOver(why) {
+  const will = guest.heritage();
+  if (!will) { toast('Auf diesem Handy fehlt noch ein Teil der Partie. Einen Moment, bitte.'); return; }
+  const from = hostName();
+  guest.leave(false);
+  guest.dropBackup();
+  forgetRoom();
+  closeSheet('sheet-seat');
+  if (location.hash) history.replaceState(history.state, '', location.pathname);
+  app.becomeHost(will);
+  toast(why === 'gone' ? `${from} ist weg. Du bist jetzt Gastgeber.` : 'Du bist jetzt Gastgeber.');
+}
+
+let seatAsked = '';
+/** Läuft die Partie ohne mich, obwohl ein Platz frei ist? Dann war ich vielleicht vorher mit einem anderen Handy dabei. */
+function offerSeat(s) {
+  const free = s.g ? s.g.players.filter((p) => p.off && p.pid && s.people.some((q) => q.id === p.pid && q.kind === 'guest')) : [];
+  const box = $('#sheet-seat');
+  if (!s.g || s.g.players.some((p) => p.dev === me().id) || !free.length) { if (box.open) box.close(); return; }
+  const key = free.map((p) => p.pid).join();
+  if (seatAsked === key) return;
+  seatAsked = key;
+  $('#seatList').replaceChildren(...free.map((p) => h('button', { class: 'menu-item', type: 'button', onclick: () => { guest.takeSeat(p.pid); saveMe({ name: p.name }); guest.setProfile(profile()); closeSheet('sheet-seat'); } },
+    h('span', { style: `--c:${p.color};flex:none` }, faceEl(face(p.f), p.name, 'face')), h('span', {}, h('b', { text: `Ich bin ${p.name}` }), h('small', { text: plural(p.cards.length, 'Karte', 'Karten') })))));
+  openSheet('sheet-seat');
+}
+
 let ended = 0; // diese Siegerehrung ist schon zu sehen
 function onState(s) {
+  keep({ host: hostName() });
+  if (replaced) { replaced = false; toast(`${hostName()} ist jetzt Gastgeber. Du spielst weiter mit.`); }
   const screen = app.screen();
   if (s.stage === 'game') {
     ended = 0;
     if (screen !== 'game') {
       app.show('game');
-      party.openParty({ dev: me().id, host: false, act: guest.act, face, unlock() {}, hostName });
+      party.openParty({ dev: me().id, host: false, act: guest.act, face, unlock() {}, hostName, take: () => takeOver('asked') });
       if (s.g && !s.g.n) setTimeout(fx, 250, 'start');
       if (s.g && !s.g.players.some((p) => p.dev === me().id)) toast('Du schaust zu. In der nächsten Partie spielst du mit.');
+      onStatus(status);
     }
     party.showState(s);
+    offerSeat(s);
   } else if (s.stage === 'end' && s.fin) {
     const key = s.fin.log.length + s.fin.round / 100;
     if (ended === key) return;
@@ -139,7 +210,7 @@ function onState(s) {
 
 function onStatus(s) {
   status = s;
-  if (app.screen() === 'game') party.setLost(s === 'lost' || s === 'connecting');
+  if (app.screen() === 'game') party.setLost(s === 'lost' || s === 'connecting', s === 'lost' ? guest.outlook() : null, s === 'slow');
   drawStatus();
 }
 
@@ -162,6 +233,8 @@ function draw() {
   $('#btnJoinGo').hidden = on;
   $('#joinTitle').textContent = s ? 'Du bist dabei' : 'Mitspielen';
   $('#joinRoom').hidden = !s;
+  $('#joinCodeShow').hidden = !on;
+  if (on) drawRoomCode($('#joinCodeShow'), guest.roomCode());
   if (s) {
     const c = s.cfg;
     $('#joinInfo').textContent = [c.mode === 'together' ? 'Alle gleichzeitig' : 'Reihum', plural(c.goal, 'Karte', 'Karten'), c.time ? `${c.time} s` : 'ohne Zeitlimit'].join(' · ');
@@ -175,9 +248,13 @@ function drawStatus() {
   const box = $('#joinState');
   const on = guest.isJoined();
   box.hidden = !on;
+  $('#btnJoinTake').hidden = true;
   if (!on) return;
   const s = guest.currentState();
   box.textContent = { connecting: 'Verbindung wird aufgebaut …', waiting: 'Der Raum wird gesucht …', nobody: 'Zu diesem Code meldet sich niemand. Stimmt er? Ist das Handy des Gastgebers an?', lost: `Verbindung zu ${hostName()} wird gesucht …` }[status]
     || (s && s.stage === 'pause' ? `${hostName()} macht eine Pause. Gleich geht es weiter.` : `Warte, bis ${hostName()} das Spiel startet …`);
   box.classList.toggle('bad', status === 'nobody' || status === 'lost');
+  // Hier liegt noch die Sicherung einer laufenden Partie: Auch ohne den Gastgeber kann es weitergehen
+  const free = (status === 'nobody' || (status === 'lost' && s && s.stage !== 'lobby')) && !!guest.heritage();
+  $('#btnJoinTake').hidden = !free;
 }

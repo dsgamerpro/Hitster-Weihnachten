@@ -1,6 +1,8 @@
 // Design „Luna Standard“: Luna im hellen Musikstudio. Porzellanweiß, Flieder und Graphit, dazu klare Glasklänge.
 // Was hier fehlt (einige Texte), kommt aus dem Standard-Design. Ein eigenes Design bauen: siehe README, Abschnitt „Designs“.
 
+import { shouts } from '../comic.js?v=15';
+
 const noise = (i) => { const s = Math.sin(i * 12.9898) * 43758.5453; return s - Math.floor(s); };
 const rnd = (from, to) => from + Math.random() * (to - from);
 
@@ -132,8 +134,12 @@ export default {
   label: 'Luna Standard',
   about: 'Luna im Studio, hell und modern',
   color: '#f5f3fb',
+  rank: 'figur',
+  scene: 'radial-gradient(circle at 50% 30%, #d8c6ff, transparent 62%), linear-gradient(#8a6bd0, #4a3190)', // Hintergrund im Skins-Bereich
   icons: 'skins/lunastandard/icons',
   manifest: 'skins/lunastandard/manifest.webmanifest',
+
+  fx: shouts(['Wuff!', 'Juhu!', 'Wow!', 'Yeah!'], ['Ups!', 'Jaul!', 'Oje!']),
 
   /** Luna in allen Lebenslagen. Die Hüllen und die Schallplatte zeigt skin.css, hier werden sie nur vorgeladen. */
   pics: {

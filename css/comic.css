@@ -1,0 +1,64 @@
+/* Comic-Look für mehrere Designs: schräge Schrift, dunkle Konturen, versetzte Schatten, dunkler Plattenspieler.
+   Ein Design holt ihn mit @import an den Anfang seiner skin.css und stellt nur Farben ein:
+     --outline, --outline-rgb   Konturen
+     --pop                      versetzter Schatten hinter Kästen
+     --sash1, --sash2           die zwei Streifen rechts auf den großen Knöpfen
+     --logo1/2, --logo-pop1/2   Schrift und Schatten der zwei Silben im Hauptmenü
+     --knob                     Plattenteller unter der Schallplatte
+     --shout, --shout-oops      Sprechblasen bei richtig und falsch */
+:root { --font-display: "Avenir Next", "Avenir", system-ui, -apple-system, sans-serif; }
+.logo h1, .bar h1, .primary, .secondary, .handoff h2, .hand-sub, .end-name, .end-h, .verdict-text b, .pile-text h2, .status, .menu-item b, .sheet-head h2, .ask h2, .prose h3, .ty, .now p b, .podium .step, .tile b, .switcher b, .awards b, .scores b, .hero-text h2, .skin-tile b, .news b { font-style: italic; }
+.logo h1 { letter-spacing: -0.02em; padding-right: 6px; --o: var(--outline); --p: var(--logo-pop1); color: var(--logo1, #fff); text-shadow: 2.5px 0 var(--o), -2.5px 0 var(--o), 0 2.5px var(--o), 0 -2.5px var(--o), 1.8px 1.8px var(--o), -1.8px 1.8px var(--o), 1.8px -1.8px var(--o), -1.8px -1.8px var(--o), 4px 5px 0 var(--p), 5px 6px 0 var(--p); }
+.logo h1 span + span { --p: var(--logo-pop2); color: var(--logo2, #fff); text-shadow: 2.5px 0 var(--o), -2.5px 0 var(--o), 0 2.5px var(--o), 0 -2.5px var(--o), 1.8px 1.8px var(--o), -1.8px 1.8px var(--o), 1.8px -1.8px var(--o), -1.8px -1.8px var(--o), 4px 5px 0 var(--p), 5px 6px 0 var(--p); }
+
+/* ---------- Konturen ---------- */
+.card, .menu-item, .board, .awards li, .table-wrap, .icon-btn, .tcard, .chip, .chip.strong { border: 2px solid var(--outline); }
+.card, .menu-item, .board, .awards li, .table-wrap { box-shadow: 4px 4px 0 var(--pop); }
+.icon-btn, .tcard { box-shadow: 2px 2px 0 var(--pop); }
+.primary, .secondary { border: 2.5px solid var(--outline); border-radius: 18px; box-shadow: 0 4px 0 var(--outline); }
+.primary { background: linear-gradient(115deg, transparent calc(100% - 42px), var(--sash1) calc(100% - 42px) calc(100% - 37px), var(--sash2) calc(100% - 37px) calc(100% - 23px), var(--sash1) calc(100% - 23px) calc(100% - 18px), transparent calc(100% - 18px)), var(--main); }
+.primary:not(.two) { padding: 8px 46px 8px 26px; }
+.primary:active { background-color: var(--main-dark); }
+.primary:active, .secondary:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--outline); }
+.primary:disabled { background: var(--off); border-color: rgb(var(--outline-rgb) / 0.3); box-shadow: 0 4px 0 rgb(var(--outline-rgb) / 0.3); }
+.primary.calm { background: var(--surface); box-shadow: 0 4px 0 var(--outline); }
+.secondary { background: var(--surface); }
+.secondary:active { background: var(--panel); }
+.secondary.armed { background: var(--accent); box-shadow: 0 4px 0 var(--outline); }
+.tile span, .switcher span { border-width: 2px; }
+.menu-row { gap: 6px 8px; }
+.menu .text-btn { padding: 6px 12px; font-size: 0.92rem; border-radius: 12px; background: var(--surface); border: 2px solid var(--outline); }
+.scores li { box-shadow: 0 0 0 1.5px var(--outline); }
+.scores li.on { box-shadow: 0 0 0 1.5px var(--outline), 0 4px 0 var(--outline); }
+.scores li.done { box-shadow: 0 0 0 1.5px var(--outline), inset 0 0 0 3px var(--c); }
+.avatar { box-shadow: 0 0 0 5px var(--surface), 0 0 0 8px var(--outline), 6px 8px 0 5px var(--pop); }
+.pod-face { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--outline); }
+.dock, .verdict { border-top: 2.5px solid var(--outline); }
+dialog.sheet { box-shadow: 0 0 0 2.5px var(--outline), 0 -20px 60px rgb(var(--ink-rgb) / 0.3); }
+.tcard.ok { border-color: var(--outline); box-shadow: 0 0 0 3px var(--good), 5px 6px 0 1px rgb(var(--good-rgb) / 0.35); }
+.tcard.bad { border-color: var(--outline); box-shadow: 0 0 0 3px var(--bad); }
+.tcard.secret { border: 4px solid transparent; box-shadow: 0 0 0 2px var(--outline); }
+.tcard.missed { border: 2.5px dashed rgb(var(--outline-rgb) / 0.45); box-shadow: none; }
+.mystery { box-shadow: 0 0 0 2px var(--outline), 0 4px 0 1px var(--outline); }
+
+/* ---------- Plattenspieler ---------- */
+.turntable::before, .menu-disc .hat, .menu-disc .turntable .ring { display: none; }
+.deck { box-shadow: 0 0 0 2.5px var(--outline), 6px 8px 0 2px var(--pop), inset 0 -6px 0 var(--deck-edge); }
+.deck::after { background: var(--knob) radial-gradient(circle, #f3ead9 0 2.5%, transparent 3%); }
+.notes i { text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff, 0 0 5px #fff; }
+
+/* ---------- Hüllen, Siegerehrung ---------- */
+.paper, .gift.held .paper, .gift.drag .paper { box-shadow: 0 4px 9px -2px rgb(var(--shade) / 0.5), 0 0 0 2px var(--outline); }
+.sleeve { box-shadow: 0 18px 40px -16px rgb(var(--shade) / 0.6), 0 0 0 3px var(--outline); }
+.gold-disc { box-shadow: 0 0 0 5px var(--surface), 0 0 0 8px var(--outline), 8px 10px 0 5px var(--pop); }
+.podium .step { border: 2.5px solid var(--outline); }
+
+/* ---------- Kopfhörer oder Mütze auf dem Profilbild ---------- */
+@keyframes nod { 50% { transform: translateY(3px) rotate(2deg); } }
+
+/* ---------- Lautmalerei: „Bäm!“ (skins/comic.js) ---------- */
+.shout b { position: absolute; width: 132px; height: 132px; margin: -66px 0 0 -66px; display: grid; place-items: center; animation: slam 1.2s cubic-bezier(.2,1.5,.4,1) both; }
+.shout svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--shout, #ffd23d); stroke: var(--outline); stroke-width: 3; filter: drop-shadow(4px 5px 0 var(--main)); }
+.shout span { position: relative; color: var(--outline); font: italic 900 1.5rem / 1 var(--font-display); transform: rotate(-9deg); letter-spacing: -0.02em; }
+.shout.oops svg { fill: var(--shout-oops, #fff); filter: drop-shadow(4px 5px 0 var(--second)); }
+@keyframes slam { 0% { opacity: 0; transform: scale(0.2) rotate(-40deg); } 22% { opacity: 1; transform: scale(1.12) rotate(6deg); } 34%, 74% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scale(1.12) translateY(-14px); } }

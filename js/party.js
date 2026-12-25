@@ -1,15 +1,15 @@
 // Ansicht beim Spiel mit mehreren Handys, auf jedem Handy dieselbe, auch auf dem des Gastgebers.
 // Sie bekommt den Stand (host.js oder guest.js) und zeigt daraus, was für dieses Handy gerade wichtig ist:
 // selbst spielen, den anderen zusehen oder warten. Tippt jemand, geht ein Wunsch an den Gastgeber.
-import * as stage from './stage.js?v=14';
-import { buzz, keepAwake, calm } from './ui.js?v=14';
-import { sound } from './sound.js?v=14';
-import { formatTime } from './common.js?v=14';
-import { t } from './skin.js?v=14';
+import * as stage from './stage.js?v=15';
+import { buzz, keepAwake, calm, setText, preloadCover } from './ui.js?v=15';
+import { sound } from './sound.js?v=15';
+import { formatTime } from './common.js?v=15';
+import { t } from './skin.js?v=15';
 
 const { el } = stage;
 
-let link = null;       // { dev, host: bin ich Gastgeber, act(wunsch), face(schlüssel), unlock(), hostName() }
+let link = null;       // { dev, host: bin ich Gastgeber, act(wunsch), face(schlüssel), unlock(), hostName(), take(): Gastgeber werden }
 let S = null;          // Stand
 let L = null;          // Kleinkram: Wiedergabe, Uhr, Lücke
 let at = 0;            // wann L kam
@@ -17,8 +17,8 @@ let run = 0;
 let busy = false;
 let place = false;     // ich bin beim Einsortieren
 let slot = null;       // meine Lücke
-let sent = null;       // meine Antwort in dieser Runde: { slot } oder { pass }
-let moved = 0;
+let sent = null;       // meine Antwort in dieser Runde: { slot, ms } oder { pass, ms }
+let dug = 0;           // so viele Karten habe ich zur Seite gelegt
 let pileSince = 0;
 let ticker = 0;
 let alertText = null;  // Fehler der Wiedergabe, nur beim Gastgeber
@@ -34,7 +34,7 @@ export function openParty(l) {
   stage.direct(ctrl);
   keepAwake(true);
   clearInterval(ticker);
-  ticker = setInterval(drawClock, 200);
+  ticker = setInterval(drawClock, 250);
   setLost(false);
 }
 
@@ -50,12 +50,17 @@ export function closeParty() {
   S = null;
 }
 
-/** Verbindung zum Gastgeber hakt */
-export function setLost(v) {
+/** Verbindung hakt. next: wer den Gastgeber ersetzt und wann (outlook in guest.js), slow: nur eine Antwort ist noch unterwegs */
+export function setLost(v, next = null, slow = false) {
   lost = v;
   if (!el.netNote) return;
-  el.netNote.hidden = !v;
-  if (v) el.netNote.textContent = link && link.host ? 'Internet weg. Die anderen Handys warten …' : `Verbindung zu ${link ? link.hostName() : 'Gastgeber'} wird gesucht …`;
+  el.netNote.hidden = !v && !slow;
+  el.netNote.classList.toggle('soft', slow);
+  el.btnTake.hidden = !v || !next || !next.ready;
+  if (el.netNote.hidden) return;
+  const who = link ? link.hostName() : 'Gastgeber';
+  const heir = !next || next.left === null ? '' : next.left <= 0 ? ' Gleich geht es weiter.' : ` ${next.mine ? 'Du übernimmst' : `${next.name} übernimmt`} in ${next.left} s.`;
+  setText(el.netText, slow ? 'Deine Antwort ist unterwegs …' : link && link.host ? 'Internet weg. Die anderen Handys warten …' : next && next.away ? `${who} ist kurz aus der App gegangen.${heir}` : `${who} ist nicht zu erreichen.${heir}`);
 }
 
 // ---------------------------------------------------------------- Wer bin ich?
@@ -97,9 +102,16 @@ function waitFor(names) {
 export function showState(next) {
   if (!link || !next.g) return;
   const prev = S && S.g;
+  const moved = S && S.host !== next.host; // anderer Gastgeber
   S = next;
   setLive(next.live);
-  if (prev && prev.k === next.g.k) { refresh(); return; }
+  preloadCover(next.g.art);
+  if (prev && prev.k === next.g.k) {
+    // Meine Antwort kannte vielleicht nur der alte Gastgeber
+    if (moved && sent && next.g.phase === 'listen' && !(L.done || []).includes(mySeat())) send(sent.pass ? { do: 'pass', ms: sent.ms } : { do: 'lock', slot: sent.slot, ms: sent.ms });
+    refresh();
+    return;
+  }
   run += 1;
   busy = false;
   place = false;
@@ -159,7 +171,7 @@ function showHandoff(fresh = true) {
 function showPile(prev) {
   drawHead();
   if (!myTurn()) { watchPile(true); return; }
-  moved = 0;
+  dug = 0;
   pileSince = performance.now();
   stage.showPile(g().pile, g().left, true);
   stage.pile.locked = true; // Wer gerade noch auf „Weiter“ getippt hat, soll nicht aus Versehen etwas auswählen
@@ -290,7 +302,7 @@ async function showResult(animated, prev) {
   busy = animated;
   stage.resetBeep();
   drawHead(animated ? x.players.map((q, i) => q.cards.length - (gained(i) ? 1 : 0)) : undefined);
-  if (!(await stage.reveal({ res, cards, animated, gone: () => my !== run, onScore: () => drawHead() }))) return;
+  if (!(await stage.reveal({ res, cards, animated, song: x.songs[x.last.id], gone: () => my !== run, onScore: () => drawHead() }))) return;
   const winners = x.players.filter((q) => q.cards.length >= x.goal);
   const won = together() ? winners.length > 0 : winners.includes(p);
   const over = won || !x.left;
@@ -299,7 +311,7 @@ async function showResult(animated, prev) {
   const press = link.host || myTurn();
   const nextText = over ? 'Zur Siegerehrung' : next.dev === link.dev && !shared() ? 'Weiter, du bist dran' : `Weiter an ${next.name}`;
   stage.verdict({
-    ok: res.ok, kind: res.kind, song: x.songs[x.last.id],
+    ok: res.ok, kind: res.kind,
     title: stage.verdictTitle(res, x.n, won && res.ok && winners.includes(p)),
     text: stage.verdictText(res, { who: me ? null : p.name, cards: p.cards.length, goal: x.goal, won: winners.includes(p) }),
     next: press ? nextText : '',
@@ -324,9 +336,9 @@ const ctrl = {
     sound('pick');
     const r = cardEl.getBoundingClientRect();
     picked = { left: r.left, top: r.top, width: r.width, height: r.height, size: cardEl.offsetWidth };
-    send({ do: 'pick', id, ms: Math.round(performance.now() - pileSince), moved });
+    send({ do: 'pick', id, ms: Math.round(performance.now() - pileSince), moved: dug });
   },
-  move() { moved += 1; },
+  move() { dug += 1; },
   toggle() {
     link.unlock();
     if (!mayMusic()) return;
@@ -360,12 +372,14 @@ const ctrl = {
   force() { send({ do: 'force' }); },
   retry() { link.unlock(); alertText = null; stage.hideAlert(); send({ do: 'retry' }); },
   swap() { send({ do: 'swap' }); },
+  take() { if (link.take) link.take(); },
 };
 
 function answer(what, wish) {
-  sent = what;
+  const ms = Math.round(L.ms + (L.run ? performance.now() - at : 0)); // so lange habe ich überlegt
+  sent = { ...what, ms };
   stage.timeline.close();
   place = false;
   if (together()) { sound('drop'); buzz(20); lockedPlace(); drawHead(); drawListen(); } else { el.btnConfirm.disabled = true; stage.listenButtons({ mine: true, ready: false, restart: false }); }
-  send(wish);
+  send({ ...wish, ms });
 }

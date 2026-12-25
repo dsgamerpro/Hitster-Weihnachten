@@ -1,6 +1,8 @@
 // Design „Luna Retro“: Luna als Zeichentrickfigur im Funk-Fernsehen der Siebziger. Dicke Konturen, Sonnenstrahlen, Orgel und Wah-Wah.
 // Was hier fehlt (einige Texte), kommt aus dem Standard-Design. Ein eigenes Design bauen: siehe README, Abschnitt „Designs“.
 
+import { shouts } from '../comic.js?v=15';
+
 const noise = (i) => { const s = Math.sin(i * 12.9898) * 43758.5453; return s - Math.floor(s); };
 const rnd = (from, to) => from + Math.random() * (to - from);
 
@@ -138,8 +140,12 @@ export default {
   label: 'Luna Retro',
   about: 'Luna als Funk-Star der Siebziger',
   color: '#5b2a12',
+  rank: 'figur',
+  scene: 'radial-gradient(circle at 50% 30%, #ffcf6b, transparent 60%), linear-gradient(#1c8080, #0a4040)', // Hintergrund im Skins-Bereich
   icons: 'skins/lunaretro/icons',
   manifest: 'skins/lunaretro/manifest.webmanifest',
+
+  fx: shouts(['Wuff!', 'Funky!', 'Groovy!', 'Yeah!'], ['Ups!', 'Jaul!', 'Autsch!']),
 
   /** Luna in allen Lebenslagen. Die Hüllen und die Schallplatte zeigt skin.css, hier werden sie nur vorgeladen. */
   pics: {

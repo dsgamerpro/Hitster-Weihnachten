@@ -3,13 +3,13 @@
 //
 // Den Ablauf steuert, wer sich mit direct() anmeldet: play.js (ein Handy wandert) oder party.js (jeder am
 // eigenen Handy). Tippt jemand auf einen Knopf, ruft die Bühne dort die passende Funktion auf.
-import { $, h, animate, pause, calm, buzz, burst, fx, fillDisc, plural } from './ui.js?v=14';
-import { Pile, giftCard } from './pile.js?v=14';
-import { Timeline } from './timeline.js?v=14';
-import { sound } from './sound.js?v=14';
-import { faceEl, fillFace } from './faces.js?v=14';
-import { t, showPic } from './skin.js?v=14';
-import { offerLike } from './like.js?v=14';
+import { $, h, animate, pause, calm, buzz, burst, fx, fillDisc, plural, setText, preloadCover, stir } from './ui.js?v=15';
+import { Pile, giftCard } from './pile.js?v=15';
+import { Timeline } from './timeline.js?v=15';
+import { sound } from './sound.js?v=15';
+import { faceEl, fillFace } from './faces.js?v=15';
+import { t, showPic } from './skin.js?v=15';
+import { offerLike } from './like.js?v=15';
 
 export const el = {};
 const phases = ['handoff', 'pile', 'listen', 'place'];
@@ -24,7 +24,7 @@ const call = (name, ...args) => { if (ctrl && ctrl[name]) ctrl[name](...args); }
 export function initStage() {
   for (const id of ['screen-game', 'turnName', 'turnInfo', 'timer', 'timerText', 'scores', 'handBox', 'handAvatar', 'handKicker', 'handName', 'handSub', 'handFoot', 'board', 'readyText', 'pileCount', 'deck', 'vinyl', 'arm',
     'listenKicker', 'listenStatus', 'btnRestart', 'alert', 'alertText', 'alertDevices', 'alertSwap', 'btnPlace', 'btnPass', 'listenFoot', 'vinylMini', 'nowTitle', 'nowInfo', 'dock', 'btnConfirm', 'verdict',
-    'verdictTitle', 'verdictText', 'verdictAll', 'verdictWait', 'btnNext', 'nextText', 'tl', 'tlScroll', 'dockCard', 'btnBack', 'btnReady', 'pile', 'waitFoot', 'waitText', 'btnForce', 'forceText', 'netNote', 'handPic', 'deckPic', 'nowPic', 'verdictPic']) el[id] = document.getElementById(id);
+    'verdictTitle', 'verdictText', 'verdictAll', 'verdictWait', 'btnNext', 'nextText', 'tl', 'tlScroll', 'dockCard', 'btnBack', 'btnReady', 'pile', 'waitFoot', 'waitText', 'btnForce', 'forceText', 'netNote', 'netText', 'btnTake', 'alertLogin', 'handPic', 'deckPic', 'nowPic', 'verdictPic']) el[id] = document.getElementById(id);
 
   pile = new Pile(el.pile, { onPick: (id, card) => call('pick', id, card), onMove: (id, x, y) => call('move', id, x, y) });
   timeline = new Timeline({
@@ -44,6 +44,7 @@ export function initStage() {
   on($('#alertRetry'), 'retry');
   on(el.alertSwap, 'swap');
   on(el.btnForce, 'force');
+  on(el.btnTake, 'take');
   el.btnPass.addEventListener('click', onPass);
 }
 
@@ -75,6 +76,7 @@ export function bumpScore(i) {
 }
 
 export function setPhase(name) {
+  stir();
   el['screen-game'].dataset.phase = name;
   document.body.dataset.phase = name;
   phases.forEach((p) => { $('#phase-' + p).hidden = p !== name; });
@@ -86,8 +88,9 @@ export const phaseNow = () => el['screen-game'].dataset.phase;
 export function timer(left, limit) {
   el.timer.hidden = !limit;
   if (!limit) return;
-  const s = Math.max(0, left);
-  el.timerText.textContent = Math.ceil(s);
+  // Nur einmal je Sekunde anfassen: Alles andere kostet Akku und ist nicht zu sehen
+  const s = Math.max(0, Math.ceil(left));
+  if (!setText(el.timerText, s)) return;
   $('.left', el.timer).style.strokeDashoffset = (100 - (s / limit) * 100).toFixed(1);
   el.timer.classList.toggle('hurry', s <= 10);
 }
@@ -260,13 +263,16 @@ export function listenButtons({ mine, ready, restart, canRestart = false }) {
   el.btnRestart.disabled = !canRestart;
 }
 
-/** part: so weit ist der Song, 0 bis 1 */
-export function armAt(part) { el.arm.style.setProperty('--arm', `${(21 + part * 11).toFixed(2)}deg`); }
+/** part: so weit ist der Song, 0 bis 1. In halben Grad: Jede Bewegung des Tonarms wird neu gezeichnet. */
+let armDeg = '';
+export function armAt(part) { const deg = `${(21 + Math.round(part * 22) / 2).toFixed(1)}deg`; if (deg !== armDeg) { armDeg = deg; el.arm.style.setProperty('--arm', deg); } }
 
-export function showAlert(text, { devices = false, song = false } = {}) {
+export function showAlert(text, { devices = false, song = false, login = false } = {}) {
   el.alertText.textContent = text;
   el.alertDevices.hidden = !devices;
   el.alertSwap.hidden = !song;
+  el.alertLogin.hidden = !login;
+  $('#alertRetry').hidden = login;
   el.alert.hidden = false;
   el.alert.scrollIntoView({ block: 'nearest' });
 }
@@ -296,7 +302,7 @@ export function disarmPass() {
 
 // ---------------------------------------------------------------- Zeitleiste
 
-export function now(title, info) { el.nowTitle.textContent = title; el.nowInfo.textContent = info; }
+export function now(title, info) { setText(el.nowTitle, title); setText(el.nowInfo, info); }
 
 /** Zeitleiste zeigen. mine: Hier darf einsortiert werden, sonst schaut man nur zu. from: Lage der großen Platte (für den Flug) */
 export function showPlace({ cards, slot, mine = true, from = null, label }) {
@@ -315,20 +321,38 @@ export function showPlace({ cards, slot, mine = true, from = null, label }) {
 }
 
 /** Nach der Auflösung trägt die kleine Platte das Cover. Vorher nie, es würde den Song verraten. */
+let discRun = 0;
 export function pictureDisc(url) {
-  el.vinylMini.classList.toggle('pic', !!url);
-  if (url) el.vinylMini.style.setProperty('--art', `url(${JSON.stringify(url)})`); else el.vinylMini.style.removeProperty('--art');
+  const my = ++discRun;
+  if (!url) { el.vinylMini.classList.remove('pic'); el.vinylMini.style.removeProperty('--art'); return; }
+  const load = (tries) => {
+    const img = new Image();
+    img.referrerPolicy = 'no-referrer';
+    img.onload = () => { if (my !== discRun) return; el.vinylMini.style.setProperty('--art', `url(${JSON.stringify(url)})`); el.vinylMini.classList.add('pic'); };
+    img.onerror = () => { if (my === discRun && tries < 3) setTimeout(load, 900 * (tries + 1), tries + 1); }; // bis dahin bleibt es eine normale Platte
+    img.src = url;
+  };
+  load(0);
 }
 
 // ---------------------------------------------------------------- Auflösung
 
+/** Das war der Song: Titel, Interpret und Cover oben zeigen. Wartet auf keine Animation, damit es nie ausbleibt. */
+function tellSong(song) {
+  if (!song) return;
+  now(song.t, song.a);
+  pictureDisc(song.c);
+  showPic(el.nowPic, ''); // das Maskottchen sitzt jetzt unten im Kasten
+}
+
 /**
- * Karte aufdecken. res: Ergebnis aus game.js, cards: Zeitleiste vor dem Zug
+ * Karte aufdecken. res: Ergebnis aus game.js, song: { t, a, c }, cards: Zeitleiste vor dem Zug
  * onScore(): Jetzt ist es raus, der Punktestand darf springen. gone(): Partie wurde inzwischen verlassen
  * Liefert false, wenn vorher abgebrochen wurde.
  */
-export async function reveal({ res, cards, animated, gone, onScore }) {
+export async function reveal({ res, song, cards, animated, gone, onScore }) {
   pictureDisc(null);
+  preloadCover(song && song.c);
   setPhase('place');
   showPic(el.nowPic, 'thinking');
   hideAlert();
@@ -362,10 +386,13 @@ export async function reveal({ res, cards, animated, gone, onScore }) {
     }
     year.textContent = res.y;
     row.classList.remove('secret');
+    tellSong(song);
     await animate(row, [{ transform: 'rotateX(90deg)' }, { transform: 'none' }], 260);
     if (gone()) return false;
   }
 
+  tellSong(song);
+  stir();
   onScore();
   if (res.ok) {
     row.classList.add('ok');
@@ -420,11 +447,8 @@ export function verdictText(res, { who, cards, goal, won }) {
  * all: Ergebnisse aller beim gleichzeitigen Spiel [{ name, face, color, ok, n: Karten }]
  * like: Spotify-ID des Songs, wenn ihn jeder am eigenen Handy zu den Lieblingssongs hinzufügen darf
  */
-export function verdict({ ok, kind = 'place', song, title, text, next, wait = '', all = null, like = '' }) {
-  now(song.t, song.a);
-  pictureDisc(song.c);
+export function verdict({ ok, kind = 'place', title, text, next, wait = '', all = null, like = '' }) {
   el.verdict.dataset.ok = ok ? '1' : '0';
-  showPic(el.nowPic, ''); // jetzt sitzt es unten im Kasten
   showPic(el.verdictPic, ok ? 'correct' : kind === 'pass' ? 'thinking' : kind === 'timeout' ? 'waiting' : 'incorrect');
   el.verdictTitle.textContent = title;
   el.verdictText.textContent = text;
@@ -434,7 +458,7 @@ export function verdict({ ok, kind = 'place', song, title, text, next, wait = ''
     el.verdictAll.replaceChildren(...all.map((a) => h('li', { class: a.ok ? 'ok' : 'bad', style: `--c:${a.color}`, 'aria-label': `${a.name}: ${a.ok ? 'richtig' : 'falsch'}` },
       faceEl(a.face, a.name), h('span', { text: a.name }), h('b', { text: a.n }))));
   }
-  offerLike(like ? { id: like, t: song.t } : null);
+  offerLike(like ? { id: like, t: ctrl.song(like).t } : null);
   el.nextText.textContent = next || '';
   el.btnNext.hidden = !next;
   el.verdictWait.textContent = wait;

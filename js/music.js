@@ -1,9 +1,9 @@
 // Bildschirm „Musikauswahl“: Playlists hinzufügen, auswählen, aufklappen, Songs an- und abwählen.
-import * as sp from './spotify.js?v=14';
-import * as lib from './library.js?v=14';
-import { extractSpotifyPlaylistId, extractSpotifyId, isSpotifyShortLink } from './common.js?v=14';
-import { $, h, icon, cover, toast, ask, openSheet, closeSheet, plural } from './ui.js?v=14';
-import { norm } from './years.js?v=14';
+import * as sp from './spotify.js?v=15';
+import * as lib from './library.js?v=15';
+import { extractSpotifyPlaylistId, extractSpotifyId, isSpotifyShortLink } from './common.js?v=15';
+import { $, h, icon, cover, toast, ask, openSheet, closeSheet, plural } from './ui.js?v=15';
+import { norm } from './years.js?v=15';
 
 const FILTERS = [
   ['all', 'Alle'],
@@ -139,7 +139,7 @@ function buildCard(id) {
     bar.hidden = !running;
     bar.firstChild.style.width = `${((s.total - s.open) / s.total) * 100}%`;
     status.classList.toggle('warn', running && lib.checker.offline);
-    if (running) status.textContent = lib.checker.offline ? `Jahresprüfung angehalten, noch ${s.open} offen. Sie geht weiter, sobald das Internet mitmacht.` : `Jahre werden geprüft: ${s.total - s.open} von ${s.total}`;
+    if (running) status.textContent = lib.checker.offline ? `Jahresprüfung angehalten, noch ${s.open} offen. Sie geht von selbst weiter, sobald eine Quelle antwortet.` : `Jahre werden geprüft: ${s.total - s.open} von ${s.total}`;
     else status.textContent = ['Jahre geprüft', s.fix ? `${s.fix} korrigiert` : '', s.unsure ? `${s.unsure} unsicher` : ''].filter(Boolean).join(' · ');
     songs?.refresh(s);
   };
@@ -254,9 +254,9 @@ function editYear(s) {
   $('#yearArtist').textContent = s.a;
   $('#yearNote').textContent = {
     open: 'Dieses Jahr stammt von Spotify und wird noch geprüft.',
-    ok: 'Geprüft: Die Quellen sind sich einig.',
+    ok: 'Geprüft: Mindestens zwei Quellen sind sich einig.',
     fix: `Korrigiert: Bei Spotify steht ${s.s}, das ist aber nur das Jahr des Albums.`,
-    unsure: y ? `Unsicher: Die Quellen sind sich nicht einig${s.s && s.s !== y ? ` (Spotify sagt ${s.s})` : ''}. Schau am besten kurz selbst nach.` : 'Zu diesem Song war kein Jahr zu finden.',
+    unsure: y ? `Unsicher: Die Quellen sind sich nicht einig${s.s && s.s !== y ? ` (Spotify sagt ${s.s})` : ''}. Der Song kommt nur dran, wenn die sicheren nicht reichen. Weißt du es genau, trag es hier ein.` : 'Zu diesem Song war kein Jahr zu finden.',
     manual: `Von dir festgelegt.${s.s ? ` Bei Spotify steht ${s.s}.` : ''}`,
   }[st];
   $('#yearInput').max = new Date().getFullYear();

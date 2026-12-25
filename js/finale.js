@@ -1,9 +1,9 @@
 // Siegerehrung: goldene Schallplatte, Treppchen, lustige Preise, Tabelle.
-import * as G from './game.js?v=14';
-import { $, h, icon, animate, fillDisc, burst, fx, buzz, pause, plural } from './ui.js?v=14';
-import { sound } from './sound.js?v=14';
-import { t, onSkin } from './skin.js?v=14';
-import { faceEl } from './faces.js?v=14';
+import * as G from './game.js?v=15';
+import { $, h, icon, animate, fillDisc, burst, fx, buzz, pause, plural } from './ui.js?v=15';
+import { sound } from './sound.js?v=15';
+import { t, onSkin } from './skin.js?v=15';
+import { faceEl } from './faces.js?v=15';
 
 const joinNames = (names) => (names.length < 2 ? names.join('') : names.slice(0, -1).join(', ') + ' und ' + names[names.length - 1]);
 const seconds = (ms) => (ms ? `${(ms / 1000).toFixed(ms < 9950 ? 1 : 0).replace('.', ',')} s` : '–');

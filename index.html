@@ -11,15 +11,15 @@
   <meta name="apple-mobile-web-app-title" content="HitSalomon">
   <meta name="description" content="Musikspiel für die ganze Familie: Platte aussuchen, Song hören, in die Zeitleiste einsortieren.">
   <title>HitSalomon</title>
-  <link rel="manifest" href="manifest.webmanifest?v=14">
-  <link rel="icon" href="icons/icon.svg?v=14" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=14">
-  <link rel="stylesheet" href="css/app.css?v=14">
+  <link rel="manifest" href="manifest.webmanifest?v=15">
+  <link rel="icon" href="icons/icon.svg?v=15" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=15">
+  <link rel="stylesheet" href="css/app.css?v=15">
   <script>
     // Farben des gewählten Designs gleich mitladen, sonst blitzt beim Start das falsche auf
     (function () {
       var id = localStorage.getItem('merryhits.design');
-      document.write('<link rel="stylesheet" id="skinCss" href="skins/' + (/^[a-z]+$/.test(id || '') ? id : 'weihnachten') + '/skin.css?v=14">');
+      document.write('<link rel="stylesheet" id="skinCss" href="skins/' + (/^[a-z]+$/.test(id || '') ? id : 'weihnachten') + '/skin.css?v=15">');
     })();
   </script>
   <script>
@@ -32,7 +32,7 @@
       document.getElementById('startError').hidden = false;
     }
   </script>
-  <script type="module" src="js/app.js?v=14" onerror="startFailed()"></script>
+  <script type="module" src="js/app.js?v=15" onerror="startFailed()"></script>
 </head>
 <body data-screen="menu">
   <svg class="sprite" aria-hidden="true">
@@ -65,6 +65,8 @@
     <symbol id="i-phones" viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="8" height="13" rx="2"/><path d="M14.5 6.5a5 5 0 0 1 0 6M17.3 4.2a9 9 0 0 1 0 10.6M7 16.7h1"/></symbol>
     <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 14.5V4M8.5 7 12 3.8 15.5 7M7 11H5.5v9h13v-9H17"/></symbol>
     <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3.5l1.6-2.5h5.8L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.3"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24"><rect x="3" y="7.5" width="16" height="9.5" rx="2.6"/><path d="M21.5 10.5v3.5M6.6 10.8v3M10 10.8v3"/></symbol>
+    <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8.5 4.5 3.8 7.6l2 4.1 2.2-1V19.5h8v-8.8l2.2 1 2-4.1-4.7-3.1a3.6 3.6 0 0 1-7 0z"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2.4"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14v2.6"/></symbol>
     <symbol id="i-spotify" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 9.5c3.5-1 7.3-.7 10.2 1M7.6 12.6c2.8-.8 5.9-.5 8.3.9M8.3 15.5c2.2-.6 4.4-.4 6.3.7"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.5 6.5H20M8.5 12H20M8.5 17.5H20M4.5 6.5h.1M4.5 12h.1M4.5 17.5h.1"/></symbol>
@@ -107,10 +109,15 @@
     </div>
     <nav class="menu" aria-label="Hauptmenü">
       <p class="notice" id="startError" role="alert" hidden>Die App konnte nicht ganz geladen werden. Prüf dein Internet und lade die Seite neu.</p>
+      <button class="notice update" id="btnUpdate" type="button" hidden><svg aria-hidden="true"><use href="#i-refresh"/></svg><span><b id="updateText"></b> Tippen zum Laden</span></button>
       <button class="primary two" id="btnResume" type="button" data-sound="start" hidden><svg aria-hidden="true"><use href="#i-play"/></svg><span><b>Partie fortsetzen</b><small id="resumeInfo"></small></span></button>
       <button class="primary" id="btnStart" type="button"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Spiel starten</span></button>
+      <button class="menu-item back" id="btnRejoin" type="button" data-sound="start" hidden><svg aria-hidden="true"><use href="#i-phones"/></svg><span><b>Zurück in die Runde</b><small id="rejoinInfo"></small></span><svg class="go" aria-hidden="true"><use href="#i-back"/></svg></button>
       <button class="menu-item" id="btnMusic" type="button"><svg aria-hidden="true"><use href="#i-music"/></svg><span><b>Musikauswahl</b><small id="menuMusic"></small></span><svg class="go" aria-hidden="true"><use href="#i-back"/></svg></button>
-      <button class="menu-item" id="btnSettings" type="button"><svg aria-hidden="true"><use href="#i-gear"/></svg><span><b>Einstellungen</b><small id="menuSpotify"></small></span><svg class="go" aria-hidden="true"><use href="#i-back"/></svg></button>
+      <div class="menu-pair">
+        <button class="menu-item" id="btnSkins" type="button"><img id="menuSkinPic" alt="" width="34" height="34"><span><b>Skins</b><small id="menuSkin"></small></span><i class="dot" id="skinDot" hidden><span class="sr">Neu</span></i></button>
+        <button class="menu-item" id="btnSettings" type="button"><svg aria-hidden="true"><use href="#i-gear"/></svg><span><b>Einstellungen</b><small id="menuSpotify"></small></span></button>
+      </div>
       <div class="menu-row">
         <button class="text-btn" id="btnJoin" type="button"><svg aria-hidden="true"><use href="#i-phones"/></svg>Mit Code mitspielen</button>
         <button class="text-btn" data-sheet="sheet-rules" type="button">So wird gespielt</button>
@@ -231,15 +238,6 @@
           <button class="chip danger-chip" id="btnForget" type="button">Spotify-Verbindung löschen</button>
         </div>
       </section>
-      <fieldset class="card" id="skinField">
-        <legend id="skinTitle">Design</legend>
-        <form class="code-form" id="codeForm" hidden>
-          <input id="codeText" type="text" aria-label="Geheimer Code" placeholder="Code" maxlength="40" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done">
-          <button class="chip" type="submit">OK</button>
-        </form>
-        <div class="tiles skins" id="skins"></div>
-        <p class="muted small">Farben, Bilder, Texte und Töne wechseln sofort. Die Partie bleibt, wie sie ist. Spielt ihr mit mehreren Handys, behält jeder sein eigenes Design.</p>
-      </fieldset>
       <fieldset class="card" id="deviceField" hidden>
         <legend>Musik läuft auf</legend>
         <div id="deviceList"></div>
@@ -256,11 +254,48 @@
         <label class="opt switch"><span><span data-t="sfx"></span> <small>Nichts zu hören? Dann ist das Handy vielleicht stumm geschaltet</small></span><input type="checkbox" role="switch" data-sfx></label>
       </section>
       <section class="card">
+        <h2>Akku</h2>
+        <label class="opt switch"><span>Akku sparen <small>Kaum noch Bewegung auf dem Bildschirm, das Handy bleibt kühler</small></span><input type="checkbox" role="switch" id="saver"></label>
+      </section>
+      <section class="card">
         <p class="small"><b>Hakt die Musik?</b><br><span class="muted">Das Protokoll zeigt, was zuletzt passiert ist. Es bleibt auf diesem Handy, bis du es selbst verschickst.</span></p>
         <button class="chip small-chip" id="btnProtocol" type="button">Technik-Protokoll kopieren</button>
         <pre class="protocol" id="protocolText" hidden></pre>
       </section>
-      <p class="muted small pad">Die Musik kommt von Spotify (Premium). Ohne Internet geht es nicht. Playlists, Jahre und Spielstände liegen nur auf diesem Handy. Spielen mehrere Handys mit, laufen ihre Nachrichten verschlüsselt über zwei öffentliche Vermittler im Internet.</p>
+      <button class="menu-item" id="btnNews" type="button"><svg aria-hidden="true"><use href="#i-bell"/></svg><span><b>Was ist neu?</b><small data-version></small></span><svg class="go" aria-hidden="true"><use href="#i-back"/></svg></button>
+      <p class="muted small pad">Die Musik kommt von Spotify (Premium). Ohne Internet geht es nicht. Playlists, Jahre und Spielstände liegen nur auf diesem Handy. Spielen mehrere Handys mit, laufen ihre Nachrichten verschlüsselt über öffentliche Vermittler im Internet, und jedes Handy hält eine Sicherung der Partie.</p>
+    </div>
+  </section>
+
+  <!-- Skins: Vorschau und Sammlung (js/skins.js) -->
+  <section class="screen" id="screen-skins" hidden>
+    <header class="bar">
+      <button class="icon-btn" data-back aria-label="Zurück"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+      <h1 id="skinTitle">Skins</h1>
+      <span class="skin-count" id="skinCount"></span>
+    </header>
+    <div class="content">
+      <form class="code-form" id="codeForm" hidden>
+        <input id="codeText" type="text" aria-label="Geheimer Code" placeholder="Code" maxlength="40" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done">
+        <button class="chip" type="submit">OK</button>
+      </form>
+      <section class="skin-hero" id="skinHero" aria-live="polite">
+        <div class="hero-stage" id="heroStage">
+          <span class="hero-rank" id="heroRank"></span>
+          <img id="heroPic" alt="" draggable="false">
+          <button class="hero-turn" id="heroPrev" type="button" data-sound="none" aria-label="Voriger Skin"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+          <button class="hero-turn next" id="heroNext" type="button" data-sound="none" aria-label="Nächster Skin"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+        </div>
+        <div class="hero-text">
+          <h2 id="heroName"></h2>
+          <p id="heroAbout"></p>
+          <ul class="hero-extras" id="heroExtras"></ul>
+          <p class="hero-bar" id="heroBar" hidden><i></i><b></b></p>
+          <button class="primary" id="btnWear" type="button"></button>
+        </div>
+      </section>
+      <div class="skin-grid" id="skins"></div>
+      <p class="muted small pad">Farben, Bilder, Texte und Töne wechseln sofort. Eine laufende Partie bleibt, wie sie ist. Spielt ihr mit mehreren Handys, behält jeder seinen eigenen Skin.</p>
     </div>
   </section>
 
@@ -314,6 +349,7 @@
         <p id="alertText"></p>
         <div class="alert-actions">
           <button class="chip" id="alertRetry" type="button">Nochmal versuchen</button>
+          <button class="chip strong" id="alertLogin" type="button" hidden>Mit Spotify verbinden</button>
           <button class="chip" id="alertDevices" type="button" hidden>Gerät wählen</button>
           <button class="chip" id="alertSwap" type="button" data-t="pick.swap" hidden></button>
         </div>
@@ -356,7 +392,7 @@
       <p><img class="buddy " data-pic="waiting" alt="" draggable="false" hidden><span id="waitText"></span></p>
       <button class="secondary" id="btnForce" type="button"><span id="forceText"></span></button>
     </footer>
-    <p class="net-note" id="netNote" role="alert" hidden></p>
+    <div class="net-note" id="netNote" role="status" hidden><p id="netText"></p><button class="chip" id="btnTake" type="button" hidden>Jetzt übernehmen</button></div>
   </section>
 
   <!-- Siegerehrung -->
@@ -404,6 +440,7 @@
         <div class="sp-text"><b>Lieblingssongs</b><span class="muted small"></span></div>
         <button class="chip strong" type="button"></button>
       </section>
+      <div id="joinCodeShow" hidden></div>
       <section class="card" id="joinRoom" hidden>
         <div class="card-head"><h2>Wer ist dabei?</h2><span class="muted small" id="joinInfo"></span></div>
         <ul class="players guests" id="joinPeople"></ul>
@@ -411,10 +448,20 @@
     </div>
     <footer class="foot">
       <p class="wait-line" id="joinState" role="status" hidden></p>
+      <button class="secondary" id="btnJoinTake" type="button" hidden><span>Selbst Gastgeber werden</span></button>
       <button class="primary" id="btnJoinGo" type="button" data-sound="start"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Mitspielen</span></button>
     </footer>
   </section>
 
+  <!-- Neuigkeiten nach einem Update (js/news.js) -->
+  <dialog class="sheet" id="sheet-news" aria-labelledby="sheet-news-t">
+    <header class="sheet-head"><h2 id="sheet-news-t"></h2><button class="icon-btn" data-close aria-label="Schließen"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
+    <div class="sheet-body stack">
+      <ul class="news" id="newsList"></ul>
+      <p class="muted small">Spielt ihr mit mehreren Handys, brauchen alle dieselbe Version. Einfach die Seite auf jedem Handy einmal neu laden.</p>
+      <button class="primary" data-close type="button">Alles klar</button>
+    </div>
+  </dialog>
   <dialog class="sheet" id="sheet-rules" aria-labelledby="sheet-rules-t">
     <header class="sheet-head"><h2 id="sheet-rules-t">So wird gespielt</h2><button class="icon-btn" data-close aria-label="Schließen"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
     <div class="sheet-body">
@@ -440,6 +487,8 @@
         <ul>
           <li>Ein Handy ist Gastgeber: Dort läuft die Musik, nur dort braucht es Spotify. Im Spielaufbau „Mehrere Handys“ wählen.</li>
           <li>Die anderen scannen den QR-Code mit der Kamera und spielen im Browser mit. Alle brauchen Internet.</li>
+          <li><b>Rausgeflogen?</b> Den Code zeigt jedes Handy im Spielmenü. Einfach neu eingeben, dann bist du mit allen Karten wieder da.</li>
+          <li><b>Gastgeber weg?</b> Nach etwa 20 Sekunden übernimmt von selbst ein anderes Handy, am liebsten eins mit Spotify. Die Partie geht genau dort weiter.</li>
           <li><b>Reihum:</b> wie gewohnt, die anderen sehen live zu.</li>
           <li><b>Alle gleichzeitig:</b> Eine Person sucht aus, dann sortieren alle denselben Song in die eigene Zeitleiste ein. Mehrere können in einer Runde eine Karte gewinnen.</li>
           <li><b>Lieblingssongs:</b> Ist dein Handy mit Spotify verbunden, kannst du jeden Song nach der Auflösung zu deinen Lieblingssongs hinzufügen.</li>
@@ -454,11 +503,34 @@
       <img class="buddy pet" data-pic="waiting" alt="" draggable="false" hidden>
       <div class="stack">
         <button class="primary" data-close type="button"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Weiterspielen</span></button>
+        <div id="pauseCode" hidden></div>
         <button class="menu-item" data-sheet="sheet-rules" type="button"><svg aria-hidden="true"><use href="#i-help"/></svg><span><b>So wird gespielt</b></span></button>
         <label class="menu-item switch"><svg aria-hidden="true"><use href="#i-bell"/></svg><span><b>Toneffekte</b></span><input type="checkbox" role="switch" data-sfx></label>
+        <button class="menu-item" id="btnHandOver" type="button" hidden><svg aria-hidden="true"><use href="#i-phones"/></svg><span><b>Runde übergeben</b><small id="handOverText"></small></span></button>
         <button class="menu-item" id="btnLeave" type="button"><svg aria-hidden="true"><use href="#i-home"/></svg><span><b id="leaveText">Zum Hauptmenü</b><small id="leaveInfo">Die Partie bleibt gespeichert</small></span></button>
         <button class="menu-item" id="btnFinish" type="button"><svg aria-hidden="true"><use href="#i-flag"/></svg><span><b>Partie jetzt beenden</b><small>Direkt zur Siegerehrung</small></span></button>
       </div>
+    </div>
+  </dialog>
+
+  <!-- Code der Runde: für alle, die dazukommen oder zurückwollen (js/room.js) -->
+  <dialog class="sheet" id="sheet-room" aria-labelledby="sheet-room-t">
+    <header class="sheet-head"><h2 id="sheet-room-t">Mitspielen oder zurückkommen</h2><button class="icon-btn" data-close aria-label="Schließen"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
+    <div class="sheet-body stack room-sheet">
+      <div class="qr" id="bigQr" role="img" aria-label="QR-Code zur Runde"></div>
+      <b class="code" id="bigCode"></b>
+      <p class="muted small">Mit der Kamera scannen oder im Hauptmenü auf „Mit Code mitspielen“ tippen. Wer rausgeflogen ist, bekommt den eigenen Platz und die Karten zurück.</p>
+      <button class="chip strong" id="bigShare" type="button"><svg aria-hidden="true"><use href="#i-share"/></svg>Link teilen</button>
+    </div>
+  </dialog>
+
+  <!-- Mit einem anderen Handy zurück: Wer warst du? -->
+  <dialog class="sheet" id="sheet-seat" aria-labelledby="sheet-seat-t">
+    <header class="sheet-head"><h2 id="sheet-seat-t">Wer bist du?</h2><button class="icon-btn" data-close aria-label="Schließen"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
+    <div class="sheet-body stack">
+      <p class="muted small">Die Partie läuft schon. Warst du vorher mit einem anderen Handy dabei? Dann nimm deinen Platz mit allen Karten wieder ein.</p>
+      <div class="stack" id="seatList"></div>
+      <button class="text-btn" id="btnJustWatch" type="button">Ich bin neu und schaue erst mal zu</button>
     </div>
   </dialog>
 
@@ -507,7 +579,7 @@
   <dialog class="reveal" id="reveal" aria-labelledby="revealTitle">
     <div class="reveal-pic" aria-hidden="true"><div class="reveal-rays"></div><div class="reveal-luna"><img alt="" draggable="false"><img alt="" draggable="false" hidden><i class="foil" hidden></i></div><div class="reveal-lights" id="revealLights"></div></div>
     <div class="reveal-garage"><p id="revealNote"></p><p class="reveal-speed" id="revealSpeed" aria-live="off"></p><button class="ignition" id="revealStart" type="button" data-sound="none" hidden></button></div>
-    <p class="reveal-kicker">Neues Design freigeschaltet</p>
+    <p class="reveal-kicker">Neuer Skin freigeschaltet</p>
     <h2 id="revealTitle"></h2>
     <p id="revealText"></p>
     <button class="reveal-go" id="revealGo" type="button" data-sound="none">Gleich anziehen</button>

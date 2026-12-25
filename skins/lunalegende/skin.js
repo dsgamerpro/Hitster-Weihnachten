@@ -139,13 +139,15 @@ export default {
   label: 'Luna Legendär',
   about: 'Luna als Weltstar in Schwarz und Gold',
   color: '#0f0a1c',
+  rank: 'legende',
+  scene: 'radial-gradient(circle at 50% 34%, #7a3fd0, transparent 60%), linear-gradient(#24123f, #0b0616)', // Hintergrund im Skins-Bereich
   dark: true,
   icons: 'skins/lunalegende/icons',
   manifest: 'skins/lunalegende/manifest.webmanifest',
 
   /** Belohnung: erst nach einem Sieg an diesem Handy (js/reward.js) */
   lock: {
-    how: 'Gewinne eine Partie, dann gehört dieses Design dir',
+    how: 'Gewinne eine Partie, dann gehört dieser Skin dir',
     shadow: `${IMG}unlock.webp`,   // als Schattenriss auf der gesperrten Kachel
     still: `${IMG}unlock.webp`,
     moving: `${IMG}unlock-fx.webp`, // mit wanderndem Glanz, drei Sekunden in Schleife

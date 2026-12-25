@@ -2,6 +2,8 @@
 // Dieses Design ist die Grundlage: Fehlt einem anderen Design ein Text, ein Bild oder ein Ton, wird der von hier genommen.
 // Ein eigenes Design bauen: siehe README, Abschnitt „Designs“.
 
+import { shouts } from '../comic.js?v=15';
+
 const C5 = 523.3, E5 = 659.3, G5 = 784, A5 = 880, C6 = 1046.5, D6 = 1174.7, E6 = 1318.5, G6 = 1568;
 
 // ---------------------------------------------------------------- Deko: Streifen und schwebende Noten
@@ -58,10 +60,16 @@ const sounds = {
 export default {
   id: 'standard',
   label: 'Standard',
-  about: 'Plattenladen, passt das ganze Jahr',
+  about: 'Der Plattenladen mit der singenden Schallplatte',
   color: '#fff1dc',
+  rank: 'basis',
+  scene: 'radial-gradient(circle at 50% 30%, #ffc14d, transparent 62%), linear-gradient(#d8571a, #8a2a06)', // Hintergrund im Skins-Bereich
   icons: 'skins/standard/icons',
   manifest: 'skins/standard/manifest.webmanifest',
+
+  /** Die singende Schallplatte in allen Lebenslagen */
+  pics: Object.fromEntries(['dj', 'idle', 'playing', 'choose', 'thinking', 'correct', 'incorrect', 'winner', 'waiting'].map((x) => [x, `skins/standard/img/${x}.svg`])),
+  fx: shouts(['Groovy!', 'Dufte!', 'Yeah!', 'Spitze!'], ['Ups!', 'Kratz!', 'Autsch!']),
 
   back(box) {
     const notes = Array.from({ length: 12 }, (_, i) => `<i style="left:${Math.round(noise(i + 7) * 96)}%;font-size:${Math.round(16 + noise(i + 40) * 16)}px;animation-duration:${(16 + noise(i + 80) * 14).toFixed(1)}s;animation-delay:${(-noise(i + 120) * 26).toFixed(1)}s">${'♪♫♬'[i % 3]}</i>`).join('');

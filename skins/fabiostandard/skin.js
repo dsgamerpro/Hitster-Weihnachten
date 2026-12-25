@@ -142,6 +142,8 @@ export default {
   label: 'Fabio Standard',
   about: 'Fabio am DJ-Pult, Comic in Blau und Rot',
   color: '#f1f6ff',
+  rank: 'figur',
+  scene: 'radial-gradient(circle at 50% 30%, #7fb0ff, transparent 62%), linear-gradient(#1f55f2, #0a2290)', // Hintergrund im Skins-Bereich
   icons: 'skins/fabiostandard/icons',
   manifest: 'skins/fabiostandard/manifest.webmanifest',
 

@@ -6,12 +6,12 @@
 //
 // Abgerechnet wird erst, wenn eine Partie zu Ende ist. Während des Spiels ist davon nichts zu sehen. Gefeiert wird nach
 // der Siegerehrung. Wer vorher weitertippt oder die App schließt, sieht die Feier beim nächsten Mal im Hauptmenü.
-// Danach steht das Design in den Einstellungen zur Auswahl.
+// Danach steht das Design im Hauptmenü unter „Skins“ zur Auswahl (js/skins.js).
 // Wer den geheimen Code kennt, bekommt alles sofort, ohne Feier.
-import * as G from './game.js?v=14';
-import { $, h, icon, onClosed, openSheet, buzz, burst, fx, animate, pause, calm, toast } from './ui.js?v=14';
-import { SKINS, isLocked, setFree, unseen, useSkin } from './skin.js?v=14';
-import { sound } from './sound.js?v=14';
+import * as G from './game.js?v=15';
+import { $, h, icon, onClosed, openSheet, buzz, burst, fx, animate, pause, calm, toast } from './ui.js?v=15';
+import { SKINS, isLocked, setFree, unseen, useSkin } from './skin.js?v=15';
+import { sound } from './sound.js?v=15';
 
 const GOLD = ['#ffd978', '#f2b93b', '#fff4cf', '#a35cff', '#d5b3ff', '#c98a1c'];
 
@@ -116,7 +116,7 @@ export async function celebrate() {
   if (lock.foil) foil.style.setProperty('--mask', `url("${new URL(lock.foil, document.baseURI)}")`);
   $('#revealLights').replaceChildren(...(lock.lights || []).map(([x, y, r]) => h('i', { style: `left:${x}%;top:${y}%;--r:${r}%` })));
   $('#revealTitle').textContent = skin.label;
-  $('#revealText').textContent = lock.text ? lock.text : `${who ? `${who} hat gewonnen!` : 'Gewonnen!'} Zur Belohnung gibt es ein neues Design mit eigenen Bildern und Klängen, dazu ein neues Profilbild.`;
+  $('#revealText').textContent = lock.text ? lock.text : `${who ? `${who} hat gewonnen!` : 'Gewonnen!'} Zur Belohnung gibt es einen neuen Skin mit eigenen Bildern und Klängen, dazu ein neues Profilbild.`;
   box.className = `reveal ${lock.look || ''} ${lock.parts ? 'garage' : ''}`;
   const start = $('#revealStart');
   start.hidden = !lock.parts;
@@ -178,11 +178,11 @@ function finish(wear) {
   $('.reveal-luna', box).children[1].removeAttribute('src'); // das bewegte Bild nicht weiterlaufen lassen
   // Vielleicht wurden gleich zwei freigespielt
   setTimeout(() => { if (['menu', 'end'].includes(document.body.dataset.screen)) celebrate(); }, 900);
-  if (!wear) { toast('Du findest das neue Design unter Einstellungen → Design.'); return; }
+  if (!wear) { toast('Dein neuer Skin wartet im Hauptmenü unter „Skins“.'); return; }
   useSkin(id);
   sound('start');
   fx('worn');
-  toast(`${label} ist jetzt dein Design.`);
+  toast(`${label} ist jetzt dein Skin.`);
 }
 
 export function initReward() {

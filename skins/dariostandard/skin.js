@@ -134,6 +134,8 @@ export default {
   label: 'Dario Standard',
   about: 'Dario am DJ-Pult, Comic in Magenta',
   color: '#fff5fa',
+  rank: 'figur',
+  scene: 'radial-gradient(circle at 50% 30%, #ff9fd2, transparent 62%), linear-gradient(#e20074, #7d0042)', // Hintergrund im Skins-Bereich
   icons: 'skins/dariostandard/icons',
   manifest: 'skins/dariostandard/manifest.webmanifest',
 

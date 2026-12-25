@@ -1,4 +1,5 @@
 /* Design „Weihnachten“: Weihnachtsrot, Tannengrün und Gold, viel Luft und leiser Schneefall. */
+@import url("../../css/comic.css?v=15");
 :root {
   --bg: #f7f4ec;
   --surface: #ffffff;
@@ -25,9 +26,23 @@
   --warn-ink: #6b4a00;
   --stripes: repeating-linear-gradient(-55deg, var(--main) 0 10px, #fff 10px 20px); /* Zuckerstange */
   --ring: repeating-conic-gradient(var(--main) 0 10deg, #fff 10deg 15deg, var(--second) 15deg 25deg, #fff 25deg 30deg);
-  --deck: linear-gradient(160deg, #fff, #f3ece0);
-  --deck-edge: #e6dccb;
+  --deck: linear-gradient(160deg, #1f5a40, #0f2a1d 72%);
+  --deck-edge: #d3203a;
   --deko-top: 36px;          /* so viel Platz braucht die Girlande */
+  --outline: #0f2a1d;
+  --outline-rgb: 15 42 29;
+  --pop: rgb(181 21 43 / 0.24);
+  --good: #14733f;
+  --good-rgb: 20 115 63;
+  --bad: #d3203a;
+  --bad-soft: #fde4e6;
+  --sash1: #fff;
+  --sash2: #17724a;
+  --logo-pop1: #d3203a;
+  --logo-pop2: #17724a;
+  --knob: #274f3d;
+  --shout: #ffd45c;
+  --shout-oops: #dff0fb;
   color-scheme: light;
 }
 
@@ -90,6 +105,15 @@ body:not([data-screen="menu"]) .village { opacity: 0.1; bottom: 0; }
 body[data-screen="game"][data-phase="handoff"] .village { opacity: 0.26; bottom: calc(84px + var(--safe-bottom)); }
 body[data-screen="end"] .garland-box, body[data-screen="menu"] .garland-box { position: absolute; } /* scrollt mit weg */
 @media (max-height: 640px) { .garland-box { opacity: 0.55; } }
+
+/* Tannengrün mit Zuckerstange: Knöpfe und Plattenspieler */
+.menu-item > svg:first-child { color: var(--main); }
+.menu .text-btn { color: var(--second); }
+.notes i:nth-child(even) { color: #d3203a; }
+.podium .step { background: linear-gradient(#e8f1ec, #bcd6c8); color: var(--outline); }
+.podium .p1 .step { background: linear-gradient(#ffdf80, #e9ac22); }
+.podium .p2 .step { background: linear-gradient(#e2405a, #b5152b); color: #fff; }
+.gold-rays { background: repeating-conic-gradient(rgb(211 32 58 / 0.26) 0 9deg, transparent 9deg 15deg, rgb(23 114 74 / 0.26) 15deg 24deg, transparent 24deg 30deg); }
 
 /* ---------- Geschenkpapier ---------- */
 .g0 { --paper: #b5152b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M0-8V8M-6.9-4L6.9 4M-6.9 4L6.9-4M0-5.4L-2-7.2M0-5.4L2-7.2M0 5.4L-2 7.2M0 5.4L2 7.2M-4.7-2.7L-7.2-1.9M-4.7-2.7L-5.2-5.3M4.7 2.7L7.2 1.9M4.7 2.7L5.2 5.3M-4.7 2.7L-7.2 1.9M-4.7 2.7L-5.2 5.3M4.7-2.7L7.2-1.9M4.7-2.7L5.2-5.3' transform='translate(11 12) scale(0.9)' fill='none' stroke='%23fff' stroke-opacity='1' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M0-8V8M-6.9-4L6.9 4M-6.9 4L6.9-4M0-5.4L-2-7.2M0-5.4L2-7.2M0 5.4L-2 7.2M0 5.4L2 7.2M-4.7-2.7L-7.2-1.9M-4.7-2.7L-5.2-5.3M4.7 2.7L7.2 1.9M4.7 2.7L5.2 5.3M-4.7 2.7L-7.2 1.9M-4.7 2.7L-5.2 5.3M4.7-2.7L7.2-1.9M4.7-2.7L5.2-5.3' transform='translate(33 33) scale(0.65)' fill='none' stroke='%23fff' stroke-opacity='0.85' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 34px; --band: #f0c04a; --band2: #c98f12; }

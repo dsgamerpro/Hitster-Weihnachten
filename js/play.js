@@ -1,12 +1,12 @@
 // Eine Partie auf einem Handy, das im Kreis wandert: Handy weitergeben, Karte aussuchen, Song hören,
 // einsortieren, auflösen. Die Regeln stehen in game.js, die Anzeige in stage.js.
-import * as G from './game.js?v=14';
-import * as stage from './stage.js?v=14';
-import { buzz, keepAwake } from './ui.js?v=14';
-import { formatTime } from './common.js?v=14';
-import { sound } from './sound.js?v=14';
-import * as lib from './library.js?v=14';
-import { t } from './skin.js?v=14';
+import * as G from './game.js?v=15';
+import * as stage from './stage.js?v=15';
+import { buzz, keepAwake } from './ui.js?v=15';
+import { formatTime } from './common.js?v=15';
+import { sound } from './sound.js?v=15';
+import * as lib from './library.js?v=15';
+import { t } from './skin.js?v=15';
 
 const { el } = stage;
 const SAVE_KEY = 'merryhits.partie';
@@ -39,14 +39,16 @@ export function newYear(game, id) {
   const { y } = lib.yearInfo({ id, s: game.songs[id].y });
   if (!y || y === game.songs[id].y) return false;
   game.songs[id].y = y;
+  game.fix = { ...game.fix, [id]: y };
   return true;
 }
 
 // ---------------------------------------------------------------- Speichern
 
-function save() { storeSaved(g); }
+function save() { if (g.current && ['playing', 'paused', 'ended'].includes(player.view)) g.current.pos = Math.round(player.position() * 1000); storeSaved(g); }
 /** Zwischenstand auf diesem Handy ablegen (auch für host.js). */
 export function storeSaved(game) {
+  game.at = Date.now();
   try { localStorage.setItem(SAVE_KEY, JSON.stringify(game)); } catch { /* Speicher voll: dann eben ohne Zwischenstand */ }
 }
 export function savedGame() {
@@ -88,7 +90,7 @@ export function openGame(game, from = 0) {
     // Nach einem Neuladen ist die Musik aus: weiter geht es am Plattenspieler
     g.phase = 'listen';
     showListen();
-    player.cue(currentSong(), from);
+    player.cue(currentSong(), from || g.current.pos || 0);
     startTicker();
   } else if (g.phase === 'result') showResult(false);
 }
@@ -156,6 +158,7 @@ function showPile(deal) {
   moved = 0;
   pileMs = 0;
   pileSince = performance.now();
+  lib.checker.need(g.pile.map((c) => c.id)); // bis jemand auspackt, stehen die Jahre fest
   stage.showPile(g.pile, G.cardsLeft(g), deal);
 }
 
@@ -243,7 +246,7 @@ function startTicker() {
   clearInterval(ticker);
   lastTick = 0;
   stage.resetBeep();
-  ticker = setInterval(tick, 200);
+  ticker = setInterval(tick, 250);
   tick();
 }
 function stopTicker() { clearInterval(ticker); ticker = 0; }
@@ -309,11 +312,11 @@ async function showResult(animated, cardsBefore, countsBefore) {
   busy = animated;
   drawHead(countsBefore);
   const cards = cardsBefore || (res.ok ? p.cards.filter((c) => c.id !== res.id) : p.cards);
-  if (!(await stage.reveal({ res, cards, animated, gone: () => my !== run, onScore: () => drawHead() }))) return;
+  if (!(await stage.reveal({ res, cards, animated, song: g.songs[res.id], gone: () => my !== run, onScore: () => drawHead() }))) return;
   const won = p.cards.length >= g.goal;
   const next = g.players[(g.turn + 1) % g.players.length];
   stage.verdict({
-    ok: res.ok, kind: res.kind, song: g.songs[res.id],
+    ok: res.ok, kind: res.kind,
     title: stage.verdictTitle(res, g.log.length, won),
     text: stage.verdictText(res, { who: p.name, cards: p.cards.length, goal: g.goal, won }),
     next: won || !G.cardsLeft(g) ? 'Zur Siegerehrung' : g.players.length > 1 ? `Weiter an ${next.name}` : 'Nächste Karte',

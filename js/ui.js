@@ -1,5 +1,5 @@
 // Kleine Bausteine für die Oberfläche: Elemente bauen, Hinweise, Fenster, Konfetti.
-import { currentSkin } from './skin.js?v=14';
+import { currentSkin } from './skin.js?v=15';
 
 export const $ = (s, root = document) => root.querySelector(s);
 
@@ -27,12 +27,36 @@ export function icon(name, cls = '') {
   return svg;
 }
 
-/** Cover-Bild mit Ersatz, falls keins da ist oder es nicht lädt. */
-export function cover(url, cls = 'cover') {
+/** Text nur ändern, wenn er wirklich anders ist. Liefert true, wenn er es war. */
+export function setText(el, text) {
+  const t = String(text);
+  if (el.textContent === t) return false;
+  el.textContent = t;
+  return true;
+}
+
+/** Cover schon holen, bevor es gebraucht wird: Bei der Auflösung soll es sofort da sein. */
+let ahead = null;
+export function preloadCover(url) {
+  if (!url || (ahead && ahead.dataset.url === url)) return;
+  ahead = new Image();
+  ahead.dataset.url = url;
+  ahead.referrerPolicy = 'no-referrer';
+  ahead.src = url;
+}
+
+/**
+ * Cover-Bild mit Ersatz, falls keins da ist oder es nicht lädt.
+ * lazy: Erst laden, wenn es ins Bild kommt. Gut für lange Listen, aber nichts für das Spiel, dort muss es gleich da sein.
+ */
+export function cover(url, cls = 'cover', lazy = true) {
   const box = h('span', { class: cls, 'aria-hidden': 'true' }, icon('music'));
   if (url) {
-    const img = h('img', { src: url, alt: '', loading: 'lazy', draggable: 'false', referrerpolicy: 'no-referrer' });
-    img.addEventListener('error', () => img.remove());
+    const img = h('img', { alt: '', loading: lazy ? 'lazy' : 'eager', decoding: 'async', draggable: 'false', referrerpolicy: 'no-referrer' });
+    let tries = 0;
+    // Wackliges Netz: zweimal nachfassen, dann bleibt die Note stehen
+    img.addEventListener('error', () => { tries += 1; if (tries > 2) img.remove(); else setTimeout(() => { if (img.isConnected) img.src = url; }, 900 * tries); });
+    img.src = url;
     box.append(img);
   }
   return box;
@@ -44,15 +68,45 @@ export function fillDisc(el, label = '') {
   $('.label-text', el).textContent = label;
 }
 
-/** Hat das Handy „Bewegung reduzieren“ eingeschaltet, laufen Animationen im Zeitraffer. */
-export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** Hat das Handy „Bewegung reduzieren“ oder die App „Akku sparen“ eingeschaltet, laufen Animationen im Zeitraffer. */
+export const calm = () => root.hasAttribute('data-saver') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------------------------------------------------------------- Akku schonen
+// Alles, was sich endlos bewegt, hält Prozessor und Bildschirm wach und macht das Handy warm. Deshalb steht die Deko
+// während einer Partie immer still, und nach ein paar Sekunden ohne Berührung ruht auch der Rest (app.css, „Akku
+// schonen“). Nur die Schallplatte dreht sich weiter, solange ein Song läuft.
+
+const root = document.documentElement;
+const REST = 10_000;
+let restTimer = 0;
+const restHooks = [];
+/** fn(ruht) wird gerufen, wenn das Handy zur Ruhe kommt oder wieder aufwacht. */
+export const onRest = (fn) => { restHooks.push(fn); };
+/** Es tut sich etwas: Berührung, neuer Bildschirm, neuer Spielschritt. */
+export function stir() {
+  clearTimeout(restTimer);
+  restTimer = setTimeout(rest, REST, true);
+  if (root.hasAttribute('data-rest')) rest(false);
+}
+function rest(on) { root.toggleAttribute('data-rest', on); mood(); restHooks.forEach((fn) => fn(on)); }
+/** Neigungssensor und Glanz der Holo-Designs laufen nur, wo man sie sieht. Die Designs hören auf dieses Ereignis. */
+let lively = null;
+export function mood() {
+  const now = !root.hasAttribute('data-rest') && !root.hasAttribute('data-saver') && document.visibilityState === 'visible' && ['menu', 'end', 'skins'].includes(document.body.dataset.screen);
+  if (now !== lively) { lively = now; document.dispatchEvent(new CustomEvent('lebendig', { detail: now })); }
+}
+export const isLively = () => !!lively;
+export function setSaver(on) { root.toggleAttribute('data-saver', on); mood(); }
+for (const type of ['pointerdown', 'keydown', 'visibilitychange']) document.addEventListener(type, stir, { passive: true, capture: true });
 
 /** Animation abspielen und warten, bis sie fertig ist. */
 export function animate(el, frames, opts) {
   const o = typeof opts === 'number' ? { duration: opts } : { ...opts };
   if (calm()) { o.duration = 1; o.delay = 0; }
   const a = el.animate(frames, { easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'both', ...o });
-  return a.finished.catch(() => {});
+  // Im Stromsparmodus, im Hintergrund oder bei viel Betrieb meldet Safari das Ende manchmal gar nicht. Das Spiel darf
+  // daran nie hängen bleiben (sonst fehlen Titel und Cover), deshalb geht es spätestens kurz nach der Laufzeit weiter.
+  return Promise.race([a.finished.catch(() => {}), new Promise((r) => { setTimeout(r, (o.delay || 0) + (o.duration || 0) + 160); })]);
 }
 export const pause = (ms) => new Promise((r) => setTimeout(r, calm() ? Math.min(ms, 20) : ms));
 
@@ -76,7 +130,11 @@ export function toast(msg) {
 
 // ---------------------------------------------------------------- Fenster (von unten)
 
+/** Ist gerade irgendein Fenster offen? */
+export const sheetOpen = () => !!document.querySelector('dialog[open]');
+
 export function openSheet(id) {
+  stir();
   const d = document.getElementById(id);
   if (!d.open) d.showModal();
   const body = $('.sheet-body', d);

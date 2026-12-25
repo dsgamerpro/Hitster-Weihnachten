@@ -1,7 +1,7 @@
 // Die Zeitleiste: gelegte Karten mit Lücken dazwischen. Die neue Karte lässt sich in eine Lücke
 // ziehen oder per Tipp auf die Lücke legen.
-import { h, icon, cover, calm, buzz } from './ui.js?v=14';
-import { sound } from './sound.js?v=14';
+import { h, icon, cover, calm, buzz } from './ui.js?v=15';
+import { sound } from './sound.js?v=15';
 
 const DRAG_START = 6;
 const EDGE = 64; // so nah am Rand scrollt die Zeitleiste beim Ziehen mit
@@ -74,7 +74,7 @@ export class Timeline {
   cardRow(c, cls = '') {
     const s = this.info(c.id);
     return h('li', { class: `tcard ${cls}`, 'data-id': c.id },
-      h('b', { class: 'ty', text: c.y }), h('span', { class: 'tt' }, h('b', { text: s.t }), h('small', { text: s.a })), cover(s.c));
+      h('b', { class: 'ty', text: c.y }), h('span', { class: 'tt' }, h('b', { text: s.t }), h('small', { text: s.a })), cover(s.c, 'cover', false));
   }
 
   mysteryRow(label = 'Dein Song') {
