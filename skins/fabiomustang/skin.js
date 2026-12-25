@@ -150,7 +150,7 @@ function ignition(kit, t) {
 // ---------------------------------------------------------------- Effekte: Der Mustang fährt durchs Bild
 
 const IMG = 'skins/fabiomustang/img/';
-const CAR = `<img src="${IMG}mustang.webp?v=12" alt="">`;
+const CAR = `<img src="${IMG}mustang.webp?v=13" alt="">`;
 const LAMPS = [[5.9, 51, 11], [40.9, 52.6, 11], [18.2, 67.4, 9], [23.4, 67.4, 9]].map(([x, y, r]) => `<b class="lamp" style="left:${x}%;top:${y}%;--r:${r}%"></b>`).join('');
 const PUFFS = [0, 1, 2, 3, 4].map((i) => `<b class="puff" style="--i:${i}"></b>`).join('');
 /** Von rechts nach links quer durchs Bild. y: Mitte des Wagens, w: Breite in Punkten */
@@ -229,7 +229,7 @@ const PARTS = [
     area: 'M30 376L85 340C130 305 200 282 262 275L355 265L400 237L560 230L640 230L1000 272L960 292C880 300 810 320 790 345L792 362L640 340L590 372L162 368Z' },
   { id: 'schluessel', name: 'Schlüssel', how: 'Fünf richtige Songs in einer Partie', got: (f) => f.hits >= 5,
     area: 'M560 234L650 120L700 98C850 82 1050 88 1168 102L1150 180L1100 275L1000 272L640 230ZM1132 284L1190 118C1260 110 1370 118 1392 150L1402 276L1240 284Z' },
-].map((p) => ({ ...p, pic: `${IMG}teil-${p.id}.svg?v=12` }));
+].map((p) => ({ ...p, pic: `${IMG}teil-${p.id}.svg?v=13` }));
 
 export default {
   id: 'fabiomustang',
@@ -244,12 +244,12 @@ export default {
   /** Belohnung: Teile verdienen, dann den Motor starten (js/reward.js) */
   lock: {
     parts: PARTS,
-    car: { src: `${IMG}mustang.webp?v=12`, size: [1792, 800] },
+    car: { src: `${IMG}mustang.webp?v=13`, size: [1792, 800] },
     look: 'holo',
     how: 'Bau den Wagen in der Werkstatt zusammen',
     shadow: `${IMG}locked.webp`,
     still: `${IMG}unlock.webp`,
-    foil: `${IMG}unlock-folie.webp?v=12`,
+    foil: `${IMG}unlock-folie.webp?v=13`,
     lights: [[6.1, 77.4, 15], [41, 78.2, 15], [18.6, 84.4, 13], [23.9, 84.4, 13]], // Scheinwerfer im Bild: links, oben, Größe in Prozent
     colors: ['#40fcff', '#fe4fd2', '#8f7bff', '#ffffff', '#ffd9a8', '#4221cd'],
     sound: ignition,

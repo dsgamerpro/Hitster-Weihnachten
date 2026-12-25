@@ -1,24 +1,24 @@
 // Designs: Welches ist gerade an, und was gehört dazu? Farben und Muster (skin.css), Texte, Bilder, Deko, Töne.
 // Neues Design: Ordner unter skins/ anlegen und hier in die Liste eintragen, siehe README.
-import weihnachten from '../skins/weihnachten/skin.js?v=12';
-import standard from '../skins/standard/skin.js?v=12';
-import lunastandard from '../skins/lunastandard/skin.js?v=12';
-import lunaretro from '../skins/lunaretro/skin.js?v=12';
-import fabiostandard from '../skins/fabiostandard/skin.js?v=12';
-import lunalegende from '../skins/lunalegende/skin.js?v=12';
-import fabiomustang from '../skins/fabiomustang/skin.js?v=12';
+import weihnachten from '../skins/weihnachten/skin.js?v=13';
+import standard from '../skins/standard/skin.js?v=13';
+import lunastandard from '../skins/lunastandard/skin.js?v=13';
+import lunaretro from '../skins/lunaretro/skin.js?v=13';
+import fabiostandard from '../skins/fabiostandard/skin.js?v=13';
+import lunalegende from '../skins/lunalegende/skin.js?v=13';
+import fabiomustang from '../skins/fabiomustang/skin.js?v=13';
 
 export const SKINS = [weihnachten, standard, lunastandard, lunaretro, fabiostandard, lunalegende, fabiomustang]; // Belohnungen ans Ende
-const VERSION = '?v=12';
+const VERSION = '?v=13';
 const KEY = 'merryhits.design'; // liest auch der Kopf von index.html, damit gleich die richtigen Farben da sind
 
 const byId = (id) => SKINS.find((s) => s.id === id);
 
 // Manche Designs sind eine Belohnung (lock im Design). Gemerkt wird, wer sie freigespielt hat und ob die Feier dazu schon lief.
-const FREE_KEY = 'merryhits.frei'; // { lunalegende: { who: 'Mama', seen: true } }
+const FREE_KEY = 'merryhits.frei'; // { lunalegende: { who: 'Mama', seen: true } }, mit dem Code aus den Einstellungen dazu { alles: { seen: true } }
 let free = {};
 try { free = JSON.parse(localStorage.getItem(FREE_KEY)) || {}; } catch { /* noch nichts */ }
-export const isLocked = (s) => !!s.lock && !free[s.id];
+export const isLocked = (s) => !!s.lock && !free[s.id] && !free.alles;
 /** Belohnung merken: { who } beim Freispielen, { seen: true } nach der Feier. */
 export function setFree(id, patch) {
   free = { ...free, [id]: { ...free[id], ...patch } };

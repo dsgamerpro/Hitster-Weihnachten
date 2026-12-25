@@ -6,10 +6,11 @@
 // Abgerechnet wird erst, wenn eine Partie zu Ende ist. Während des Spiels ist davon nichts zu sehen. Gefeiert wird nach
 // der Siegerehrung. Wer vorher weitertippt oder die App schließt, sieht die Feier beim nächsten Mal im Hauptmenü.
 // Danach steht das Design in den Einstellungen zur Auswahl.
-import * as G from './game.js?v=12';
-import { $, h, icon, onClosed, openSheet, buzz, burst, fx, animate, pause, calm, toast } from './ui.js?v=12';
-import { SKINS, isLocked, setFree, unseen, useSkin } from './skin.js?v=12';
-import { sound } from './sound.js?v=12';
+// Wer den geheimen Code kennt, bekommt alles sofort, ohne Feier.
+import * as G from './game.js?v=13';
+import { $, h, icon, onClosed, openSheet, buzz, burst, fx, animate, pause, calm, toast } from './ui.js?v=13';
+import { SKINS, isLocked, setFree, unseen, useSkin } from './skin.js?v=13';
+import { sound } from './sound.js?v=13';
 
 const GOLD = ['#ffd978', '#f2b93b', '#fff4cf', '#a35cff', '#d5b3ff', '#c98a1c'];
 
@@ -74,6 +75,20 @@ export function openShop(skin) {
     return h('li', { class: ok ? 'done' : '' }, h('img', { src: p.pic, alt: '', width: 44, height: 44 }), h('div', {}, h('b', { text: p.name }), h('small', { text: p.how })), ok ? icon('check') : null, h('span', { class: 'sr', text: ok ? ' eingebaut' : ' fehlt noch' }));
   }));
   openSheet('sheet-shop');
+}
+
+// ---------------------------------------------------------------- Geheimer Code
+
+// Hier steht nur der Fingerabdruck (SHA-256). Der Code selbst gehört nicht ins Projekt, das kann jeder lesen.
+const CODE = 'f6428d421171e2e0bfecfd11e57b91aa11606f7c1c4c5877eb1c2b2fcc640adb';
+
+/** Stimmt der Code, ist auf diesem Handy alles frei, auch spätere Belohnungen. Großschreibung, Leerzeichen und Striche sind egal. */
+export async function redeem(text) {
+  const plain = text.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`merryhits-code-1:${plain}`));
+  if ([...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, '0')).join('') !== CODE) return false;
+  setFree('alles', { seen: true });
+  return true;
 }
 
 // ---------------------------------------------------------------- Feier

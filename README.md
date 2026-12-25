@@ -107,6 +107,14 @@ Der Mustang steht zerlegt in der Werkstatt (**Einstellungen → Design**, auf di
 
 Im Design selbst fährt der Mustang bei richtigen Songs unter der Zeitleiste vorbei, bei falschen steigt etwas Qualm auf, und zur Siegerehrung fährt er vor und gibt Lichthupe. Die Straße im Hintergrund rollt im Spiel nur, solange Musik läuft. Die Holo-Folie schimmert unter dem Finger und beim Kippen des Handys. iPhones fragen dafür einmal nach der Erlaubnis für Bewegungsdaten; wer ablehnt, sieht die Folie von selbst schimmern. Mit der Systemeinstellung „Bewegung reduzieren“ bleiben die Effekte aus.
 
+### Alles auf einmal freischalten
+
+Für einzelne Personen gibt es einen geheimen Code. In **Einstellungen → Design** fünfmal schnell auf das Wort „Design“ tippen, dann erscheint ein kleines Feld. Stimmt der Code, sind auf diesem Handy alle Belohnungen frei, auch spätere. Im Projekt steht nur sein Fingerabdruck (`CODE` in `js/reward.js`), nicht der Code selbst.
+
+Neuer Code (nur Kleinbuchstaben ohne Umlaute und Ziffern, ohne Leerzeichen): `printf 'merryhits-code-1:neuercode' | shasum -a 256` ausführen und das Ergebnis dort eintragen. Handys, die schon alles frei haben, behalten es.
+
+### Eigenes Design bauen
+
 Ein neues Design, zum Beispiel für Ostern:
 
 1. Ordner `skins/standard/` kopieren, etwa nach `skins/ostern/`. Der Name darf nur aus Kleinbuchstaben bestehen.
@@ -162,12 +170,12 @@ Reine statische Seite ohne Server und ohne Build, gehostet über GitHub Pages au
 | `js/like.js` | Gehörten Song zu den eigenen Lieblingssongs hinzufügen |
 | `js/skin.js`, `skins/` | Designs |
 | `js/finale.js` | Siegerehrung |
-| `js/reward.js` | Belohnungen: Designs mit Sieg oder Werkstatt freispielen, Feier |
+| `js/reward.js` | Belohnungen: Designs mit Sieg, Werkstatt oder Code freischalten, Feier |
 | `js/player.js`, `js/spotify.js` | Wiedergabe und Spotify-Zugriff |
 | `js/sound.js` | Toneffekte, im Browser erzeugt, ohne Tondateien |
 
 Playlists, Jahre, Profilbilder, freigespielte Designs, die laufende Partie und die Anmeldung liegen nur im `localStorage` des Handys unter dem Präfix `merryhits.`. Alle Seiten unter `dsgamerpro.github.io` teilen sich denselben Speicher, deshalb braucht jede App dort einen eigenen Präfix.
 
-GitHub Pages lässt Browser Dateien 10 Minuten zwischenspeichern. Deshalb hängt an allen CSS-, JS- und Icon-Verweisen eine Versionsnummer (`?v=12`). Bei jeder Änderung überall um eins erhöhen, dann laden Handys sofort die neuen Dateien.
+GitHub Pages lässt Browser Dateien 10 Minuten zwischenspeichern. Deshalb hängt an allen CSS-, JS- und Icon-Verweisen eine Versionsnummer (`?v=13`). Bei jeder Änderung überall um eins erhöhen, dann laden Handys sofort die neuen Dateien.
 
 Die frühere Fassung mit gedruckten Karten steckt in der Git-Historie (Commit `02bc33f`).

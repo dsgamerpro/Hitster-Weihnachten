@@ -11,15 +11,15 @@
   <meta name="apple-mobile-web-app-title" content="HitSalomon">
   <meta name="description" content="Musikspiel für die ganze Familie: Platte aussuchen, Song hören, in die Zeitleiste einsortieren.">
   <title>HitSalomon</title>
-  <link rel="manifest" href="manifest.webmanifest?v=12">
-  <link rel="icon" href="icons/icon.svg?v=12" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=12">
-  <link rel="stylesheet" href="css/app.css?v=12">
+  <link rel="manifest" href="manifest.webmanifest?v=13">
+  <link rel="icon" href="icons/icon.svg?v=13" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=13">
+  <link rel="stylesheet" href="css/app.css?v=13">
   <script>
     // Farben des gewählten Designs gleich mitladen, sonst blitzt beim Start das falsche auf
     (function () {
       var id = localStorage.getItem('merryhits.design');
-      document.write('<link rel="stylesheet" id="skinCss" href="skins/' + (/^[a-z]+$/.test(id || '') ? id : 'weihnachten') + '/skin.css?v=12">');
+      document.write('<link rel="stylesheet" id="skinCss" href="skins/' + (/^[a-z]+$/.test(id || '') ? id : 'weihnachten') + '/skin.css?v=13">');
     })();
   </script>
   <script>
@@ -32,7 +32,7 @@
       document.getElementById('startError').hidden = false;
     }
   </script>
-  <script type="module" src="js/app.js?v=12" onerror="startFailed()"></script>
+  <script type="module" src="js/app.js?v=13" onerror="startFailed()"></script>
 </head>
 <body data-screen="menu">
   <svg class="sprite" aria-hidden="true">
@@ -232,7 +232,11 @@
         </div>
       </section>
       <fieldset class="card" id="skinField">
-        <legend>Design</legend>
+        <legend id="skinTitle">Design</legend>
+        <form class="code-form" id="codeForm" hidden>
+          <input id="codeText" type="text" aria-label="Geheimer Code" placeholder="Code" maxlength="40" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done">
+          <button class="chip" type="submit">OK</button>
+        </form>
         <div class="tiles skins" id="skins"></div>
         <p class="muted small">Farben, Bilder, Texte und Töne wechseln sofort. Die Partie bleibt, wie sie ist. Spielt ihr mit mehreren Handys, behält jeder sein eigenes Design.</p>
       </fieldset>

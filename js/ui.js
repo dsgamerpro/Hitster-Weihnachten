@@ -1,5 +1,5 @@
 // Kleine Bausteine für die Oberfläche: Elemente bauen, Hinweise, Fenster, Konfetti.
-import { currentSkin } from './skin.js?v=12';
+import { currentSkin } from './skin.js?v=13';
 
 export const $ = (s, root = document) => root.querySelector(s);
 

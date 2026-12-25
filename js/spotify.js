@@ -1,7 +1,7 @@
 // Spotify-Anbindung ohne eigenen Server: Login per Authorization Code + PKCE,
 // Web API für Wiedergabe und Playlists, Web Playback SDK für Musik direkt im Browser.
-import { APP_NAME, SPOTIFY_CLIENT_ID } from './config.js?v=12';
-import { loadScript, sleep } from './common.js?v=12';
+import { APP_NAME, SPOTIFY_CLIENT_ID } from './config.js?v=13';
+import { loadScript, sleep } from './common.js?v=13';
 
 // Eigener Präfix: Alle Seiten unter dsgamerpro.github.io teilen sich denselben localStorage.
 const LS_TOKEN = 'merryhits.spotify.token';

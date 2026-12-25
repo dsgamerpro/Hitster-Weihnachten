@@ -1,13 +1,13 @@
 // Bildschirm „Neues Spiel“: ein Handy oder mehrere, Musik, Mitspieler samt Reihenfolge, Ziel und Zeitlimit.
-import { APP_NAME } from './config.js?v=12';
-import * as G from './game.js?v=12';
-import * as lib from './library.js?v=12';
-import * as host from './host.js?v=12';
-import { qrSvg } from './qr.js?v=12';
-import { chooseFace, faceEl, resolveFace, spotifyFace, onAccount, me, saveMe } from './faces.js?v=12';
-import { t } from './skin.js?v=12';
-import { drawOffer } from './like.js?v=12';
-import { $, h, icon, cover, toast, plural, buzz, animate, ask } from './ui.js?v=12';
+import { APP_NAME } from './config.js?v=13';
+import * as G from './game.js?v=13';
+import * as lib from './library.js?v=13';
+import * as host from './host.js?v=13';
+import { qrSvg } from './qr.js?v=13';
+import { chooseFace, faceEl, resolveFace, spotifyFace, onAccount, me, saveMe } from './faces.js?v=13';
+import { t } from './skin.js?v=13';
+import { drawOffer } from './like.js?v=13';
+import { $, h, icon, cover, toast, plural, buzz, animate, ask } from './ui.js?v=13';
 
 const KEY = 'merryhits.aufbau';
 const GOALS = [5, 10, 15, 20, 30];

@@ -318,7 +318,12 @@ label.menu-item:focus-within { outline: 3px solid var(--accent); outline-offset:
 .tile span { display: grid; gap: 3px; align-content: start; height: 100%; padding: 12px 14px; background: var(--panel); border: 1px solid transparent; border-radius: 16px; }
 .tile b { font-family: var(--font-display); font-weight: 900; }
 .tile img { border-radius: 13px; margin-bottom: 6px; box-shadow: 0 3px 8px -3px rgb(var(--shade) / 0.4); }
+.skins { clear: both; }
 .skins + p { margin-top: 10px; }
+/* Geheimer Code: Die Zeile „Design“ ist etwas höher, damit man sie gut trifft */
+#skinTitle { padding: 10px 0; margin: -10px 0 -4px; }
+.code-form { display: flex; gap: 8px; }
+.code-form input { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; font-size: max(16px, 1rem); border: 1px solid rgb(var(--ink-rgb) / 0.18); border-radius: 12px; background: var(--surface); }
 /* Belohnung: eigene breite Kachel, solange gesperrt mit Schattenriss */
 /* Bei ungerader Zahl nimmt das letzte freie Design die ganze Zeile */
 .tile.skin:nth-child(odd):not(.prize):has(+ .prize) { grid-column: 1 / -1; }

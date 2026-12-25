@@ -1,24 +1,24 @@
 // Start der App: Bildschirme wechseln, Hauptmenü, Einstellungen, Spotify-Anmeldung.
-import { APP_NAME } from './config.js?v=12';
-import * as sp from './spotify.js?v=12';
-import * as lib from './library.js?v=12';
-import * as G from './game.js?v=12';
-import * as play from './play.js?v=12';
-import { Player } from './player.js?v=12';
-import { initMusic, openMusic } from './music.js?v=12';
-import { initSetup, openSetup, drawRoom, peopleChanged } from './setup.js?v=12';
-import * as host from './host.js?v=12';
-import * as party from './party.js?v=12';
-import { initStage } from './stage.js?v=12';
-import { initJoin, openJoin, leaveJoin, codeFromLink } from './join.js?v=12';
-import * as guest from './guest.js?v=12';
-import { initFaces, loadAccount, forgetAccount, spotifyFace, faceEl, me } from './faces.js?v=12';
-import { openFinale, stopFinale } from './finale.js?v=12';
-import { setSound, initSound, sound } from './sound.js?v=12';
-import { t, initSkin, onSkin, SKINS, currentSkin, useSkin, isLocked } from './skin.js?v=12';
-import { initReward, claim, celebrate, built, openShop } from './reward.js?v=12';
-import { initLike, drawOffer } from './like.js?v=12';
-import { $, h, icon, toast, burst, fx, animate, onClosed, initSheets, openSheet, closeSheet, ask, fillDisc, plural } from './ui.js?v=12';
+import { APP_NAME } from './config.js?v=13';
+import * as sp from './spotify.js?v=13';
+import * as lib from './library.js?v=13';
+import * as G from './game.js?v=13';
+import * as play from './play.js?v=13';
+import { Player } from './player.js?v=13';
+import { initMusic, openMusic } from './music.js?v=13';
+import { initSetup, openSetup, drawRoom, peopleChanged } from './setup.js?v=13';
+import * as host from './host.js?v=13';
+import * as party from './party.js?v=13';
+import { initStage } from './stage.js?v=13';
+import { initJoin, openJoin, leaveJoin, codeFromLink } from './join.js?v=13';
+import * as guest from './guest.js?v=13';
+import { initFaces, loadAccount, forgetAccount, spotifyFace, faceEl, me } from './faces.js?v=13';
+import { openFinale, stopFinale } from './finale.js?v=13';
+import { setSound, initSound, sound } from './sound.js?v=13';
+import { t, initSkin, onSkin, SKINS, currentSkin, useSkin, isLocked } from './skin.js?v=13';
+import { initReward, claim, celebrate, built, openShop, redeem } from './reward.js?v=13';
+import { initLike, drawOffer } from './like.js?v=13';
+import { $, h, icon, toast, burst, fx, animate, onClosed, initSheets, openSheet, closeSheet, ask, fillDisc, plural } from './ui.js?v=13';
 
 // ---------------------------------------------------------------- Einstellungen
 
@@ -244,6 +244,7 @@ function openSettings() {
   $('#spLike').hidden = drawOffer($('#spLike'), () => login()) || !on;
   $('#deviceField').hidden = !on;
   drawSpotify();
+  $('#codeForm').hidden = true;
   drawSkins();
   if (on) { drawDevices(); findDevices(); }
 }
@@ -264,6 +265,39 @@ function lockedTile(s) {
   } }, h('span', {}, h('img', { src: shadow, alt: '', width: 64, height: 64 }), h('b', { text: s.label }),
     h('small', {}, how, parts && h('em', { style: `--part:${got / parts.length}` }), parts && h('strong', { text: state })), icon('lock')));
 }
+
+// Geheimer Code: Fünfmal schnell auf „Design“ tippen, dann erscheint ein kleines Feld
+let taps = 0;
+let lastTap = 0;
+$('#skinTitle').addEventListener('click', () => {
+  taps = Date.now() - lastTap < 900 ? taps + 1 : 1;
+  lastTap = Date.now();
+  if (taps < 5) return;
+  taps = 0;
+  if (!SKINS.some(isLocked)) { toast('Hier ist schon alles freigeschaltet.'); return; }
+  $('#codeText').value = '';
+  $('#codeForm').hidden = false;
+  $('#codeText').focus();
+});
+$('#codeForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const field = $('#codeText');
+  if (!field.value.trim()) return;
+  const news = SKINS.filter(isLocked).map((s) => s.label);
+  if (!(await redeem(field.value))) {
+    toast('Der Code stimmt nicht.');
+    animate(field, [0, -5, 5, -3, 3, 0].map((x) => ({ transform: `translateX(${x}px)` })), { duration: 380, fill: 'none' });
+    return;
+  }
+  field.blur();
+  $('#codeForm').hidden = true;
+  drawSkins();
+  const prize = $('#skins .prize');
+  prize.scrollIntoView({ block: 'center' });
+  sound('unlock');
+  burst(prize);
+  toast(`Freigeschaltet: ${news.join(' und ')}`);
+});
 
 const spLogo = $('#spLogo').cloneNode(true);
 function drawSpotify() {
