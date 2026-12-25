@@ -11,15 +11,15 @@
   <meta name="apple-mobile-web-app-title" content="HitSalomon">
   <meta name="description" content="Musikspiel für die ganze Familie: Platte aussuchen, Song hören, in die Zeitleiste einsortieren.">
   <title>HitSalomon</title>
-  <link rel="manifest" href="manifest.webmanifest?v=11">
-  <link rel="icon" href="icons/icon.svg?v=11" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=11">
-  <link rel="stylesheet" href="css/app.css?v=11">
+  <link rel="manifest" href="manifest.webmanifest?v=12">
+  <link rel="icon" href="icons/icon.svg?v=12" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=12">
+  <link rel="stylesheet" href="css/app.css?v=12">
   <script>
     // Farben des gewählten Designs gleich mitladen, sonst blitzt beim Start das falsche auf
     (function () {
       var id = localStorage.getItem('merryhits.design');
-      document.write('<link rel="stylesheet" id="skinCss" href="skins/' + (/^[a-z]+$/.test(id || '') ? id : 'weihnachten') + '/skin.css?v=11">');
+      document.write('<link rel="stylesheet" id="skinCss" href="skins/' + (/^[a-z]+$/.test(id || '') ? id : 'weihnachten') + '/skin.css?v=12">');
     })();
   </script>
   <script>
@@ -32,7 +32,7 @@
       document.getElementById('startError').hidden = false;
     }
   </script>
-  <script type="module" src="js/app.js?v=11" onerror="startFailed()"></script>
+  <script type="module" src="js/app.js?v=12" onerror="startFailed()"></script>
 </head>
 <body data-screen="menu">
   <svg class="sprite" aria-hidden="true">
@@ -103,7 +103,7 @@
         <div class="vinyl" data-disc></div>
         <svg class="hat" aria-hidden="true"><use href="#i-hat"/></svg>
       </div>
-      <img class="buddy pet" data-pic="dj" alt="" draggable="false" hidden>
+      <img class="buddy pet" data-pic="dj" alt="" draggable="false" hidden><i class="foil"></i>
     </div>
     <nav class="menu" aria-label="Hauptmenü">
       <p class="notice" id="startError" role="alert" hidden>Die App konnte nicht ganz geladen werden. Prüf dein Internet und lade die Seite neu.</p>
@@ -358,7 +358,7 @@
   <!-- Siegerehrung -->
   <section class="screen" id="screen-end" hidden>
     <div class="content end">
-      <div class="gold" aria-hidden="true"><div class="gold-rays"></div><div class="vinyl gold-disc" data-disc></div><img class="buddy pet" data-pic="winner" alt="" draggable="false" hidden></div>
+      <div class="gold" aria-hidden="true"><div class="gold-rays"></div><div class="vinyl gold-disc" data-disc></div><img class="buddy pet" data-pic="winner" alt="" draggable="false" hidden><i class="foil"></i></div>
       <p class="kicker" id="endKicker"></p>
       <h1 class="end-name" id="endName"></h1>
       <p class="muted" id="endInfo"></p>
@@ -367,6 +367,7 @@
       <ul class="awards" id="awards"></ul>
       <h2 class="end-h">Alle Ergebnisse</h2>
       <div class="table-wrap"><table class="table"><thead><tr><th>Platz</th><th>Name</th><th>Karten</th><th>Treffer</th><th>Ø Zeit</th></tr></thead><tbody id="endRows"></tbody></table></div>
+      <button class="end-parts" id="endParts" type="button" hidden></button>
       <p class="muted" id="endWait" hidden></p>
       <div class="end-actions">
         <button class="primary two" id="btnAgain" type="button" data-sound="start"><svg aria-hidden="true"><use href="#i-refresh"/></svg><span><b>Nochmal spielen</b><small>Alle Karten sind wieder dabei</small></span></button>
@@ -487,9 +488,21 @@
     </div>
   </dialog>
 
+  <!-- Belohnung: Hier entsteht ein Design Teil für Teil (js/reward.js) -->
+  <dialog class="sheet" id="sheet-shop" aria-labelledby="sheet-shop-t">
+    <header class="sheet-head"><h2 id="sheet-shop-t">Werkstatt</h2><button class="icon-btn" data-close aria-label="Schließen"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
+    <div class="sheet-body">
+      <div class="shop-car" id="shopCar" aria-hidden="true"></div>
+      <p class="shop-info" id="shopInfo"></p>
+      <ul class="shop-parts" id="shopParts"></ul>
+      <p class="muted small">Nach jeder Partie kommen höchstens zwei verdiente Teile dazu. Spielt ihr mit mehreren Handys, zählt für dieses nur, was du selbst schaffst.</p>
+    </div>
+  </dialog>
+
   <!-- Belohnung: neues Design freigespielt (js/reward.js) -->
   <dialog class="reveal" id="reveal" aria-labelledby="revealTitle">
-    <div class="reveal-pic" aria-hidden="true"><div class="reveal-rays"></div><div class="reveal-luna"><img alt="" draggable="false"><img alt="" draggable="false" hidden></div></div>
+    <div class="reveal-pic" aria-hidden="true"><div class="reveal-rays"></div><div class="reveal-luna"><img alt="" draggable="false"><img alt="" draggable="false" hidden><i class="foil" hidden></i></div><div class="reveal-lights" id="revealLights"></div></div>
+    <div class="reveal-garage"><p id="revealNote"></p><button class="ignition" id="revealStart" type="button" data-sound="none" aria-label="Motor starten" hidden><b>Start</b><small>Motor</small></button></div>
     <p class="reveal-kicker">Neues Design freigeschaltet</p>
     <h2 id="revealTitle"></h2>
     <p id="revealText"></p>

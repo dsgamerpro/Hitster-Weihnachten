@@ -1,9 +1,9 @@
 // Siegerehrung: goldene Schallplatte, Treppchen, lustige Preise, Tabelle.
-import * as G from './game.js?v=11';
-import { $, h, icon, animate, fillDisc, burst, buzz, pause, plural } from './ui.js?v=11';
-import { sound } from './sound.js?v=11';
-import { t, onSkin } from './skin.js?v=11';
-import { faceEl } from './faces.js?v=11';
+import * as G from './game.js?v=12';
+import { $, h, icon, animate, fillDisc, burst, fx, buzz, pause, plural } from './ui.js?v=12';
+import { sound } from './sound.js?v=12';
+import { t, onSkin } from './skin.js?v=12';
+import { faceEl } from './faces.js?v=12';
 
 const joinNames = (names) => (names.length < 2 ? names.join('') : names.slice(0, -1).join(', ') + ' und ' + names[names.length - 1]);
 const seconds = (ms) => (ms ? `${(ms / 1000).toFixed(ms < 9950 ? 1 : 0).replace('.', ',')} s` : '–');
@@ -79,6 +79,7 @@ async function enter(my) {
   steps.forEach((s) => { s.style.opacity = 0; });
   buzz([40, 60, 40, 60, 120]);
   sound('finale');
+  fx('finale', gold);
   animate(gold, [{ transform: 'translateY(-120vh) rotate(-540deg) scale(1.4)' }, { transform: 'translateY(0) rotate(0deg) scale(1)' }], { duration: 900, easing: 'cubic-bezier(.2,1.1,.4,1)', fill: 'none' });
   await pause(750);
   if (my !== show) return false;

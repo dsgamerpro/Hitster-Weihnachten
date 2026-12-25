@@ -313,6 +313,18 @@ export function champions(g) {
   return ranking(g).filter((r) => r.rank === 1 && r.hits >= (reason === 'stopped' ? 3 : 1)).map((r) => r.i);
 }
 
+/** Was hat eine Person in dieser Partie geschafft? Danach richten sich die Teile in der Werkstatt (js/reward.js). */
+export function feats(g, p) {
+  const hits = g.log.filter((l) => l.p === p && l.ok);
+  return {
+    won: champions(g).includes(p),
+    hits: hits.length,
+    streak: streaks(g)[p].n,
+    fastest: Math.min(...hits.map((l) => l.thinkMs).filter((ms) => ms > 0)), // 0 heißt: Der Song lief noch gar nicht
+    years: hits.map((l) => l.y),
+  };
+}
+
 const pickMin = (list, key) => list.reduce((best, x) => (best === null || x[key] < best[key] ? x : best), null);
 const pickMax = (list, key) => list.reduce((best, x) => (best === null || x[key] > best[key] ? x : best), null);
 

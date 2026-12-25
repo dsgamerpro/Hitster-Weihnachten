@@ -1,7 +1,7 @@
 // Die Zeitleiste: gelegte Karten mit Lücken dazwischen. Die neue Karte lässt sich in eine Lücke
 // ziehen oder per Tipp auf die Lücke legen.
-import { h, icon, cover, calm, buzz } from './ui.js?v=11';
-import { sound } from './sound.js?v=11';
+import { h, icon, cover, calm, buzz } from './ui.js?v=12';
+import { sound } from './sound.js?v=12';
 
 const DRAG_START = 6;
 const EDGE = 64; // so nah am Rand scrollt die Zeitleiste beim Ziehen mit

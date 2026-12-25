@@ -1,13 +1,15 @@
 // Designs: Welches ist gerade an, und was gehört dazu? Farben und Muster (skin.css), Texte, Bilder, Deko, Töne.
 // Neues Design: Ordner unter skins/ anlegen und hier in die Liste eintragen, siehe README.
-import weihnachten from '../skins/weihnachten/skin.js?v=11';
-import standard from '../skins/standard/skin.js?v=11';
-import lunastandard from '../skins/lunastandard/skin.js?v=11';
-import lunaretro from '../skins/lunaretro/skin.js?v=11';
-import lunalegende from '../skins/lunalegende/skin.js?v=11';
+import weihnachten from '../skins/weihnachten/skin.js?v=12';
+import standard from '../skins/standard/skin.js?v=12';
+import lunastandard from '../skins/lunastandard/skin.js?v=12';
+import lunaretro from '../skins/lunaretro/skin.js?v=12';
+import fabiostandard from '../skins/fabiostandard/skin.js?v=12';
+import lunalegende from '../skins/lunalegende/skin.js?v=12';
+import fabiomustang from '../skins/fabiomustang/skin.js?v=12';
 
-export const SKINS = [weihnachten, standard, lunastandard, lunaretro, lunalegende];
-const VERSION = '?v=11';
+export const SKINS = [weihnachten, standard, lunastandard, lunaretro, fabiostandard, lunalegende, fabiomustang]; // Belohnungen ans Ende
+const VERSION = '?v=12';
 const KEY = 'merryhits.design'; // liest auch der Kopf von index.html, damit gleich die richtigen Farben da sind
 
 const byId = (id) => SKINS.find((s) => s.id === id);
@@ -22,8 +24,8 @@ export function setFree(id, patch) {
   free = { ...free, [id]: { ...free[id], ...patch } };
   try { localStorage.setItem(FREE_KEY, JSON.stringify(free)); } catch { /* gilt dann bis zum Neuladen */ }
 }
-/** Freigespielt, aber noch nicht gefeiert: { skin, who } oder null */
-export const unseen = () => { const s = SKINS.find((x) => x.lock && free[x.id] && !free[x.id].seen); return s ? { skin: s, who: free[s.id].who || '' } : null; };
+/** Freigespielt, aber noch nicht gefeiert: { skin, who } oder null. id: nur dieses Design ansehen */
+export const unseen = (id = '') => { const s = SKINS.find((x) => x.lock && (!id || x.id === id) && free[x.id] && !free[x.id].seen); return s ? { skin: s, who: free[s.id].who || '' } : null; };
 
 const chosen = () => { try { const s = byId(localStorage.getItem(KEY)); return s && !isLocked(s) ? s : null; } catch { return null; } };
 
@@ -76,11 +78,13 @@ export function useSkin(id) {
 // ---------------------------------------------------------------- Anwenden
 
 const one = (s) => document.querySelector(s);
+let asleep = () => {}; // was das letzte Design beim Ausziehen aufräumen möchte (wake in skin.js)
 
 function paint() {
   const art = { ...standard.art, ...skin.art };
   document.documentElement.dataset.skin = skin.id;
   document.documentElement.toggleAttribute('data-mascot', !!skin.pics);
+  document.documentElement.toggleAttribute('data-foil', !!skin.foil);
 
   const href = `skins/${skin.id}/skin.css${VERSION}`;
   const old = one('#skinCss');
@@ -108,6 +112,8 @@ function paint() {
   one('link[rel="icon"]').setAttribute('href', `${skin.icons}/icon.svg${VERSION}`);
   one('link[rel="apple-touch-icon"]').setAttribute('href', `${skin.icons}/apple-touch-icon.png${VERSION}`);
 
+  asleep();
+  asleep = (skin.wake && skin.wake()) || (() => {});
   skin.back(one('#dekoBack'));
   skin.top(one('#dekoTop'));
   preload();

@@ -1,11 +1,15 @@
-// Belohnung: Manche Designs gibt es erst, wenn an diesem Handy jemand eine Partie gewonnen hat (lock im Design).
+// Belohnungen: Manche Designs muss man sich verdienen (lock im Design). Es gibt zwei Wege:
 //
-// Freigespielt wird sofort am Ende der Partie, gefeiert erst nach der Siegerehrung. Wer vorher weitertippt oder die App
-// schließt, sieht die Feier beim nächsten Mal im Hauptmenü. Danach steht das Design in den Einstellungen zur Auswahl.
-import * as G from './game.js?v=11';
-import { $, onClosed, buzz, burst, animate, pause, calm, toast } from './ui.js?v=11';
-import { SKINS, isLocked, setFree, unseen, useSkin } from './skin.js?v=11';
-import { sound } from './sound.js?v=11';
+//   Sieg       An diesem Handy hat jemand eine Partie gewonnen.
+//   Werkstatt  Mit lock.parts: Für jedes Teil gibt es eine kleine Aufgabe. Sind alle beisammen, darf man den Motor starten.
+//
+// Abgerechnet wird erst, wenn eine Partie zu Ende ist. Während des Spiels ist davon nichts zu sehen. Gefeiert wird nach
+// der Siegerehrung. Wer vorher weitertippt oder die App schließt, sieht die Feier beim nächsten Mal im Hauptmenü.
+// Danach steht das Design in den Einstellungen zur Auswahl.
+import * as G from './game.js?v=12';
+import { $, h, icon, onClosed, openSheet, buzz, burst, fx, animate, pause, calm, toast } from './ui.js?v=12';
+import { SKINS, isLocked, setFree, unseen, useSkin } from './skin.js?v=12';
+import { sound } from './sound.js?v=12';
 
 const GOLD = ['#ffd978', '#f2b93b', '#fff4cf', '#a35cff', '#d5b3ff', '#c98a1c'];
 
@@ -14,13 +18,65 @@ const GOLD = ['#ffd978', '#f2b93b', '#fff4cf', '#a35cff', '#d5b3ff', '#c98a1c'];
  * dev: Kennung dieses Handys beim Spiel mit mehreren Handys. Ohne sie wandert ein Handy im Kreis, dann zählt jeder Sieg.
  */
 export function claim(g, dev = '') {
-  const won = G.champions(g).filter((i) => !dev || g.players[i].dev === dev);
-  if (!won.length) return;
-  for (const s of SKINS.filter(isLocked)) {
+  const mine = g.players.map((_, i) => i).filter((i) => !dev || g.players[i].dev === dev);
+  const won = G.champions(g).filter((i) => mine.includes(i));
+  for (const s of SKINS.filter((x) => isLocked(x) && !x.lock.parts)) {
+    if (!won.length) break;
     setFree(s.id, { who: won.map((i) => g.players[i].name).join(' und '), seen: false });
-    if (!calm()) new Image().src = s.lock.moving; // bis zur Feier ist das große Bild da
+    if (s.lock.moving && !calm()) new Image().src = s.lock.moving; // bis zur Feier ist das große Bild da
   }
+  collect(g, mine);
 }
+
+// ---------------------------------------------------------------- Werkstatt
+
+const PER_GAME = 2; // mehr Teile gibt es auf einmal nicht, sonst wäre der Wagen oft schon nach einer Partie fertig
+const SHOP_KEY = 'merryhits.werkstatt'; // { fabiomustang: ['reifen', 'lack'], last: zuletzt abgerechnete Partie }
+let shop = {};
+try { shop = JSON.parse(localStorage.getItem(SHOP_KEY)) || {}; } catch { /* noch keine Teile */ }
+
+/** Teile, die an diesem Handy schon verdient sind */
+export const built = (s) => s.lock.parts.filter((p) => Array.isArray(shop[s.id]) && shop[s.id].includes(p.id));
+
+/** Partie zu Ende: neue Teile einbauen. Zu sehen ist davon nur eine Zeile unter den Ergebnissen, und die nur, wenn etwas dazukam. */
+function collect(g, mine) {
+  const line = $('#endParts');
+  line.hidden = true;
+  const skin = SKINS.find((s) => s.lock && s.lock.parts && isLocked(s));
+  if (!skin) return;
+  const last = g.log.map((l) => `${l.p}${l.id}`).join();
+  if (shop.last === last) return; // Seite bei der Siegerehrung neu geladen
+  const did = mine.map((i) => G.feats(g, i));
+  const had = built(skin);
+  const fresh = skin.lock.parts.filter((p) => !had.includes(p) && did.some(p.got)).slice(0, PER_GAME);
+  if (!fresh.length) return;
+  shop = { ...shop, [skin.id]: [...had, ...fresh].map((p) => p.id), last };
+  try { localStorage.setItem(SHOP_KEY, JSON.stringify(shop)); } catch { /* gilt dann bis zum Neuladen */ }
+  const all = skin.lock.parts.length;
+  const n = had.length + fresh.length;
+  if (n === all) { setFree(skin.id, { who: '', seen: false }); return; } // gleich geht es in die Garage
+  line.replaceChildren(h('img', { src: fresh[0].pic, alt: '', width: 44, height: 44 }),
+    h('span', {}, h('b', { text: `Neu in der Werkstatt: ${fresh.map((p) => p.name).join(' und ')}` }), h('small', { text: `${n} von ${all} Teilen für ${skin.label}` })));
+  line.onclick = () => openShop(skin);
+  line.hidden = false;
+}
+
+/** Werkstatt zeigen: Der Wagen ist nur dort in Farbe, wo das Teil schon eingebaut ist. */
+export function openShop(skin) {
+  const { parts, car } = skin.lock;
+  const done = built(skin);
+  const [w, height] = car.size;
+  const clip = done.map((p) => `<path clip-rule="evenodd" d="${p.area}"/>`).join('');
+  $('#shopCar').innerHTML = `<div style="aspect-ratio:${w}/${height}"><img src="${car.src}" alt=""><svg viewBox="0 0 ${w} ${height}"><clipPath id="shopClip">${clip}</clipPath><image href="${car.src}" width="${w}" height="${height}" clip-path="url(#shopClip)"/></svg></div>`;
+  $('#shopInfo').textContent = done.length ? `${done.length} von ${parts.length} Teilen sind eingebaut.` : 'Noch fehlt alles. Hol dir das erste Teil!';
+  $('#shopParts').replaceChildren(...parts.map((p) => {
+    const ok = done.includes(p);
+    return h('li', { class: ok ? 'done' : '' }, h('img', { src: p.pic, alt: '', width: 44, height: 44 }), h('div', {}, h('b', { text: p.name }), h('small', { text: p.how })), ok ? icon('check') : null, h('span', { class: 'sr', text: ok ? ' eingebaut' : ' fehlt noch' }));
+  }));
+  openSheet('sheet-shop');
+}
+
+// ---------------------------------------------------------------- Feier
 
 let party = null; // gerade gefeiertes Design
 
@@ -30,34 +86,58 @@ export async function celebrate() {
   const news = unseen();
   if (!news || document.querySelector('dialog[open]')) return;
   const { skin, who } = news;
+  const { lock } = skin;
   party = skin;
 
   // Zwei Bilder übereinander: Das bewegte ist groß und kommt erst dazu, wenn es ganz da ist
   const pic = $('.reveal-luna', box);
-  const [still, moving] = pic.children;
-  still.src = skin.lock.still;
+  const [still, moving, foil] = pic.children;
+  still.src = lock.still;
   still.hidden = false;
   moving.hidden = true;
+  foil.hidden = !lock.foil;
+  if (lock.foil) foil.style.setProperty('--mask', `url("${new URL(lock.foil, document.baseURI)}")`);
+  $('#revealLights').replaceChildren(...(lock.lights || []).map(([x, y, r]) => h('i', { style: `left:${x}%;top:${y}%;--r:${r}%` })));
   $('#revealTitle').textContent = skin.label;
-  $('#revealText').textContent = `${who ? `${who} hat gewonnen!` : 'Gewonnen!'} Zur Belohnung gibt es ein neues Design mit eigenen Bildern und Klängen, dazu ein neues Profilbild.`;
-  box.classList.remove('open');
+  $('#revealText').textContent = lock.text ? lock.text : `${who ? `${who} hat gewonnen!` : 'Gewonnen!'} Zur Belohnung gibt es ein neues Design mit eigenen Bildern und Klängen, dazu ein neues Profilbild.`;
+  box.className = `reveal ${lock.look || ''} ${lock.parts ? 'garage' : ''}`;
+  $('#revealStart').hidden = !lock.parts;
+  $('#revealNote').textContent = lock.parts ? 'Alle Teile sind eingebaut' : '';
   box.showModal();
-  sound('unlock');
+
+  // Fertig gebaut: Den Motor startet man selbst
+  if (lock.parts) {
+    if (!(await started(box))) return;
+    box.classList.add('cranking');
+  }
+  sound(lock.sound || 'unlock');
 
   // Erst ein Schattenriss, der wackelt, dann geht das Licht an
-  const shake = animate(pic, [0, -2, 2, -3, 3, -4, 4, 0].map((r, i) => ({ transform: `scale(${0.8 + i * 0.012}) rotate(${r}deg)` })), { duration: 1150, easing: 'ease-in', fill: 'none' });
+  const shake = animate(pic, [0, -2, 2, -3, 3, -4, 4, 0].map((r, i) => ({ transform: lock.parts ? `scale(${0.94 + i * 0.004}) translate(${r * 0.7}px, ${i % 2 ? 2 : -1}px)` : `scale(${0.8 + i * 0.012}) rotate(${r}deg)` })), { duration: 1150, easing: 'ease-in', fill: 'none' });
   await Promise.race([shake, pause(1300)]);
   if (!box.open) return;
+  box.classList.remove('garage', 'cranking');
   box.classList.add('open');
   buzz([60, 40, 60, 40, 200]);
-  if (!calm()) {
+  if (lock.moving && !calm()) {
     moving.onload = () => { if (box.open) { moving.hidden = false; still.hidden = true; } };
-    moving.src = skin.lock.moving;
+    moving.src = lock.moving;
   }
+  const colors = lock.colors || GOLD;
   animate(pic, [{ transform: 'scale(0.88)' }, { transform: 'scale(1.1)', offset: 0.4 }, { transform: 'scale(1)' }], { duration: 620, fill: 'none' });
-  burst(pic, 80, GOLD);
+  burst(pic, 80, colors);
   await pause(420);
-  if (box.open) burst(pic, 60, GOLD);
+  if (box.open) burst(pic, 60, colors);
+}
+
+/** Wartet auf den Startknopf. Ergebnis: false, wenn das Fenster vorher zugeht */
+function started(box) {
+  return new Promise((resolve) => {
+    $('#revealStart').onclick = () => { $('#revealStart').onclick = null; resolve(true); };
+    // Die Meldung kann noch von der Feier davor stammen und verspätet kommen. Dann ist das Fenster schon wieder offen
+    const shut = () => { if (box.open) return; box.removeEventListener('close', shut); resolve(false); };
+    box.addEventListener('close', shut);
+  });
 }
 
 /** Feier beenden. wear: das neue Design gleich anziehen */
@@ -68,10 +148,13 @@ function finish(wear) {
   setFree(id, { seen: true }); // erst jetzt: Wer die App mitten in der Feier schließt, sieht sie noch einmal
   const box = $('#reveal');
   if (box.open) box.close();
-  $('.reveal-luna', box).lastElementChild.removeAttribute('src'); // das bewegte Bild nicht weiterlaufen lassen
+  $('.reveal-luna', box).children[1].removeAttribute('src'); // das bewegte Bild nicht weiterlaufen lassen
+  // Vielleicht wurden gleich zwei freigespielt
+  setTimeout(() => { if (['menu', 'end'].includes(document.body.dataset.screen)) celebrate(); }, 900);
   if (!wear) { toast('Du findest das neue Design unter Einstellungen → Design.'); return; }
   useSkin(id);
   sound('start');
+  fx('worn');
   toast(`${label} ist jetzt dein Design.`);
 }
 

@@ -20,7 +20,7 @@ Am Ende gibt es eine Siegerehrung mit Statistik. Danach: nochmal mit allen Karte
 
 Kleine Regeln: Jeder startet mit einer Karte, die zum Ziel zählt. Bei gleichem Jahr sind beide Seiten richtig. Läuft die Zeit ab, zählt die gerade gewählte Lücke. Ist der Haufen leer, gewinnt, wer die meisten Karten hat.
 
-**Toneffekte:** Papier raschelt, Glöckchen klingeln, vor der Auflösung gibt es einen Trommelwirbel. Jedes Design klingt anders: Luna Standard nach Glas und E-Piano, Luna Retro nach Orgel, Bongos und Wah-Wah, Luna Legendär nach Harfe, Fanfare und Applaus, alle drei mit Bellen, Schnuppern und Winseln. An- und ausschalten lassen sie sich im Spielmenü und in den Einstellungen. Ist das iPhone stumm geschaltet, sind sie unter Umständen nur zu hören, solange Musik läuft.
+**Toneffekte:** Papier raschelt, Glöckchen klingeln, vor der Auflösung gibt es einen Trommelwirbel. Jedes Design klingt anders: Luna Standard nach Glas und E-Piano, Luna Retro nach Orgel, Bongos und Wah-Wah, Luna Legendär nach Harfe, Fanfare und Applaus, alle drei mit Bellen, Schnuppern und Winseln. Fabio Standard klingt nach DJ-Pult, Fabio Mustang Holo nach V8 und Synthesizer. An- und ausschalten lassen sie sich im Spielmenü und in den Einstellungen. Ist das iPhone stumm geschaltet, sind sie unter Umständen nur zu hören, solange Musik läuft.
 
 Tipp: Auf dem Handy über „Zum Home-Bildschirm“ hinzufügen, dann startet die App wie eine normale App.
 
@@ -70,9 +70,13 @@ Ein Tipp auf den runden Kopf neben dem Namen ändert das Bild: Spotify-Bild, eig
 | Standard, ein Plattenladen in den Siebzigern | `skins/standard/` |
 | Luna Standard, hell und modern in Porzellanweiß und Flieder, mit Glasklängen | `skins/lunastandard/` |
 | Luna Retro, Zeichentrick aus den Siebzigern, mit Orgel, Bongos und Wah-Wah | `skins/lunaretro/` |
+| Fabio Standard, Comic am DJ-Pult in Kobaltblau, Weiß und Rot, mit Scratches, Beats und Lufthupe | `skins/fabiostandard/` |
 | 👑 Luna Legendär, Weltstar in Schwarz und Gold, mit Harfe, Fanfare und Applaus (**erst nach einem Sieg**) | `skins/lunalegende/` |
+| 🏁 Fabio Mustang Holo, Neonnacht mit Holo-Folie, V8, Hupe und Synthesizer (**erst mit allen fünf Teilen aus der Werkstatt**) | `skins/fabiomustang/` |
 
 In den Luna-Designs spielt **Luna** mit, ein weißer Malteser mit Kopfhörern: Luna legt im Hauptmenü auf, grübelt beim Einsortieren, gibt bei richtigen Karten Pfote und schläft in der Pause. Wer Luna im Hauptmenü, in der Pause oder bei der Siegerehrung antippt, bekommt ein Wuff. Als Profilbild gibt es Luna in jedem Design.
+
+In den Fabio-Designs steht **Fabio** am Pult und macht dasselbe: auflegen, grübeln, Daumen hoch, Nickerchen in der Pause. Antippen lohnt sich auch hier. Fabio gibt es ebenfalls in jedem Design als Profilbild.
 
 ### Luna Legendär freispielen
 
@@ -83,6 +87,26 @@ In den Einstellungen ist das Design zuerst nur ein Schattenriss mit Schloss. Wer
 - Mit einem Handy schaltet jeder Sieg das Design auf diesem Handy frei. Mit mehreren Handys bekommt es nur das Handy, an dem gewonnen wurde.
 - Freigeschaltet bleibt es, solange die Browserdaten der Seite nicht gelöscht werden.
 
+### Fabio Mustang Holo freispielen
+
+Der Mustang steht zerlegt in der Werkstatt (**Einstellungen → Design**, auf die gesperrte Kachel tippen). Fünf Teile fehlen, über beliebig viele Partien verteilt:
+
+| Teil | Aufgabe |
+| --- | --- |
+| Reifen | Drei richtige Songs in Folge |
+| Turbo | Richtiger Song in unter 10 Sekunden |
+| Holo-Lack | Richtiger Song aus den Sechzigern (1960 bis 1969) |
+| Motor | Eine Partie gewinnen |
+| Schlüssel | Fünf richtige Songs in einer Partie (Ziel also mindestens 6 Karten, denn alle starten mit einer) |
+
+- Jede Aufgabe muss eine Person allein schaffen, innerhalb einer Partie. Für den Sieg gelten dieselben Regeln wie bei Luna Legendär.
+- Während des Spiels ist davon nichts zu sehen. Abgerechnet wird nach der Partie, höchstens zwei Teile auf einmal. Kam eins dazu, steht unter den Ergebnissen eine Zeile, die in die Werkstatt führt.
+- Wandert ein Handy im Kreis, schrauben alle zusammen am selben Wagen. Mit mehreren Handys zählt für jedes nur, was die eigene Person schafft.
+- Für den Holo-Lack braucht die Playlist mindestens einen Song aus den Sechzigern.
+- Sind alle Teile da, steht der Mustang nach der Siegerehrung in der dunklen Garage. Ein Druck auf **Start** lässt den Motor an. Das Profilbild mit Mustang-Jacke gibt es dazu.
+
+Im Design selbst fährt der Mustang bei richtigen Songs unter der Zeitleiste vorbei, bei falschen steigt etwas Qualm auf, und zur Siegerehrung fährt er vor und gibt Lichthupe. Die Straße im Hintergrund rollt im Spiel nur, solange Musik läuft. Die Holo-Folie schimmert unter dem Finger und beim Kippen des Handys. iPhones fragen dafür einmal nach der Erlaubnis für Bewegungsdaten; wer ablehnt, sieht die Folie von selbst schimmern. Mit der Systemeinstellung „Bewegung reduzieren“ bleiben die Effekte aus.
+
 Ein neues Design, zum Beispiel für Ostern:
 
 1. Ordner `skins/standard/` kopieren, etwa nach `skins/ostern/`. Der Name darf nur aus Kleinbuchstaben bestehen.
@@ -91,7 +115,8 @@ Ein neues Design, zum Beispiel für Ostern:
 4. Wer ein Maskottchen möchte: Bilder als WebP in `img/` legen und in `skin.js` unter `pics` eintragen (`dj`, `idle`, `playing`, `choose`, `thinking`, `correct`, `incorrect`, `winner`, `waiting`). Die App zeigt sie von selbst an der passenden Stelle. Ohne `pics` bleibt alles wie im Standard-Design. Vorlage: `skins/lunastandard/`.
 5. Symbole in `icons/` und die Angaben in `manifest.webmanifest` anpassen.
 6. In `js/skin.js` importieren und in die Liste `SKINS` eintragen. Mehr ist nicht nötig, die Auswahl erscheint von selbst.
-7. Soll das Design eine Belohnung sein: in `skin.js` den Eintrag `lock` ergänzen, wie bei `skins/lunalegende/`.
+7. Soll das Design eine Belohnung sein: in `skin.js` den Eintrag `lock` ergänzen, wie bei `skins/lunalegende/` (nach einem Sieg) oder `skins/fabiomustang/` (Teile für die Werkstatt, `lock.parts`). Belohnungen stehen in `SKINS` am Ende.
+8. Soll etwas durchs Bild fliegen: in `skin.js` unter `fx` Funktionen für `right`, `wrong`, `roll`, `finale`, `start`, `worn` oder `pet` eintragen. Während einer Partie (`start`, `roll`, `right`, `wrong`) liegen sie immer hinter Karten, Texten und Knöpfen. Vorlage: `skins/fabiomustang/`.
 
 Welches Design neue Besucher sehen, bestimmt der erste Eintrag in `SKINS` und die gleiche Angabe im Kopf von `index.html`.
 
@@ -137,12 +162,12 @@ Reine statische Seite ohne Server und ohne Build, gehostet über GitHub Pages au
 | `js/like.js` | Gehörten Song zu den eigenen Lieblingssongs hinzufügen |
 | `js/skin.js`, `skins/` | Designs |
 | `js/finale.js` | Siegerehrung |
-| `js/reward.js` | Belohnung: Design freispielen und feiern |
+| `js/reward.js` | Belohnungen: Designs mit Sieg oder Werkstatt freispielen, Feier |
 | `js/player.js`, `js/spotify.js` | Wiedergabe und Spotify-Zugriff |
 | `js/sound.js` | Toneffekte, im Browser erzeugt, ohne Tondateien |
 
 Playlists, Jahre, Profilbilder, freigespielte Designs, die laufende Partie und die Anmeldung liegen nur im `localStorage` des Handys unter dem Präfix `merryhits.`. Alle Seiten unter `dsgamerpro.github.io` teilen sich denselben Speicher, deshalb braucht jede App dort einen eigenen Präfix.
 
-GitHub Pages lässt Browser Dateien 10 Minuten zwischenspeichern. Deshalb hängt an allen CSS-, JS- und Icon-Verweisen eine Versionsnummer (`?v=11`). Bei jeder Änderung überall um eins erhöhen, dann laden Handys sofort die neuen Dateien.
+GitHub Pages lässt Browser Dateien 10 Minuten zwischenspeichern. Deshalb hängt an allen CSS-, JS- und Icon-Verweisen eine Versionsnummer (`?v=12`). Bei jeder Änderung überall um eins erhöhen, dann laden Handys sofort die neuen Dateien.
 
 Die frühere Fassung mit gedruckten Karten steckt in der Git-Historie (Commit `02bc33f`).

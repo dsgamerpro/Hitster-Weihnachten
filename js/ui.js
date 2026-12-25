@@ -1,5 +1,5 @@
 // Kleine Bausteine für die Oberfläche: Elemente bauen, Hinweise, Fenster, Konfetti.
-import { currentSkin } from './skin.js?v=11';
+import { currentSkin } from './skin.js?v=12';
 
 export const $ = (s, root = document) => root.querySelector(s);
 
@@ -169,6 +169,34 @@ export function burst(anchor, count = 60, colors = currentSkin().burst.colors) {
     ], { duration: 1400 + Math.random() * 700, easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'forwards' });
     setTimeout(() => p.remove(), 2200); // nicht auf das Ende der Animation warten: Im Hintergrund meldet Safari es nicht
   }
+}
+
+// ---------------------------------------------------------------- Effekte des Designs
+
+/** Während einer Partie hat das Spiel Vorrang: Diese Effekte liegen immer hinter Karten, Texten und Knöpfen. */
+const BEHIND = ['start', 'roll', 'right', 'wrong'];
+/** Durchsichtige Ebene für Dinge, die durchs Bild fliegen. Sie fängt keine Tipps ab und räumt sich selbst weg. */
+function layer(behind, cls, html, ms) {
+  document.querySelectorAll(`.fx.${cls}`).forEach((x) => x.remove());
+  const box = h('div', { class: `fx ${cls} ${behind ? 'behind' : ''}`, 'aria-hidden': 'true' });
+  box.innerHTML = html;
+  ((!behind && [...document.querySelectorAll('dialog[open]')].pop()) || document.body).append(box);
+  setTimeout(() => box.remove(), ms);
+  return box;
+}
+
+/** Freie Flächen über und unter der Zeitleiste: [oben, unten], jeweils { top, h } */
+function space(row) {
+  const box = row.closest('.tl-scroll').getBoundingClientRect();
+  const tl = row.parentElement.getBoundingClientRect();
+  return [{ top: box.top, h: tl.top - box.top }, { top: tl.bottom, h: box.bottom - tl.bottom }];
+}
+
+/** Effekt des Designs zeigen, z. B. fx('right', karte). Nicht jedes Design hat welche. Ein Fehler darf das Spiel nie aufhalten. */
+export function fx(name, ...args) {
+  const list = currentSkin().fx;
+  if (!list || !list[name] || calm() || document.visibilityState !== 'visible') return;
+  try { list[name]({ layer: layer.bind(null, BEHIND.includes(name)), burst, space }, ...args); } catch { /* dann eben ohne */ }
 }
 
 // ---------------------------------------------------------------- Bildschirm anlassen

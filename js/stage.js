@@ -3,13 +3,13 @@
 //
 // Den Ablauf steuert, wer sich mit direct() anmeldet: play.js (ein Handy wandert) oder party.js (jeder am
 // eigenen Handy). Tippt jemand auf einen Knopf, ruft die Bühne dort die passende Funktion auf.
-import { $, h, animate, pause, calm, buzz, burst, fillDisc, plural } from './ui.js?v=11';
-import { Pile, giftCard } from './pile.js?v=11';
-import { Timeline } from './timeline.js?v=11';
-import { sound } from './sound.js?v=11';
-import { faceEl, fillFace } from './faces.js?v=11';
-import { t, showPic } from './skin.js?v=11';
-import { offerLike } from './like.js?v=11';
+import { $, h, animate, pause, calm, buzz, burst, fx, fillDisc, plural } from './ui.js?v=12';
+import { Pile, giftCard } from './pile.js?v=12';
+import { Timeline } from './timeline.js?v=12';
+import { sound } from './sound.js?v=12';
+import { faceEl, fillFace } from './faces.js?v=12';
+import { t, showPic } from './skin.js?v=12';
+import { offerLike } from './like.js?v=12';
 
 export const el = {};
 const phases = ['handoff', 'pile', 'listen', 'place'];
@@ -352,6 +352,7 @@ export async function reveal({ res, cards, animated, gone, onScore }) {
     timeline.scrollTo(row, false);
     buzz(15);
     if (res.kind === 'timeout' || res.late) play('timeup'); else moving('roll');
+    fx('roll', row);
     // Trommelwirbel: Die Jahreszahl läuft durch
     const t0 = performance.now();
     while (!calm() && performance.now() - t0 < 950) {
@@ -368,11 +369,12 @@ export async function reveal({ res, cards, animated, gone, onScore }) {
   onScore();
   if (res.ok) {
     row.classList.add('ok');
-    if (animated) { play('right'); burst(row, 46); buzz([20, 60, 40]); bumpScore(res.p); }
+    if (animated) { play('right'); fx('right', row); burst(row, 46); buzz([20, 60, 40]); bumpScore(res.p); }
   } else if (res.kind === 'place') {
     row.classList.add('bad');
     if (animated) {
       play('wrong');
+      fx('wrong', row);
       buzz([80, 50, 80]);
       await animate(row, [0, -9, 9, -6, 6, 0].map((x) => ({ transform: `translateX(${x}px)` })), { duration: 380, easing: 'ease-in-out' });
       await pause(500);

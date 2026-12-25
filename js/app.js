@@ -1,24 +1,24 @@
 // Start der App: Bildschirme wechseln, Hauptmenü, Einstellungen, Spotify-Anmeldung.
-import { APP_NAME } from './config.js?v=11';
-import * as sp from './spotify.js?v=11';
-import * as lib from './library.js?v=11';
-import * as G from './game.js?v=11';
-import * as play from './play.js?v=11';
-import { Player } from './player.js?v=11';
-import { initMusic, openMusic } from './music.js?v=11';
-import { initSetup, openSetup, drawRoom, peopleChanged } from './setup.js?v=11';
-import * as host from './host.js?v=11';
-import * as party from './party.js?v=11';
-import { initStage } from './stage.js?v=11';
-import { initJoin, openJoin, leaveJoin, codeFromLink } from './join.js?v=11';
-import * as guest from './guest.js?v=11';
-import { initFaces, loadAccount, forgetAccount, spotifyFace, faceEl, me } from './faces.js?v=11';
-import { openFinale, stopFinale } from './finale.js?v=11';
-import { setSound, initSound, sound } from './sound.js?v=11';
-import { t, initSkin, onSkin, SKINS, currentSkin, useSkin, isLocked } from './skin.js?v=11';
-import { initReward, claim, celebrate } from './reward.js?v=11';
-import { initLike, drawOffer } from './like.js?v=11';
-import { $, h, icon, toast, burst, animate, onClosed, initSheets, openSheet, closeSheet, ask, fillDisc, plural } from './ui.js?v=11';
+import { APP_NAME } from './config.js?v=12';
+import * as sp from './spotify.js?v=12';
+import * as lib from './library.js?v=12';
+import * as G from './game.js?v=12';
+import * as play from './play.js?v=12';
+import { Player } from './player.js?v=12';
+import { initMusic, openMusic } from './music.js?v=12';
+import { initSetup, openSetup, drawRoom, peopleChanged } from './setup.js?v=12';
+import * as host from './host.js?v=12';
+import * as party from './party.js?v=12';
+import { initStage } from './stage.js?v=12';
+import { initJoin, openJoin, leaveJoin, codeFromLink } from './join.js?v=12';
+import * as guest from './guest.js?v=12';
+import { initFaces, loadAccount, forgetAccount, spotifyFace, faceEl, me } from './faces.js?v=12';
+import { openFinale, stopFinale } from './finale.js?v=12';
+import { setSound, initSound, sound } from './sound.js?v=12';
+import { t, initSkin, onSkin, SKINS, currentSkin, useSkin, isLocked } from './skin.js?v=12';
+import { initReward, claim, celebrate, built, openShop } from './reward.js?v=12';
+import { initLike, drawOffer } from './like.js?v=12';
+import { $, h, icon, toast, burst, fx, animate, onClosed, initSheets, openSheet, closeSheet, ask, fillDisc, plural } from './ui.js?v=12';
 
 // ---------------------------------------------------------------- Einstellungen
 
@@ -171,6 +171,7 @@ async function startGame(game) {
   openGame(game);
 }
 function openGame(game, from) {
+  if (!game.log.length && from === undefined) setTimeout(fx, 250, 'start');
   if (!game.room) { if (host.isOpen()) host.closeRoom(); show('game'); play.openGame(game, from); return; }
   host.openRoom(me(), game.room);
   show('game');
@@ -248,15 +249,20 @@ function openSettings() {
 }
 
 function drawSkins() {
-  $('#skins').replaceChildren(...SKINS.map((s) => (isLocked(s) ? lockedTile(s) : h('label', { class: s.lock ? 'tile skin prize' : 'tile skin' }, h('input', { type: 'radio', name: 'skin', value: s.id, checked: s === currentSkin() }),
+  $('#skins').replaceChildren(...SKINS.map((s) => (isLocked(s) ? lockedTile(s) : h('label', { class: `tile skin ${s.lock ? `prize ${s.lock.look || ''}` : ''}` }, h('input', { type: 'radio', name: 'skin', value: s.id, checked: s === currentSkin() }),
     h('span', {}, h('img', { src: `${s.icons}/icon.svg`, alt: '', width: 56, height: 56 }), h('b', { text: s.label }), h('small', { text: s.about }))))));
 }
-/** Noch gesperrt: Schattenriss mit Schloss und dem Hinweis, wie man das Design bekommt */
+/** Noch gesperrt: Schattenriss mit Schloss und dem Hinweis, wie man das Design bekommt. Mit Werkstatt geht es dorthin. */
 function lockedTile(s) {
-  return h('button', { type: 'button', class: 'tile skin prize locked', 'data-sound': 'pass', 'aria-label': `${s.label}, noch gesperrt. ${s.lock.how}.`, onclick: (e) => {
-    toast(`Noch gesperrt. ${s.lock.how}.`);
+  const { how, look = '', shadow, parts } = s.lock;
+  const got = parts ? built(s).length : 0;
+  const state = parts ? `${got} von ${parts.length} Teilen` : '';
+  return h('button', { type: 'button', class: `tile skin prize locked ${look}`, 'data-sound': parts ? 'tap' : 'pass', 'aria-label': `${s.label}, noch gesperrt. ${how}.${parts ? ` Bisher ${state}. Werkstatt öffnen` : ''}`, onclick: (e) => {
+    if (parts) { openShop(s); return; }
+    toast(`Noch gesperrt. ${how}.`);
     animate(e.currentTarget, [0, -5, 5, -3, 3, 0].map((x) => ({ transform: `translateX(${x}px)` })), { duration: 380, fill: 'none' });
-  } }, h('span', {}, h('img', { src: s.lock.shadow, alt: '', width: 64, height: 64 }), h('b', { text: s.label }), h('small', { text: s.lock.how }), icon('lock')));
+  } }, h('span', {}, h('img', { src: shadow, alt: '', width: 64, height: 64 }), h('b', { text: s.label }),
+    h('small', {}, how, parts && h('em', { style: `--part:${got / parts.length}` }), parts && h('strong', { text: state })), icon('lock')));
 }
 
 const spLogo = $('#spLogo').cloneNode(true);
@@ -297,7 +303,7 @@ $('#btnDevices').addEventListener('click', findDevices);
 $('#screen-settings').addEventListener('change', (e) => {
   const t = e.target;
   if (t.name === 'startMode') settings.startMode = t.value;
-  else if (t.name === 'skin') { useSkin(t.value); sound('start'); return; } // so klingt das neue Design
+  else if (t.name === 'skin') { useSkin(t.value); sound('start'); fx('worn'); return; } // so klingt das neue Design
   else if (t.name === 'device') settings.device = t.value === 'browser' ? 'browser' : { id: t.value, name: t.dataset.name };
   else return;
   saveSettings();

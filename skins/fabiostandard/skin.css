@@ -1,0 +1,152 @@
+/* Design „Fabio Standard“: Comic am DJ-Pult. Kobaltblau, Weiß und Rot, schräge Schrift, dunkelblaue Konturen. */
+:root {
+  --bg: #f1f6ff;
+  --surface: #ffffff;
+  --panel: #eaf1ff;          /* leicht abgesetzte Flächen */
+  --track: #d3dff6;          /* Balken und Schalter im Ruhezustand */
+  --off: #a9b6d3;            /* gesperrter Knopf */
+  --ink: #071334;
+  --ink-rgb: 7 19 52;
+  --soft-ink: #2b3a63;
+  --muted: #53618a;
+  --line: rgb(7 19 52 / 0.16);
+  --shade: 7 19 52;          /* Schatten */
+  --main: #0b3bea;           /* Hauptfarbe: weiße Schrift muss darauf lesbar sein */
+  --main-rgb: 11 59 234;
+  --main-dark: #0829ad;
+  --main-soft: #e0e9ff;
+  --second: #14245c;         /* zweite Farbe */
+  --second-rgb: 20 36 92;
+  --good: #0d7a55;           /* richtig und falsch haben hier eigene Farben */
+  --good-rgb: 13 122 85;
+  --bad: #d5102b;
+  --bad-soft: #ffe5e8;
+  --accent: #f0142f;
+  --accent-ink: #c00f26;     /* Akzentfarbe, dunkel genug für Schrift */
+  --ok-soft: #dcf5ea;
+  --ok-ink: #0a4f38;
+  --warn-soft: #fff0cc;
+  --warn-ink: #664500;
+  --stripes: linear-gradient(105deg, #0b3bea 0 44%, #fff 44% 48%, #f0142f 48% 78%, #fff 78% 82%, #071334 82%);
+  --ring: conic-gradient(from 30deg, #0b3bea 0 38%, #fff 38% 42%, #f0142f 42% 58%, #fff 58% 62%, #0b3bea 62%);
+  --deck: linear-gradient(160deg, #1c2c63, #071334 72%);
+  --deck-edge: #f0142f;
+  --deko-top: 8px;
+  --font-display: "Avenir Next", "Avenir", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+
+/* ---------- Deko: Streifen wie auf der Jacke, Comic-Punkte (baut skin.js) ---------- */
+.tape { position: fixed; z-index: 30; left: 0; right: 0; top: 0; height: calc(6px + var(--safe-top)); background: repeating-linear-gradient(115deg, #0b3bea 0 34px, #fff 34px 40px, #f0142f 40px 62px, #fff 62px 68px) bottom / 100% 6px no-repeat, var(--bg); pointer-events: none; }
+.dots { position: absolute; width: 130vmax; height: 70vmax; background: radial-gradient(circle, #0b3bea 0 24%, transparent 26%) 0 0 / 15px 15px; opacity: 0.3; }
+.dots.a { right: -30vmax; top: -12vmax; -webkit-mask: radial-gradient(closest-side, #000, transparent); mask: radial-gradient(closest-side, #000, transparent); }
+.dots.b { left: -62vmax; bottom: -22vmax; background-image: radial-gradient(circle, #f0142f 0 24%, transparent 26%); opacity: 0.2; -webkit-mask: radial-gradient(closest-side, #000, transparent); mask: radial-gradient(closest-side, #000, transparent); }
+.stripes { position: absolute; left: 50%; top: -20vmax; height: 150vmax; display: flex; gap: 1.5vmax; transform: translateX(-14vmax) rotate(24deg); transform-origin: 50% 40%; }
+.stripes i { width: 5vmax; background: #0b3bea; }
+.stripes i:nth-child(2) { width: 12vmax; background: #f0142f; order: -1; }
+.stripes i:nth-child(3) { width: 1.6vmax; }
+.stripes i:nth-child(4) { width: 1.6vmax; background: #f0142f; }
+.stripes { opacity: 0.92; -webkit-mask: linear-gradient(#000 40%, transparent 72%); mask: linear-gradient(#000 40%, transparent 72%); }
+body:not([data-screen="menu"]) .stripes { opacity: 0.1; }
+body:not([data-screen="menu"]) .dots { opacity: 0.14; }
+body[data-screen="menu"] .dots, body[data-screen="game"]:has(#deck[data-state="playing"]) .dots { animation: thump 0.98s cubic-bezier(.2,.8,.4,1) infinite; }
+@keyframes thump { 0% { transform: scale(1.03); } 60%, 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .dots { animation: none !important; } }
+
+/* ---------- Schräge Schrift, dunkelblaue Konturen ---------- */
+.logo h1, .bar h1, .primary, .secondary, .handoff h2, .hand-sub, .end-name, .end-h, .verdict-text b, .pile-text h2, .status, .menu-item b, .sheet-head h2, .ask h2, .prose h3, .ty, .now p b, .podium .step, .tile b, .switcher b, .awards b, .scores b { font-style: italic; }
+.logo h1 { color: #fff; letter-spacing: -0.02em; text-shadow: 2.5px 0 #071334, -2.5px 0 #071334, 0 2.5px #071334, 0 -2.5px #071334, 1.8px 1.8px #071334, -1.8px 1.8px #071334, 1.8px -1.8px #071334, -1.8px -1.8px #071334, 4px 5px 0 #0b3bea, 5px 6px 0 #0b3bea; padding-right: 6px; }
+.logo h1 span + span { color: #fff; text-shadow: 2.5px 0 #071334, -2.5px 0 #071334, 0 2.5px #071334, 0 -2.5px #071334, 1.8px 1.8px #071334, -1.8px 1.8px #071334, 1.8px -1.8px #071334, -1.8px -1.8px #071334, 4px 5px 0 #f0142f, 5px 6px 0 #f0142f; }
+.card, .menu-item, .board, .awards li, .table-wrap, .icon-btn, .tcard { border: 2px solid #071334; }
+.card, .menu-item, .board, .awards li, .table-wrap { box-shadow: 4px 4px 0 rgb(11 59 234 / 0.22); }
+.icon-btn, .tcard { box-shadow: 2px 2px 0 rgb(11 59 234 / 0.22); }
+.primary, .secondary { border-radius: 18px; }
+.primary { border: 2.5px solid #071334; background: linear-gradient(115deg, transparent calc(100% - 42px), #fff calc(100% - 42px) calc(100% - 37px), #f0142f calc(100% - 37px) calc(100% - 23px), #fff calc(100% - 23px) calc(100% - 18px), transparent calc(100% - 18px)), #0b3bea; box-shadow: 0 4px 0 #071334; }
+.primary:not(.two) { padding: 8px 46px 8px 26px; }
+.primary:active { background-color: var(--main-dark); transform: translateY(3px); box-shadow: 0 1px 0 #071334; }
+.primary:disabled { background: var(--off); border-color: rgb(7 19 52 / 0.3); }
+.primary.calm { background: #fff; box-shadow: 0 4px 0 #071334; }
+.secondary { background: #fff; border: 2.5px solid #071334; box-shadow: 0 4px 0 #071334; }
+.secondary:active { background: var(--panel); transform: translateY(3px); box-shadow: 0 1px 0 #071334; }
+.secondary.armed { background: #ffd23d; box-shadow: 0 4px 0 #071334; }
+.chip { border: 2px solid #071334; }
+.chip.strong { border-color: #071334; }
+.tile span, .switcher span { border-width: 2px; }
+.menu-item { background: linear-gradient(#fff, #f4f8ff); }
+.menu-item > svg:first-child { color: #f0142f; }
+.menu-row { gap: 6px 8px; }
+.menu .text-btn { padding: 6px 12px; font-size: 0.92rem; border-radius: 12px; background: #fff; border: 2px solid #071334; }
+.turntable::before { display: none; }
+.menu-disc .turntable .ring { display: none; }
+.scores li { box-shadow: 0 0 0 1.5px #071334; }
+.scores li.on { box-shadow: 0 0 0 1.5px #071334, 0 4px 0 #071334; }
+.scores li.done { box-shadow: 0 0 0 1.5px #071334, inset 0 0 0 3px var(--c); }
+.avatar { box-shadow: 0 0 0 5px #fff, 0 0 0 8px #071334, 6px 8px 0 5px rgb(11 59 234 / 0.4); }
+.pod-face { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #071334; }
+.dock, .verdict { border-top: 2.5px solid #071334; }
+dialog.sheet { box-shadow: 0 0 0 2.5px #071334, 0 -20px 60px rgb(var(--ink-rgb) / 0.3); }
+.tcard.ok { border-color: #071334; box-shadow: 0 0 0 3px var(--good), 5px 6px 0 1px rgb(13 122 85 / 0.35); }
+.tcard.bad { border-color: #071334; box-shadow: 0 0 0 3px var(--bad); }
+.tcard.secret { border: 4px solid transparent; box-shadow: 0 0 0 2px #071334; }
+.tcard.missed { border: 2.5px dashed rgb(7 19 52 / 0.45); box-shadow: none; }
+.mystery { box-shadow: 0 0 0 2px #071334, 0 4px 0 1px #071334; }
+
+/* ---------- Schallplatte: fertiges Bild, es dreht sich um die Mitte ---------- */
+.vinyl { background: #071334; }
+.vinyl .spin { background: url("img/vinyl.webp?v=12") center / 100% 100% no-repeat; }
+.vinyl .grooves, .vinyl .label { display: none; }
+.now .mini.pic .spin, .gold-disc .spin { background: none; }
+.now .mini.pic .grooves, .gold-disc .grooves { display: block; }
+.deck { box-shadow: 0 0 0 2.5px #071334, 6px 8px 0 2px rgb(11 59 234 / 0.35), inset 0 -6px 0 var(--deck-edge); }
+.deck::after { background: #26345f radial-gradient(circle, #cfdcff 0 2.5%, transparent 3%); }
+/* Der Hinweis „Start“ oder „Pause“ steht sonst auf dem Etikett */
+.deck .vinyl::after { content: ""; position: absolute; inset: 0; border-radius: 50%; opacity: 0; transition: opacity 0.2s; background: rgba(7, 19, 52, 0.5) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23fff'/%3E%3C/svg%3E") center / 46% no-repeat; }
+.deck[data-state="tap"] .vinyl::after, .deck[data-state="paused"] .vinyl::after { opacity: 1; }
+.notes i { text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff, 0 0 5px #fff; }
+.notes i:nth-child(even) { color: #f0142f; }
+
+/* ---------- Kopfhörer sitzen mittig auf dem Bild, Krone gerade ---------- */
+.menu-disc .hat { display: none; }
+.avatar-box .hat { width: 126%; right: -13%; top: -10%; animation: nod 0.98s ease-in-out infinite; transform: none; transform-origin: 50% 80%; }
+@keyframes nod { 50% { transform: translateY(3px) rotate(2deg); } }
+.pod-face .hat { width: 78%; right: 11%; top: -44%; transform: none; }
+
+/* ---------- Plattenhüllen: vier Bilder und zwei aus Fabio und Muster ---------- */
+.ribbon, .gift .bow, .bow-box, .sleeve span { display: none; }
+.paper, .sleeve { border-radius: 10px; }
+.paper { box-shadow: 0 4px 9px -2px rgb(var(--shade) / 0.5), 0 0 0 2px #071334; }
+.paper::after { opacity: 0.6; }
+.gift::before { content: ""; position: absolute; inset: 4%; left: 14%; right: -6%; border-radius: 50%; background: url("img/vinyl.webp?v=12") center / 100% 100%; } /* die Platte schaut heraus */
+.gift.half::before { display: none; }
+.g0 .paper, .sleeve.g0 { background: url("img/sleeve-sun.webp?v=12") center / cover; }
+.g1 .paper, .sleeve.g1 { background: url("img/sleeve-dots.webp?v=12") center / cover; }
+.g2 .paper, .sleeve.g2 { background: url("img/sleeve-waves.webp?v=12") center / cover; }
+.g3 .paper, .sleeve.g3 { background: url("img/sleeve-stripes.webp?v=12") center / cover; }
+.g4 .paper, .sleeve.g4 { background: url("img/waiting.webp?v=12") 50% 100% / 82% no-repeat, linear-gradient(115deg, transparent 62%, #fff 62% 65%, #f0142f 65% 82%, #fff 82% 85%, transparent 85%), radial-gradient(circle, #2f6bff 0 24%, transparent 27%) 0 0 / 9% 9%, #0b3bea; }
+.g5 .paper, .sleeve.g5 { background: url("img/choose.webp?v=12") 50% 100% / 88% no-repeat, repeating-conic-gradient(from 6deg at 50% 62%, #ffffff 0 9deg, #cfe0ff 9deg 18deg); }
+.g4 .paper::before, .sleeve.g4::before { content: "?"; position: absolute; right: 6%; top: 6%; width: 25%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: #fff; color: #f0142f; box-shadow: 0 0 0 2px #071334; font: italic 900 calc(var(--card, 220px) * 0.16) / 1 var(--font-display); }
+.sleeve { box-shadow: 0 18px 40px -16px rgb(var(--shade) / 0.6), 0 0 0 3px #071334; }
+/* Aufgerissen wird die Folie, die Hülle bleibt heil */
+.gift.half .paper { background: linear-gradient(112deg, rgb(11 59 234 / 0.45), rgba(255, 255, 255, 0.15) 26%, rgba(255, 255, 255, 0.9) 44%, rgb(79 195 255 / 0.4) 60%, rgba(255, 255, 255, 0.65)); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.9), 0 8px 20px -10px rgb(var(--shade) / 0.5); }
+.gift.half .paper::before { display: none; }
+
+/* ---------- Siegerehrung ---------- */
+.gold-disc { background: #0b3bea; box-shadow: 0 0 0 5px #fff, 0 0 0 8px #071334, 8px 10px 0 5px rgb(240 20 47 / 0.5); }
+.gold-disc .grooves { background: repeating-radial-gradient(circle, #cfe0ff 0 1.4px, #7ea4ff 1.4px 3px); }
+.gold-rays { background: repeating-conic-gradient(rgb(11 59 234 / 0.3) 0 9deg, transparent 9deg 15deg, rgb(240 20 47 / 0.26) 15deg 24deg, transparent 24deg 30deg); }
+.podium .step { border: 2.5px solid #071334; background: linear-gradient(#4fc3ff, #2a8fd8); }
+.podium .p1 .step { background: linear-gradient(#2f6bff, #0b3bea); }
+.podium .p2 .step { background: linear-gradient(#ff4b61, #d5102b); }
+
+/* ---------- Lautmalerei: „Bäm!“ (fx in skin.js) ---------- */
+.shout b { position: absolute; width: 132px; height: 132px; margin: -66px 0 0 -66px; display: grid; place-items: center; animation: slam 1.2s cubic-bezier(.2,1.5,.4,1) both; }
+.shout svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: #ffd23d; stroke: #071334; stroke-width: 3; filter: drop-shadow(4px 5px 0 #f0142f); }
+.shout span { position: relative; color: #071334; font: italic 900 1.62rem / 1 var(--font-display); transform: rotate(-9deg); letter-spacing: -0.02em; }
+.shout.oops svg { fill: #cfe0ff; filter: drop-shadow(4px 5px 0 #0b3bea); }
+.shout.oops span { font-size: 1.42rem; }
+@keyframes slam { 0% { opacity: 0; transform: scale(0.2) rotate(-40deg); } 22% { opacity: 1; transform: scale(1.12) rotate(6deg); } 34%, 74% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scale(1.12) translateY(-14px); } }
+
+/* ---------- Konfetti: Blitz, Stern, Punkt ---------- */
+.flake { width: 17px; height: 21px; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M9.5 0L1 11.5h5.5L4.5 20 15 7.5H9z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M9.5 0L1 11.5h5.5L4.5 20 15 7.5H9z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.flake.star { width: 18px; height: 18px; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.8l2.9 6.5 7.1.7-5.3 4.8 1.5 7L12 17.2 5.8 20.8l1.5-7L2 9l7.1-.7z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.8l2.9 6.5 7.1.7-5.3 4.8 1.5 7L12 17.2 5.8 20.8l1.5-7L2 9l7.1-.7z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.flake.dot { width: 9px; height: 9px; border-radius: 50%; -webkit-mask: none; mask: none; }

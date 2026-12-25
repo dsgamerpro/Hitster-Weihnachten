@@ -5,8 +5,8 @@
 // Die Musik läuft im Player von Spotify und bleibt davon unberührt: Dieses Modul fasst weder den Player
 // noch die Audio-Einstellungen des Handys an. Klappt etwas nicht, bleibt es einfach still.
 
-import { skinSound } from './skin.js?v=11';
-import { animate } from './ui.js?v=11';
+import { skinSound } from './skin.js?v=12';
+import { animate, fx } from './ui.js?v=12';
 
 let ctx = null;
 let kit = null;
@@ -251,13 +251,13 @@ function open() {
   return ctx;
 }
 
-/** Effekt abspielen, z. B. sound('right'). Hat das Design einen eigenen, dann den. Fehler bleiben still: Ein Geräusch darf das Spiel nie aufhalten. */
+/** Effekt abspielen, z. B. sound('right'). Hat das Design einen eigenen, dann den. Statt des Namens geht auch eine Funktion. Fehler bleiben still: Ein Geräusch darf das Spiel nie aufhalten. */
 export function sound(name, ...args) {
   if (!on || document.visibilityState !== 'visible') return;
   try {
     const c = open();
     if (!c) return;
-    const go = () => { if (c === ctx) (skinSound(name) || EFFECTS[name])(kit, c.currentTime + 0.01, ...args); };
+    const go = () => { if (c === ctx) (typeof name === 'function' ? name : skinSound(name) || EFFECTS[name])(kit, c.currentTime + 0.01, ...args); };
     if (c.state === 'running') { go(); return; }
     const asked = performance.now();
     c.resume().then(() => { if (performance.now() - asked < LATE) go(); }, () => {});
@@ -291,6 +291,8 @@ export function initSound() {
   document.addEventListener('click', (e) => {
     if (!e.target.matches('.buddy.pet')) return;
     sound('pet');
-    animate(e.target, [0, -7, 6, -4, 2, 0].map((r, i) => ({ transform: `rotate(${r}deg) scale(${i && i < 5 ? 1.05 : 1})` })), { duration: 520, easing: 'ease-in-out', fill: 'none' });
+    fx('pet', e.target);
+    const foil = e.target.nextElementSibling; // die Holo-Folie muss genau mitgehen
+    for (const x of [e.target, foil && foil.matches('.foil') && foil]) if (x) animate(x, [0, -7, 6, -4, 2, 0].map((r, i) => ({ transform: `rotate(${r}deg) scale(${i && i < 5 ? 1.05 : 1})` })), { duration: 520, easing: 'ease-in-out', fill: 'none' });
   });
 }
