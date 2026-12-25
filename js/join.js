@@ -1,15 +1,16 @@
 // Bildschirm „Mitspielen“: Code eingeben, Name und Bild wählen, warten, bis der Gastgeber startet.
 // Verteilt danach, was vom Gastgeber kommt: Warteraum, Partie oder Siegerehrung.
-import * as guest from './guest.js?v=10';
-import * as party from './party.js?v=10';
-import * as sp from './spotify.js?v=10';
-import { openFinale } from './finale.js?v=10';
-import { claim, celebrate } from './reward.js?v=10';
-import { cleanCode } from './net.js?v=10';
-import { chooseFace, faceEl, resolveFace, loadAccount, spotifyFace, onAccount, me, saveMe } from './faces.js?v=10';
-import { playerColor } from './game.js?v=10';
-import { sound } from './sound.js?v=10';
-import { $, h, icon, toast, ask, keepAwake, plural } from './ui.js?v=10';
+import * as guest from './guest.js?v=11';
+import * as party from './party.js?v=11';
+import * as sp from './spotify.js?v=11';
+import { openFinale } from './finale.js?v=11';
+import { claim, celebrate } from './reward.js?v=11';
+import { cleanCode } from './net.js?v=11';
+import { chooseFace, faceEl, resolveFace, loadAccount, spotifyFace, onAccount, me, saveMe } from './faces.js?v=11';
+import { playerColor } from './game.js?v=11';
+import { drawOffer } from './like.js?v=11';
+import { sound } from './sound.js?v=11';
+import { $, h, icon, toast, ask, keepAwake, plural } from './ui.js?v=11';
 
 const KEY = 'merryhits.gast'; // { code, at }: Nach einem Neuladen geht es ohne Nachfrage weiter
 
@@ -48,11 +49,16 @@ export function initJoin(opts) {
   onAccount(() => { drawMe(); if (guest.isJoined()) guest.setProfile(profile()); });
 }
 
+/** Zur Spotify-Anmeldung. Danach geht es mit demselben Code hier weiter. */
+function connect(what) {
+  const c = guest.roomCode() || cleanCode($('#joinCode').value);
+  sp.login(c ? `#spiel=${c}` : '', what).catch((e) => toast(e.message));
+}
+
 async function getSpotifyFace() {
   saveMe({ face: 'spotify' });
   if (sp.isLoggedIn()) { loadAccount().then(() => spotifyFace() || toast('Dein Spotify-Konto hat kein Profilbild'), (e) => toast(sp.explainError(e))); return; }
-  const c = guest.roomCode() || cleanCode($('#joinCode').value);
-  sp.login(c ? `#spiel=${c}` : '', { faceOnly: true }).catch((e) => toast(e.message));
+  connect({ faceOnly: true });
 }
 
 export function openJoin() {
@@ -148,6 +154,7 @@ function drawMe() {
 function draw() {
   if (app.screen() !== 'join') return;
   drawMe();
+  drawOffer($('#joinLike'), () => connect());
   const s = guest.currentState();
   const on = guest.isJoined();
   $('#joinCodeCard').hidden = on;

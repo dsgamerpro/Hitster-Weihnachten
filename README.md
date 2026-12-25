@@ -39,7 +39,18 @@ Ein Handy ist **Gastgeber**: Dort läuft die Musik, und nur dort braucht es Spot
 - **Jemand ist kurz weg** (Anruf, Akku, neu geladen)? Der Platz bleibt frei, nach dem Öffnen der Seite geht es weiter. Der Gastgeber kann den Zug sonst überspringen. Wer mitten in der Partie dazukommt, sieht zu und spielt in der nächsten mit.
 - **Startet ein Song nicht von selbst**, einmal auf dem Gastgeber-Handy auf die Schallplatte tippen. Das Gastgeber-Handy sollte während der Partie an bleiben und die Seite zeigen.
 
-**So sind die Handys verbunden:** Eine Webseite darf andere Geräte im WLAN nicht direkt ansprechen. Deshalb laufen die Nachrichten über zwei öffentliche MQTT-Vermittler (EMQX und HiveMQ) gleichzeitig, fällt einer aus, reicht der andere. Alle Handys brauchen also Internet, müssen dafür aber nicht im selben WLAN sein. Namen, Bilder und Spielzüge sind Ende-zu-Ende verschlüsselt (AES-GCM), der Schlüssel entsteht aus dem Raumcode. Die Vermittler sehen nur Datensalat. Beide Dienste sind kostenlos und ohne Garantie. Stehen sie einmal nicht zur Verfügung, geht das Spiel mit einem Handy trotzdem.
+### Lieblingssongs
+
+Gefällt jemandem ein Song, reicht nach der Auflösung ein Tipp auf *＋ Zu Lieblingssongs*. Der Song landet im eigenen Spotify-Konto dieser Person, nicht beim Gastgeber.
+
+- Den Knopf gibt es nur mit mehreren Handys und nur auf Handys, die selbst mit Spotify verbunden sind. Verbinden geht im Warteraum oder in den *Einstellungen*. Premium braucht dafür niemand außer dem Gastgeber.
+- Das Konto muss im Spotify-Dashboard eingetragen sein (siehe unten).
+- Wer schon vor Version 11 verbunden war, erlaubt das Speichern einmal neu: im Spielaufbau, im Warteraum oder in den *Einstellungen* auf *Erlauben* tippen.
+- Ein zweiter Tipp nimmt den Song wieder heraus. Songs, die vorher schon Lieblingssongs waren, rührt die App nicht an.
+
+### So sind die Handys verbunden
+
+Eine Webseite darf andere Geräte im WLAN nicht direkt ansprechen. Deshalb laufen die Nachrichten über zwei öffentliche MQTT-Vermittler (EMQX und HiveMQ) gleichzeitig, fällt einer aus, reicht der andere. Alle Handys brauchen also Internet, müssen dafür aber nicht im selben WLAN sein. Namen, Bilder und Spielzüge sind Ende-zu-Ende verschlüsselt (AES-GCM), der Schlüssel entsteht aus dem Raumcode. Die Vermittler sehen nur Datensalat. Beide Dienste sind kostenlos und ohne Garantie. Stehen sie einmal nicht zur Verfügung, geht das Spiel mit einem Handy trotzdem.
 
 ## Profilbilder
 
@@ -98,7 +109,7 @@ Die App nutzt eine eigene Spotify-Developer-App. Die Client ID steht in [`js/con
 
 - Die Redirect URI muss im [Spotify-Developer-Dashboard](https://developer.spotify.com/dashboard) bei der App unter **Settings → Redirect URIs** genau so eingetragen sein, sonst klappt die Anmeldung nicht („INVALID_CLIENT: Invalid redirect URI“).
 - Zum Abspielen braucht das angemeldete Konto **Spotify Premium**.
-- Nur Konten, die im Dashboard unter **User Management** eingetragen sind, können sich verbinden (höchstens 5).
+- Nur Konten, die im Dashboard unter **User Management** eingetragen sind, können sich verbinden (dein eigenes und bis zu fünf weitere).
 - Spotify gibt der App nur Playlists heraus, die dem angemeldeten Konto gehören oder die es mitbearbeitet. Andere zuerst in eine eigene Playlist kopieren.
 - Nach 6 Monaten will Spotify eine neue Anmeldung. Einfach nochmal verbinden.
 - **Falsches Konto verbunden?** *Einstellungen → Spotify-Verbindung löschen*, danach neu anmelden.
@@ -123,6 +134,7 @@ Reine statische Seite ohne Server und ohne Build, gehostet über GitHub Pages au
 | `js/join.js` | Beitreten mit Code und Warteraum |
 | `js/net.js`, `js/qr.js` | Verschlüsselte Verbindung, QR-Code |
 | `js/faces.js` | Profilbilder |
+| `js/like.js` | Gehörten Song zu den eigenen Lieblingssongs hinzufügen |
 | `js/skin.js`, `skins/` | Designs |
 | `js/finale.js` | Siegerehrung |
 | `js/reward.js` | Belohnung: Design freispielen und feiern |
@@ -131,6 +143,6 @@ Reine statische Seite ohne Server und ohne Build, gehostet über GitHub Pages au
 
 Playlists, Jahre, Profilbilder, freigespielte Designs, die laufende Partie und die Anmeldung liegen nur im `localStorage` des Handys unter dem Präfix `merryhits.`. Alle Seiten unter `dsgamerpro.github.io` teilen sich denselben Speicher, deshalb braucht jede App dort einen eigenen Präfix.
 
-GitHub Pages lässt Browser Dateien 10 Minuten zwischenspeichern. Deshalb hängt an allen CSS-, JS- und Icon-Verweisen eine Versionsnummer (`?v=10`). Bei jeder Änderung überall um eins erhöhen, dann laden Handys sofort die neuen Dateien.
+GitHub Pages lässt Browser Dateien 10 Minuten zwischenspeichern. Deshalb hängt an allen CSS-, JS- und Icon-Verweisen eine Versionsnummer (`?v=11`). Bei jeder Änderung überall um eins erhöhen, dann laden Handys sofort die neuen Dateien.
 
 Die frühere Fassung mit gedruckten Karten steckt in der Git-Historie (Commit `02bc33f`).

@@ -11,15 +11,15 @@
   <meta name="apple-mobile-web-app-title" content="HitSalomon">
   <meta name="description" content="Musikspiel für die ganze Familie: Platte aussuchen, Song hören, in die Zeitleiste einsortieren.">
   <title>HitSalomon</title>
-  <link rel="manifest" href="manifest.webmanifest?v=10">
-  <link rel="icon" href="icons/icon.svg?v=10" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=10">
-  <link rel="stylesheet" href="css/app.css?v=10">
+  <link rel="manifest" href="manifest.webmanifest?v=11">
+  <link rel="icon" href="icons/icon.svg?v=11" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=11">
+  <link rel="stylesheet" href="css/app.css?v=11">
   <script>
     // Farben des gewählten Designs gleich mitladen, sonst blitzt beim Start das falsche auf
     (function () {
       var id = localStorage.getItem('merryhits.design');
-      document.write('<link rel="stylesheet" id="skinCss" href="skins/' + (/^[a-z]+$/.test(id || '') ? id : 'weihnachten') + '/skin.css?v=10">');
+      document.write('<link rel="stylesheet" id="skinCss" href="skins/' + (/^[a-z]+$/.test(id || '') ? id : 'weihnachten') + '/skin.css?v=11">');
     })();
   </script>
   <script>
@@ -32,7 +32,7 @@
       document.getElementById('startError').hidden = false;
     }
   </script>
-  <script type="module" src="js/app.js?v=10" onerror="startFailed()"></script>
+  <script type="module" src="js/app.js?v=11" onerror="startFailed()"></script>
 </head>
 <body data-screen="menu">
   <svg class="sprite" aria-hidden="true">
@@ -66,6 +66,7 @@
     <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 14.5V4M8.5 7 12 3.8 15.5 7M7 11H5.5v9h13v-9H17"/></symbol>
     <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3.5l1.6-2.5h5.8L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.3"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2.4"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14v2.6"/></symbol>
+    <symbol id="i-spotify" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 9.5c3.5-1 7.3-.7 10.2 1M7.6 12.6c2.8-.8 5.9-.5 8.3.9M8.3 15.5c2.2-.6 4.4-.4 6.3.7"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.5 6.5H20M8.5 12H20M8.5 17.5H20M4.5 6.5h.1M4.5 12h.1M4.5 17.5h.1"/></symbol>
   </svg>
 
@@ -163,6 +164,11 @@
         </div>
         <p class="room-state" id="roomState" role="status"></p>
       </section>
+      <section class="card sp-row" id="setupLike" hidden>
+        <span class="sp-logo" aria-hidden="true"><svg><use href="#i-spotify"/></svg></span>
+        <div class="sp-text"><b>Lieblingssongs</b><span class="muted small"></span></div>
+        <button class="chip strong" type="button"></button>
+      </section>
       <section class="card">
         <h2>Musik</h2>
         <button class="pick-music" id="setupMusic" type="button">
@@ -212,9 +218,13 @@
     <div class="content">
       <section class="card">
         <div class="sp-row">
-          <span class="sp-logo" id="spLogo" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 9.5c3.5-1 7.3-.7 10.2 1M7.6 12.6c2.8-.8 5.9-.5 8.3.9M8.3 15.5c2.2-.6 4.4-.4 6.3.7"/></svg></span>
+          <span class="sp-logo" id="spLogo" aria-hidden="true"><svg><use href="#i-spotify"/></svg></span>
           <div class="sp-text"><b>Spotify</b><span class="muted small" id="spStatus">Nicht verbunden</span></div>
           <button class="chip strong" id="spConnect" data-login type="button">Verbinden</button>
+        </div>
+        <div class="sp-forget sp-row" id="spLike" hidden>
+          <div class="sp-text"><b>Lieblingssongs</b><span class="muted small"></span></div>
+          <button class="chip strong" type="button"></button>
         </div>
         <div class="sp-forget" id="spForget" hidden>
           <p class="small"><b>Falsches Spotify-Konto verbunden?</b><br><span class="muted">Lösch die Verbindung. Danach meldest du dich bei Spotify komplett neu an und kannst ein anderes Konto wählen.</span></p>
@@ -329,7 +339,10 @@
         <img class="buddy " id="verdictPic" data-pic="correct" alt="" draggable="false" hidden>
         <p class="verdict-text"><b id="verdictTitle"></b><span id="verdictText"></span></p>
         <ul class="verdict-all" id="verdictAll" aria-label="Ergebnisse" hidden></ul>
-        <button class="primary" id="btnNext" type="button" data-sound="none"><span id="nextText"></span></button>
+        <div class="verdict-go">
+          <button class="chip like" id="btnLike" type="button" hidden></button>
+          <button class="primary" id="btnNext" type="button" data-sound="none"><span id="nextText"></span></button>
+        </div>
         <p class="muted small verdict-wait" id="verdictWait" hidden></p>
       </footer>
     </div>
@@ -381,6 +394,11 @@
           <input id="joinName" type="text" maxlength="16" placeholder="Dein Name" aria-label="Dein Name" autocomplete="off" enterkeyhint="done">
         </div>
       </section>
+      <section class="card sp-row" id="joinLike">
+        <span class="sp-logo" aria-hidden="true"><svg><use href="#i-spotify"/></svg></span>
+        <div class="sp-text"><b>Lieblingssongs</b><span class="muted small"></span></div>
+        <button class="chip strong" type="button"></button>
+      </section>
       <section class="card" id="joinRoom" hidden>
         <div class="card-head"><h2>Wer ist dabei?</h2><span class="muted small" id="joinInfo"></span></div>
         <ul class="players guests" id="joinPeople"></ul>
@@ -419,6 +437,7 @@
           <li>Die anderen scannen den QR-Code mit der Kamera und spielen im Browser mit. Alle brauchen Internet.</li>
           <li><b>Reihum:</b> wie gewohnt, die anderen sehen live zu.</li>
           <li><b>Alle gleichzeitig:</b> Eine Person sucht aus, dann sortieren alle denselben Song in die eigene Zeitleiste ein. Mehrere können in einer Runde eine Karte gewinnen.</li>
+          <li><b>Lieblingssongs:</b> Ist dein Handy mit Spotify verbunden, kannst du jeden Song nach der Auflösung zu deinen Lieblingssongs hinzufügen.</li>
         </ul>
       </div>
     </div>

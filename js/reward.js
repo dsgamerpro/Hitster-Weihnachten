@@ -2,10 +2,10 @@
 //
 // Freigespielt wird sofort am Ende der Partie, gefeiert erst nach der Siegerehrung. Wer vorher weitertippt oder die App
 // schließt, sieht die Feier beim nächsten Mal im Hauptmenü. Danach steht das Design in den Einstellungen zur Auswahl.
-import * as G from './game.js?v=10';
-import { $, onClosed, buzz, burst, animate, pause, calm, toast } from './ui.js?v=10';
-import { SKINS, isLocked, setFree, unseen, useSkin } from './skin.js?v=10';
-import { sound } from './sound.js?v=10';
+import * as G from './game.js?v=11';
+import { $, onClosed, buzz, burst, animate, pause, calm, toast } from './ui.js?v=11';
+import { SKINS, isLocked, setFree, unseen, useSkin } from './skin.js?v=11';
+import { sound } from './sound.js?v=11';
 
 const GOLD = ['#ffd978', '#f2b93b', '#fff4cf', '#a35cff', '#d5b3ff', '#c98a1c'];
 

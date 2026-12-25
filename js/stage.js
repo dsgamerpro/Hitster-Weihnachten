@@ -3,12 +3,13 @@
 //
 // Den Ablauf steuert, wer sich mit direct() anmeldet: play.js (ein Handy wandert) oder party.js (jeder am
 // eigenen Handy). Tippt jemand auf einen Knopf, ruft die Bühne dort die passende Funktion auf.
-import { $, h, animate, pause, calm, buzz, burst, fillDisc, plural } from './ui.js?v=10';
-import { Pile, giftCard } from './pile.js?v=10';
-import { Timeline } from './timeline.js?v=10';
-import { sound } from './sound.js?v=10';
-import { faceEl, fillFace } from './faces.js?v=10';
-import { t, showPic } from './skin.js?v=10';
+import { $, h, animate, pause, calm, buzz, burst, fillDisc, plural } from './ui.js?v=11';
+import { Pile, giftCard } from './pile.js?v=11';
+import { Timeline } from './timeline.js?v=11';
+import { sound } from './sound.js?v=11';
+import { faceEl, fillFace } from './faces.js?v=11';
+import { t, showPic } from './skin.js?v=11';
+import { offerLike } from './like.js?v=11';
 
 export const el = {};
 const phases = ['handoff', 'pile', 'listen', 'place'];
@@ -415,8 +416,9 @@ export function verdictText(res, { who, cards, goal, won }) {
  * Kasten unter der Zeitleiste. next: Aufschrift des Knopfs, ohne ihn steht dort wait
  * kind: 'place', 'pass' oder 'timeout', danach richtet sich das Maskottchen
  * all: Ergebnisse aller beim gleichzeitigen Spiel [{ name, face, color, ok, n: Karten }]
+ * like: Spotify-ID des Songs, wenn ihn jeder am eigenen Handy zu den Lieblingssongs hinzufügen darf
  */
-export function verdict({ ok, kind = 'place', song, title, text, next, wait = '', all = null }) {
+export function verdict({ ok, kind = 'place', song, title, text, next, wait = '', all = null, like = '' }) {
   now(song.t, song.a);
   pictureDisc(song.c);
   el.verdict.dataset.ok = ok ? '1' : '0';
@@ -425,10 +427,12 @@ export function verdict({ ok, kind = 'place', song, title, text, next, wait = ''
   el.verdictTitle.textContent = title;
   el.verdictText.textContent = text;
   el.verdictAll.hidden = !all;
+  el.verdict.classList.toggle('many', !!all && all.length > 6);
   if (all) {
     el.verdictAll.replaceChildren(...all.map((a) => h('li', { class: a.ok ? 'ok' : 'bad', style: `--c:${a.color}`, 'aria-label': `${a.name}: ${a.ok ? 'richtig' : 'falsch'}` },
       faceEl(a.face, a.name), h('span', { text: a.name }), h('b', { text: a.n }))));
   }
+  offerLike(like ? { id: like, t: song.t } : null);
   el.nextText.textContent = next || '';
   el.btnNext.hidden = !next;
   el.verdictWait.textContent = wait;

@@ -1,23 +1,24 @@
 // Start der App: Bildschirme wechseln, Hauptmenü, Einstellungen, Spotify-Anmeldung.
-import { APP_NAME } from './config.js?v=10';
-import * as sp from './spotify.js?v=10';
-import * as lib from './library.js?v=10';
-import * as G from './game.js?v=10';
-import * as play from './play.js?v=10';
-import { Player } from './player.js?v=10';
-import { initMusic, openMusic } from './music.js?v=10';
-import { initSetup, openSetup, drawRoom, peopleChanged } from './setup.js?v=10';
-import * as host from './host.js?v=10';
-import * as party from './party.js?v=10';
-import { initStage } from './stage.js?v=10';
-import { initJoin, openJoin, leaveJoin, codeFromLink } from './join.js?v=10';
-import * as guest from './guest.js?v=10';
-import { initFaces, loadAccount, forgetAccount, spotifyFace, faceEl, me } from './faces.js?v=10';
-import { openFinale, stopFinale } from './finale.js?v=10';
-import { setSound, initSound, sound } from './sound.js?v=10';
-import { t, initSkin, onSkin, SKINS, currentSkin, useSkin, isLocked } from './skin.js?v=10';
-import { initReward, claim, celebrate } from './reward.js?v=10';
-import { $, h, icon, toast, burst, animate, onClosed, initSheets, openSheet, closeSheet, ask, fillDisc, plural } from './ui.js?v=10';
+import { APP_NAME } from './config.js?v=11';
+import * as sp from './spotify.js?v=11';
+import * as lib from './library.js?v=11';
+import * as G from './game.js?v=11';
+import * as play from './play.js?v=11';
+import { Player } from './player.js?v=11';
+import { initMusic, openMusic } from './music.js?v=11';
+import { initSetup, openSetup, drawRoom, peopleChanged } from './setup.js?v=11';
+import * as host from './host.js?v=11';
+import * as party from './party.js?v=11';
+import { initStage } from './stage.js?v=11';
+import { initJoin, openJoin, leaveJoin, codeFromLink } from './join.js?v=11';
+import * as guest from './guest.js?v=11';
+import { initFaces, loadAccount, forgetAccount, spotifyFace, faceEl, me } from './faces.js?v=11';
+import { openFinale, stopFinale } from './finale.js?v=11';
+import { setSound, initSound, sound } from './sound.js?v=11';
+import { t, initSkin, onSkin, SKINS, currentSkin, useSkin, isLocked } from './skin.js?v=11';
+import { initReward, claim, celebrate } from './reward.js?v=11';
+import { initLike, drawOffer } from './like.js?v=11';
+import { $, h, icon, toast, burst, animate, onClosed, initSheets, openSheet, closeSheet, ask, fillDisc, plural } from './ui.js?v=11';
 
 // ---------------------------------------------------------------- Einstellungen
 
@@ -119,9 +120,10 @@ document.addEventListener('click', (e) => {
   else if (e.target.closest('[data-login]')) login();
 });
 
-function login() {
+const TO_SETUP = '#aufbau'; // nach der Anmeldung zurück zum Spielaufbau statt ins Hauptmenü
+function login(returnTo = '') {
   if (!sp.isConfigured()) { toast('Spotify ist nicht eingerichtet: In js/config.js fehlt die Client ID.'); return; }
-  sp.login().catch((e) => toast(e.message));
+  sp.login(returnTo).catch((e) => toast(e.message));
 }
 
 // ---------------------------------------------------------------- Hauptmenü
@@ -238,6 +240,7 @@ function openSettings() {
   const on = sp.isLoggedIn();
   $('#spConnect').hidden = on;
   $('#spForget').hidden = !on;
+  $('#spLike').hidden = drawOffer($('#spLike'), () => login()) || !on;
   $('#deviceField').hidden = !on;
   drawSpotify();
   drawSkins();
@@ -342,6 +345,7 @@ onSkin(menuDisc);
 initStage();
 initFaces();
 initReward();
+initLike();
 play.initPlay({ player, onEnd: finish });
 host.initHost({
   player,
@@ -353,7 +357,7 @@ host.initHost({
   onEnd: finish,
 });
 initMusic();
-initSetup({ onGo: startGame, onMusic: () => { backTo = 'setup'; show('music'); }, login, home: sp.redirectUri });
+initSetup({ onGo: startGame, onMusic: () => { backTo = 'setup'; show('music'); }, login: () => login(), allowLike: () => login(TO_SETUP), home: sp.redirectUri });
 initJoin({ show, screen: () => screen, leaveRoom: () => { if (host.isOpen()) host.closeRoom(); } });
 lib.onLibraryChange(() => { if (screen === 'menu') drawMenu(); });
 window.addEventListener('hashchange', () => { if (codeFromLink() && screen !== 'join') show('join'); });
@@ -373,22 +377,37 @@ async function fetchFace() {
   sp.logout();
 }
 
+/** Gerade angemeldet: Ist das Konto für die App freigeschaltet? Sonst gilt es nicht als verbunden. */
+async function welcome(asGuest) {
+  try { profile = await loadAccount(); } catch (e) {
+    if (e.status === 403) {
+      sp.logout();
+      toast(asGuest ? 'Dieses Spotify-Konto ist für die App nicht freigeschaltet. Mitspielen geht trotzdem, nur Songs speichern nicht.' : sp.explainError(e));
+      return;
+    }
+  }
+  toast(t('connected'));
+  burst($('.menu-disc'), 70);
+}
+
 (async function boot() {
   history.replaceState(null, '', location.href);
   sessionStorage.removeItem('merryhits.retry');
   show('menu');
   const r = await sp.handleRedirect().catch((e) => ({ error: e.message }));
-  if (r && r.returnTo) history.replaceState(null, '', location.pathname + r.returnTo);
+  const toSetup = !!r && r.returnTo === TO_SETUP;
+  if (r && r.returnTo && !toSetup) history.replaceState(null, '', location.pathname + r.returnTo);
   if (r) {
-    drawMenu();
     if (r.error) toast(r.error);
     else if (r.faceOnly) await fetchFace();
-    else { toast(t('connected')); burst($('.menu-disc'), 70); }
+    else await welcome(!!codeFromLink());
+    drawMenu();
   }
   const note = sessionStorage.getItem('merryhits.toast');
   if (note) { sessionStorage.removeItem('merryhits.toast'); toast(note); }
   if (codeFromLink()) { show('join'); lib.resumeChecks(); return; }
-  if (sp.isLoggedIn()) { player.warmUp(); loadAccount().then((x) => { profile = x; }, () => {}); }
+  if (sp.isLoggedIn()) { player.warmUp(); if (!profile) loadAccount().then((x) => { profile = x; }, () => {}); }
+  if (toSetup && sp.isLoggedIn()) { show('setup'); lib.resumeChecks(); return; }
   const fresh = sessionStorage.getItem(FRESH);
   sessionStorage.removeItem(FRESH);
   const saved = fresh && sp.isLoggedIn() && play.savedGame();

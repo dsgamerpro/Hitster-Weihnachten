@@ -1,13 +1,13 @@
 // Designs: Welches ist gerade an, und was gehört dazu? Farben und Muster (skin.css), Texte, Bilder, Deko, Töne.
 // Neues Design: Ordner unter skins/ anlegen und hier in die Liste eintragen, siehe README.
-import weihnachten from '../skins/weihnachten/skin.js?v=10';
-import standard from '../skins/standard/skin.js?v=10';
-import lunastandard from '../skins/lunastandard/skin.js?v=10';
-import lunaretro from '../skins/lunaretro/skin.js?v=10';
-import lunalegende from '../skins/lunalegende/skin.js?v=10';
+import weihnachten from '../skins/weihnachten/skin.js?v=11';
+import standard from '../skins/standard/skin.js?v=11';
+import lunastandard from '../skins/lunastandard/skin.js?v=11';
+import lunaretro from '../skins/lunaretro/skin.js?v=11';
+import lunalegende from '../skins/lunalegende/skin.js?v=11';
 
 export const SKINS = [weihnachten, standard, lunastandard, lunaretro, lunalegende];
-const VERSION = '?v=10';
+const VERSION = '?v=11';
 const KEY = 'merryhits.design'; // liest auch der Kopf von index.html, damit gleich die richtigen Farben da sind
 
 const byId = (id) => SKINS.find((s) => s.id === id);

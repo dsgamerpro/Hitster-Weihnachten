@@ -1,11 +1,11 @@
 // Ansicht beim Spiel mit mehreren Handys, auf jedem Handy dieselbe, auch auf dem des Gastgebers.
 // Sie bekommt den Stand (host.js oder guest.js) und zeigt daraus, was für dieses Handy gerade wichtig ist:
 // selbst spielen, den anderen zusehen oder warten. Tippt jemand, geht ein Wunsch an den Gastgeber.
-import * as stage from './stage.js?v=10';
-import { buzz, keepAwake, calm } from './ui.js?v=10';
-import { sound } from './sound.js?v=10';
-import { formatTime } from './common.js?v=10';
-import { t } from './skin.js?v=10';
+import * as stage from './stage.js?v=11';
+import { buzz, keepAwake, calm } from './ui.js?v=11';
+import { sound } from './sound.js?v=11';
+import { formatTime } from './common.js?v=11';
+import { t } from './skin.js?v=11';
 
 const { el } = stage;
 
@@ -304,6 +304,7 @@ async function showResult(animated, prev) {
     text: stage.verdictText(res, { who: me ? null : p.name, cards: p.cards.length, goal: x.goal, won: winners.includes(p) }),
     next: press ? nextText : '',
     wait: over ? 'Gleich kommt die Siegerehrung …' : `${active().name} macht gleich weiter …`,
+    like: x.last.id,
     all: together() ? x.players.map((q, i) => ({ name: q.name, face: link.face(q.f), color: q.color, ok: x.last.results[i].ok, n: q.cards.length })) : null,
   });
   busy = false;

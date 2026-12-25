@@ -1,7 +1,7 @@
 // Spotify-Anbindung ohne eigenen Server: Login per Authorization Code + PKCE,
 // Web API für Wiedergabe und Playlists, Web Playback SDK für Musik direkt im Browser.
-import { APP_NAME, SPOTIFY_CLIENT_ID } from './config.js?v=10';
-import { loadScript, sleep } from './common.js?v=10';
+import { APP_NAME, SPOTIFY_CLIENT_ID } from './config.js?v=11';
+import { loadScript, sleep } from './common.js?v=11';
 
 // Eigener Präfix: Alle Seiten unter dsgamerpro.github.io teilen sich denselben localStorage.
 const LS_TOKEN = 'merryhits.spotify.token';
@@ -10,6 +10,7 @@ const LS_FRESH = 'merryhits.spotify.fresh'; // nach „Verbindung löschen“: n
 const TOKEN_URL = 'https://accounts.spotify.com/api/token';
 const SDK_URL = 'https://sdk.scdn.co/spotify-player.js';
 
+const LIBRARY = ['user-library-read', 'user-library-modify']; // Lieblingssongs, erst seit Version 11 dabei
 export const SCOPES = [
   'streaming',
   'user-read-email',
@@ -18,6 +19,7 @@ export const SCOPES = [
   'user-modify-playback-state',
   'playlist-read-private',
   'playlist-read-collaborative',
+  ...LIBRARY,
 ].join(' ');
 
 export class SpotifyError extends Error {
@@ -48,6 +50,13 @@ function saveToken(t) { localStorage.setItem(LS_TOKEN, JSON.stringify(t)); }
 export function isLoggedIn() {
   const t = loadToken();
   return !!(t && t.refresh_token && t.client_id === getClientId());
+}
+
+/** Darf die App Songs im verbundenen Konto speichern? Ältere Anmeldungen haben dieses Recht noch nicht. */
+export function canSave() {
+  if (!isLoggedIn()) return false;
+  const granted = String(loadToken().scope || '').split(' ');
+  return LIBRARY.every((s) => granted.includes(s));
 }
 
 export function logout() {
@@ -143,6 +152,7 @@ export async function handleRedirect() {
     refresh_token: data.refresh_token,
     expires_at: Date.now() + data.expires_in * 1000,
     granted_at: Date.now(),
+    scope: data.scope || (saved.faceOnly ? '' : SCOPES),
     client_id: getClientId(),
   });
   localStorage.removeItem(LS_FRESH);
@@ -166,6 +176,7 @@ async function refreshToken(t) {
     access_token: data.access_token,
     refresh_token: data.refresh_token || t.refresh_token,
     expires_at: Date.now() + data.expires_in * 1000,
+    scope: data.scope || t.scope || '',
   };
   saveToken(next);
   return next.access_token;
@@ -294,6 +305,13 @@ export function sdkState() {
 export function activateSdkElement() {
   try { sdkPlayer && sdkPlayer.activateElement && sdkPlayer.activateElement(); } catch { /* egal */ }
 }
+
+// ---------------------------------------------------------------- Lieblingssongs
+
+const asUri = (id) => ({ uris: `spotify:track:${id}` });
+export async function isTrackSaved(id) { const r = await api('/me/library/contains', { query: asUri(id) }); return !!(r && r[0]); }
+export const saveTrack = (id) => api('/me/library', { method: 'PUT', query: asUri(id) });
+export const unsaveTrack = (id) => api('/me/library', { method: 'DELETE', query: asUri(id) });
 
 // ---------------------------------------------------------------- Playlists
 

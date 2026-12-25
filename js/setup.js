@@ -1,12 +1,13 @@
 // Bildschirm „Neues Spiel“: ein Handy oder mehrere, Musik, Mitspieler samt Reihenfolge, Ziel und Zeitlimit.
-import { APP_NAME } from './config.js?v=10';
-import * as G from './game.js?v=10';
-import * as lib from './library.js?v=10';
-import * as host from './host.js?v=10';
-import { qrSvg } from './qr.js?v=10';
-import { chooseFace, faceEl, resolveFace, spotifyFace, onAccount, me, saveMe } from './faces.js?v=10';
-import { t } from './skin.js?v=10';
-import { $, h, icon, cover, toast, plural, buzz, animate, ask } from './ui.js?v=10';
+import { APP_NAME } from './config.js?v=11';
+import * as G from './game.js?v=11';
+import * as lib from './library.js?v=11';
+import * as host from './host.js?v=11';
+import { qrSvg } from './qr.js?v=11';
+import { chooseFace, faceEl, resolveFace, spotifyFace, onAccount, me, saveMe } from './faces.js?v=11';
+import { t } from './skin.js?v=11';
+import { drawOffer } from './like.js?v=11';
+import { $, h, icon, cover, toast, plural, buzz, animate, ask } from './ui.js?v=11';
 
 const KEY = 'merryhits.aufbau';
 const GOALS = [5, 10, 15, 20, 30];
@@ -79,6 +80,7 @@ export function openSetup() {
   document.querySelectorAll('input[name=mode]').forEach((x) => { x.checked = x.value === state.mode; });
   $('#modeCard').hidden = !many();
   $('#roomCard').hidden = !many();
+  $('#setupLike').hidden = drawOffer($('#setupLike'), opts.allowLike) || !many();
   drawPlayers();
   drawNumbers();
   drawMusic();
