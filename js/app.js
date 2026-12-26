@@ -1,27 +1,29 @@
 // Start der App: Bildschirme wechseln, Hauptmenü, Einstellungen, Spotify-Anmeldung.
-import { initNews, newsDue, menuNews } from './news.js?v=15'; // zuerst: sieht nach, ob die App hier schon in Gebrauch war
-import { APP_NAME } from './config.js?v=15';
-import * as sp from './spotify.js?v=15';
-import * as lib from './library.js?v=15';
-import * as G from './game.js?v=15';
-import * as play from './play.js?v=15';
-import { Player } from './player.js?v=15';
-import { initMusic, openMusic } from './music.js?v=15';
-import { initSetup, openSetup, drawRoom, peopleChanged, hostMany, wantsRoom } from './setup.js?v=15';
-import * as host from './host.js?v=15';
-import * as party from './party.js?v=15';
-import { initStage } from './stage.js?v=15';
-import { initJoin, openJoin, leaveJoin, codeFromLink, autoReturn, followUp, lastRoom, rejoin } from './join.js?v=15';
-import { nice, drawRoomCode } from './room.js?v=15';
-import * as guest from './guest.js?v=15';
-import { initFaces, loadAccount, forgetAccount, spotifyFace, faceEl, me } from './faces.js?v=15';
-import { openFinale, stopFinale } from './finale.js?v=15';
-import { setSound, initSound, sound, restSound } from './sound.js?v=15';
-import { t, initSkin, onSkin, currentSkin } from './skin.js?v=15';
-import { initReward, claim, celebrate } from './reward.js?v=15';
-import { initSkins, openSkins, newSkins } from './skins.js?v=15';
-import { initLike, drawOffer } from './like.js?v=15';
-import { $, h, icon, toast, burst, fx, animate, onClosed, initSheets, openSheet, closeSheet, ask, fillDisc, plural, stir, mood, onRest, setSaver } from './ui.js?v=15';
+import { initNews, newsDue, menuNews } from './news.js?v=16'; // zuerst: sieht nach, ob die App hier schon in Gebrauch war
+import { APP_NAME } from './config.js?v=16';
+import * as sp from './spotify.js?v=16';
+import * as lib from './library.js?v=16';
+import * as G from './game.js?v=16';
+import * as play from './play.js?v=16';
+import { Player } from './player.js?v=16';
+import { initMusic, openMusic } from './music.js?v=16';
+import { initSetup, openSetup, drawRoom, peopleChanged, hostMany, wantsRoom } from './setup.js?v=16';
+import * as host from './host.js?v=16';
+import * as party from './party.js?v=16';
+import { initStage } from './stage.js?v=16';
+import { initJoin, openJoin, leaveJoin, codeFromLink, autoReturn, followUp, lastRoom, rejoin } from './join.js?v=16';
+import { nice, drawRoomCode } from './room.js?v=16';
+import * as guest from './guest.js?v=16';
+import { initFaces, loadAccount, forgetAccount, spotifyFace, faceEl, me } from './faces.js?v=16';
+import { openFinale, stopFinale } from './finale.js?v=16';
+import { setSound, initSound, sound, restSound } from './sound.js?v=16';
+import { t, initSkin, onSkin, currentSkin } from './skin.js?v=16';
+import { initReward, claim, celebrate } from './reward.js?v=16';
+import { initSkins, openSkins, newSkins } from './skins.js?v=16';
+import { initLike, drawOffer } from './like.js?v=16';
+import { initYearSheet } from './year-sheet.js?v=16';
+import { wakeSources } from './years.js?v=16';
+import { $, h, icon, toast, burst, fx, animate, onClosed, initSheets, openSheet, closeSheet, ask, fillDisc, plural, stir, mood, onRest, setSaver } from './ui.js?v=16';
 
 // ---------------------------------------------------------------- Einstellungen
 
@@ -408,8 +410,10 @@ host.initHost({
   onJoin: (p) => { sound('join'); toast(`${p.name || 'Ein Handy'} ist dabei`); },
   onLink: (on) => { drawRoom(); if (screen === 'game') party.setLost(!on); },
   onEnd: finish,
+  onYear: ({ who, song, y }) => ask({ title: 'Jahr berichtigen?', text: `${who} meint, „${song.t}“ ist nicht von ${song.y}, sondern von ${y}.`, yes: `Ja, ${y}`, no: 'Nein' }),
   onReplaced: (code) => { closeSheet('sheet-pause'); followUp(code); },
 });
+initYearSheet();
 initMusic();
 initSetup({ onGo: startGame, onMusic: () => { backTo = 'setup'; show('music'); }, login: () => login(), allowLike: () => login(TO_SETUP) });
 initJoin({ show, screen: () => screen, becomeHost, leaveRoom: () => { if (host.isOpen()) host.closeRoom(); } });
@@ -417,7 +421,7 @@ lib.onLibraryChange(() => { if (screen === 'menu') drawMenu(); });
 window.addEventListener('hashchange', () => { if (codeFromLink() && screen !== 'join') show('join'); });
 // Handys erlauben Ton nur nach einer Berührung. Jeder Tipp zählt, auch wenn der Player erst später bereit ist.
 document.addEventListener('click', () => player.unlock(), true);
-window.addEventListener('online', () => lib.checker.resume());
+window.addEventListener('online', () => { wakeSources(); lib.checker.resume(); });
 setInterval(() => lib.checker.resume(), 30_000); // nach einer Störung von selbst weiterprüfen
 
 /** Ein Gast hat sich nur für sein Bild angemeldet: Bild holen und die Anmeldung gleich wieder wegwerfen. */

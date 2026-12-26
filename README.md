@@ -158,12 +158,24 @@ Welches Design neue Besucher sehen, bestimmt der erste Eintrag in `SKINS` und di
 
 ## Erscheinungsjahre
 
-Spotify kennt nur das Jahr des Albums. Bei Best-of- und Remaster-Alben ist das oft viel zu spät. Deshalb prüft die App jeden Song automatisch bei mehreren Quellen und lässt sie gegeneinander antreten: [MusicBrainz](https://musicbrainz.org), ältere Alben mit demselben Song bei Spotify, die Kennnummer der Aufnahme (ISRC), Apple und, wenn es dann noch unklar ist, Wikidata. Übertragen werden dabei nur Titel und Interpret.
+Es zählt das Jahr, in dem genau diese Aufnahme zum ersten Mal erschienen ist, als Single oder auf einem Album. Ein Cover, eine Neuaufnahme oder ein Konzertmitschnitt zählt also mit seinem eigenen Jahr. Spotify kennt nur das Jahr des Albums, bei Best-of- und Remaster-Alben ist das oft Jahrzehnte zu spät. Deshalb geht die App so vor:
 
-- Sicher ist ein Jahr erst, wenn zwei Quellen zusammenpassen. Unsichere Songs kommen nur dran, wenn die sicheren nicht reichen.
+1. **Eigene Korrekturen** gehen immer vor.
+2. **Jahresliste** ([`data/jahre.txt`](data/jahre.txt)): Bekannte Songs, bei denen zwei unabhängige Datenbanken aufs Jahr genau übereinstimmen, dazu einige hundert einzeln entschiedene. Das steht sofort fest, ohne Internetabfrage. Die Liste ist nur ein Nachschlagewerk. Welche Songs gespielt werden, bestimmt allein die Playlist.
+3. **Prüfung** für alles andere: [MusicBrainz](https://musicbrainz.org) (über den Titel und über die Kennnummer der Aufnahme, ISRC), ältere Alben mit demselben Song bei Spotify, Apple und Wikidata. Das meiste aus Wikidata liegt der App als Hinweis bei ([`data/hinweise.txt`](data/hinweise.txt)). Übertragen werden nur Titel, Interpret und Kennnummer.
+
+So wird entschieden:
+
+- Jede Quelle zählt so viel, wie sie im Test verdient hat. Sicher ist ein Jahr erst, wenn alles zusammen eindeutig ist und mindestens eine Quelle ein Original aus diesem Jahr belegt. Zwei Best-of-Alben können sich nicht gegenseitig bestätigen.
+- Kein Song kann älter sein als sein Interpret. Solche Angaben fallen weg.
 - War eine Quelle nicht erreichbar, prüft die App den Song später von selbst noch einmal. Songs, die im Haufen liegen, sind zuerst dran.
-- Die Prüfung dauert ungefähr 1 bis 3 Sekunden pro Song und läuft im Hintergrund, solange die App offen ist. Während einer Partie ruht sie bis auf die Songs, die gleich gebraucht werden. Ergebnisse werden gespeichert.
-- Klappt man eine Playlist auf, stehen die Jahre neben den Songs: gelb ist korrigiert, rot mit Fragezeichen ist unsicher. Ein Tipp auf das Jahr ändert es von Hand.
+- Die Prüfung läuft im Hintergrund, solange die App offen ist. Während einer Partie ruht sie bis auf die Songs, die gleich gebraucht werden. Ergebnisse werden gespeichert.
+
+So habt ihr es in der Hand:
+
+- **„Jahr falsch?“** steht klein unter jeder Auflösung. Der Zug wird mit dem neuen Jahr neu gewertet, und es gilt ab dann immer. Mit mehreren Handys schlägt man es dem Gastgeber vor, alle Handys merken es sich.
+- **„Nur geprüfte Songs“** beim Spielaufbau lässt Songs mit unsicherem Jahr draußen (Voreinstellung). Der Schalter erscheint nur, wenn es solche Songs gibt.
+- Klappt man eine Playlist auf, stehen die Jahre neben den Songs: gelb ist korrigiert, rot mit Fragezeichen ist unsicher. Ein Tipp auf das Jahr ändert es von Hand. *Songliste teilen* verschickt alle Jahre als Text.
 - Dort lassen sich Songs auch suchen und an- oder abwählen.
 
 ## Spotify
@@ -208,7 +220,9 @@ Reine statische Seite ohne Server und ohne Build, gehostet über GitHub Pages au
 | `js/news.js` | Versionsnummer, Neuigkeiten nach einem Update |
 | `js/skins.js` | Skins-Bereich |
 | `js/music.js`, `js/library.js` | Musikauswahl und gespeicherte Playlists |
-| `js/years.js` | Prüfung der Erscheinungsjahre |
+| `js/years.js`, `js/yearbook.js`, `js/year-sheet.js` | Prüfung der Erscheinungsjahre, Jahresliste, Jahr eintragen |
+| `data/` | Jahresliste und Hinweise |
+| `werkzeug/` | Jahresliste bauen und Trefferquote messen (lädt die App nicht) |
 | `js/setup.js` | Mitspieler, Ziel, Zeitlimit |
 | `js/game.js` | Spielregeln, Rangliste, Preise (ohne Anzeige) |
 | `js/stage.js`, `js/pile.js`, `js/timeline.js` | Spielbildschirm, Päckchenhaufen, Zeitleiste |
@@ -228,6 +242,6 @@ Reine statische Seite ohne Server und ohne Build, gehostet über GitHub Pages au
 
 Playlists, Jahre, Profilbilder, freigespielte Designs, die laufende Partie und die Anmeldung liegen nur im `localStorage` des Handys unter dem Präfix `merryhits.`. Alle Seiten unter `dsgamerpro.github.io` teilen sich denselben Speicher, deshalb braucht jede App dort einen eigenen Präfix.
 
-GitHub Pages lässt Browser Dateien 10 Minuten zwischenspeichern. Deshalb hängt an allen CSS-, JS- und Icon-Verweisen eine Versionsnummer (`?v=15`). Bei jeder Änderung überall um eins erhöhen (siehe „Neue Version herausbringen“), dann laden Handys sofort die neuen Dateien.
+GitHub Pages lässt Browser Dateien 10 Minuten zwischenspeichern. Deshalb hängt an allen CSS-, JS- und Icon-Verweisen eine Versionsnummer (`?v=16`). Bei jeder Änderung überall um eins erhöhen (siehe „Neue Version herausbringen“), dann laden Handys sofort die neuen Dateien.
 
 Die frühere Fassung mit gedruckten Karten steckt in der Git-Historie (Commit `02bc33f`).

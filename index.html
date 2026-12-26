@@ -11,15 +11,15 @@
   <meta name="apple-mobile-web-app-title" content="HitSalomon">
   <meta name="description" content="Musikspiel für die ganze Familie: Platte aussuchen, Song hören, in die Zeitleiste einsortieren.">
   <title>HitSalomon</title>
-  <link rel="manifest" href="manifest.webmanifest?v=15">
-  <link rel="icon" href="icons/icon.svg?v=15" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=15">
-  <link rel="stylesheet" href="css/app.css?v=15">
+  <link rel="manifest" href="manifest.webmanifest?v=16">
+  <link rel="icon" href="icons/icon.svg?v=16" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=16">
+  <link rel="stylesheet" href="css/app.css?v=16">
   <script>
     // Farben des gewählten Designs gleich mitladen, sonst blitzt beim Start das falsche auf
     (function () {
       var id = localStorage.getItem('merryhits.design');
-      document.write('<link rel="stylesheet" id="skinCss" href="skins/' + (/^[a-z]+$/.test(id || '') ? id : 'weihnachten') + '/skin.css?v=15">');
+      document.write('<link rel="stylesheet" id="skinCss" href="skins/' + (/^[a-z]+$/.test(id || '') ? id : 'weihnachten') + '/skin.css?v=16">');
     })();
   </script>
   <script>
@@ -32,7 +32,7 @@
       document.getElementById('startError').hidden = false;
     }
   </script>
-  <script type="module" src="js/app.js?v=15" onerror="startFailed()"></script>
+  <script type="module" src="js/app.js?v=16" onerror="startFailed()"></script>
 </head>
 <body data-screen="menu">
   <svg class="sprite" aria-hidden="true">
@@ -183,6 +183,7 @@
           <span class="pick-text"><b id="setupName"></b><small id="setupInfo"></small></span>
           <span class="pick-change">Ändern</span>
         </button>
+        <label class="opt switch" id="sureRow" hidden><span>Nur geprüfte Songs <small id="sureInfo"></small></span><input type="checkbox" role="switch" id="sureOnly"></label>
       </section>
       <section class="card">
         <div class="card-head"><h2>Wer spielt mit?</h2><button class="chip small-chip" id="btnShuffle" type="button"><svg aria-hidden="true"><use href="#i-shuffle"/></svg>Reihenfolge auslosen</button></div>
@@ -377,7 +378,7 @@
       </footer>
       <footer class="foot verdict" id="verdict" aria-live="polite" hidden>
         <img class="buddy " id="verdictPic" data-pic="correct" alt="" draggable="false" hidden>
-        <p class="verdict-text"><b id="verdictTitle"></b><span id="verdictText"></span></p>
+        <p class="verdict-text"><b id="verdictTitle"></b><span id="verdictText"></span><button class="wrong-btn" id="btnWrong" type="button">Jahr falsch?</button></p>
         <ul class="verdict-all" id="verdictAll" aria-label="Ergebnisse" hidden></ul>
         <div class="verdict-go">
           <button class="chip like" id="btnLike" type="button" hidden></button>
@@ -552,6 +553,7 @@
         <p class="muted small" id="yearNote"></p>
         <label class="year-field">Jahr <input id="yearInput" type="number" inputmode="numeric" min="1900" max="2100" required></label>
         <button class="primary" type="submit"><span>Speichern</span></button>
+        <button class="text-btn small" id="yearReset" type="button" hidden>Wieder die App prüfen lassen</button>
       </form>
     </div>
   </dialog>

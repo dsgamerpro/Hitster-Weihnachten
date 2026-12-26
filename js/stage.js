@@ -3,13 +3,13 @@
 //
 // Den Ablauf steuert, wer sich mit direct() anmeldet: play.js (ein Handy wandert) oder party.js (jeder am
 // eigenen Handy). Tippt jemand auf einen Knopf, ruft die Bühne dort die passende Funktion auf.
-import { $, h, animate, pause, calm, buzz, burst, fx, fillDisc, plural, setText, preloadCover, stir } from './ui.js?v=15';
-import { Pile, giftCard } from './pile.js?v=15';
-import { Timeline } from './timeline.js?v=15';
-import { sound } from './sound.js?v=15';
-import { faceEl, fillFace } from './faces.js?v=15';
-import { t, showPic } from './skin.js?v=15';
-import { offerLike } from './like.js?v=15';
+import { $, h, animate, pause, calm, buzz, burst, fx, fillDisc, plural, setText, preloadCover, stir } from './ui.js?v=16';
+import { Pile, giftCard } from './pile.js?v=16';
+import { Timeline } from './timeline.js?v=16';
+import { sound } from './sound.js?v=16';
+import { faceEl, fillFace } from './faces.js?v=16';
+import { t, showPic } from './skin.js?v=16';
+import { offerLike } from './like.js?v=16';
 
 export const el = {};
 const phases = ['handoff', 'pile', 'listen', 'place'];
@@ -24,7 +24,7 @@ const call = (name, ...args) => { if (ctrl && ctrl[name]) ctrl[name](...args); }
 export function initStage() {
   for (const id of ['screen-game', 'turnName', 'turnInfo', 'timer', 'timerText', 'scores', 'handBox', 'handAvatar', 'handKicker', 'handName', 'handSub', 'handFoot', 'board', 'readyText', 'pileCount', 'deck', 'vinyl', 'arm',
     'listenKicker', 'listenStatus', 'btnRestart', 'alert', 'alertText', 'alertDevices', 'alertSwap', 'btnPlace', 'btnPass', 'listenFoot', 'vinylMini', 'nowTitle', 'nowInfo', 'dock', 'btnConfirm', 'verdict',
-    'verdictTitle', 'verdictText', 'verdictAll', 'verdictWait', 'btnNext', 'nextText', 'tl', 'tlScroll', 'dockCard', 'btnBack', 'btnReady', 'pile', 'waitFoot', 'waitText', 'btnForce', 'forceText', 'netNote', 'netText', 'btnTake', 'alertLogin', 'handPic', 'deckPic', 'nowPic', 'verdictPic']) el[id] = document.getElementById(id);
+    'verdictTitle', 'verdictText', 'verdictAll', 'verdictWait', 'btnWrong', 'btnNext', 'nextText', 'tl', 'tlScroll', 'dockCard', 'btnBack', 'btnReady', 'pile', 'waitFoot', 'waitText', 'btnForce', 'forceText', 'netNote', 'netText', 'btnTake', 'alertLogin', 'handPic', 'deckPic', 'nowPic', 'verdictPic']) el[id] = document.getElementById(id);
 
   pile = new Pile(el.pile, { onPick: (id, card) => call('pick', id, card), onMove: (id, x, y) => call('move', id, x, y) });
   timeline = new Timeline({
@@ -45,6 +45,7 @@ export function initStage() {
   on(el.alertSwap, 'swap');
   on(el.btnForce, 'force');
   on(el.btnTake, 'take');
+  on(el.btnWrong, 'wrong');
   el.btnPass.addEventListener('click', onPass);
 }
 
@@ -422,6 +423,8 @@ export async function reveal({ res, song, cards, animated, gone, onScore }) {
   if (!animated) timeline.scrollTo($('.new, .missed', el.tl) || el.tl, false);
   return true;
 }
+
+export const FIX_NOTE = 'Stimmt das Jahr nicht? Trag das richtige ein. Der Zug wird neu gewertet, und ab jetzt gilt es auch in späteren Runden.';
 
 /** Spruch zum Ergebnis. n: laufende Nummer, damit auf allen Handys derselbe steht */
 export function verdictTitle(res, n, won) {

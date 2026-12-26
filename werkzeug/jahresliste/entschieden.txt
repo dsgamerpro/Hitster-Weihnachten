@@ -1,0 +1,859 @@
+# Von Hand entschieden: jahr|titel|interpret, mehrere Schreibweisen des Interpreten mit " ~ ", "-" statt Jahr streicht den Eintrag
+1993|No Limit|2 Unlimited
+1985|Take On Me|a-ha
+1976|Dancing Queen|ABBA
+1976|Fernando|ABBA
+1980|Happy New Year|ABBA
+1975|Mamma Mia|ABBA
+1974|Waterloo|ABBA
+1979|Highway to Hell|AC/DC
+1992|All That She Wants|Ace of Base
+2009|If I Had You|Adam Lambert
+2017|Ist da jemand|Adel Tawil
+2013|Lieder|Adel Tawil
+2015|Hello|Adele
+2010|Rolling in the Deep|Adele
+2011|Someone Like You|Adele
+1985|Walking in the Air|Aled Jones
+2014|Glück|Alexa Feser
+2008|Hallelujah|Alexandra Burke
+1998|Better Off Alone|Alice DJ
+1997|War of Nerves|All Saints
+2018|Mama Lauda|Almklausi
+2018|Mama Laudaaa|Almklausi
+1984|Big in Japan|Alphaville
+1984|Forever Young|Alphaville
+2006|Back to Black|Amy Winehouse
+2006|Rehab|Amy Winehouse
+2001|Du hast mich tausendmal belogen|Andrea Berg
+1977|Und dabei liebe ich euch beide|Andrea Jürgens
+2014|Auf uns|Andreas Bourani
+2011|Eisberg|Andreas Bourani
+2014|Hey|Andreas Bourani
+2011|Nur in meinem Kopf|Andreas Bourani
+1981|Fred vom Jupiter|Andreas Dorau
+2009|Amoi seg' ma uns wieder|Andreas Gabalier
+2015|Hulapalu|Andreas Gabalier
+2010|I sing a Liad für di|Andreas Gabalier
+1963|It's the Most Wonderful Time of the Year|Andy Williams
+2020|Ausgehen|AnnenMayKantereit
+2016|Pocahontas|AnnenMayKantereit
+2019|Roller|Apache 207
+1997|Barbie Girl|Aqua
+1967|Respect|Aretha Franklin
+2014|Santa Tell Me|Ariana Grande
+2000|Around the World (La La La La La)|ATC
+2013|Wake Me Up|Avicii
+2024|Wunder|AYLIVA
+1997|Everybody (Backstreet's Back)|Backstreet Boys
+1999|I Want It That Way|Backstreet Boys
+1985|You're a Woman|Bad Boys Blue
+1984|Do They Know It's Christmas?|Band Aid
+1984|Alexandra, nit nur do|BAP
+1982|Do kanns zaubere|BAP
+1981|Jupp|BAP
+1982|Kristallnaach|BAP
+1981|Verdamp lang her|BAP
+1981|Waschsalon|BAP
+1973|The Way We Were|Barbra Streisand
+1972|Michaela|Bata Illic
+1977|Night Fever|Bee Gees
+1977|Stayin' Alive|Bee Gees
+1961|Stand by Me|Ben E. King
+2024|Beautiful Things|Benson Boone
+1972|Der Junge mit der Mundharmonika|Bernd Clüver
+1964|Das kannst du mir nicht verbieten|Bernd Spier
+2003|Crazy in Love|Beyoncé
+1954|Rock Around the Clock|Bill Haley & His Comets
+1987|(I've Had) The Time of My Life - From "Dirty Dancing" Soundtrack|Bill Medley
+2019|bad guy|Billie Eilish
+1943|I'll Be Home for Christmas|Bing Crosby
+1942|White Christmas|Bing Crosby
+1950|Mele Kalikimaka|Bing Crosby & The Andrews Sisters
+1982|Peace on Earth / Little Drummer Boy|Bing Crosby ~ David Bowie
+1985|Bye bye my Love|Bläck Fööss
+1971|Drink doch eine met|Bläck Fööss
+1985|Frankreich, Frankreich|Bläck Fööss
+1973|In unserem Veedel|Bläck Fööss
+1973|Mer losse d'r Dom en Kölle|Bläck Fööss
+2000|Unsere Stammbaum|Bläck Fööss
+1970|Paranoid|Black Sabbath
+1973|Knockin' on Heaven's Door|Bob Dylan
+1957|Jingle Bell Rock|Bobby Helms
+1988|Don't Worry Be Happy|Bobby McFerrin
+2000|It's My Life|Bon Jovi
+1986|Livin' on a Prayer|Bon Jovi
+1994|Someday I'll Be Saturday Night|Bon Jovi
+1978|Mary's Boy Child / Oh My Lord|Boney M.
+1978|Rasputin|Boney M.
+1978|Rivers of Babylon|Boney M.
+2016|Ohne mein Team|Bonez MC
+1983|Total Eclipse of the Heart|Bonnie Tyler
+1998|Almost Doesn't Count|Brandy
+1994|Brokenhearted|Brandy
+1958|Rockin' Around the Christmas Tree|Brenda Lee
+2009|Halleluja|Brings
+2015|Jeck Yeah!|Brings
+2013|Kölsche Jung|Brings
+2017|Liebe gewinnt|Brings
+2005|Man müsste noch mal 20 sein|Brings
+2007|Nur nicht aus Liebe weinen|Brings
+2014|Polka, Polka, Polka|Brings
+2000|Superjeile Zick|Brings
+1998|...Baby One More Time|Britney Spears
+2004|Do Somethin'|Britney Spears
+2000|My Only Wish (This Year)|Britney Spears
+2000|Oops!...I Did It Again|Britney Spears
+1985|Christmas Time|Bryan Adams
+1991|(Everything I Do) I Do It for You|Bryan Adams
+1984|Summer of '69|Bryan Adams
+1964|A Holly Jolly Christmas|Burl Ives
+2019|Cherry Lady|Capital Bra
+1974|Kung Fu Fighting|Carl Douglas
+2009|Stadt|Cassandra Steen
+2012|Et jitt kei Wood|Cat Ballou
+2013|Hück steiht de Welt still|Cat Ballou
+2015|Immer immer widder|Cat Ballou
+2018|Liebe deine Stadt|Cat Ballou
+1999|I Want You to Need Me|Céline Dion
+1997|My Heart Will Go On|Céline Dion
+1960|Please Come Home for Christmas|Charles Brown
+1998|Believe|Cher
+1978|Le Freak|CHIC
+1976|If You Leave Me Now|Chicago
+1986|Midnight Lady|Chris Norman
+1974|Du kannst nicht immer siebzehn sein|Chris Roberts
+1972|Es fährt ein Zug nach Nirgendwo|Christian Anders
+1999|Genie in a Bottle|Christina Aguilera
+2003|Ich lebe|Christina Stürmer
+2013|Millionen Lichter|Christina Stürmer
+2006|Nie genug|Christina Stürmer
+2006|Um bei dir zu sein|Christina Stürmer
+1960|The Twist|Chubby Checker
+1958|Johnny B. Goode|Chuck Berry
+1958|Run Rudolph Run|Chuck Berry
+1973|Immer wieder sonntags|Cindy & Bert
+1974|Spaniens Gitarren|Cindy & Bert
+1977|Am Fenster|City
+1968|Back Door Santa|Clarence Carter
+1982|Little Town|Cliff Richard
+1988|Mistletoe and Wine|Cliff Richard
+1990|Saviour's Day|Cliff Richard
+2010|Christmas Lights|Coldplay
+2008|Viva La Vida|Coldplay
+1962|Zwei kleine Italiener|Conny Froboess
+1995|Gangsta's Paradise|Coolio
+1969|Bad Moon Rising|Creedence Clearwater Revival
+2015|Bye Bye|Cro
+2012|Du|Cro
+2011|Easy|Cro
+2014|Traum|Cro
+2013|Whatever|Cro
+1993|Mr. Vain|Culture Beat
+1983|Girls Just Want to Have Fun|Cyndi Lauper
+1981|Der Mussolini|D.A.F. ~ DAF ~ Deutsch Amerikanische Freundschaft
+2013|Get Lucky (feat. Pharrell Williams & Nile Rodgers)|Daft Punk
+1992|All Alone on Christmas|Darlene Love
+1963|Christmas (Baby Please Come Home)|Darlene Love
+1999|Sandstorm|Darude
+1977|Heroes|David Bowie
+1969|Space Oddity|David Bowie
+1982|A Winter's Tale|David Essex
+2011|Titanium|David Guetta
+2019|Stay (Don't Go Away)|David Guetta ~ Raye
+1959|Baby, It's Cold Outside|Dean Martin
+1959|Let It Snow! Let It Snow! Let It Snow!|Dean Martin
+1959|Rudolph the Red-Nosed Reindeer|Dean Martin
+1966|Silver Bells|Dean Martin
+1959|Winter Wonderland|Dean Martin
+1972|Smoke on the Water|Deep Purple
+1986|Voyage, voyage|Desireless
+1968|Israelites|Desmond Dekker ~ Desmond Dekker & the Aces
+2003|Deine Schuld|Die Ärzte
+1995|Ein Song namens Schunder|Die Ärzte
+1988|Elke|Die Ärzte
+1995|Hip Hip Hurra|Die Ärzte
+2007|Junge|Die Ärzte
+2012|M&F|Die Ärzte
+2000|Manchmal haben Frauen...|Die Ärzte
+1998|Männer sind Schweine|Die Ärzte
+1993|Schrei nach Liebe|Die Ärzte
+1988|Westerland|Die Ärzte
+1984|Zu spät|Die Ärzte
+2014|25|Die Fantastischen Vier
+2010|Danke|Die Fantastischen Vier
+1992|Die da!?!|Die Fantastischen Vier
+1999|Le Smou|Die Fantastischen Vier
+1999|MfG|Die Fantastischen Vier
+1995|Sie ist weg|Die Fantastischen Vier
+2004|Troy|Die Fantastischen Vier
+1993|Zu geil für diese Welt|Die Fantastischen Vier
+2018|Zusammen|Die Fantastischen Vier
+1993|Alles nur geklaut|Die Prinzen
+2001|Deutschland|Die Prinzen
+1995|Du musst ein Schwein sein|Die Prinzen
+1991|Gabi und Klaus|Die Prinzen
+1992|Küssen verboten|Die Prinzen
+1991|Millionär|Die Prinzen
+1998|Alle Jahre wieder|Die Roten Rosen
+1998|Auld Lang Syne|Die Roten Rosen
+1998|Merry Xmas Everybody|Die Roten Rosen
+1998|Weihnachtsmann vom Dach|Die Roten Rosen
+1996|10 kleine Jägermeister|Die Toten Hosen
+1993|Alles aus Liebe|Die Toten Hosen
+2012|Altes Fieber|Die Toten Hosen
+1999|Bayern|Die Toten Hosen
+1996|Bonnie & Clyde|Die Toten Hosen
+1983|Eisgekühlter Bommerlunder|Die Toten Hosen
+1988|Hier kommt Alex|Die Toten Hosen
+1988|Mehr davon|Die Toten Hosen
+1999|Schön sein|Die Toten Hosen
+2008|Strom|Die Toten Hosen
+2012|Tage wie diese|Die Toten Hosen
+1998|Weihnachtsmann & Co. KG|Die Toten Hosen
+1998|Weihnachtsmann vom Dach|Die Toten Hosen
+1996|Zehn kleine Jägermeister|Die Toten Hosen
+2022|Olivia|Die Zipfelbuben
+1978|Sultans of Swing|Dire Straits
+1999|Anton aus Tirol|DJ Ötzi
+2007|Ein Stern (... der deinen Namen trägt)|DJ Ötzi
+2000|Hey Baby (Uhh, Ahh)|DJ Ötzi
+2022|Layla|DJ Robin
+1983|Codo|DÖF
+1983|Codo (... düse im Sauseschritt)|DÖF
+2023|Paint The Town Red|Doja Cat
+1982|Hard Candy Christmas|Dolly Parton
+1984|I Believe in Santa Claus|Dolly Parton
+1958|Nel blu dipinto di blu|Domenico Modugno
+1958|Volare (Nel blu dipinto di blu)|Domenico Modugno
+1970|This Christmas|Donny Hathaway
+1992|It's My Life|Dr. Alban
+1965|Marmor, Stein und Eisen bricht|Drafi Deutscher
+1979|Dschinghis Khan|Dschinghis Khan
+1979|Moskau|Dschinghis Khan
+2020|Levitating|Dua Lipa
+1968|Son of a Preacher Man|Dusty Springfield
+1976|Hotel California - 2013 Remaster|Eagles
+1978|Please Come Home for Christmas|Eagles
+1953|Santa Baby|Eartha Kitt
+1994|Stay Another Day|East 17
+1985|Ba-Ba-Banküberfall|EAV
+1987|Küss die Hand, schöne Frau|EAV
+1985|Märchenprinz|EAV
+1999|Du trägst keine Liebe in dir|Echt
+2000|Junimond|Echt
+1999|Weinst du|Echt
+2017|Shape of You|Ed Sheeran
+2021|Merry Christmas|Ed Sheeran & Elton John
+1998|Blue (Da Ba Dee)|Eiffel 65
+2009|Küss mich, halt mich, lieb mich|Ella Endlich
+1960|Let It Snow! Let It Snow! Let It Snow!|Ella Fitzgerald
+1960|Sleigh Ride|Ella Fitzgerald
+2018|Egal was andere sagen|Eloy de Jong
+1973|Step Into Christmas|Elton John
+1957|Blue Christmas|Elvis Presley
+1957|Here Comes Santa Claus|Elvis Presley
+1956|Hound Dog|Elvis Presley
+1957|Jailhouse Rock|Elvis Presley
+1957|Santa Claus Is Back in Town|Elvis Presley
+1969|Suspicious Minds|Elvis Presley
+2002|Lose Yourself|Eminem
+2000|The Real Slim Shady|Eminem
+1986|The Final Countdown|Europe
+1983|Sweet Dreams (Are Made of This)|Eurythmics
+1980|Hurra, hurra, die Schule brennt|Extrabreit
+2000|Where Are You Christmas?|Faith Hill
+1981|Der Kommissar|Falco
+1998|Egoist|Falco
+1985|Jeanny|Falco
+1984|Junge Roemer|Falco
+1998|Out of the Dark|Falco
+1985|Rock Me Amadeus|Falco
+1985|Vienna Calling|Falco
+2005|Emanuela|Fettes Brot
+1996|Jein|Fettes Brot
+1995|Lemon Tree|Fool's Garden
+1975|Rocky|Frank Farian
+1957|Have Yourself a Merry Little Christmas|Frank Sinatra
+1957|Jingle Bells|Frank Sinatra
+1969|My Way|Frank Sinatra
+1989|Hier kommt Kurt|Frank Zander
+1974|Ich trink auf dein Wohl, Marie|Frank Zander
+1981|Ja wenn wir alle Englein wären|Frank Zander
+1984|The Power of Love|Frankie Goes to Hollywood
+1959|Die Gitarre und das Meer|Freddy Quinn
+1956|Heimweh|Freddy Quinn
+1966|Hundert Mann und ein Befehl|Freddy Quinn
+1962|Junge, komm bald wieder|Freddy Quinn
+1996|Killing Me Softly With His Song|Fugees
+1984|Another Rock and Roll Christmas|Gary Glitter
+1978|Kreuzberger Nächte|Gebrüder Blattschuss
+1983|Bruttosozialprodukt|Geier Sturzflug
+1950|Frosty the Snowman|Gene Autry
+1947|Here Comes Santa Claus|Gene Autry
+1949|Rudolph the Red-Nosed Reindeer|Gene Autry
+1975|Jö schau|Georg Danzer
+1975|Paloma Blanca|George Baker Selection
+1961|Tanze mit mir in den Morgen|Gerhard Wendland
+1973|Get Down|Gilbert O'Sullivan
+1963|Ich will 'nen Cowboy als Mann|Gitte
+1963|Ich will 'nen Cowboy als Mann|Gitte Hænning
+1978|I Will Survive|Gloria Gaynor
+1998|Iris|Goo Goo Dolls
+1981|Polonäse Blankenese|Gottlieb Wendehals
+2011|Somebody That I Used to Know|Gotye
+1981|Eisbär|Grauzone
+1994|Basket Case|Green Day
+2004|Boulevard of Broken Dreams|Green Day
+1975|I Believe in Father Christmas|Greg Lake
+1987|Sweet Child O' Mine|Guns N' Roses
+2017|You Make It Feel Like Christmas|Gwen Stefani
+1993|What Is Love|Haddaway
+1956|Mary's Boy Child|Harry Belafonte
+2022|As It Was|Harry Styles
+1968|Du sollst nicht weinen|Heintje
+1968|Heidschi Bumbeidschi|Heintje
+1967|Mama|Heintje
+2017|Achterbahn|Helene Fischer
+2013|Atemlos durch die Nacht|Helene Fischer
+2013|Fehlerfrei|Helene Fischer
+2015|Frohe Weihnacht überall|Helene Fischer
+2017|Herzbeben|Helene Fischer
+2009|Ich will immer wieder... dieses Fieber spür'n|Helene Fischer
+2013|Marathon|Helene Fischer
+2007|Mitten im Paradies|Helene Fischer
+2011|Phänomen|Helene Fischer
+2006|Und morgen früh küss ich dich wach|Helene Fischer
+2021|Vamos a Marte|Helene Fischer
+1978|Du, die Wanne ist voll|Helga Feddersen ~ Helga Feddersen & Didi Hallervorden ~ Dieter Hallervorden & Helga Feddersen ~ Didi Hallervorden
+1977|Im Wagen vor mir|Henry Valentino
+1984|Alkohol|Herbert Grönemeyer
+1998|Bleibt alles anders|Herbert Grönemeyer
+1984|Bochum|Herbert Grönemeyer
+2002|Der Weg|Herbert Grönemeyer
+1984|Flugzeuge im Bauch|Herbert Grönemeyer
+1988|Halt mich|Herbert Grönemeyer
+1986|Kinder an die Macht|Herbert Grönemeyer
+1984|Männer|Herbert Grönemeyer
+2002|Mensch|Herbert Grönemeyer
+1988|Was soll das|Herbert Grönemeyer
+2006|Zeit, dass sich was dreht|Herbert Grönemeyer
+2002|Santa Claus Lane|Hilary Duff
+1998|Die Karawane zieht weiter|Höhner
+2009|Schenk mir dein Herz|Höhner
+2014|Steh auf, mach laut|Höhner
+2003|Viva Colonia|Höhner
+2005|Wenn nicht jetzt, wann dann?|Höhner
+1972|Popcorn|Hot Butter
+1982|Walking in the Air|Howard Blake
+1970|Das schöne Mädchen von Seite 1|Howard Carpendale
+1975|Deine Spuren im Sand|Howard Carpendale
+1984|Hello Again|Howard Carpendale
+1979|Nachts, wenn alles schläft|Howard Carpendale
+1977|Ti amo|Howard Carpendale
+1982|Rosemarie|Hubert Kah
+1982|Sternenhimmel|Hubert Kah
+2011|Brenna tuats guat|Hubert von Goisern
+1992|Koa Hiatamadl|Hubert von Goisern und die Alpinkatzen
+1992|Weit, weit weg|Hubert von Goisern und die Alpinkatzen
+2005|Du erinnerst mich an Liebe|Ich + Ich
+2009|Pflaster|Ich + Ich
+2007|So soll es bleiben|Ich + Ich
+2007|Stark|Ich + Ich
+2009|Universum|Ich + Ich
+2007|Vom selben Stern|Ich + Ich
+1980|Berlin|Ideal
+1980|Blaue Augen|Ideal
+1981|Monotonie|Ideal
+2003|Defying Gravity|Idina Menzel
+2012|Radioactive|Imagine Dragons
+1973|Goodbye Mama|Ireen Sheer
+1983|Knutschfleck|Ixi
+2004|You're Beautiful|James Blunt
+2008|I'm Yours|Jason Mraz
+1952|I Saw Mommy Kissing Santa Claus|Jimmy Boyd
+1980|Goldener Reiter|Joachim Witt
+1971|Take Me Home, Country Roads|John Denver
+2018|Bring Me Love|John Legend
+1971|Happy Xmas (War Is Over)|John Lennon
+1971|Imagine - Remastered 2010|John Lennon
+1976|When a Child Is Born|Johnny Mathis
+1980|Stop the Cavalry|Jona Lewie
+2019|Like It's Christmas|Jonas Brothers
+1971|River|Joni Mitchell
+1970|Feliz Navidad|José Feliciano
+1944|Have Yourself a Merry Little Christmas|Judy Garland
+2006|Dieses Leben|Juli
+2010|Elektrisches Gefühl|Juli
+2004|Geile Zeit|Juli
+2004|Perfekte Welle|Juli
+2004|Regen und Meer|Juli
+2022|Dicht im Flieger|Julian Sommer
+1972|Am Tag, als Conny Kramer starb|Juliane Werding
+1983|Nacht voll Schatten|Juliane Werding
+1975|Wenn du denkst, du denkst, dann denkst du nur, du denkst|Juliane Werding
+1976|Ein Bett im Kornfeld|Jürgen Drews
+1973|Ein Festival der Liebe|Jürgen Marcus
+1972|Eine neue Liebe ist wie ein neues Leben|Jürgen Marcus
+1987|Guten Morgen, liebe Sorgen|Jürgen von der Lippe
+2015|Love Yourself|Justin Bieber
+2011|Mistletoe|Justin Bieber
+1989|Lambada|Kaoma
+1978|Über sieben Brücken musst du gehn|Karat
+1977|Biene Maja|Karel Gott
+1976|Die Biene Maja|Karel Gott
+1967|Weißt du wohin|Karel Gott
+1987|Als ich fortging|Karussell
+2014|Alle Jläser huh|Kasalla
+2012|Et jitt Kasalla|Kasalla
+2013|Kumm mer lääve|Kasalla
+2016|Mer sin eins|Kasalla
+2016|Mir sin eins|Kasalla
+2011|Pirate|Kasalla
+2011|Piraten|Kasalla
+2014|Stadt met K|Kasalla
+1985|Running Up That Hill (A Deal with God)|Kate Bush
+1980|Theater|Katja Ebstein
+1970|Wunder gibt es immer wieder|Katja Ebstein
+2018|Cozy Little Christmas|Katy Perry
+2010|Firework|Katy Perry
+2015|Fata Morgana|KC Rebell
+2012|People Like Us|Kelly Clarkson
+2013|Underneath the Tree|Kelly Clarkson
+2013|Wrapped in Red|Kelly Clarkson
+1984|1000 und 1 Nacht (Zoom!)|Klaus Lage Band
+1985|Faust auf Faust (Schimanski)|Klaus Lage Band
+1984|1000 und 1 Nacht (Zoom!)|Klaus Lage ~ Klaus Lage Band
+1985|Faust auf Faust (Schimanski)|Klaus Lage ~ Klaus Lage Band
+1984|Tausendmal berührt|Klaus Lage ~ Klaus Lage Band
+2020|Forever Yours (Avicii Tribute)|Kygo ~ Avicii ~ Sandro Cavazza
+2001|Can't Get You out of My Head|Kylie Minogue
+2009|Alejandro|Lady Gaga
+2008|Poker Face|Lady Gaga
+2018|Shallow|Lady Gaga
+1984|Self Control|Laura Branigan
+2019|110|LEA
+1971|Stairway to Heaven|Led Zeppelin
+2013|One More Sleep|Leona Lewis
+2020|Naughty List|Liam Payne
+2000|In the End|Linkin Park
+2010|Not Alone|Linkin Park
+1979|Funkytown|Lipps Inc.
+1960|Seemann (Deine Heimat ist das Meer)|Lolita
+2016|Johnny Däpp|Lorenz Büffel
+1993|Macarena|Los Del Rio
+1999|Mambo No. 5 (A Little Bit of...)|Lou Bega
+1967|What a Wonderful World|Louis Armstrong
+1953|'Zat You, Santa Claus?|Louis Armstrong
+2022|Beautiful Girl|Luciano
+1993|Mädchen|Lucilectric
+2017|Despacito|Luis Fonsi
+1990|U Can't Touch This|M.C. Hammer
+2005|Hung Up|Madonna
+1985|Into the Groove|Madonna
+1986|La Isla Bonita|Madonna
+1989|Like a Prayer|Madonna
+1984|Like a Virgin|Madonna
+1984|Love Don't Live Here Anymore|Madonna
+1995|One More Chance|Madonna
+1987|Santa Baby|Madonna
+2016|Sieben Leben|Maite Kelly
+2016|Sieben Leben für dich|Maite Kelly
+1994|All I Want for Christmas Is You|Mariah Carey
+2010|Oh Santa!|Mariah Carey
+1975|Er gehört zu mir|Marianne Rosenberg
+1971|Fremder Mann|Marianne Rosenberg
+1975|Ich bin wie du|Marianne Rosenberg
+1976|Lieder der Nacht|Marianne Rosenberg
+1976|Marleen|Marianne Rosenberg
+1970|Mr. Paul McCartney|Marianne Rosenberg
+1987|Freiheit|Marius Müller-Westernhagen
+1992|Krieg|Marius Müller-Westernhagen
+1978|Mit Pfefferminz bin ich dein Prinz|Marius Müller-Westernhagen
+1989|Sexy|Marius Müller-Westernhagen
+1994|Es geht mir gut|Marius Müller-Westernhagen ~ Westernhagen
+1987|Ohne dich|Marius Müller-Westernhagen ~ Westernhagen
+1994|Willenlos|Marius Müller-Westernhagen ~ Westernhagen
+2018|194 Länder|Mark Forster
+2014|Au revoir|Mark Forster
+2014|Bauch und Kopf|Mark Forster
+2016|Chöre|Mark Forster
+2018|Einmal|Mark Forster
+2014|Flash mich|Mark Forster
+2016|Sowieso|Mark Forster
+2020|Übermorgen|Mark Forster
+2016|Wir sind groß|Mark Forster
+2014|Uptown Funk (feat. Bruno Mars)|Mark Ronson
+1982|Ich will Spaß|Markus
+2007|Das rote Pferd|Markus Becker
+2011|Anti Hero (Brave New World)|Marlon Roudette
+2013|Kids (2 Finger an den Kopf)|Marteria
+2012|Lila Wolken|Marteria
+1990|Ich hab geträumt von dir|Matthias Reim
+2013|Unendlich|Matthias Reim
+1990|Verdammt, ich lieb' dich|Matthias Reim
+2016|80 Millionen|Max Giesinger
+2018|Legenden|Max Giesinger
+2016|Roulette|Max Giesinger
+2016|Wenn sie tanzt|Max Giesinger
+1993|I'd Do Anything for Love (But I Won't Do That)|Meat Loaf
+2014|All About That Bass|Meghan Trainor
+1987|Rockin' Around the Christmas Tree|Mel Smith
+2001|Wonderful Dream (Holidays Are Coming)|Melanie Thornton
+1981|Down Under|Men At Work
+1973|If We Make It Through December|Merle Haggard
+1991|Enter Sandman|Metallica
+1991|Nothing Else Matters|Metallica
+2011|All I Want for Christmas Is You|Michael Bublé
+2011|Christmas (Baby Please Come Home)|Michael Bublé
+2011|Cold December Night|Michael Bublé
+2011|Have Yourself a Merry Little Christmas|Michael Bublé
+2011|Holly Jolly Christmas|Michael Bublé
+2011|It's Beginning to Look a Lot Like Christmas|Michael Bublé
+2011|Jingle Bells|Michael Bublé
+2003|Let It Snow! Let It Snow! Let It Snow!|Michael Bublé
+2011|Santa Baby|Michael Bublé
+2011|Santa Claus Is Coming to Town|Michael Bublé
+2011|White Christmas|Michael Bublé
+1970|Barfuß im Regen|Michael Holm
+1969|Mendocino|Michael Holm
+1974|Tränen lügen nicht|Michael Holm
+1982|Beat It|Michael Jackson
+1982|Billie Jean|Michael Jackson
+1991|Black or White|Michael Jackson
+1979|Don't Stop 'Til You Get Enough|Michael Jackson
+1995|Earth Song|Michael Jackson
+1995|They Don't Care About Us|Michael Jackson
+2004|Sie liebt den DJ|Michael Wendler
+2011|Ai Se Eu Te Pego|Michel Teló
+2008|Orange trägt nur die Müllabfuhr|Mickie Krause
+2010|Schatzi, schenk mir ein Foto|Mickie Krause
+1999|Zehn nackte Friseusen|Mickie Krause
+1983|Moonlight Shadow|Mike Oldfield
+2023|Flowers|Miley Cyrus
+2018|Schöckelpääd|Miljö
+2016|Wolkeplatz|Miljö
+1962|Heißer Sand|Mina
+1974|Lovin' You|Minnie Riperton
+1971|Akropolis adieu|Mireille Mathieu
+1973|La Paloma ade|Mireille Mathieu
+1986|Atlantis Is Calling (S.O.S. for Love)|Modern Talking
+1986|Brother Louie|Modern Talking
+1985|Cheri, Cheri Lady|Modern Talking
+1986|Geronimo's Cadillac|Modern Talking
+1987|In 100 Years|Modern Talking
+1984|You're My Heart, You're My Soul|Modern Talking
+1979|Always Look on the Bright Side of Life|Monty Python
+1996|Coco Jamboo|Mr. President
+1974|Lonely This Christmas|Mud
+1985|Ohne dich (schlaf' ich heut' nacht nicht ein)|Münchener Freiheit
+1987|So lang' man Träume noch leben kann|Münchener Freiheit
+1986|Tausendmal du|Münchener Freiheit
+1961|Weiße Rosen aus Athen|Nana Mouskouri
+-|The Christmas Song (Merry Christmas To You)|Nat King Cole
+1997|Torn|Natalie Imbruglia
+1972|Heart of Gold|Neil Young
+1983|99 Luftballons|Nena
+1984|Irgendwie, irgendwo, irgendwann|Nena
+1983|Leuchtturm|Nena
+2005|Liebe ist|Nena
+1982|Nur geträumt|Nena
+1984|Rette mich|Nena
+1982|Ein bißchen Frieden|Nicole
+1978|TV-Glotzer|Nina Hag Band
+1974|Du hast den Farbfilm vergessen|Nina Hagen
+1983|Jenseits von Eden|Nino de Angelo
+1991|Smells Like Teen Spirit|Nirvana
+1998|Merry Christmas, Happy Holidays|*NSYNC
+2003|Dragostea Din Tei|O-Zone
+1995|Wonderwall - Remastered|Oasis
+2000|Cowboy und Indianer (Komm hol das Lasso raus)|Olaf Henning
+2021|good 4 u|Olivia Rodrigo
+1984|Live Is Life|Opus
+1988|Patrona Bavariae|Original Naabtal Duo
+1979|D.I.S.C.O.|Ottawan
+2003|Hey Ya!|OutKast
+2012|Let Her Go|Passenger
+1979|Wonderful Christmastime|Paul McCartney
+1997|Buenos Dias Matthias|Paveier
+1992|Heut brennt mein Iglu|Paveier
+2015|Leev Marie|Paveier
+1965|Mit 17 hat man noch Träume|Peggy March
+2016|Hallelujah|Pentatonix
+2014|Mary, Did You Know?|Pentatonix
+1951|It's Beginning to Look a Lot Like Christmas|Perry Como
+1976|Die kleine Kneipe|Peter Alexander
+1970|Hier ist ein Mensch|Peter Alexander
+2008|Alles neu|Peter Fox
+2008|Haus am See|Peter Fox
+2008|Schüttel deinen Speck|Peter Fox
+2008|Schwarz zu blau|Peter Fox
+2022|Zukunft Pink|Peter Fox
+1970|Du|Peter Maffay
+1982|Eiszeit|Peter Maffay
+1983|Nessaja (Ich wollte nie erwachsen sein)|Peter Maffay
+1979|So bist du|Peter Maffay
+1985|Sonne in der Nacht|Peter Maffay
+1980|Über sieben Brücken mußt du gehn|Peter Maffay
+1976|Und es war Sommer|Peter Maffay
+1982|Major Tom (Völlig losgelöst)|Peter Schilling
+2013|Happy - From "Despicable Me 2"|Pharrell Williams
+1989|Another Day in Paradise|Phil Collins
+1981|In the Air Tonight|Phil Collins
+2014|Wolke 4|Philipp Dittberner
+2014|Wolke 7|Philipp Dittberner
+1979|Another Brick in the Wall, Pt. 2|Pink Floyd
+2019|Dior|Pop Smoke
+1984|Purple Rain|Prince
+1967|A Whiter Shade of Pale|Procol Harum
+2012|Gangnam Style|PSY
+1976|Alt wie ein Baum|Puhdys
+1973|Geh zu ihr|Puhdys
+1975|Mississippi|Pussycat
+1975|Bohemian Rhapsody - Remastered 2011|Queen
+1984|Thank God It's Christmas|Queen
+1981|Under Pressure|Queen
+1977|We Will Rock You|Queen
+2003|Animal|R.E.M.
+1991|Losing My Religion|R.E.M.
+1992|Creep|Radiohead
+1995|Lucky|Radiohead
+1989|I Am from Austria|Rainhard Fendrich
+1988|Macho Macho|Rainhard Fendrich
+1981|Strada del Sole|Rainhard Fendrich
+1961|Babysitter-Boogie|Ralf Bendix
+1997|Du hast|Rammstein
+1997|Engel|Rammstein
+2009|Ich tu dir weh|Rammstein
+2001|Mein Herz brennt|Rammstein
+2004|Mein Teil|Rammstein
+2001|Sonne|Rammstein
+1994|Cotton Eye Joe|Rednex
+1974|Über den Wolken|Reinhard Mey
+1975|Der letzte Sirtaki|Rex Gildo
+1972|Fiesta Mexicana|Rex Gildo
+1980|Dreiklangsdimensionen|Rheingold
+1987|Never Gonna Give You Up|Rick Astley
+1983|Vamos a la playa|Righeira
+2007|Umbrella|Rihanna
+1986|Alles Lüge|Rio Reiser
+1986|Junimond|Rio Reiser
+1986|König von Deutschland|Rio Reiser
+1958|La Bamba|Ritchie Valens
+1997|Angels|Robbie Williams
+1995|Children|Robert Miles
+1973|Killing Me Softly with His Song|Roberta Flack
+1972|Ein bisschen Spaß muss sein|Roberto Blanco
+1975|Sailing|Rod Stewart
+1981|Dich zu lieben|Roland Kaiser
+1988|Ich glaub es geht schon wieder los|Roland Kaiser
+1984|Joana|Roland Kaiser
+1981|Lieb mich ein letztes Mal|Roland Kaiser
+1982|Manchmal möchte ich schon mit dir|Roland Kaiser
+1980|Santa Maria|Roland Kaiser
+1979|Schach matt|Roland Kaiser
+1977|Sieben Fässer Wein|Roland Kaiser
+2014|Warum hast du nicht nein gesagt|Roland Kaiser
+1993|Dezemberträume|Rolf Zuckowski
+1987|Guten Tag, ich bin der Nikolaus|Rolf Zuckowski
+1987|In der Weihnachtsbäckerei|Rolf Zuckowski
+1987|Kling, Glöckchen|Rolf Zuckowski
+1987|Kling, Glöckchen, klingelingeling|Rolf Zuckowski
+1987|Wär' uns der Himmel immer so nah|Rolf Zuckowski
+1987|Winterkinder|Rolf Zuckowski
+1987|In der Weihnachtsbäckerei|Rolf Zuckowski und seine Freunde
+1965|Du bist nicht allein|Roy Black
+1965|Ganz in Weiß|Roy Black
+1971|Schön ist es auf der Welt zu sein|Roy Black
+1968|Weihnachten bin ich zu Haus|Roy Black
+1964|Oh, Pretty Woman|Roy Orbison
+1963|Pretty Paper|Roy Orbison
+1987|Christmas in Hollis|Run-D.M.C.
+1983|Dolce Vita|Ryan Paris
+1984|Fürstenfeld|S.T.S.
+2024|Espresso|Sabrina Carpenter
+1999|Smooth|Santana
+2005|Christmas in My Heart|Sarah Connor
+2003|Just One Last Dance|Sarah Connor
+2022|Ring Out the Bells|Sarah Connor
+2019|Vincent|Sarah Connor
+2015|Wie schön du bist|Sarah Connor
+2004|Schnappi, das kleine Krokodil|Schnappi
+1999|Faster Harder Scooter|Scooter
+1998|How Much Is the Fish?|Scooter
+1994|Hyper Hyper|Scooter
+1990|Wind of Change|Scorpions
+2015|Ham kummst|Seiler und Speer
+1985|Merry Christmas Everyone|Shakin' Stevens
+2006|Hips Don't Lie|Shakira
+2010|Waka Waka (This Time for Africa)|Shakira
+2001|Whenever, Wherever|Shakira
+2024|Bauch Beine Po|Shirin David
+2017|Santa's Coming for Us|Sia
+2017|Snowman|Sia
+2015|Astronaut|Sido
+2012|Bilder im Kopf|Sido
+2010|Der Himmel soll warten|Sido
+2013|Einer dieser Steine|Sido
+2009|Hey du!|Sido
+2004|Mein Block|Sido
+2018|Tausend Tattoos|Sido
+1999|Ný batterí|Sigur Rós
+2006|Das Beste|Silbermond
+2004|Durch die Nacht|Silbermond
+2012|Himmel auf|Silbermond
+2009|Irgendwas bleibt|Silbermond
+2009|Krieger des Lichts|Silbermond
+2015|Leichtes Gepäck|Silbermond
+2004|Symphonie|Silbermond
+2006|Unendlich|Silbermond
+1985|Don't You (Forget About Me)|Simple Minds
+1990|Nothing Compares 2 U|Sinéad O'Connor
+1968|Harlekin|Siw Malmkvist
+1964|Liebeskummer lohnt sich nicht|Siw Malmkvist
+1973|Merry Xmas Everybody|Slade
+1992|Rhythm Is a Dancer|SNAP!
+1981|Tainted Love|Soft Cell
+2000|Geh davon aus|Söhne Mannheims
+2004|Und wenn ein Lied|Söhne Mannheims
+2004|Vielleicht|Söhne Mannheims
+1996|Wannabe|Spice Girls
+1981|Schickeria|Spider Murphy Gang
+1981|Skandal im Sperrbezirk|Spider Murphy Gang
+1982|Wo bist du|Spider Murphy Gang
+1982|Carbonara|Spliff
+1982|Das Blech|Spliff
+1982|Déjà vu|Spliff
+1966|Someday at Christmas|Stevie Wonder
+1967|What Christmas Means to Me|Stevie Wonder
+2000|Soul Sound|Sugababes
+1982|Eye of the Tiger|Survivor
+2019|Christmas Tree Farm|Taylor Swift
+2014|Shake It Off|Taylor Swift
+1977|Christmas Must Be Tonight|The Band
+1966|Good Vibrations|The Beach Boys
+1963|Little Saint Nick|The Beach Boys
+1964|The Man with All the Toys|The Beach Boys
+1968|Hey Jude - Remastered 2015|The Beatles
+1963|I Want To Hold Your Hand - Remastered 2015|The Beatles
+1970|Let It Be|The Beatles
+1962|Love Me Do|The Beatles
+1963|Twist and Shout|The Beatles
+1965|Yesterday - Remastered 2009|The Beatles
+2009|I Gotta Feeling|The Black Eyed Peas ~ Black Eyed Peas
+1979|Video Killed the Radio Star|The Buggles
+1958|The Chipmunk Song (Christmas Don't Be Late)|The Chipmunks ~ Alvin and the Chipmunks ~ David Seville
+1994|Zombie|The Cranberries
+1963|Santa Claus Is Coming to Town|The Crystals
+2003|Christmas Time (Don't Let the Bells End)|The Darkness
+1970|I Saw Mommy Kissing Santa Claus|The Jackson 5
+1970|Santa Claus Is Comin' to Town|The Jackson 5
+1994|One More Happy Christmas|The Kelly Family
+2003|Mr. Brightside|The Killers
+1977|Father Christmas|The Kinks
+1970|Lola|The Kinks
+1965|California Dreamin'|The Mamas & The Papas
+1967|Nights in White Satin|The Moody Blues
+1987|Fairytale of New York|The Pogues
+1983|Every Breath You Take|The Police
+1983|2000 Miles|The Pretenders
+1965|(I Can't Get No) Satisfaction - Mono Version|The Rolling Stones
+1963|Frosty the Snowman|The Ronettes
+1963|I Saw Mommy Kissing Santa Claus|The Ronettes
+1963|Sleigh Ride|The Ronettes
+1974|Sugar Baby Love|The Rubettes
+1987|Sweet and Tender Hooligan|The Smiths
+1997|Bitter Sweet Symphony|The Verve
+1981|Christmas Wrapping|The Waitresses
+2019|Blinding Lights|The Weeknd
+2011|Wicked Games|The Weeknd
+2003|Seven Nation Army|The White Stripes
+2013|Am seidenen Faden|Tim Bendzko
+2019|Hoch|Tim Bendzko
+2016|Keine Maschine|Tim Bendzko
+2011|Nur noch kurz die Welt retten|Tim Bendzko
+2011|Wenn Worte meine Sprache wären|Tim Bendzko
+2007|Apologize (feat. OneRepublic)|Timbaland
+2007|Apologize|Timbaland, OneRepublic
+2005|Durch den Monsun|Tokio Hotel
+2005|Schrei|Tokio Hotel
+2007|Spring nicht|Tokio Hotel
+1983|Die Fischer von San Juan|Tommy Steiner
+2019|Dance Monkey|Tones And I
+1996|Un-Break My Heart|Toni Braxton
+1971|Schöne Maid|Tony Marshall
+1982|Africa|TOTO
+1988|Fast Car|Tracy Chapman
+2010|Shake Up Christmas|Train
+1996|Christmas Eve/Sarajevo 12/24|Trans-Siberian Orchestra
+1982|Da Da Da|Trio
+2020|Christmas Saves the Year|Twenty One Pilots
+2015|Stressed Out|Twenty One Pilots
+2004|All Because of You|U2
+1998|Sweetest Thing|U2
+1987|With or Without You|U2
+1976|Aber bitte mit Sahne|Udo Jürgens
+1969|Anuschka|Udo Jürgens
+1978|Buenos Días, Argentina|Udo Jürgens
+1974|Ein ehrenwertes Haus|Udo Jürgens
+1974|Griechischer Wein|Udo Jürgens
+1982|Ich war noch niemals in New York|Udo Jürgens
+1984|Liebe ohne Leiden|Udo Jürgens
+1968|Mathilda|Udo Jürgens
+1966|Merci, Chérie|Udo Jürgens
+1977|Mit 66 Jahren|Udo Jürgens
+1965|Siebzehn Jahr, blondes Haar|Udo Jürgens
+1967|Was ich dir sagen will|Udo Jürgens
+1971|Zeig mir den Platz an der Sonne|Udo Jürgens
+1973|Andrea Doria|Udo Lindenberg
+1973|Cello|Udo Lindenberg
+1986|Horizont|Udo Lindenberg
+1987|Ich lieb' dich überhaupt nicht mehr|Udo Lindenberg
+2023|Komet|Udo Lindenberg
+2008|Mein Ding|Udo Lindenberg
+1983|Sonderzug nach Pankow|Udo Lindenberg
+2008|Wenn du durchhängst|Udo Lindenberg
+1980|Vienna|Ultravox
+2010|Geboren um zu leben|Unheilig
+1983|Jump|Van Halen
+2015|Wolke 7|Vanessa Mai
+1945|Let It Snow! Let It Snow! Let It Snow!|Vaughn Monroe
+1972|Après toi|Vicky Leandros
+1972|Ich hab' die Liebe geseh'n|Vicky Leandros
+1975|Ich liebe das Leben|Vicky Leandros
+1974|Theo, wir fahr'n nach Lodz|Vicky Leandros
+1978|Y.M.C.A.|Village People
+1965|Christmas Time Is Here|Vince Guaraldi Trio
+1984|Last Christmas|Wham!
+1984|Wake Me Up Before You Go-Go|Wham!
+1993|Saturday Night|Whigfield
+1992|I Have Nothing|Whitney Houston
+1987|I Wanna Dance with Somebody (Who Loves Me)|Whitney Houston
+1992|I Will Always Love You|Whitney Houston
+1992|I'm Every Woman|Whitney Houston
+1992|Run to You|Whitney Houston
+1989|Herzilein|Wildecker Herzbuben
+2018|An Wunder|Wincent Weiss
+2017|Feuerwerk|Wincent Weiss
+2019|Kaum erwarten|Wincent Weiss
+2016|Musik sein|Wincent Weiss
+2005|Gekommen um zu bleiben|Wir sind Helden
+2002|Guten Tag|Wir sind Helden
+2005|Nur ein Wort|Wir sind Helden
+2005|Von hier an blind|Wir sind Helden
+1971|Hiroshima|Wishful Thinking
+1973|I Wish It Could Be Christmas Everyday|Wizzard
+1971|Da Hofa|Wolfgang Ambros
+1996|Die längste Single der Welt|Wolfgang Petry
+1976|Sommer in der Stadt|Wolfgang Petry
+1992|Verlieben, verloren, vergessen, verzeihn|Wolfgang Petry
+1983|Wahnsinn|Wolfgang Petry
+1997|Weiß der Geier|Wolfgang Petry
+1972|Ich wünsch' mir 'ne kleine Miezekatze|Wum
+2009|Alles kann besser werden|Xavier Naidoo
+2005|Dieser Weg|Xavier Naidoo
+1998|Nicht von dieser Welt|Xavier Naidoo
+1999|Sie sieht mich nicht|Xavier Naidoo
+2003|Ich kenne nichts (das so schön ist wie du)|Xavier Naidoo ~ RZA
+1971|Roundabout|Yes
+1982|Zauberstab|Zaza

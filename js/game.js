@@ -178,32 +178,65 @@ export function missBy(cards, slot, year) {
   return 0;
 }
 
+/** War die Stelle richtig? Alles, was vom Jahr abhängt. cards: Zeitleiste ohne die neue Karte, slot: null heißt nicht einsortiert */
+function judge(cards, slot, year) {
+  const placed = slot !== null;
+  const ok = placed && fits(cards, slot, year);
+  return {
+    y: year,
+    ok,
+    right: rightSlot(cards, year),
+    miss: placed && !ok ? missBy(cards, slot, year) : 0,
+    gap: placed && slot > 0 && slot < cards.length ? cards[slot].y - cards[slot - 1].y : null, // so weit war die Lücke, in Jahren
+  };
+}
+
 /** Eine Antwort bewerten: Ergebnis festhalten, richtige Karte zur Zeitleiste legen. */
 function score(g, i, kind, { slot = null, thinkMs = 0 }) {
   const p = g.players[i];
   const { id, pickMs, moved } = g.current;
   const year = g.songs[id].y;
   const placed = kind !== 'pass' && Number.isInteger(slot) && slot >= 0 && slot <= p.cards.length;
-  const ok = placed && fits(p.cards, slot, year);
   const picked = i === g.turn;
   const result = {
     p: i,
     id,
-    y: year,
     kind: placed ? 'place' : kind === 'timeout' ? 'timeout' : 'pass',
     late: kind === 'timeout',
-    ok,
     slot: placed ? slot : null,
-    right: rightSlot(p.cards, year),
-    miss: placed && !ok ? missBy(p.cards, slot, year) : 0,
-    gap: placed && slot > 0 && slot < p.cards.length ? p.cards[slot].y - p.cards[slot - 1].y : null, // so weit war die Lücke, in Jahren
+    ...judge(p.cards, placed ? slot : null, year),
     pickMs: picked ? pickMs : null,
     moved: picked ? moved : 0,
     thinkMs: Math.round(thinkMs),
   };
-  if (ok) p.cards.splice(slot, 0, { id, y: year });
+  if (result.ok) p.cards.splice(slot, 0, { id, y: year });
   g.log.push(result);
   return result;
+}
+
+/**
+ * Das Jahr des gerade aufgelösten Songs war falsch: Der Zug zählt so, als hätte von Anfang an das richtige dagestanden.
+ * Liefert false, wenn sich nichts ändert.
+ */
+export function correctYear(g, year) {
+  if (g.phase !== 'result' || !Number.isInteger(year)) return false;
+  const { id } = g.last;
+  if (g.songs[id].y === year) return false;
+  g.songs[id].y = year;
+  g.fix = { ...g.fix, [id]: year };
+  // Neue Objekte statt die alten zu ändern: Wer den Stand von eben noch hat, muss den Unterschied sehen können
+  const results = [];
+  g.log = g.log.map((l) => {
+    if (l.id !== id) return l; // jeder Song kommt in einer Partie nur einmal dran
+    const p = g.players[l.p];
+    p.cards = p.cards.filter((c) => c.id !== id);
+    const r = { ...l, ...judge(p.cards, l.slot, year) };
+    if (r.ok) p.cards.splice(r.slot, 0, { id, y: year });
+    results.push(r);
+    return r;
+  });
+  g.last = { ...(g.last.results ? { ...g.last, y: year, results } : results[results.length - 1]), fixed: true };
+  return true;
 }
 
 /**

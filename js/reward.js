@@ -8,10 +8,10 @@
 // der Siegerehrung. Wer vorher weitertippt oder die App schließt, sieht die Feier beim nächsten Mal im Hauptmenü.
 // Danach steht das Design im Hauptmenü unter „Skins“ zur Auswahl (js/skins.js).
 // Wer den geheimen Code kennt, bekommt alles sofort, ohne Feier.
-import * as G from './game.js?v=15';
-import { $, h, icon, onClosed, openSheet, buzz, burst, fx, animate, pause, calm, toast } from './ui.js?v=15';
-import { SKINS, isLocked, setFree, unseen, useSkin } from './skin.js?v=15';
-import { sound } from './sound.js?v=15';
+import * as G from './game.js?v=16';
+import { $, h, icon, onClosed, openSheet, buzz, burst, fx, animate, pause, calm, toast } from './ui.js?v=16';
+import { SKINS, isLocked, setFree, unseen, useSkin } from './skin.js?v=16';
+import { sound } from './sound.js?v=16';
 
 const GOLD = ['#ffd978', '#f2b93b', '#fff4cf', '#a35cff', '#d5b3ff', '#c98a1c'];
 

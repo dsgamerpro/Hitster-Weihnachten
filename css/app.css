@@ -632,6 +632,9 @@ label.menu-item:focus-within { outline: 3px solid var(--accent); outline-offset:
 .verdict { background: var(--surface) !important; border-top: 1px solid var(--line); padding-top: 14px; box-shadow: inset 0 4px 0 var(--bad, var(--main)); }
 .verdict[data-ok="1"] { box-shadow: inset 0 4px 0 var(--good, var(--second)); }
 .verdict-text { text-align: center; display: grid; gap: 2px; }
+/* Klein und leise: Der Knopf soll beim Spielen nicht auffallen. Die Tippfläche ist größer als die Schrift */
+.wrong-btn { justify-self: center; background: none; border: 0; margin: -4px -10px -6px; padding: 8px 10px; font-size: 0.82rem; line-height: 1.2; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+[data-mascot] .wrong-btn { justify-self: start; }
 .verdict-all { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .verdict-all li { display: inline-flex; align-items: center; gap: 6px; max-width: 46%; padding: 3px 10px 3px 4px; border-radius: 999px; background: var(--bad-soft, var(--main-soft)); font-size: 0.84rem; }
 .verdict-all li.ok { background: var(--ok-soft); }
@@ -812,7 +815,7 @@ dialog.reveal[open] { display: flex; flex-direction: column; align-items: center
 .reveal.glas.garage { background: radial-gradient(circle at 50% 40%, #2b1042 0, #14071f 50%, #080210 84%); }
 .glas .reveal-luna { filter: brightness(0) drop-shadow(0 0 10px rgb(255 47 168 / 0.8)) drop-shadow(0 0 16px rgb(64 252 255 / 0.5)); }
 .glas.open .reveal-luna { filter: drop-shadow(0 14px 22px rgb(0 0 0 / 0.5)); }
-.glas .reveal-rays { inset: -6%; border-radius: 0; background: url("../skins/darioglasfaser/img/halo.svg?v=15") center / contain no-repeat; -webkit-mask: none; mask: none; animation-duration: 24s; }
+.glas .reveal-rays { inset: -6%; border-radius: 0; background: url("../skins/darioglasfaser/img/halo.svg?v=16") center / contain no-repeat; -webkit-mask: none; mask: none; animation-duration: 24s; }
 .glas .reveal-kicker, .glas .reveal-later { color: #ffb3dc; }
 .reveal.glas h2 { color: #ff8fd0; background-image: linear-gradient(100deg, #ff6fbf, #ffc4e8 36%, #b9a8ff 64%, #40fcff); }
 .glas .reveal-go { color: #fff; background: linear-gradient(100deg, #e20074, #b30a9c 52%, #6421df); box-shadow: 0 16px 30px -14px rgb(255 47 168 / 0.9), 0 0 0 1.5px rgb(255 176 224 / 0.65), inset 0 1px 0 rgb(255 255 255 / 0.5), inset 0 -3px 0 rgb(30 0 60 / 0.35); }

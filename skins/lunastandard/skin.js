@@ -1,7 +1,7 @@
 // Design „Luna Standard“: Luna im hellen Musikstudio. Porzellanweiß, Flieder und Graphit, dazu klare Glasklänge.
 // Was hier fehlt (einige Texte), kommt aus dem Standard-Design. Ein eigenes Design bauen: siehe README, Abschnitt „Designs“.
 
-import { shouts } from '../comic.js?v=15';
+import { shouts } from '../comic.js?v=16';
 
 const noise = (i) => { const s = Math.sin(i * 12.9898) * 43758.5453; return s - Math.floor(s); };
 const rnd = (from, to) => from + Math.random() * (to - from);

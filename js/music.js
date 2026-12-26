@@ -1,9 +1,10 @@
 // Bildschirm „Musikauswahl“: Playlists hinzufügen, auswählen, aufklappen, Songs an- und abwählen.
-import * as sp from './spotify.js?v=15';
-import * as lib from './library.js?v=15';
-import { extractSpotifyPlaylistId, extractSpotifyId, isSpotifyShortLink } from './common.js?v=15';
-import { $, h, icon, cover, toast, ask, openSheet, closeSheet, plural } from './ui.js?v=15';
-import { norm } from './years.js?v=15';
+import * as sp from './spotify.js?v=16';
+import * as lib from './library.js?v=16';
+import { extractSpotifyPlaylistId, extractSpotifyId, isSpotifyShortLink } from './common.js?v=16';
+import { $, h, icon, cover, toast, ask, openSheet, closeSheet, plural } from './ui.js?v=16';
+import { openYearSheet } from './year-sheet.js?v=16';
+import { norm } from './years.js?v=16';
 
 const FILTERS = [
   ['all', 'Alle'],
@@ -21,7 +22,6 @@ export function initMusic() {
   // Link eingefügt: gleich laden, ohne dass man noch einen Knopf drücken muss
   $('#addInput').addEventListener('paste', () => setTimeout(() => { if (extractSpotifyPlaylistId($('#addInput').value)) add($('#addInput').value); }, 0));
   $('#btnMine').addEventListener('click', openMine);
-  $('#yearForm').addEventListener('submit', saveYear);
   lib.onLibraryChange(onChange);
 }
 
@@ -180,6 +180,7 @@ function buildSongs(id) {
     h('div', { class: 'pl-tools' },
       h('button', { class: 'chip small-chip', type: 'button', onclick: () => load(id).then((ok) => { if (ok) toast('Playlist ist aktuell.'); else $('#addNote').scrollIntoView({ block: 'center' }); }) }, icon('refresh'), 'Neu laden'),
       h('button', { class: 'chip small-chip', type: 'button', onclick: recheck }, icon('clock'), 'Jahre neu prüfen'),
+      h('button', { class: 'chip small-chip', type: 'button', onclick: () => shareList(list()) }, icon('share'), 'Songliste teilen'),
       h('button', { class: 'chip small-chip danger-chip', type: 'button', onclick: remove }, icon('trash'), 'Entfernen')));
 
   const shown = () => list().songs.filter((s) => {
@@ -246,28 +247,31 @@ function buildSongs(id) {
 
 // ---------------------------------------------------------------- Jahr von Hand ändern
 
-let editing = null;
 function editYear(s) {
-  editing = s;
-  const { y, st } = lib.yearInfo(s);
-  $('#yearSong').textContent = s.t;
-  $('#yearArtist').textContent = s.a;
-  $('#yearNote').textContent = {
-    open: 'Dieses Jahr stammt von Spotify und wird noch geprüft.',
-    ok: 'Geprüft: Mindestens zwei Quellen sind sich einig.',
-    fix: `Korrigiert: Bei Spotify steht ${s.s}, das ist aber nur das Jahr des Albums.`,
-    unsure: y ? `Unsicher: Die Quellen sind sich nicht einig${s.s && s.s !== y ? ` (Spotify sagt ${s.s})` : ''}. Der Song kommt nur dran, wenn die sicheren nicht reichen. Weißt du es genau, trag es hier ein.` : 'Zu diesem Song war kein Jahr zu finden.',
-    manual: `Von dir festgelegt.${s.s ? ` Bei Spotify steht ${s.s}.` : ''}`,
-  }[st];
-  $('#yearInput').max = new Date().getFullYear();
-  $('#yearInput').value = y || '';
-  openSheet('sheet-year');
+  const { y, st, list } = lib.yearInfo(s);
+  const spotify = s.s ? ` Bei Spotify steht ${s.s}.` : '';
+  openYearSheet({
+    song: s, y,
+    note: {
+      open: 'Dieses Jahr stammt von Spotify und wird noch geprüft.',
+      ok: list ? 'Geprüft: Das Jahr steht in der Jahresliste der App.' : 'Geprüft: Mehrere Angaben stimmen überein.',
+      fix: `${list ? 'Aus der geprüften Jahresliste der App.' : 'Korrigiert.'} Bei Spotify steht ${s.s}, das ist aber nur das Jahr des Albums.`,
+      unsure: y ? `Unsicher: Die Quellen sind sich nicht einig.${s.s !== y ? spotify : ''} Weißt du es genau, trag es hier ein.` : 'Zu diesem Song war kein Jahr zu finden. Er kommt erst dran, wenn du eins einträgst.',
+      manual: `Von euch festgelegt.${spotify}`,
+    }[st],
+    save: (year) => { lib.setYear(s, year); toast(`Gemerkt: „${s.t}“ ist von ${year}.`); },
+    reset: st === 'manual' ? () => { lib.resetYear(s); toast('Die App prüft das Jahr wieder selbst.'); } : null,
+  });
 }
-function saveYear(e) {
-  e.preventDefault();
-  const y = parseInt($('#yearInput').value, 10);
-  if (!editing || !(y >= 1900 && y <= new Date().getFullYear())) return;
-  lib.setYear(editing.id, y);
-  closeSheet('sheet-year');
-  toast(`Gemerkt: „${editing.t}“ ist von ${y}.`);
+
+// ---------------------------------------------------------------- Songliste weitergeben
+
+/** Alle Songs mit Jahr als Textdatei teilen, sonst in die Zwischenablage kopieren. */
+async function shareList(list) {
+  const text = lib.yearReport(list);
+  const file = new File([text], `${list.name.replace(/[^\p{L}\p{N}]+/gu, '-')}.txt`, { type: 'text/plain' });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return; }
+  } catch (e) { if (e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text); toast('Songliste kopiert. Du kannst sie jetzt einfügen.'); } catch { toast('Teilen klappt auf diesem Gerät nicht.'); }
 }

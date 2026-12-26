@@ -2,7 +2,7 @@
 // Texte, Bilder, Deko und Töne hier, Farben und Muster in skin.css.
 // Was hier fehlt, kommt aus dem Standard-Design.
 
-import { shouts } from '../comic.js?v=15';
+import { shouts } from '../comic.js?v=16';
 
 // ---------------------------------------------------------------- Deko
 

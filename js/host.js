@@ -11,13 +11,13 @@
 //
 // Gastgeber kann jedes Handy werden. In jeder Nachricht steht deshalb, in welcher Amtszeit (e) und von wem (h) sie
 // kommt. Taucht der frühere Gastgeber wieder auf, erkennt er an der höheren Amtszeit den Wechsel und spielt als Gast mit.
-import * as G from './game.js?v=15';
-import { Room, canZip, newCode, newId } from './net.js?v=15';
-import { songPieces, gameRest, heirs } from './backup.js?v=15';
-import { faceKey, resolveFace } from './faces.js?v=15';
-import { storeSaved, savedGame, clearSaved, newYear } from './play.js?v=15';
-import { calm, keepAwake } from './ui.js?v=15';
-import { onLibraryChange, checker } from './library.js?v=15';
+import * as G from './game.js?v=16';
+import { Room, canZip, newCode, newId } from './net.js?v=16';
+import { songPieces, gameRest, heirs } from './backup.js?v=16';
+import { faceKey, resolveFace } from './faces.js?v=16';
+import { storeSaved, savedGame, clearSaved, newYear } from './play.js?v=16';
+import { calm, keepAwake } from './ui.js?v=16';
+import { onLibraryChange, checker, setYear } from './library.js?v=16';
 
 export const PROTO = 2;      // ändert sich, wenn alte und neue Fassung nicht mehr zusammenpassen
 const KEY = 'merryhits.raum';
@@ -517,6 +517,7 @@ export function act(dev, a) {
   else if (a.do === 'toggle' && (mine || boss) && g.phase === 'listen') player.toggle();
   else if (a.do === 'restart' && (mine || boss) && g.phase === 'listen') player.restart();
   else if (a.do === 'next' && (mine || boss)) next();
+  else if (a.do === 'year') wrongYear(dev, a);
   else if (a.do === 'force' && boss) force();
   else if (a.do === 'retry' && boss) player.retry();
   else if (a.do === 'swap' && boss) swap();
@@ -570,6 +571,27 @@ function swap() {
   clearTimeout(startTimer);
   player.stop();
   if (game.phase === 'end') end(); else step();
+}
+
+/** Jemand sagt, das Jahr des aufgelösten Songs stimmt nicht. Vorschläge von anderen Handys bestätigt erst der Gastgeber. */
+let proposal = false;
+async function wrongYear(dev, { id, y }) {
+  const g = game;
+  if (g.phase !== 'result' || g.last.id !== id || !Number.isInteger(y) || y < 1900 || y > new Date().getFullYear() || y === g.songs[id].y) return;
+  const song = g.songs[id];
+  if (dev !== myId) {
+    if (proposal) return; // eine Frage nach der anderen
+    proposal = true;
+    const who = people.find((p) => p.id === dev);
+    const yes = await hooks.onYear({ who: (who && who.name) || 'Jemand', song, y }).finally(() => { proposal = false; });
+    if (!yes) return;
+  }
+  setYear(song, y);
+  // Inzwischen kann es weitergegangen sein: Dann gilt das Jahr erst ab der nächsten Runde
+  if (game !== g || g.phase !== 'result' || g.last.id !== id || !G.correctYear(g, y)) return;
+  save();
+  broadcast();
+  backup();
 }
 
 function next() {

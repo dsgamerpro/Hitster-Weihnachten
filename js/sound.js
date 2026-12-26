@@ -5,8 +5,8 @@
 // Die Musik läuft im Player von Spotify und bleibt davon unberührt: Dieses Modul fasst weder den Player
 // noch die Audio-Einstellungen des Handys an. Klappt etwas nicht, bleibt es einfach still.
 
-import { skinSound } from './skin.js?v=15';
-import { animate, fx } from './ui.js?v=15';
+import { skinSound } from './skin.js?v=16';
+import { animate, fx } from './ui.js?v=16';
 
 let ctx = null;
 let kit = null;

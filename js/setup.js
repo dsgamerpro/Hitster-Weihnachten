@@ -1,13 +1,13 @@
 // Bildschirm „Neues Spiel“: ein Handy oder mehrere, Musik, Mitspieler samt Reihenfolge, Ziel und Zeitlimit.
-import * as G from './game.js?v=15';
-import * as lib from './library.js?v=15';
-import * as host from './host.js?v=15';
-import { qrSvg } from './qr.js?v=15';
-import { nice, roomLink, shareRoom } from './room.js?v=15';
-import { chooseFace, faceEl, resolveFace, spotifyFace, onAccount, me, saveMe } from './faces.js?v=15';
-import { t } from './skin.js?v=15';
-import { drawOffer } from './like.js?v=15';
-import { $, h, icon, cover, toast, plural, buzz, animate, ask } from './ui.js?v=15';
+import * as G from './game.js?v=16';
+import * as lib from './library.js?v=16';
+import * as host from './host.js?v=16';
+import { qrSvg } from './qr.js?v=16';
+import { nice, roomLink, shareRoom } from './room.js?v=16';
+import { chooseFace, faceEl, resolveFace, spotifyFace, onAccount, me, saveMe } from './faces.js?v=16';
+import { t } from './skin.js?v=16';
+import { drawOffer } from './like.js?v=16';
+import { $, h, icon, cover, toast, plural, buzz, animate, ask } from './ui.js?v=16';
 
 const KEY = 'merryhits.aufbau';
 const GOALS = [5, 10, 15, 20, 30];
@@ -33,6 +33,7 @@ export function initSetup(o) {
   opts = o;
   ol = $('#players');
   $('#setupMusic').addEventListener('click', o.onMusic);
+  $('#sureOnly').addEventListener('change', (e) => { lib.setSureOnly(e.target.checked); drawMusic(); tellGuests(); });
   $('#btnAddPlayer').addEventListener('click', addPlayer);
   $('#btnShuffle').addEventListener('click', shufflePlayers);
   $('#btnGo').addEventListener('click', go);
@@ -118,7 +119,7 @@ export function drawRoom() {
 function tellGuests() {
   if (!many() || !host.isOpen()) return;
   const list = lib.selectedPlaylist();
-  host.configure({ mode: state.mode, goal: state.goal, time: state.time, list: list ? list.name : '', n: list ? lib.listStats(list).on : 0 });
+  host.configure({ mode: state.mode, goal: state.goal, time: state.time, list: list ? list.name : '', n: songCount(list) });
 }
 
 /** Jemand ist dazugekommen, gegangen oder hat sich umbenannt. */
@@ -126,12 +127,18 @@ export function peopleChanged() { if (!$('#screen-setup').hidden && many()) { dr
 
 // ---------------------------------------------------------------- Musik
 
+/** So viele Songs kämen jetzt ins Spiel. */
+const songCount = (list) => { if (!list) return 0; const s = lib.listStats(list); return lib.isSureOnly() ? s.sure : s.on; };
+
 function drawMusic() {
   const list = lib.selectedPlaylist();
   $('#setupCover').replaceWith(Object.assign(cover(list && list.img), { id: 'setupCover' }));
   $('#setupName').textContent = list ? list.name : 'Noch keine Playlist';
   const s = list && lib.listStats(list);
-  $('#setupInfo').textContent = !list ? 'Tippen und eine Playlist hinzufügen' : s.open ? `${plural(s.on, 'Song', 'Songs')} · Jahre werden noch geprüft (${s.total - s.open} von ${s.total})` : plural(s.on, 'Song', 'Songs');
+  $('#setupInfo').textContent = !list ? 'Tippen und eine Playlist hinzufügen' : s.open ? `${plural(s.on, 'Song', 'Songs')} · Jahre werden noch geprüft (${s.total - s.open} von ${s.total})` : `${plural(s.on, 'Song', 'Songs')}${s.on && s.sure === s.on ? ' · Jahre geprüft' : ''}`;
+  $('#sureRow').hidden = !s || s.sure === s.on; // ist alles geprüft, gibt es nichts zu entscheiden
+  $('#sureOnly').checked = lib.isSureOnly();
+  if (s) $('#sureInfo').textContent = lib.isSureOnly() ? `${s.on - s.sure} von ${s.on} Songs bleiben draußen, ihr Jahr ist nicht sicher` : `Bei ${plural(s.on - s.sure, 'Song', 'Songs')} ist das Jahr nicht sicher, sie kommen zuletzt dran`;
   drawNote();
 }
 
@@ -143,8 +150,10 @@ function problem() {
   const who = playing();
   if (!who.length) return 'Es spielt noch niemand mit.';
   if (many() && state.mode === 'together' && host.roster().filter((p) => p.kind !== 'guest').length > 1) return 'Für „Alle gleichzeitig“ braucht jede Person ein eigenes Handy. Nehmt „Reihum“ oder entfernt, wer keins hat.';
-  const n = lib.listStats(list).on;
+  const s = lib.listStats(list);
+  const n = songCount(list);
   const need = G.minSongs(who.length);
+  if (n < need && s.on >= need) return `Erst ${plural(n, 'Song hat', 'Songs haben')} ein geprüftes Jahr, ${need} braucht ihr. ${s.open ? 'Wartet einen Moment oder schaltet' : 'Schaltet'} oben „Nur geprüfte Songs“ aus.`;
   if (n < need) return `Für ${plural(who.length, 'Person', 'Personen')} braucht es mindestens ${need} Songs. Angewählt ${n === 1 ? 'ist' : 'sind'} ${n}.`;
   return '';
 }
@@ -153,7 +162,7 @@ function drawNote() {
   const el = $('#setupNote');
   const bad = problem();
   const list = lib.selectedPlaylist();
-  const n = list ? lib.listStats(list).on : 0;
+  const n = songCount(list);
   const away = many() ? host.roster().filter((p) => p.off).map((p) => p.name || 'Jemand') : [];
   const tight = !bad && n < G.comfortableSongs(playing().length, state.goal, many() ? state.mode : 'turns');
   el.textContent = bad || (away.length ? `${away.join(', ')} ${away.length > 1 ? 'sind' : 'ist'} gerade nicht verbunden und ${away.length > 1 ? 'spielen' : 'spielt'} nicht mit.` : tight ? t('setup.tight', n) : '');

@@ -1,12 +1,13 @@
 // Eine Partie auf einem Handy, das im Kreis wandert: Handy weitergeben, Karte aussuchen, Song hören,
 // einsortieren, auflösen. Die Regeln stehen in game.js, die Anzeige in stage.js.
-import * as G from './game.js?v=15';
-import * as stage from './stage.js?v=15';
-import { buzz, keepAwake } from './ui.js?v=15';
-import { formatTime } from './common.js?v=15';
-import { sound } from './sound.js?v=15';
-import * as lib from './library.js?v=15';
-import { t } from './skin.js?v=15';
+import * as G from './game.js?v=16';
+import * as stage from './stage.js?v=16';
+import { buzz, keepAwake, toast } from './ui.js?v=16';
+import { formatTime } from './common.js?v=16';
+import { sound } from './sound.js?v=16';
+import * as lib from './library.js?v=16';
+import { t } from './skin.js?v=16';
+import { openYearSheet } from './year-sheet.js?v=16';
 
 const { el } = stage;
 const SAVE_KEY = 'merryhits.partie';
@@ -36,8 +37,9 @@ export function initPlay(opts) {
 export function newYear(game, id) {
   if (!game.songs[id] || game.phase === 'end') return false;
   if (game.log.some((l) => l.id === id) || game.players.some((p) => p.cards.some((c) => c.id === id))) return false;
-  const { y } = lib.yearInfo({ id, s: game.songs[id].y });
-  if (!y || y === game.songs[id].y) return false;
+  const { t: title, a, y: now } = game.songs[id];
+  const { y } = lib.yearInfo({ id, t: title, a, s: now });
+  if (!y || y === now) return false;
   game.songs[id].y = y;
   game.fix = { ...game.fix, [id]: y };
   return true;
@@ -324,6 +326,20 @@ async function showResult(animated, cardsBefore, countsBefore) {
   busy = false;
 }
 
+/** „Jahr falsch?“: Der Zug wird mit dem richtigen Jahr neu gewertet, und das Handy merkt es sich für später. */
+function fixYear() {
+  if (busy || !g || g.phase !== 'result') return;
+  const { id } = g.last;
+  const song = g.songs[id];
+  openYearSheet({ song, y: song.y, note: stage.FIX_NOTE, button: 'Berichtigen', save: (y) => {
+    lib.setYear(song, y);
+    if (!g || g.phase !== 'result' || g.last.id !== id || !G.correctYear(g, y)) return;
+    save();
+    showResult(false);
+    toast(`Berichtigt: „${song.t}“ ist von ${y}.`);
+  } });
+}
+
 function goNext() {
   if (busy || !g || g.phase !== 'result') return;
   player.unlock();
@@ -352,6 +368,7 @@ const ctrl = {
   canPass: () => !busy,
   pass: () => resolve('pass'),
   next: goNext,
+  wrong: fixYear,
   retry() { player.unlock(); stage.hideAlert(); player.retry(); },
   swap: swapCard,
 };

@@ -1,11 +1,13 @@
 // Ansicht beim Spiel mit mehreren Handys, auf jedem Handy dieselbe, auch auf dem des Gastgebers.
 // Sie bekommt den Stand (host.js oder guest.js) und zeigt daraus, was für dieses Handy gerade wichtig ist:
 // selbst spielen, den anderen zusehen oder warten. Tippt jemand, geht ein Wunsch an den Gastgeber.
-import * as stage from './stage.js?v=15';
-import { buzz, keepAwake, calm, setText, preloadCover } from './ui.js?v=15';
-import { sound } from './sound.js?v=15';
-import { formatTime } from './common.js?v=15';
-import { t } from './skin.js?v=15';
+import * as stage from './stage.js?v=16';
+import { buzz, keepAwake, calm, setText, preloadCover, toast } from './ui.js?v=16';
+import { sound } from './sound.js?v=16';
+import { formatTime } from './common.js?v=16';
+import { t } from './skin.js?v=16';
+import { openYearSheet } from './year-sheet.js?v=16';
+import { setYear } from './library.js?v=16';
 
 const { el } = stage;
 
@@ -106,7 +108,10 @@ export function showState(next) {
   S = next;
   setLive(next.live);
   preloadCover(next.g.art);
+  // Ein Jahr wurde berichtigt: Jedes Handy merkt es sich, falls es selbst einmal die Musik macht
+  if (next.g.last && next.g.last.fixed) setYear(next.g.songs[next.g.last.id], next.g.last.y);
   if (prev && prev.k === next.g.k) {
+    if (prev.last && next.g.last && prev.last.y !== next.g.last.y) { run += 1; busy = false; showResult(false); toast(`Berichtigt: „${next.g.songs[next.g.last.id].t}“ ist von ${next.g.last.y}.`); return; }
     // Meine Antwort kannte vielleicht nur der alte Gastgeber
     if (moved && sent && next.g.phase === 'listen' && !(L.done || []).includes(mySeat())) send(sent.pass ? { do: 'pass', ms: sent.ms } : { do: 'lock', slot: sent.slot, ms: sent.ms });
     refresh();
@@ -369,6 +374,17 @@ const ctrl = {
   canPass: () => !busy && mayAnswer(),
   pass() { answer({ pass: true }, { do: 'pass' }); },
   next() { if (!busy) { link.unlock(); send({ do: 'next' }); } },
+  /** „Jahr falsch?“: Der Gastgeber berichtigt sofort, alle anderen schlagen es ihm vor. */
+  wrong() {
+    if (busy || g().phase !== 'result') return;
+    const { last, k, songs } = g();
+    const song = songs[last.id];
+    openYearSheet({ song, y: last.y, note: link.host ? stage.FIX_NOTE : `Stimmt das Jahr nicht? ${link.hostName()} bekommt deinen Vorschlag. Mit einem Ja wird der Zug neu gewertet.`, button: link.host ? 'Berichtigen' : 'Vorschlagen', save: (y) => {
+      if (y === last.y) return;
+      link.act({ do: 'year', id: last.id, y, k });
+      if (!link.host) toast('Vorschlag ist unterwegs.');
+    } });
+  },
   force() { send({ do: 'force' }); },
   retry() { link.unlock(); alertText = null; stage.hideAlert(); send({ do: 'retry' }); },
   swap() { send({ do: 'swap' }); },

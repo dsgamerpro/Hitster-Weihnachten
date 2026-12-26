@@ -1,7 +1,8 @@
 // Spotify-Anbindung ohne eigenen Server: Login per Authorization Code + PKCE,
 // Web API für Wiedergabe und Playlists, Web Playback SDK für Musik direkt im Browser.
-import { APP_NAME, SPOTIFY_CLIENT_ID } from './config.js?v=15';
-import { loadScript, sleep } from './common.js?v=15';
+import { isLateAlbum, isOtherVersion, liveAlbum } from './years.js?v=16';
+import { APP_NAME, SPOTIFY_CLIENT_ID } from './config.js?v=16';
+import { loadScript, sleep } from './common.js?v=16';
 
 // Eigener Präfix: Alle Seiten unter dsgamerpro.github.io teilen sich denselben localStorage.
 const LS_TOKEN = 'merryhits.spotify.token';
@@ -384,13 +385,16 @@ export async function searchTracks(q) {
 export function toSong(track) {
   const images = (track.album && track.album.images) || [];
   const mid = images.find((i) => i.width && i.width <= 320) || images[1] || images[0];
+  const name = String(track.name || '').replace(REMASTER, '') || 'Ohne Titel';
+  const live = isOtherVersion(name) ? '' : liveAlbum(track.album, track.artists && track.artists[0] && track.artists[0].name);
   return {
     id: track.id,
-    t: String(track.name || '').replace(REMASTER, '') || 'Ohne Titel',
+    t: live ? `${name} - ${live}` : name, // eine andere Aufnahme als das Original, also auch ein anderes Jahr
     a: (track.artists || []).map((a) => a.name).filter(Boolean).join(', '),
     s: parseInt(track.album && track.album.release_date, 10) || 0,
     d: track.duration_ms || 0,
     ...(track.external_ids && track.external_ids.isrc ? { i: track.external_ids.isrc } : {}), // verrät oft das Jahr der Aufnahme, siehe years.js
+    ...(isLateAlbum(track.album) ? { k: 1 } : {}), // Sampler oder Best-of: Das Albumjahr sagt nichts
     c: (mid && mid.url) || '',
   };
 }

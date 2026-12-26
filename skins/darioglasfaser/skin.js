@@ -142,7 +142,7 @@ const lane = (space, row) => { const below = space(row)[1]; return below.h > 70 
 
 const fx = {
   /** Das Licht sammelt sich: Der Ring dreht sich immer schneller */
-  roll({ layer }) { layer('gather', `<img src="${IMG}halo.svg?v=15" alt=""><img src="${IMG}halo.svg?v=15" alt="">`, 1300); },
+  roll({ layer }) { layer('gather', `<img src="${IMG}halo.svg?v=16" alt=""><img src="${IMG}halo.svg?v=16" alt="">`, 1300); },
   /** Richtig: Ein Bündel Lichtimpulse schießt unter der Zeitleiste durch */
   right({ layer, space }, row) {
     const w = innerWidth;
@@ -259,7 +259,7 @@ const PARTS = [
     way: 'M214 128C230 128 230 146 246 146H290', at: [252, 146] },
   { id: 'speedtest', name: 'Speedtest', how: 'Zwei richtige Songs in je unter 15 Sekunden', got: (f) => f.times.filter((ms) => ms < 15000).length >= 2,
     way: 'M290 146H302Q312 146 312 136V82', at: [312, 112] },
-].map((p) => ({ ...p, pic: `${IMG}teil-${p.id}.svg?v=15` }));
+].map((p) => ({ ...p, pic: `${IMG}teil-${p.id}.svg?v=16` }));
 
 /** So schnell ist die Leitung mit 0, 1, 2 … Abschnitten */
 const SPEEDS = ['56 kbit/s', '128 kbit/s', '16 Mbit/s', '100 Mbit/s', '1 Gbit/s', '10 Gbit/s'];
@@ -278,7 +278,7 @@ function street(done) {
     <rect width="360" height="92" fill="url(#stSky)"/>${stars}
     <path d="M0 92V60h22V46h26v20h18V38l14-10 14 10v24h20V50h30v18h16V44h12V34h22v10h10v26h18V54h26v38z" fill="#2a1040"/><path d="M28 54h5M28 62h5M39 54h5M76 48h7M88 48h6M76 58h7M122 58h5M134 58h5M178 44h5M178 54h5M190 54h5M228 62h5" stroke="#ffb3dc" stroke-width="4" opacity=".35"/>
     <path d="M252 92V24L309 2l45 22v68z" fill="#3a1650"/><path d="M246 26L309 1l51 25" fill="none" stroke="#ff2fa8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-    <g clip-path="url(#stWin)"><rect x="274" y="26" width="70" height="54" fill="#ff2fa8"/><rect x="274" y="26" width="70" height="54" fill="#6421df" opacity=".45"/><image href="${IMG}idle.webp?v=15" x="279" y="25" width="60" height="60"/><rect x="274" y="26" width="70" height="54" fill="#0d0416" opacity="${(0.86 * (1 - bright)).toFixed(2)}"/></g><rect x="274" y="26" width="70" height="54" rx="4" fill="none" stroke="${bright === 1 ? '#40fcff' : '#1a0a2b'}" stroke-width="3.5"/>
+    <g clip-path="url(#stWin)"><rect x="274" y="26" width="70" height="54" fill="#ff2fa8"/><rect x="274" y="26" width="70" height="54" fill="#6421df" opacity=".45"/><image href="${IMG}idle.webp?v=16" x="279" y="25" width="60" height="60"/><rect x="274" y="26" width="70" height="54" fill="#0d0416" opacity="${(0.86 * (1 - bright)).toFixed(2)}"/></g><rect x="274" y="26" width="70" height="54" rx="4" fill="none" stroke="${bright === 1 ? '#40fcff' : '#1a0a2b'}" stroke-width="3.5"/>
     <rect y="90" width="360" height="80" fill="url(#stSoil)"/><path d="M0 91H360" stroke="#8a4f9c" stroke-width="3"/><path d="M60 91H240" stroke="#1a0a2b" stroke-width="5" stroke-dasharray="16 12"/>
     <path d="M160 101q24-9 54 2l-4 13q-24 6-46 0zM162 142q26-7 50 1l5 14q-32 8-60-1z" fill="#4b2c62" stroke="#150720" stroke-width="2"/><path d="M236 122h92v38h-92z" fill="#200c31" stroke="#5f3a7d" stroke-width="2"/>
     <circle cx="14" cy="112" r="3" fill="#4b2c62"/><circle cx="74" cy="154" r="4" fill="#4b2c62"/><circle cx="142" cy="108" r="3" fill="#4b2c62"/><circle cx="346" cy="116" r="3.500" fill="#4b2c62"/>
@@ -316,7 +316,7 @@ export default {
     how: 'Bau Dario eine schnelle Leitung',
     shadow: `${IMG}locked.webp`,
     still: `${IMG}unlock.webp`,
-    foil: `${IMG}unlock-folie.webp?v=15`,
+    foil: `${IMG}unlock-folie.webp?v=16`,
     lights: [[35.4, 7.4, 6], [31.6, 9.1, 7], [20.7, 16, 6], [27.1, 17.9, 7], [22.9, 26.7, 6], [14.3, 22, 7], [21, 36.1, 6], [9.3, 39.6, 7], [9.9, 44.9, 6], [17.6, 50.3, 7], [23.6, 54.3, 6], [28.3, 41.7, 6], [31.1, 53.3, 7], [38.6, 58.7, 6], [31, 65, 17], [84, 82, 5], [88.1, 84.3, 5], [92.1, 79, 6]], // Spitzen der Fasern im Bild: links, oben, Größe in Prozent
     colors: ['#ff2fa8', '#40fcff', '#9d7bff', '#ffffff', '#ffd6f0', '#e20074'],
     sound: connect,
