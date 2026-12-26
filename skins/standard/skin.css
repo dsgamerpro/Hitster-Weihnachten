@@ -1,5 +1,5 @@
 /* Design „Standard“: Plattenladen in den Siebzigern. Orange, Senfgelb und Petrol auf warmem Papier. */
-@import url("../../css/comic.css?v=16");
+@import url("../../css/comic.css?v=17");
 :root {
   --bg: #fff1dc;
   --surface: #fffdf8;
@@ -109,8 +109,8 @@ body:not([data-screen="menu"]) .rays { opacity: 0.5; }
 .g5 { --paper: #5b2a12 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Cg fill='none' stroke-width='5'%3E%3Cpath d='M-12 6q12-12 24 0t24 0t24 0' stroke='%23f2a922'/%3E%3Cpath d='M-12 17q12-12 24 0t24 0t24 0' stroke='%23c8420d'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 44px; --band: #f2a922; --band2: #5b2a12; }
 
 /* Zwei Hüllen mit der singenden Schallplatte. Hier braucht es keinen Aufkleber */
-.g4 .paper, .sleeve.g4 { background: url("img/waiting.svg?v=16") 50% 90% / 80% no-repeat, repeating-conic-gradient(from 0deg at 50% 62%, #e8788a 0 15deg, #f7b9c0 15deg 30deg); }
-.g5 .paper, .sleeve.g5 { background: url("img/choose.svg?v=16") 50% 78% / 88% no-repeat, repeating-radial-gradient(circle at 50% 55%, #fff1dc 0 7%, #7cc1b8 7% 14%, #0f6b6b 14% 21%, #0a4d4d 21% 28%); }
+.g4 .paper, .sleeve.g4 { background: url("img/waiting.svg?v=17") 50% 90% / 80% no-repeat, repeating-conic-gradient(from 0deg at 50% 62%, #e8788a 0 15deg, #f7b9c0 15deg 30deg); }
+.g5 .paper, .sleeve.g5 { background: url("img/choose.svg?v=17") 50% 78% / 88% no-repeat, repeating-radial-gradient(circle at 50% 55%, #fff1dc 0 7%, #7cc1b8 7% 14%, #0f6b6b 14% 21%, #0a4d4d 21% 28%); }
 .gift.half .paper { background: var(--paper); }
 :is(.g4, .g5) .bow, .sleeve:is(.g4, .g5) span { display: none; }
 

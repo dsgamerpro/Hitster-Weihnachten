@@ -1,13 +1,29 @@
-// Versionsnummer und Neuigkeiten. Nach jedem Update zeigt die App beim ersten Start einmal, was neu ist.
+// Versionsnummer und Neuigkeiten. Nach jedem Update zeigt die App beim ersten Start alles, was man verpasst hat: Seite für
+// Seite zum Durchwischen, das Neueste zuerst. Zu geht das Fenster dann erst mit dem Knopf auf der letzten Seite.
 //
 // Bei jeder neuen Version gehört hier ein Eintrag dazu: VERSION erhöhen (dieselbe Zahl wie in ?v=…) und die
 // Neuerungen in NEWS eintragen. Die Logiktests schlagen an, wenn eins davon fehlt.
-import { $, h, icon, onClosed, openSheet, sheetOpen } from './ui.js?v=16';
+// Zu sehen ist davor immer eine 1: Aus 17 wird „Version 1.17“. Intern bleibt es bei der ganzen Zahl, denn daran
+// erkennen auch ältere Versionen auf anderen Handys, dass es etwas Neues gibt (lookForUpdate).
+import { $, h, icon, calm, onClosed, openSheet, sheetOpen } from './ui.js?v=17';
+import { SKINS, isLocked } from './skin.js?v=17';
 
-export const VERSION = 16;
+export const VERSION = 17;
+/** So steht die Version in der App: 17 → „1.17“ */
+export const label = (v) => `1.${v}`;
 
-/** Version → Neuerungen: [Symbol, Überschrift, ein Satz dazu] */
+/**
+ * Version → Neuerungen. Zwei Arten:
+ *   [Symbol, Überschrift, ein Satz dazu]   kommt mit den anderen auf eine Seite, höchstens drei zusammen
+ *   { skin, title, text, free }            eigene Seite mit großem Bild. free: beide Texte, falls der gesperrte Skin hier schon frei ist
+ */
 export const NEWS = {
+  17: [
+    { skin: 'evastandard', title: 'Neuer Skin: Eva Standard', text: 'Eva am DJ-Pult in Rosa und Blau, mit Klangwellen, schlagendem Herz und Kaugummi-Pop. Liegt ab sofort unter „Skins“ bereit.' },
+    { skin: 'evataifun', title: 'Zu gewinnen: Eva & Taifun Holo', text: 'Gewinnt Taifuns Turnier: fünf Prüfungen von Klasse E bis zum Großen Preis, höchstens eine pro Partie. Den Weg dorthin zeigt „Skins“.', free: ['Neuer Skin: Eva & Taifun Holo', 'Kristalle, Hufgetrappel und Holo-Folie. Auf diesem Handy schon freigeschaltet, zu finden unter „Skins“.'] },
+    ['bell', 'Keine Neuerung mehr verpassen', 'Hier steht ab jetzt alles, was seit deinem letzten Update dazugekommen ist. Zum Nachlesen: Einstellungen, „Was ist neu?“.'],
+    ['refresh', 'Neue Zählung', 'Die Versionen heißen jetzt 1.17, 1.18 und so weiter. Die letzte war also 1.16.'],
+  ],
   16: [
     ['check', 'Viel genauere Jahre', 'Für über 10.000 bekannte Songs steht das geprüfte Jahr fest in der App. Alle anderen werden strenger geprüft als bisher, auch die in euren Playlists.'],
     ['search', 'Jahr falsch? Sag Bescheid', 'Nach der Auflösung antippen und das richtige Jahr eintragen: Der Zug wird neu gewertet, und das Jahr gilt ab jetzt immer.'],
@@ -27,29 +43,92 @@ export const NEWS = {
 const KEY = 'merryhits.version'; // zuletzt gesehene Version
 // Beim Laden nachsehen, bevor der Rest der App etwas speichert: War sie auf diesem Handy schon einmal in Gebrauch?
 const used = ['settings', 'playlists', 'design', 'ich', 'jahre', 'partie'].some((k) => { try { return localStorage.getItem(`merryhits.${k}`) !== null; } catch { return false; } });
-const last = () => { try { return Number(localStorage.getItem(KEY)) || (used ? VERSION - 1 : VERSION); } catch { return VERSION; } };
+const OLDEST = Math.min(...Object.keys(NEWS).map(Number)) - 1; // schon in Gebrauch, aber ohne Merker: noch aus der Zeit vor diesem Fenster
+const last = () => { try { return Number(localStorage.getItem(KEY)) || (used ? OLDEST : VERSION); } catch { return VERSION; } };
 const remember = () => { try { localStorage.setItem(KEY, VERSION); } catch { /* dann eben noch einmal */ } };
 
 /** Alles, was seit Version from dazugekommen ist, das Neueste zuerst */
 export const since = (from) => Object.keys(NEWS).map(Number).filter((v) => v > from && v <= VERSION).sort((a, b) => b - a);
 
-/** Neuigkeiten zeigen. from: ab welcher Version, ohne Angabe nur die aktuelle */
-export function openNews(from = VERSION - 1) {
-  $('#sheet-news-t').textContent = `Neu in Version ${VERSION}`;
-  const list = since(from);
-  $('#newsList').replaceChildren(...list.flatMap((v) => [
-    v !== VERSION && h('li', { class: 'news-v', text: `Version ${v}` }),
-    ...NEWS[v].map(([sign, title, text]) => h('li', {}, icon(sign), h('div', {}, h('b', { text: title }), h('small', { text: text })))),
-  ]).filter(Boolean));
-  openSheet('sheet-news');
+/** Aufteilen auf Seiten: große Bilder einzeln, der Rest zu höchstens dritt und möglichst gleichmäßig */
+export function pages(from) {
+  return since(from).flatMap((v) => {
+    const list = NEWS[v].filter(Array.isArray);
+    const n = Math.ceil(list.length / 3);
+    const cut = (i) => Math.ceil((i * list.length) / n);
+    return [...NEWS[v].filter((x) => !Array.isArray(x)).map((x) => ({ v, ...x })), ...Array.from({ length: n }, (_, i) => ({ v, list: list.slice(cut(i), cut(i + 1)) }))];
+  });
 }
 
-/** Erster Start nach einem Update: Banner zeigen. Liefert true, wenn er aufgegangen ist. */
+// ---------------------------------------------------------------- Fenster zum Durchwischen
+
+const TOGETHER = 'Spielt ihr mit mehreren Handys, brauchen alle dieselbe Version. Einfach die Seite auf jedem Handy einmal neu laden.';
+let book = [];     // Seiten, die gerade im Fenster sind
+let at = 0;        // aufgeschlagene Seite
+let goal = null;   // dorthin rollt es gerade nach einem Tipp auf „Weiter“
+let since0 = 0;    // seit wann die letzte Seite zu sehen ist
+let must = false;  // nach einem Update: erst bestätigen, dann geht es zu
+
+function leaf({ list, skin, title, text, free }, i) {
+  const end = i === book.length - 1 && h('p', { class: 'muted small', text: TOGETHER });
+  if (list) return h('li', {}, h('ul', { class: 'news' }, ...list.map(([sign, head, body]) => h('li', {}, icon(sign), h('div', {}, h('b', { text: head }), h('small', { text: body }))))), end);
+  const s = SKINS.find((x) => x.id === skin);
+  const shut = isLocked(s);
+  const [head, body] = !shut && free ? free : [title, text];
+  return h('li', { class: 'big' },
+    h('div', { class: `news-pic ${s.foil ? 'holo' : ''}`, style: `--scene:${s.scene}` }, h('img', { src: `${shut ? s.lock.shadow : s.pics.dj}?v=${VERSION}`, alt: '', draggable: 'false' }), shut && icon('lock')),
+    h('b', { text: head }), h('p', { text: body }), end);
+}
+
+/** Überschrift, Punkte und Knopf zur aufgeschlagenen Seite */
+function turn(i) {
+  if (i === book.length - 1 && at !== i) since0 = performance.now();
+  at = i;
+  const { v } = book[i];
+  $('#sheet-news-t').textContent = v === book[0].v ? `Neu in Version ${label(v)}` : `Neu seit Version ${label(v)}`;
+  $('#newsPage').textContent = `Seite ${i + 1} von ${book.length}`;
+  [...$('#newsDots').children].forEach((d, k) => d.classList.toggle('on', k === i));
+  $('#newsNext').textContent = i < book.length - 1 ? 'Weiter' : 'Alles klar';
+}
+
+/** Neuigkeiten zeigen. from: alles ab der Version danach. hold: Nur der Knopf auf der letzten Seite schließt */
+export function openNews(from = OLDEST, hold = false) {
+  must = hold;
+  book = pages(from);
+  goal = null;
+  since0 = 0;
+  const box = $('#newsPages');
+  box.replaceChildren(...book.map(leaf));
+  $('#newsDots').replaceChildren(...(book.length > 1 ? book.map(() => h('i')) : []));
+  $('#newsClose').hidden = hold;
+  $('#sheet-news').toggleAttribute('data-hold', hold);
+  at = 0;
+  turn(0);
+  openSheet('sheet-news');
+  box.scrollLeft = 0;
+}
+
+function next() {
+  const box = $('#newsPages');
+  if (at < book.length - 1) {
+    goal = at + 1;
+    turn(goal);
+    box.children[goal].scrollTop = 0;
+    box.scrollTo({ left: goal * box.clientWidth, behavior: calm() ? 'auto' : 'smooth' });
+    return;
+  }
+  if (performance.now() - since0 < 450) return; // ein Doppeltipp auf „Weiter“ soll die letzte Seite nicht gleich zuklappen
+  must = false;
+  remember();
+  $('#sheet-news').close();
+}
+
+/** Erster Start nach einem Update: alles Verpasste zeigen. Liefert true, wenn das Fenster aufgegangen ist. */
 export function newsDue() {
   const from = last();
   if (from >= VERSION) { remember(); return false; }
   if (sheetOpen()) return false;
-  openNews(from);
+  openNews(from, true);
   return true;
 }
 
@@ -64,7 +143,7 @@ async function lookForUpdate() {
     const page = await (await fetch(`${location.pathname}?neu=${asked}`, { cache: 'no-store' })).text();
     const v = Number((/js\/app\.js\?v=(\d+)/.exec(page) || [])[1]);
     if (!(v > VERSION)) return;
-    $('#updateText').textContent = `Version ${v} ist da`;
+    $('#updateText').textContent = `Version ${label(v)} ist da`;
     $('#btnUpdate').hidden = false;
   } catch { /* ohne Internet eben später */ }
 }
@@ -72,9 +151,10 @@ export function menuNews() { lookForUpdate(); }
 // Auf dem Handy bleibt die App oft tagelang offen: auch nachsehen, wenn sie aus dem Hintergrund zurückkommt
 document.addEventListener('visibilitychange', () => { if (document.body.dataset.screen === 'menu') lookForUpdate(); });
 
-/** after: läuft, wenn der Banner nach dem Update geschlossen wird */
+/** after: läuft, wenn das Fenster nach dem Update bestätigt ist */
 export function initNews(after) {
-  document.querySelectorAll('[data-version]').forEach((x) => { x.textContent = `Version ${VERSION}`; });
+  if (!used && last() === VERSION) remember(); // ganz neu hier: nichts verpasst
+  document.querySelectorAll('[data-version]').forEach((x) => { x.textContent = `Version ${label(VERSION)}`; });
   $('#btnNews').addEventListener('click', () => openNews());
   $('#btnUpdate').addEventListener('click', async () => {
     $('#btnUpdate').disabled = true;
@@ -82,5 +162,22 @@ export function initNews(after) {
     await fetch(location.href, { cache: 'reload' }).catch(() => { /* dann eben direkt neu laden */ });
     location.reload();
   });
-  onClosed($('#sheet-news'), () => { const first = last() < VERSION; remember(); if (first) after(); });
+  const box = $('#newsPages');
+  $('#newsNext').addEventListener('click', next);
+  box.addEventListener('scroll', () => {
+    const i = Math.max(0, Math.min(book.length - 1, Math.round(box.scrollLeft / (box.clientWidth || 1))));
+    if (goal !== null && i !== goal) return; // rollt noch
+    goal = null;
+    if (i !== at) turn(i);
+  }, { passive: true });
+  for (const type of ['touchstart', 'wheel', 'pointerdown']) box.addEventListener(type, () => { goal = null; }, { passive: true });
+  new ResizeObserver(() => { if (book.length && box.clientWidth) box.scrollLeft = at * box.clientWidth; }).observe(box); // Handy gedreht
+  const d = $('#sheet-news');
+  d.addEventListener('cancel', (e) => { if (must) e.preventDefault(); }); // Esc-Taste oder Zurück-Geste
+  onClosed(d, () => {
+    // Manche Browser schließen beim zweiten Zurück trotzdem. Dann gilt es nicht als gelesen und kommt beim nächsten Start wieder
+    const update = d.hasAttribute('data-hold');
+    d.removeAttribute('data-hold');
+    if (update) after();
+  });
 }

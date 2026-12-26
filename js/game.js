@@ -364,6 +364,7 @@ export function feats(g, p) {
     years: hits.map((l) => l.y),
     times: hits.map((l) => l.thinkMs).filter((ms) => ms > 0),
     tightest: Math.min(...hits.map((l) => l.gap).filter(Number.isInteger)), // engste Lücke zwischen zwei eigenen Karten
+    between: hits.filter((l) => Number.isInteger(l.gap)).length, // so oft zwischen zwei eigene Karten gelegt statt an den Rand
   };
 }
 

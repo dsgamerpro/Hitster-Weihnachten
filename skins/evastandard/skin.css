@@ -1,0 +1,173 @@
+/* Design „Eva Standard“: Comic am DJ-Pult. Rosa, Blau und Weiß mit dunkelblauen Konturen, eine Klangwelle mit Herz als Muster. */
+:root {
+  --bg: #f4f6ff;
+  --surface: #ffffff;
+  --panel: #eaefff;          /* leicht abgesetzte Flächen */
+  --track: #d5ddf8;          /* Balken und Schalter im Ruhezustand */
+  --off: #aab4d6;            /* gesperrter Knopf */
+  --ink: #111939;
+  --ink-rgb: 17 25 57;
+  --soft-ink: #343f6b;
+  --muted: #5a6490;
+  --line: rgb(17 25 57 / 0.16);
+  --shade: 17 25 57;         /* Schatten */
+  --main: #2d5bd9;           /* Hauptfarbe: weiße Schrift muss darauf lesbar sein */
+  --main-rgb: 45 91 217;
+  --main-dark: #1d43ad;
+  --main-soft: #e1e9ff;
+  --second: #c91a66;         /* zweite Farbe */
+  --second-rgb: 201 26 102;
+  --good: #0b7a55;           /* richtig und falsch haben hier eigene Farben */
+  --good-rgb: 11 122 85;
+  --bad: #b83a00;
+  --bad-soft: #ffe9dc;
+  --accent: #ff5299;
+  --accent-ink: #b8125a;     /* Akzentfarbe, dunkel genug für Schrift */
+  --ok-soft: #dcf5ea;
+  --ok-ink: #0a4f38;
+  --warn-soft: #fff0cc;
+  --warn-ink: #664500;
+  --stripes: linear-gradient(105deg, #2d5bd9 0 40%, #fff 40% 44%, #ff5299 44% 72%, #fff 72% 76%, #9fdcff 76%);
+  --ring: conic-gradient(from 30deg, #ff5299 0 38%, #fff 38% 42%, #2d5bd9 42% 60%, #fff 60% 64%, #ff5299 64%);
+  --deck: linear-gradient(160deg, #26356e, #111939 72%);
+  --deck-edge: #ff5299;
+  --deko-top: 8px;
+  --font-display: "Avenir Next", "Avenir", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+
+/* ---------- Deko: schräge Flächen, Punkte, Klangwelle (baut skin.js) ---------- */
+.tape { position: fixed; z-index: 30; left: 0; right: 0; top: 0; height: calc(6px + var(--safe-top)); background: linear-gradient(90deg, #2d5bd9 0 52%, #fff 52% 54%, #ff5299 54% 88%, #fff 88% 90%, #9fdcff 90%) bottom / 100% 6px no-repeat, var(--bg); pointer-events: none; }
+.slab { position: absolute; inset: 0; background: radial-gradient(circle, rgb(159 220 255 / 0.34) 0 22%, transparent 25%) 0 0 / 16px 16px, linear-gradient(115deg, #2349b8, #2d5bd9 40%); clip-path: polygon(70% 0, 100% 0, 100% 66%, 0 82%, 0 50%); }
+.raster { position: absolute; left: -10%; bottom: -8%; width: 80%; height: 44%; background: radial-gradient(circle, #ff5299 0 23%, transparent 26%) 0 0 / 15px 15px; opacity: 0.4; -webkit-mask: radial-gradient(closest-side, #000, transparent); mask: radial-gradient(closest-side, #000, transparent); }
+.lines { position: absolute; inset: 0; clip-path: polygon(52% 0, 100% 0, 100% 100%, 0 100%, 0 40%); }
+.lines i { position: absolute; left: -20%; width: 140%; height: 34px; background: #ff5299; transform: rotate(-52deg); top: 30%; box-shadow: 0 0 0 5px #fff; }
+.lines i:nth-child(1) { translate: -20vw 1vh; }
+.lines i:nth-child(2) { translate: 47vw -2vh; height: 5px; background: #fff; box-shadow: none; }
+.lines i:nth-child(3) { translate: 53vw -2vh; height: 3px; background: #fff; box-shadow: none; }
+.wave { position: absolute; left: 0; right: 0; top: 14svh; height: 34svh; display: flex; justify-content: space-between; }
+.wave p { width: 47%; height: 100%; margin: 0; display: flex; align-items: center; justify-content: space-evenly; }
+.wave p:last-child { transform: scaleX(-1); }
+.wave i { width: 5px; height: calc(var(--h) * 100%); border-radius: 9px; background: #9fdcff; }
+body[data-screen="menu"] .wave i, body[data-screen="end"] .wave i, body[data-screen="game"]:has(#deck[data-state="playing"]) .wave i { animation: breathe 1.06s ease-in-out var(--d) infinite alternate; }
+@keyframes breathe { from { transform: scaleY(0.4); } to { transform: none; } }
+body:not([data-screen="menu"]) :is(.slab, .lines) { opacity: 0.07; }
+body:not([data-screen="menu"]) .wave { opacity: 0.32; }
+body:not([data-screen="menu"]) .raster { opacity: 0.12; }
+@media (prefers-reduced-motion: reduce) { .wave i { animation: none !important; } }
+
+/* ---------- Schräge Schrift, dunkelblaue Konturen, runde Knöpfe ---------- */
+.logo h1, .bar h1, .primary, .secondary, .handoff h2, .hand-sub, .end-name, .end-h, .verdict-text b, .pile-text h2, .status, .menu-item b, .sheet-head h2, .ask h2, .prose h3, .ty, .now p b, .podium .step, .tile b, .switcher b, .awards b, .scores b, .hero-text h2, .skin-tile b, .news b { font-style: italic; }
+.logo h1 { color: #fff; letter-spacing: -0.02em; text-shadow: 2.5px 0 #111939, -2.5px 0 #111939, 0 2.5px #111939, 0 -2.5px #111939, 1.8px 1.8px #111939, -1.8px 1.8px #111939, 1.8px -1.8px #111939, -1.8px -1.8px #111939, 4px 5px 0 #ff5299, 5px 6px 0 #ff5299; padding-right: 6px; }
+.logo h1 span + span { color: #fff; text-shadow: 2.5px 0 #111939, -2.5px 0 #111939, 0 2.5px #111939, 0 -2.5px #111939, 1.8px 1.8px #111939, -1.8px 1.8px #111939, 1.8px -1.8px #111939, -1.8px -1.8px #111939, 4px 5px 0 #111939, 5px 6px 0 #111939; }
+.card, .menu-item, .board, .awards li, .table-wrap, .icon-btn, .tcard { border: 2px solid #111939; }
+.card, .menu-item, .board, .awards li, .table-wrap { box-shadow: 4px 4px 0 rgb(255 82 153 / 0.22); }
+.icon-btn, .tcard { box-shadow: 2px 2px 0 rgb(255 82 153 / 0.22); }
+.primary, .secondary { border-radius: 999px; }
+.primary { border: 2.5px solid #111939; background: linear-gradient(115deg, transparent calc(100% - 46px), #fff calc(100% - 46px) calc(100% - 42px), #ff5299 calc(100% - 42px) calc(100% - 24px), #fff calc(100% - 24px) calc(100% - 20px), transparent calc(100% - 20px)), linear-gradient(100deg, #2349b8, #2d5bd9 60%); box-shadow: 0 5px 0 #111939; }
+.primary:active { background: var(--main-dark); transform: translateY(4px); box-shadow: 0 1px 0 #111939; }
+.primary:disabled { background: var(--off); border-color: rgb(17 25 57 / 0.3); }
+.primary.calm { background: #fff; box-shadow: 0 5px 0 #111939; }
+.secondary { background: #fff; border: 2.5px solid #111939; box-shadow: 0 5px 0 #111939; }
+.secondary:active { background: var(--panel); transform: translateY(4px); box-shadow: 0 1px 0 #111939; }
+.secondary.armed { background: #ffd0e2; box-shadow: 0 5px 0 #111939; }
+.chip { border: 2px solid #111939; }
+.chip.strong { border-color: #111939; }
+.tile span, .switcher span { border-width: 2px; }
+.menu-item { background: linear-gradient(#fff, #f3f6ff); }
+.menu-item > svg:first-child { color: #ff5299; }
+.menu-row { gap: 6px 8px; }
+.menu .text-btn { padding: 6px 12px; font-size: 0.92rem; border-radius: 999px; background: #fff; border: 2px solid #111939; }
+.turntable::before { display: none; }
+.menu-disc .turntable .ring { display: none; }
+.scores li { box-shadow: 0 0 0 1.5px #111939; }
+.scores li.on { box-shadow: 0 0 0 1.5px #111939, 0 4px 0 #111939; }
+.scores li.done { box-shadow: 0 0 0 1.5px #111939, inset 0 0 0 3px var(--c); }
+.avatar { box-shadow: 0 0 0 5px #fff, 0 0 0 8px #111939, 6px 8px 0 5px rgb(255 82 153 / 0.4); }
+.pod-face { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #111939; }
+.dock, .verdict { border-top: 2.5px solid #111939; }
+dialog.sheet { box-shadow: 0 0 0 2.5px #111939, 0 -20px 60px rgb(var(--ink-rgb) / 0.3); }
+.tcard.ok { border-color: #111939; box-shadow: 0 0 0 3px var(--good), 5px 6px 0 1px rgb(11 122 85 / 0.35); }
+.tcard.bad { border-color: #111939; box-shadow: 0 0 0 3px var(--bad); }
+.tcard.secret { border: 4px solid transparent; box-shadow: 0 0 0 2px #111939; }
+.tcard.missed { border: 2.5px dashed rgb(17 25 57 / 0.45); box-shadow: none; }
+.mystery { box-shadow: 0 0 0 2px #111939, 0 4px 0 1px #111939; }
+
+/* ---------- Schallplatte: fertiges Bild, es dreht sich um die Mitte ---------- */
+.vinyl { background: #111939; }
+.vinyl .spin { background: url("img/vinyl.webp?v=17") center / 100% 100% no-repeat; }
+.vinyl .grooves, .vinyl .label { display: none; }
+.now .mini.pic .spin, .gold-disc .spin { background: none; }
+.now .mini.pic .grooves, .gold-disc .grooves { display: block; }
+.deck { box-shadow: 0 0 0 2.5px #111939, 6px 8px 0 2px rgb(255 82 153 / 0.35), inset 0 -6px 0 var(--deck-edge); }
+.deck::after { background: #26356e radial-gradient(circle, #ffd3e8 0 2.5%, transparent 3%); }
+/* Der Hinweis „Start“ oder „Pause“ steht sonst auf dem Etikett */
+.deck .vinyl::after { content: ""; position: absolute; inset: 0; border-radius: 50%; opacity: 0; transition: opacity 0.2s; background: rgba(17, 25, 57, 0.5) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23fff'/%3E%3C/svg%3E") center / 46% no-repeat; }
+.deck[data-state="tap"] .vinyl::after, .deck[data-state="paused"] .vinyl::after { opacity: 1; }
+.notes i { text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff, 0 0 5px #fff; }
+.notes i:nth-child(even) { color: #111939; }
+
+/* ---------- Kopfhörer sitzen mittig auf dem Bild, Krone gerade ---------- */
+.menu-disc .hat { display: none; }
+.avatar-box .hat { width: 126%; right: -13%; top: -10%; animation: nod 0.98s ease-in-out infinite; transform: none; transform-origin: 50% 80%; }
+@keyframes nod { 50% { transform: translateY(3px) rotate(2deg); } }
+.pod-face .hat { width: 78%; right: 11%; top: -44%; transform: none; }
+
+/* ---------- Plattenhüllen: vier Bilder und zwei aus Eva und Muster ---------- */
+.ribbon, .gift .bow, .bow-box, .sleeve span { display: none; }
+.paper, .sleeve { border-radius: 10px; }
+.paper { box-shadow: 0 4px 9px -2px rgb(var(--shade) / 0.5), 0 0 0 2px #111939; }
+.paper::after { opacity: 0.6; }
+.gift::before { content: ""; position: absolute; inset: 4%; left: 14%; right: -6%; border-radius: 50%; background: url("img/vinyl.webp?v=17") center / 100% 100%; } /* die Platte schaut heraus */
+.gift.half::before { display: none; }
+.g0 .paper, .sleeve.g0 { background: url("img/sleeve-sun.webp?v=17") center / cover; }
+.g1 .paper, .sleeve.g1 { background: url("img/sleeve-dots.webp?v=17") center / cover; }
+.g2 .paper, .sleeve.g2 { background: url("img/sleeve-waves.webp?v=17") center / cover; }
+.g3 .paper, .sleeve.g3 { background: url("img/sleeve-stripes.webp?v=17") center / cover; }
+.g4 .paper, .sleeve.g4 { background: url("img/waiting.webp?v=17") 50% 100% / 82% no-repeat, linear-gradient(115deg, transparent 62%, #fff 62% 65%, #111939 65% 82%, #fff 82% 85%, transparent 85%), radial-gradient(circle, #ff86b7 0 24%, transparent 27%) 0 0 / 9% 9%, #ff5299; }
+.g5 .paper, .sleeve.g5 { background: url("img/choose.webp?v=17") 50% 100% / 88% no-repeat, repeating-conic-gradient(from 6deg at 50% 62%, #ffffff 0 9deg, #a9c6ff 9deg 18deg); }
+.g4 .paper::before, .sleeve.g4::before { content: "?"; position: absolute; right: 6%; top: 6%; width: 25%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: #fff; color: #ff5299; box-shadow: 0 0 0 2px #111939; font: italic 900 calc(var(--card, 220px) * 0.16) / 1 var(--font-display); }
+.sleeve { box-shadow: 0 18px 40px -16px rgb(var(--shade) / 0.6), 0 0 0 3px #111939; }
+/* Aufgerissen wird die Folie, die Hülle bleibt heil */
+.gift.half .paper { background: linear-gradient(112deg, rgb(255 82 153 / 0.45), rgba(255, 255, 255, 0.15) 26%, rgba(255, 255, 255, 0.9) 44%, rgb(255 122 191 / 0.4) 60%, rgba(255, 255, 255, 0.65)); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.9), 0 8px 20px -10px rgb(var(--shade) / 0.5); }
+.gift.half .paper::before { display: none; }
+
+/* ---------- Siegerehrung ---------- */
+.gold-disc { background: #ff5299; box-shadow: 0 0 0 5px #fff, 0 0 0 8px #111939, 8px 10px 0 5px rgb(17 25 57 / 0.5); }
+.gold-disc .grooves { background: repeating-radial-gradient(circle, #ffc4e1 0 1.4px, #ff7abf 1.4px 3px); }
+.gold-rays { background: repeating-conic-gradient(rgb(255 82 153 / 0.3) 0 9deg, transparent 9deg 15deg, rgb(17 25 57 / 0.26) 15deg 24deg, transparent 24deg 30deg); }
+.podium .step { border: 2.5px solid #111939; background: linear-gradient(#5b688f, #303c69); }
+.podium .p1 .step { background: linear-gradient(#ff5299, #d42a72); }
+.podium .p2 .step { background: linear-gradient(#4b78ee, #2147b5); }
+.podium .p3 .step { background: linear-gradient(#5b688f, #303c69); }
+
+/* ---------- Klangwelle mit Herz bei der Auflösung (fx in skin.js), immer hinter den Karten ---------- */
+.pulse > div { position: absolute; left: 0; right: 0; height: 110px; margin-top: -55px; display: flex; align-items: center; gap: 8px; }
+.pulse p { flex: 1; height: 100%; margin: 0; display: flex; align-items: center; justify-content: space-between; }
+.pulse p:last-child { transform: scaleX(-1); }
+.pulse i { width: 4px; height: calc(var(--h) * 100%); border-radius: 9px; background: #7fb2ff; }
+.pulse svg { flex: none; width: 84px; height: 80px; fill: #ff5299; stroke: #111939; stroke-width: 5; stroke-linejoin: round; }
+.pulse .crack { display: none; }
+.pulse.up > div { animation: swell 1.4s ease both; }
+.pulse.up i { animation: breathe 0.24s ease-in-out var(--d) infinite alternate; }
+.pulse.up svg { animation: thump 0.46s ease-in-out 3 both; }
+@keyframes swell { 0% { opacity: 0; transform: scaleX(0.3); } 16%, 74% { opacity: 0.78; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes thump { 0%, 60%, 100% { transform: none; } 18% { transform: scale(1.24); } 36% { transform: scale(0.98); } 46% { transform: scale(1.12); } }
+/* Falsch: Die Welle wird zur Linie, das Herz bekommt einen Riss */
+.pulse.flat > div { animation: fade-in-out 1.4s ease both; }
+.pulse.flat i { background: #8d97bd; animation: flatten 0.5s cubic-bezier(.5,0,.6,1) 0.18s both; animation-delay: calc(0.4s + var(--d) * 0.2); }
+.pulse.flat svg { fill: #a9b2d4; animation: ache 1.4s ease both; }
+.pulse.flat .crack { display: block; fill: none; stroke-width: 6; stroke-dasharray: 90; animation: crack 0.4s ease-out 0.2s both; }
+@keyframes fade-in-out { 0% { opacity: 0; } 14%, 70% { opacity: 0.6; } 100% { opacity: 0; } }
+@keyframes flatten { to { transform: scaleY(0.05); } }
+@keyframes ache { 0%, 20% { transform: none; } 30% { transform: rotate(-9deg); } 42% { transform: rotate(8deg); } 54%, 100% { transform: rotate(-3deg) translateY(4px); } }
+@keyframes crack { from { stroke-dashoffset: 90; } to { stroke-dashoffset: 0; } }
+/* Eva angetippt: Herzen steigen auf */
+.love svg { position: absolute; width: 34px; height: 33px; fill: #ff5299; stroke: #111939; stroke-width: 6; stroke-linejoin: round; animation: float 1.3s cubic-bezier(.2,.7,.4,1) var(--d) both; }
+.love svg:nth-child(3n) { fill: #9fdcff; }
+@keyframes float { 0% { opacity: 0; transform: scale(0); } 20% { opacity: 1; transform: scale(var(--s)); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), -150px) scale(var(--s)); } }
+
+/* ---------- Konfetti: Herz, Note, Punkt ---------- */
+.flake { width: 19px; height: 18px; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 96'%3E%3Cpath d='M50 88C20 64 8 47 8 30 8 16 18 8 29 8c9 0 17 5 21 14 4-9 12-14 21-14 11 0 21 8 21 22 0 17-12 34-42 58z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 96'%3E%3Cpath d='M50 88C20 64 8 47 8 30 8 16 18 8 29 8c9 0 17 5 21 14 4-9 12-14 21-14 11 0 21 8 21 22 0 17-12 34-42 58z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.flake.note { width: 18px; height: 20px; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpath d='M6 3l13-3v15.5a3.6 3.1 0 1 1-2.6-3V5.3L8.6 7.1v11.4a3.6 3.1 0 1 1-2.6-3z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 22'%3E%3Cpath d='M6 3l13-3v15.5a3.6 3.1 0 1 1-2.6-3V5.3L8.6 7.1v11.4a3.6 3.1 0 1 1-2.6-3z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.flake.dot { width: 9px; height: 9px; border-radius: 50%; -webkit-mask: none; mask: none; }

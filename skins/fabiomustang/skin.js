@@ -2,6 +2,8 @@
 // Gesperrt, bis an diesem Handy alle fünf Teile verdient sind: siehe lock und js/reward.js.
 // Was hier fehlt (einige Texte), kommt aus dem Standard-Design. Ein eigenes Design bauen: siehe README, Abschnitt „Designs“.
 
+import { askTilt, shimmer } from '../holo.js?v=17';
+
 const noise = (i) => { const s = Math.sin(i * 12.9898) * 43758.5453; return s - Math.floor(s); };
 const rnd = (from, to) => from + Math.random() * (to - from);
 
@@ -150,7 +152,7 @@ function ignition(kit, t) {
 // ---------------------------------------------------------------- Effekte: Der Mustang fährt durchs Bild
 
 const IMG = 'skins/fabiomustang/img/';
-const CAR = `<img src="${IMG}mustang.webp?v=16" alt="">`;
+const CAR = `<img src="${IMG}mustang.webp?v=17" alt="">`;
 const LAMPS = [[5.9, 51, 11], [40.9, 52.6, 11], [18.2, 67.4, 9], [23.4, 67.4, 9]].map(([x, y, r]) => `<b class="lamp" style="left:${x}%;top:${y}%;--r:${r}%"></b>`).join('');
 const PUFFS = [0, 1, 2, 3, 4].map((i) => `<b class="puff" style="--i:${i}"></b>`).join('');
 /** Von rechts nach links quer durchs Bild. y: Mitte des Wagens, w: Breite in Punkten */
@@ -192,35 +194,6 @@ const fx = {
   },
 };
 
-// ---------------------------------------------------------------- Folie schimmert beim Kippen und unter dem Finger
-
-const TILT_KEY = 'merryhits.kippen';
-/** iPhones fragen vor dem ersten Mal nach. Wer ablehnt, wird erst wieder gefragt, wenn er das Design neu wählt. */
-function askTilt(again = false) {
-  const D = window.DeviceOrientationEvent;
-  if (!D || typeof D.requestPermission !== 'function' || (!again && localStorage.getItem(TILT_KEY) === 'nein')) return;
-  D.requestPermission().then((answer) => localStorage.setItem(TILT_KEY, answer === 'granted' ? 'ja' : 'nein')).catch(() => { /* dann schimmert sie von selbst */ });
-}
-/** Läuft, solange das Design an ist. Liefert die Funktion zum Aufräumen. */
-function wake() {
-  const foils = document.querySelectorAll('.foil');
-  let want = 0;
-  let due = 0;
-  const show = () => { due = 0; foils.forEach((f) => f.style.setProperty('--tilt', want.toFixed(2))); };
-  const set = (v) => { want = Math.max(-1, Math.min(1, v)); if (!due) due = requestAnimationFrame(show); };
-  const tilt = (e) => { if (e.gamma !== null) set(e.gamma / 32); };
-  const move = (e) => set((e.clientX / innerWidth) * 2 - 1);
-  // Der Sensor meldet sich 60-mal in der Sekunde. Er läuft nur, wo die Folie zu sehen ist (js/ui.js meldet „lebendig“)
-  const listen = (on) => {
-    window[on ? 'addEventListener' : 'removeEventListener']('deviceorientation', tilt);
-    window[on ? 'addEventListener' : 'removeEventListener']('pointermove', move);
-  };
-  const mood = (e) => listen(e.detail);
-  document.addEventListener('lebendig', mood);
-  listen(['menu', 'end', 'skins'].includes(document.body.dataset.screen));
-  return () => { document.removeEventListener('lebendig', mood); listen(false); cancelAnimationFrame(due); want = 0; show(); };
-}
-
 // ---------------------------------------------------------------- Das Design
 
 /** Die Teile für die Werkstatt. got: verdient? (f: feats in js/game.js), area: so viel vom Wagen wird damit farbig */
@@ -235,11 +208,11 @@ const PARTS = [
     area: 'M30 376L85 340C130 305 200 282 262 275L355 265L400 237L560 230L640 230L1000 272L960 292C880 300 810 320 790 345L792 362L640 340L590 372L162 368Z' },
   { id: 'schluessel', name: 'Schlüssel', how: 'Fünf richtige Songs in einer Partie', got: (f) => f.hits >= 5,
     area: 'M560 234L650 120L700 98C850 82 1050 88 1168 102L1150 180L1100 275L1000 272L640 230ZM1132 284L1190 118C1260 110 1370 118 1392 150L1402 276L1240 284Z' },
-].map((p) => ({ ...p, pic: `${IMG}teil-${p.id}.svg?v=16` }));
+].map((p) => ({ ...p, pic: `${IMG}teil-${p.id}.svg?v=17` }));
 
 /** Der Wagen ist nur dort in Farbe, wo das Teil schon eingebaut ist. */
 function garage(done) {
-  const src = `${IMG}mustang.webp?v=16`; // 1792 × 800
+  const src = `${IMG}mustang.webp?v=17`; // 1792 × 800
   const clip = PARTS.filter((p) => done.includes(p.id)).map((p) => `<path clip-rule="evenodd" d="${p.area}"/>`).join('');
   return `<div class="car"><img src="${src}" alt=""><svg viewBox="0 0 1792 800"><clipPath id="shopClip">${clip}</clipPath><image href="${src}" width="1792" height="800" clip-path="url(#shopClip)"/></svg></div>`;
 }
@@ -274,7 +247,7 @@ export default {
     how: 'Bau den Wagen in der Werkstatt zusammen',
     shadow: `${IMG}locked.webp`,
     still: `${IMG}unlock.webp`,
-    foil: `${IMG}unlock-folie.webp?v=16`,
+    foil: `${IMG}unlock-folie.webp?v=17`,
     lights: [[6.1, 77.4, 15], [41, 78.2, 15], [18.6, 84.4, 13], [23.9, 84.4, 13]], // Scheinwerfer im Bild: links, oben, Größe in Prozent
     colors: ['#40fcff', '#fe4fd2', '#8f7bff', '#ffffff', '#ffd9a8', '#4221cd'],
     sound: ignition,
@@ -294,7 +267,7 @@ export default {
     box.innerHTML = `<div class="sky"></div><div class="sun"></div><div class="stars">${stars}</div><div class="road"><i></i></div><div class="cruise"><i class="trail"></i><i class="trail"></i>${CAR}</div>`;
   },
   top(box) { box.className = 'neon'; box.replaceChildren(); },
-  wake,
+  wake: shimmer,
 
   /** Konfetti: Splitter aus Folie, Funke, Punkt */
   burst: { shapes: ['', 'star', 'dot'], colors: ['#40fcff', '#fe4fd2', '#8f7bff', '#ffffff', '#ffd9a8', '#4f7bff'] },

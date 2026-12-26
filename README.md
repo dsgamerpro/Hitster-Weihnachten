@@ -20,7 +20,7 @@ Am Ende gibt es eine Siegerehrung mit Statistik. Danach: nochmal mit allen Karte
 
 Kleine Regeln: Jeder startet mit einer Karte, die zum Ziel zählt. Bei gleichem Jahr sind beide Seiten richtig. Läuft die Zeit ab, zählt die gerade gewählte Lücke. Ist der Haufen leer, gewinnt, wer die meisten Karten hat.
 
-**Toneffekte:** Papier raschelt, Glöckchen klingeln, vor der Auflösung gibt es einen Trommelwirbel. Jedes Design klingt anders: Luna Standard nach Glas und E-Piano, Luna Retro nach Orgel, Bongos und Wah-Wah, Luna Legendär nach Harfe, Fanfare und Applaus, alle drei mit Bellen, Schnuppern und Winseln. Fabio Standard klingt nach DJ-Pult, Fabio Mustang Holo nach V8 und Synthesizer. Dario Standard klingt nach Wähltönen, Piano und Fingerschnipsen, Dario Ultra Glasfaser nach Glas, Lichtimpulsen und einem alten Modem. An- und ausschalten lassen sie sich im Spielmenü und in den Einstellungen. Ist das iPhone stumm geschaltet, sind sie unter Umständen nur zu hören, solange Musik läuft.
+**Toneffekte:** Papier raschelt, Glöckchen klingeln, vor der Auflösung gibt es einen Trommelwirbel. Jedes Design klingt anders: Luna Standard nach Glas und E-Piano, Luna Retro nach Orgel, Bongos und Wah-Wah, Luna Legendär nach Harfe, Fanfare und Applaus, alle drei mit Bellen, Schnuppern und Winseln. Fabio Standard klingt nach DJ-Pult, Fabio Mustang Holo nach V8 und Synthesizer. Dario Standard klingt nach Wähltönen, Piano und Fingerschnipsen, Dario Ultra Glasfaser nach Glas, Lichtimpulsen und einem alten Modem. Eva Standard klingt nach Kaugummi-Pop, Eva & Taifun Holo nach Hufgetrappel, Jagdhorn und Kristall. An- und ausschalten lassen sie sich im Spielmenü und in den Einstellungen. Ist das iPhone stumm geschaltet, sind sie unter Umständen nur zu hören, solange Musik läuft.
 
 Tipp: Auf dem Handy über „Zum Home-Bildschirm“ hinzufügen, dann startet die App wie eine normale App.
 
@@ -48,7 +48,7 @@ Gefällt jemandem ein Song, reicht nach der Auflösung ein Tipp auf *＋ Zu Lieb
 
 - Den Knopf gibt es nur mit mehreren Handys und nur auf Handys, die selbst mit Spotify verbunden sind. Verbinden geht im Warteraum oder in den *Einstellungen*. Premium braucht dafür niemand außer dem Gastgeber.
 - Das Konto muss im Spotify-Dashboard eingetragen sein (siehe unten).
-- Wer schon vor Version 11 verbunden war, erlaubt das Speichern einmal neu: im Spielaufbau, im Warteraum oder in den *Einstellungen* auf *Erlauben* tippen.
+- Wer schon vor Version 1.11 verbunden war, erlaubt das Speichern einmal neu: im Spielaufbau, im Warteraum oder in den *Einstellungen* auf *Erlauben* tippen.
 - Ein zweiter Tipp nimmt den Song wieder heraus. Songs, die vorher schon Lieblingssongs waren, rührt die App nicht an.
 
 ### So sind die Handys verbunden
@@ -75,9 +75,11 @@ Im Hauptmenü führt *Skins* in einen eigenen Bereich: oben die große Vorschau 
 | Luna Retro, Zeichentrick aus den Siebzigern, mit Orgel, Bongos und Wah-Wah | `skins/lunaretro/` |
 | Fabio Standard, Comic am DJ-Pult in Kobaltblau, Weiß und Rot, mit Scratches, Beats und Lufthupe | `skins/fabiostandard/` |
 | Dario Standard, Comic am DJ-Pult in Magenta, Weiß und Schwarz, mit Wähltönen, Piano und Fingerschnipsen | `skins/dariostandard/` |
+| Eva Standard, Comic am DJ-Pult in Rosa und Blau, mit Klangwellen, Herz und Kaugummi-Pop | `skins/evastandard/` |
 | 👑 Luna Legendär, Weltstar in Schwarz und Gold, mit Harfe, Fanfare und Applaus (**erst nach einem Sieg**) | `skins/lunalegende/` |
 | 🏁 Fabio Mustang Holo, Neonnacht mit Holo-Folie, V8, Hupe und Synthesizer (**erst mit allen fünf Teilen aus der Werkstatt**) | `skins/fabiomustang/` |
 | 🌐 Dario Ultra Glasfaser, Lichtfasern in Magenta und Türkis mit Holo-Folie, Laser und Modem (**erst mit allen fünf Abschnitten der Leitung**) | `skins/darioglasfaser/` |
+| 🐎 Eva & Taifun Holo, Kristalle in Rosa und Gold mit Holo-Folie, Hufgetrappel und Jagdhorn (**erst mit allen fünf Schleifen aus Taifuns Turnier**) | `skins/evataifun/` |
 
 In den Luna-Designs spielt **Luna** mit, ein weißer Malteser mit Kopfhörern: Luna legt im Hauptmenü auf, grübelt beim Einsortieren, gibt bei richtigen Karten Pfote und schläft in der Pause. Wer Luna im Hauptmenü, in der Pause oder bei der Siegerehrung antippt, bekommt ein Wuff. Als Profilbild gibt es Luna in jedem Design.
 
@@ -86,6 +88,8 @@ In den Fabio-Designs steht **Fabio** am Pult und macht dasselbe: auflegen, grüb
 In Weihnachten legt ein **Schneemann** auf, in Standard eine **singende Schallplatte**. Beide sind für dieses Spiel gezeichnet und ebenfalls Profilbilder.
 
 In den Dario-Designs legt **Dario** auf, mal im Sakko, mal in der leuchtenden Jacke. Auch Dario lässt sich antippen und ist in jedem Design als Profilbild dabei.
+
+In den Eva-Designs legt **Eva** auf, im Holo-Skin zusammen mit dem Pferd **Taifun**. Antippen lohnt sich: Taifun schnaubt oder wiehert, und die Edelsteine blitzen. Eva gibt es in jedem Design als Profilbild.
 
 ### Luna Legendär freispielen
 
@@ -134,6 +138,24 @@ Dario hängt noch an einem alten Modem mit 56 kbit/s. Unter **Skins** führt der
 
 Im Design selbst schießen bei richtigen Songs Lichtimpulse unter der Zeitleiste durch, bei falschen reißt die Leitung, und zur Siegerehrung wächst ein Strauß aus Glasfasern. Die Lichter im Hintergrund laufen im Spiel nur, solange Musik läuft. Für Folie und „Bewegung reduzieren“ gilt dasselbe wie beim Mustang.
 
+### Eva & Taifun Holo freispielen
+
+Der anspruchsvollste Skin. Taifun scheut vor dem Sturm und muss durch ein ganzes Turnier: fünf Prüfungen, die **der Reihe nach** kommen, und **höchstens eine pro Partie**. Unter **Skins** führt der gesperrte Skin zum Turnierplatz. Über jedem Hindernis hängt eine Gewitterwolke, mit jeder Schleife zieht eine ab.
+
+| Prüfung | Aufgabe |
+| --- | --- |
+| Klasse E: Erster Ausritt | Drei richtige Songs in Folge |
+| Klasse A: Zeitspringen | Drei richtige Songs in je unter 15 Sekunden |
+| Klasse L: Enge Wendung | Song richtig zwischen zwei eigene Karten legen, die höchstens 5 Jahre auseinanderliegen |
+| Klasse M: Dreifache Kombination | Drei richtige Songs in einer Partie zwischen zwei eigene Karten legen, nicht an den Rand |
+| Klasse S: Großer Preis | Vier richtige Songs in Folge und dazu die Partie gewinnen |
+
+- Wie bei den anderen: eine Person, eine Partie, Abrechnung danach. Wer in einer Partie schon mehr schafft, bekommt trotzdem nur die nächste Schleife.
+- Fünf Partien braucht es also mindestens. In Probeläufen mit drei Personen und Ziel 10 waren es meist 6 bis 12, bei kürzeren Partien mehr. Das Ziel sollte bei mindestens 5 Karten liegen, sonst sind Klasse M und S nicht zu schaffen.
+- Ist das Turnier gewonnen, steht Taifun nach der Siegerehrung noch als Schatten im Sturm. Den Knopf **Hand** gedrückt halten, bis Taifun ganz nah ist. Wer loslässt, verliert langsam wieder Boden. Das Profilbild mit Eva und Taifun gibt es dazu.
+
+Im Design selbst laufen bei richtigen Songs Hufspuren auf ein Hindernis zu und darüber hinweg, bei falschen fällt die Stange, vor der Auflösung zieht sich der Sturm zusammen, und zur Siegerehrung wachsen Kristalle. Für Folie und „Bewegung reduzieren“ gilt dasselbe wie beim Mustang.
+
 ### Alles auf einmal freischalten
 
 Für einzelne Personen gibt es einen geheimen Code. Unter **Skins** fünfmal schnell auf die Überschrift „Skins“ tippen, dann erscheint ein kleines Feld. Stimmt der Code, sind auf diesem Handy alle Belohnungen frei, auch spätere. Im Projekt steht nur sein Fingerabdruck (`CODE` in `js/reward.js`), nicht der Code selbst.
@@ -151,7 +173,7 @@ Ein neues Design, zum Beispiel für Ostern:
 5. Wer ein Maskottchen möchte: Bilder als WebP oder SVG in `img/` legen und in `skin.js` unter `pics` eintragen (`dj`, `idle`, `playing`, `choose`, `thinking`, `correct`, `incorrect`, `winner`, `waiting`). Die App zeigt sie von selbst an der passenden Stelle. Ohne `pics` bleibt alles wie im Standard-Design. Vorlage: `skins/lunastandard/`.
 6. `rank` (`basis`, `figur`, `legende` oder `holo`) und `scene` (Hintergrund der Vorschau) für den Skins-Bereich setzen, Symbole in `icons/` und die Angaben in `manifest.webmanifest` anpassen.
 7. In `js/skin.js` importieren und in die Liste `SKINS` eintragen. Mehr ist nicht nötig, die Auswahl erscheint von selbst.
-8. Soll das Design eine Belohnung sein: in `skin.js` den Eintrag `lock` ergänzen, wie bei `skins/lunalegende/` (nach einem Sieg) oder mit einer Baustelle wie bei `skins/fabiomustang/` und `skins/darioglasfaser/`: `lock.parts` sind die Aufgaben (`got` bekommt, was eine Person geschafft hat, siehe `feats` in `js/game.js`), `lock.picture` zeichnet den Stand, `lock.words` sind die Texte dazu. Belohnungen stehen in `SKINS` am Ende.
+8. Soll das Design eine Belohnung sein: in `skin.js` den Eintrag `lock` ergänzen, wie bei `skins/lunalegende/` (nach einem Sieg) oder mit einer Baustelle wie bei `skins/fabiomustang/` und `skins/darioglasfaser/`: `lock.parts` sind die Aufgaben (`got` bekommt, was eine Person geschafft hat, siehe `feats` in `js/game.js`), `lock.picture` zeichnet den Stand, `lock.words` sind die Texte dazu. Mit `lock.ladder` geht es der Reihe nach, eine Aufgabe je Partie, mit `lock.hold` muss man den Startknopf gedrückt halten (Vorlage: `skins/evataifun/`). Belohnungen stehen in `SKINS` am Ende.
 9. Soll etwas durchs Bild fliegen: in `skin.js` unter `fx` Funktionen für `right`, `wrong`, `roll`, `finale`, `start`, `worn` oder `pet` eintragen. Während einer Partie (`start`, `roll`, `right`, `wrong`) liegen sie immer hinter Karten, Texten und Knöpfen. Vorlage: `skins/fabiomustang/`.
 
 Welches Design neue Besucher sehen, bestimmt der erste Eintrag in `SKINS` und die gleiche Angabe im Kopf von `index.html`.
@@ -204,8 +226,10 @@ Neue Skins halten sich von selbst daran, solange ihre Deko in den Kästen von `b
 
 ## Neue Version herausbringen
 
-1. Versionsnummer überall um eins erhöhen: `?v=…` in allen Dateien, `VERSION` in `js/skin.js` und `VERSION` in `js/news.js`.
-2. In `js/news.js` unter `NEWS` eintragen, was neu ist. Jedes Handy zeigt das beim ersten Start nach dem Update einmal als Banner. Nachlesen geht unter *Einstellungen → Was ist neu?*.
+Die Versionen heißen **1.17, 1.18** und so weiter. Im Code steht davon nur die Zahl hinter dem Punkt (17, 18, …), die „1.“ setzt die App davor.
+
+1. Diese Zahl überall um eins erhöhen: `?v=…` in allen Dateien, `VERSION` in `js/skin.js` und `VERSION` in `js/news.js`.
+2. In `js/news.js` unter `NEWS` eintragen, was neu ist: kurze Punkte mit Symbol oder eine eigene Seite mit großem Skin-Bild. Beim ersten Start nach dem Update öffnet sich ein Fenster zum Durchwischen. Wer Versionen übersprungen hat, sieht alle verpassten, das Neueste zuerst. Zu geht es erst mit *Alles klar* auf der letzten Seite. Nachlesen geht unter *Einstellungen → Was ist neu?*.
 3. Ändert sich, was die Handys einander schicken: `PROTO` in `js/host.js` erhöhen.
 
 Liegt auf der Webseite schon eine neuere Version, bietet das Hauptmenü sie zum Laden an.
@@ -217,7 +241,7 @@ Reine statische Seite ohne Server und ohne Build, gehostet über GitHub Pages au
 | Datei | Aufgabe |
 |---|---|
 | `js/app.js` | Start, Hauptmenü, Einstellungen |
-| `js/news.js` | Versionsnummer, Neuigkeiten nach einem Update |
+| `js/news.js` | Versionsnummer, Fenster mit den Neuigkeiten nach einem Update |
 | `js/skins.js` | Skins-Bereich |
 | `js/music.js`, `js/library.js` | Musikauswahl und gespeicherte Playlists |
 | `js/years.js`, `js/yearbook.js`, `js/year-sheet.js` | Prüfung der Erscheinungsjahre, Jahresliste, Jahr eintragen |
@@ -234,14 +258,15 @@ Reine statische Seite ohne Server und ohne Build, gehostet über GitHub Pages au
 | `js/faces.js` | Profilbilder |
 | `js/like.js` | Gehörten Song zu den eigenen Lieblingssongs hinzufügen |
 | `js/skin.js`, `skins/` | Designs |
+| `skins/holo.js` | Holo-Folie und Kippen für die drei Holo-Skins |
 | `css/comic.css`, `skins/comic.js` | Comic-Look und Sprechblasen für Weihnachten, Standard, Luna Standard und Luna Retro |
 | `js/finale.js` | Siegerehrung |
-| `js/reward.js` | Belohnungen: Designs mit Sieg, Baustelle (Werkstatt, Leitung) oder Code freischalten, Feier |
+| `js/reward.js` | Belohnungen: Designs mit Sieg, Baustelle (Werkstatt, Leitung, Turnier) oder Code freischalten, Feier |
 | `js/player.js`, `js/spotify.js` | Wiedergabe und Spotify-Zugriff |
 | `js/sound.js` | Toneffekte, im Browser erzeugt, ohne Tondateien |
 
 Playlists, Jahre, Profilbilder, freigespielte Designs, die laufende Partie und die Anmeldung liegen nur im `localStorage` des Handys unter dem Präfix `merryhits.`. Alle Seiten unter `dsgamerpro.github.io` teilen sich denselben Speicher, deshalb braucht jede App dort einen eigenen Präfix.
 
-GitHub Pages lässt Browser Dateien 10 Minuten zwischenspeichern. Deshalb hängt an allen CSS-, JS- und Icon-Verweisen eine Versionsnummer (`?v=16`). Bei jeder Änderung überall um eins erhöhen (siehe „Neue Version herausbringen“), dann laden Handys sofort die neuen Dateien.
+GitHub Pages lässt Browser Dateien 10 Minuten zwischenspeichern. Deshalb hängt an allen CSS-, JS- und Icon-Verweisen eine Versionsnummer (`?v=17`). Bei jeder Änderung überall um eins erhöhen (siehe „Neue Version herausbringen“), dann laden Handys sofort die neuen Dateien.
 
 Die frühere Fassung mit gedruckten Karten steckt in der Git-Historie (Commit `02bc33f`).

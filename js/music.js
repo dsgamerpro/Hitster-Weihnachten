@@ -1,10 +1,10 @@
 // Bildschirm „Musikauswahl“: Playlists hinzufügen, auswählen, aufklappen, Songs an- und abwählen.
-import * as sp from './spotify.js?v=16';
-import * as lib from './library.js?v=16';
-import { extractSpotifyPlaylistId, extractSpotifyId, isSpotifyShortLink } from './common.js?v=16';
-import { $, h, icon, cover, toast, ask, openSheet, closeSheet, plural } from './ui.js?v=16';
-import { openYearSheet } from './year-sheet.js?v=16';
-import { norm } from './years.js?v=16';
+import * as sp from './spotify.js?v=17';
+import * as lib from './library.js?v=17';
+import { extractSpotifyPlaylistId, extractSpotifyId, isSpotifyShortLink } from './common.js?v=17';
+import { $, h, icon, cover, toast, ask, openSheet, closeSheet, plural } from './ui.js?v=17';
+import { openYearSheet } from './year-sheet.js?v=17';
+import { norm } from './years.js?v=17';
 
 const FILTERS = [
   ['all', 'Alle'],

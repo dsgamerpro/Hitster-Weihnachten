@@ -5,8 +5,8 @@
 // Die Musik läuft im Player von Spotify und bleibt davon unberührt: Dieses Modul fasst weder den Player
 // noch die Audio-Einstellungen des Handys an. Klappt etwas nicht, bleibt es einfach still.
 
-import { skinSound } from './skin.js?v=16';
-import { animate, fx } from './ui.js?v=16';
+import { skinSound } from './skin.js?v=17';
+import { animate, fx } from './ui.js?v=17';
 
 let ctx = null;
 let kit = null;
@@ -263,6 +263,9 @@ export function sound(name, ...args) {
     c.resume().then(() => { if (performance.now() - asked < LATE) go(); }, () => {});
   } catch { /* dann eben ohne Ton */ }
 }
+
+/** Kann es sofort klingen? iPhones geben den Ton nach dem Start erst frei, wenn der Finger zum ersten Mal wieder oben ist. */
+export const soundReady = () => !on || (!!ctx && ctx.state === 'running');
 
 export function setSound(v) {
   on = !!v;

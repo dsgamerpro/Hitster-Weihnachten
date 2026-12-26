@@ -3,13 +3,13 @@
 //
 // Den Ablauf steuert, wer sich mit direct() anmeldet: play.js (ein Handy wandert) oder party.js (jeder am
 // eigenen Handy). Tippt jemand auf einen Knopf, ruft die Bühne dort die passende Funktion auf.
-import { $, h, animate, pause, calm, buzz, burst, fx, fillDisc, plural, setText, preloadCover, stir } from './ui.js?v=16';
-import { Pile, giftCard } from './pile.js?v=16';
-import { Timeline } from './timeline.js?v=16';
-import { sound } from './sound.js?v=16';
-import { faceEl, fillFace } from './faces.js?v=16';
-import { t, showPic } from './skin.js?v=16';
-import { offerLike } from './like.js?v=16';
+import { $, h, animate, pause, calm, buzz, burst, fx, fillDisc, plural, setText, preloadCover, stir } from './ui.js?v=17';
+import { Pile, giftCard } from './pile.js?v=17';
+import { Timeline } from './timeline.js?v=17';
+import { sound } from './sound.js?v=17';
+import { faceEl, fillFace } from './faces.js?v=17';
+import { t, showPic } from './skin.js?v=17';
+import { offerLike } from './like.js?v=17';
 
 export const el = {};
 const phases = ['handoff', 'pile', 'listen', 'place'];

@@ -1,5 +1,5 @@
 // Kleine Bausteine für die Oberfläche: Elemente bauen, Hinweise, Fenster, Konfetti.
-import { currentSkin } from './skin.js?v=16';
+import { currentSkin } from './skin.js?v=17';
 
 export const $ = (s, root = document) => root.querySelector(s);
 
@@ -151,7 +151,7 @@ function swipeAway(d) {
   const head = $('.sheet-head', d);
   if (!head) return;
   head.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('button') || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    if (d.hasAttribute('data-hold') || e.target.closest('button') || (e.pointerType === 'mouse' && e.button !== 0)) return;
     const y0 = e.clientY;
     const t0 = performance.now();
     let dy = 0;
@@ -182,7 +182,7 @@ export function initSheets() {
     const open = e.target.closest('[data-sheet]');
     if (open) { openSheet(open.dataset.sheet); return; }
     if (e.target.closest('[data-close]')) { e.target.closest('dialog').close(); return; }
-    if (e.target.matches('dialog.sheet')) e.target.close(); // Tipp neben das Fenster
+    if (e.target.matches('dialog.sheet:not([data-hold])')) e.target.close(); // Tipp neben das Fenster. data-hold: erst bestätigen (js/news.js)
   });
 }
 

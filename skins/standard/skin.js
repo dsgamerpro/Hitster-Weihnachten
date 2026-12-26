@@ -2,7 +2,7 @@
 // Dieses Design ist die Grundlage: Fehlt einem anderen Design ein Text, ein Bild oder ein Ton, wird der von hier genommen.
 // Ein eigenes Design bauen: siehe README, Abschnitt „Designs“.
 
-import { shouts } from '../comic.js?v=16';
+import { shouts } from '../comic.js?v=17';
 
 const C5 = 523.3, E5 = 659.3, G5 = 784, A5 = 880, C6 = 1046.5, D6 = 1174.7, E6 = 1318.5, G6 = 1568;
 

@@ -11,15 +11,15 @@
   <meta name="apple-mobile-web-app-title" content="HitSalomon">
   <meta name="description" content="Musikspiel für die ganze Familie: Platte aussuchen, Song hören, in die Zeitleiste einsortieren.">
   <title>HitSalomon</title>
-  <link rel="manifest" href="manifest.webmanifest?v=16">
-  <link rel="icon" href="icons/icon.svg?v=16" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=16">
-  <link rel="stylesheet" href="css/app.css?v=16">
+  <link rel="manifest" href="manifest.webmanifest?v=17">
+  <link rel="icon" href="icons/icon.svg?v=17" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=17">
+  <link rel="stylesheet" href="css/app.css?v=17">
   <script>
     // Farben des gewählten Designs gleich mitladen, sonst blitzt beim Start das falsche auf
     (function () {
       var id = localStorage.getItem('merryhits.design');
-      document.write('<link rel="stylesheet" id="skinCss" href="skins/' + (/^[a-z]+$/.test(id || '') ? id : 'weihnachten') + '/skin.css?v=16">');
+      document.write('<link rel="stylesheet" id="skinCss" href="skins/' + (/^[a-z]+$/.test(id || '') ? id : 'weihnachten') + '/skin.css?v=17">');
     })();
   </script>
   <script>
@@ -32,7 +32,7 @@
       document.getElementById('startError').hidden = false;
     }
   </script>
-  <script type="module" src="js/app.js?v=16" onerror="startFailed()"></script>
+  <script type="module" src="js/app.js?v=17" onerror="startFailed()"></script>
 </head>
 <body data-screen="menu">
   <svg class="sprite" aria-hidden="true">
@@ -454,14 +454,15 @@
     </footer>
   </section>
 
-  <!-- Neuigkeiten nach einem Update (js/news.js) -->
+  <!-- Neuigkeiten nach einem Update, seitlich zum Durchwischen (js/news.js) -->
   <dialog class="sheet" id="sheet-news" aria-labelledby="sheet-news-t">
-    <header class="sheet-head"><h2 id="sheet-news-t"></h2><button class="icon-btn" data-close aria-label="Schließen"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
-    <div class="sheet-body stack">
-      <ul class="news" id="newsList"></ul>
-      <p class="muted small">Spielt ihr mit mehreren Handys, brauchen alle dieselbe Version. Einfach die Seite auf jedem Handy einmal neu laden.</p>
-      <button class="primary" data-close type="button">Alles klar</button>
-    </div>
+    <header class="sheet-head"><h2 id="sheet-news-t" tabindex="-1" autofocus></h2><button class="icon-btn" id="newsClose" data-close aria-label="Schließen"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
+    <ul class="news-pages" id="newsPages" tabindex="0" aria-label="Neuerungen, seitlich zum Durchwischen"></ul>
+    <footer class="news-foot">
+      <div class="news-dots" id="newsDots" aria-hidden="true"></div>
+      <p class="sr" id="newsPage" role="status"></p>
+      <button class="primary" id="newsNext" type="button"></button>
+    </footer>
   </dialog>
   <dialog class="sheet" id="sheet-rules" aria-labelledby="sheet-rules-t">
     <header class="sheet-head"><h2 id="sheet-rules-t">So wird gespielt</h2><button class="icon-btn" data-close aria-label="Schließen"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>

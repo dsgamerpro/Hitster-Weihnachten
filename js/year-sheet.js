@@ -1,5 +1,5 @@
 // Blatt „Erscheinungsjahr“: Jahr von Hand eintragen, aus der Musikauswahl oder bei der Auflösung im Spiel.
-import { $, openSheet, closeSheet } from './ui.js?v=16';
+import { $, openSheet, closeSheet } from './ui.js?v=17';
 
 let onSave = null;
 let onReset = null;

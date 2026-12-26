@@ -8,7 +8,7 @@
 //   der App bei), Apple Music und Spotify selbst (gibt es den Song auch auf einem älteren Album?).
 // Jede Quelle verteilt Vertrauen auf Jahre, so viel, wie sie im Test verdient hat. Reicht es zusammen nicht für ein
 // eindeutiges Ergebnis, gilt der Song als „unsicher“. Fällt eine Quelle aus, springen die anderen ein.
-import { sleep } from './common.js?v=16';
+import { sleep } from './common.js?v=17';
 
 const MB_URL = 'https://musicbrainz.org/ws/2';
 const IT_URL = 'https://itunes.apple.com/search';

@@ -374,7 +374,25 @@ label.menu-item:focus-within { outline: 3px solid var(--accent); outline-offset:
 .news div { display: grid; gap: 2px; min-width: 0; }
 .news b { font-family: var(--font-display); font-weight: 800; font-size: 1.04rem; line-height: 1.25; }
 .news small { color: var(--muted); font-size: 0.9rem; line-height: 1.4; }
-.news-v { padding-top: 4px; font-weight: 800; }
+/* Nach einem Update: eine Seite neben der anderen, sie rasten beim Wischen ein */
+.news-pages { flex: 1 1 auto; min-height: 0; display: flex; overflow: auto hidden; scroll-snap-type: x mandatory; overscroll-behavior: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.news-pages::-webkit-scrollbar { display: none; }
+.news-pages:focus-visible { outline-offset: -3px; }
+#sheet-news-t:focus { outline: none; } /* bekommt nur beim Öffnen den Fokus, damit Vorlesefunktionen dort anfangen */
+.news-pages > li { flex: 0 0 100%; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 8px 22px 12px; overflow: hidden auto; scroll-snap-align: start; scroll-snap-stop: always; }
+.news-pages > li > .muted { margin-top: auto; padding-top: 4px; }
+.news-pages .big { gap: 8px; text-align: center; }
+.news-pages .big > b { font-family: var(--font-display); font-weight: 900; font-size: 1.24rem; line-height: 1.2; text-wrap: balance; }
+.news-pages .big > p { line-height: 1.45; text-wrap: pretty; }
+.news-pic { position: relative; flex: 0 1 clamp(150px, 34svh, 300px); min-height: 110px; margin-bottom: 6px; border-radius: 22px; overflow: hidden; background: var(--scene); }
+.news-pic.holo { border: 3px solid transparent; background: var(--scene) padding-box, linear-gradient(110deg, #f3bd62, #ff7ab4 40%, #c7a7ff 68%, #b6f9ff) border-box; }
+.news-pic img { position: absolute; left: 0; top: 7px; width: 100%; height: calc(100% - 14px); object-fit: contain; }
+.news-pic svg { position: absolute; right: 12px; top: 12px; width: 40px; height: 40px; padding: 9px; border-radius: 50%; background: rgb(0 0 0 / 0.55); color: #fff; }
+.news-foot { display: grid; gap: 14px; padding: 12px 22px calc(20px + var(--safe-bottom)); }
+.news-dots { display: flex; justify-content: center; gap: 8px; }
+.news-dots:empty { display: none; }
+.news-dots i { width: 8px; height: 8px; border-radius: 8px; background: rgb(var(--ink-rgb) / 0.24); transition: width 0.25s, background 0.25s; }
+.news-dots .on { width: 24px; background: var(--main); }
 .notice.update { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; text-align: left; font-size: 0.95rem; }
 .notice.update svg { flex: none; width: 22px; height: 22px; }
 /* Zwei Knöpfe nebeneinander im Hauptmenü */
@@ -710,15 +728,23 @@ label.menu-item:focus-within { outline: 3px solid var(--accent); outline-offset:
 .street { display: block; width: 100%; height: auto; max-height: 42svh; stroke: none; }
 .street .pulse { stroke-dasharray: 9 91; animation: surge 1.9s linear infinite; }
 @keyframes surge { from { stroke-dashoffset: 9; } to { stroke-dashoffset: -91; } }
+.shop-pic.kristall { padding: 0; overflow: hidden; background: linear-gradient(#210c23, #210c23) padding-box, linear-gradient(110deg, #f3bd62, #ff7ab4 40%, #c7a7ff 68%, #b6f9ff) border-box; }
+.course { display: block; width: 100%; height: auto; max-height: 42svh; stroke: none; }
+.course .next { transform-box: fill-box; transform-origin: 50% 50%; animation: beckon 1.4s ease-in-out infinite; }
+@keyframes beckon { 50% { transform: scale(1.18); } }
 .shop-info { margin: 10px 0 8px; font-family: var(--font-display); font-weight: 900; font-size: 1.1rem; text-align: center; }
 .shop-parts { display: grid; gap: 7px; margin-bottom: 12px; }
 .shop-parts li { display: flex; align-items: center; gap: 12px; position: relative; padding: 6px 12px 6px 10px; border: 1.5px solid transparent; border-radius: 16px; background: var(--panel); }
 .shop-parts img { flex: none; }
-.shop-parts li:not(.done) img { opacity: 0.45; filter: grayscale(1); }
+.shop-parts li:not(.done, .next) img { opacity: 0.45; filter: grayscale(1); }
 .shop-parts div { display: grid; flex: 1; min-width: 0; line-height: 1.3; }
 .shop-parts small { color: var(--soft-ink); font-size: 0.88rem; }
 .shop-parts .done { border-color: var(--second); }
 .shop-parts svg { flex: none; width: 26px; height: 26px; color: var(--second); stroke-width: 3; }
+/* Der Reihe nach: Die nächste Aufgabe fällt auf, die danach sind noch zu */
+.shop-parts .next { border-color: var(--main); }
+.shop-parts em { flex: none; padding: 3px 11px; border-radius: 999px; background: var(--main); color: var(--on-main, #fff); font-style: normal; font-weight: 800; font-size: 0.8rem; }
+.shop-parts li:not(.done) svg { width: 22px; height: 22px; color: var(--muted); stroke-width: 2; }
 
 /* ---------- Effekte ---------- */
 .fx { position: fixed; inset: 0; z-index: 130; overflow: hidden; pointer-events: none; }
@@ -815,7 +841,7 @@ dialog.reveal[open] { display: flex; flex-direction: column; align-items: center
 .reveal.glas.garage { background: radial-gradient(circle at 50% 40%, #2b1042 0, #14071f 50%, #080210 84%); }
 .glas .reveal-luna { filter: brightness(0) drop-shadow(0 0 10px rgb(255 47 168 / 0.8)) drop-shadow(0 0 16px rgb(64 252 255 / 0.5)); }
 .glas.open .reveal-luna { filter: drop-shadow(0 14px 22px rgb(0 0 0 / 0.5)); }
-.glas .reveal-rays { inset: -6%; border-radius: 0; background: url("../skins/darioglasfaser/img/halo.svg?v=16") center / contain no-repeat; -webkit-mask: none; mask: none; animation-duration: 24s; }
+.glas .reveal-rays { inset: -6%; border-radius: 0; background: url("../skins/darioglasfaser/img/halo.svg?v=17") center / contain no-repeat; -webkit-mask: none; mask: none; animation-duration: 24s; }
 .glas .reveal-kicker, .glas .reveal-later { color: #ffb3dc; }
 .reveal.glas h2 { color: #ff8fd0; background-image: linear-gradient(100deg, #ff6fbf, #ffc4e8 36%, #b9a8ff 64%, #40fcff); }
 .glas .reveal-go { color: #fff; background: linear-gradient(100deg, #e20074, #b30a9c 52%, #6421df); box-shadow: 0 16px 30px -14px rgb(255 47 168 / 0.9), 0 0 0 1.5px rgb(255 176 224 / 0.65), inset 0 1px 0 rgb(255 255 255 / 0.5), inset 0 -3px 0 rgb(30 0 60 / 0.35); }
@@ -824,6 +850,30 @@ dialog.reveal[open] { display: flex; flex-direction: column; align-items: center
 .glas .reveal-lights i { background: radial-gradient(circle, #fff 0 14%, rgb(160 253 255 / 0.8) 26%, rgb(255 47 168 / 0.4) 46%, transparent 70%); }
 .glas.garage .reveal-lights i { opacity: 0; }
 .glas.cranking .reveal-lights i { animation: crank 0.44s steps(2) 5 both; }
+/* Kristall: Taifun kommt aus dem Sturm näher, solange man die Hand hinhält (--near: 0 bis 1) */
+.reveal.kristall { background: radial-gradient(circle at 50% 36%, #c23c80 0, #5a1746 42%, #1d0a20 80%); }
+.reveal.kristall.garage { background: radial-gradient(circle at 50% 38%, rgb(214 72 140 / calc(0.12 + var(--near) * 0.6)) 0, transparent 58%), linear-gradient(#2b1030, #120614); }
+.kristall .reveal-luna { filter: brightness(0) drop-shadow(0 0 10px rgb(255 217 138 / 0.8)) drop-shadow(0 0 18px rgb(255 74 153 / 0.55)); }
+.kristall.open .reveal-luna { filter: drop-shadow(0 14px 22px rgb(0 0 0 / 0.5)); }
+.hold .reveal-lights { position: absolute; inset: 0; }
+.hold.garage :is(.reveal-luna, .reveal-lights) { transform: translateY(calc((1 - var(--near)) * -7%)) scale(calc(0.66 + var(--near) * 0.34)); }
+.kristall .reveal-rays { inset: -7%; border-radius: 0; background: url("../skins/evataifun/img/halo.svg?v=17") center / contain no-repeat; -webkit-mask: none; mask: none; animation-duration: 28s; }
+.kristall.garage .reveal-rays { opacity: calc(var(--near) * 0.75); transition: none; }
+.kristall .reveal-kicker, .kristall .reveal-later { color: #ffd98a; }
+.reveal.kristall h2 { font-size: clamp(1.6rem, 8.2vw, 2.4rem); color: #ffd98a; background-image: linear-gradient(100deg, #fff1cf, #f9bc55 34%, #ff9cc4 68%, #ffd3e4); }
+.kristall #revealText { color: #ffe3ea; }
+.kristall .reveal-go { color: #3b0a24; background: linear-gradient(100deg, #ffe3a3, #f9bc55 34%, #ff9cc4 72%, #ff7ab4); box-shadow: 0 16px 30px -14px rgb(255 122 180 / 0.9), inset 0 1px 0 rgb(255 255 255 / 0.8), inset 0 -3px 0 rgb(120 30 60 / 0.3); }
+.kristall .reveal-lights i { background: radial-gradient(circle, #fff 0 14%, rgb(255 214 232 / 0.85) 26%, rgb(255 74 153 / 0.4) 46%, transparent 70%); }
+.kristall.garage .reveal-lights i { opacity: clamp(0, (var(--near) - var(--i) * 0.86 - 0.06) * 9, 0.8); }
+.kristall.cranking .reveal-lights i { animation: crank 0.5s steps(2) 2 both; }
+.kristall.open .reveal-lights i { opacity: 0.7; animation: sparkle 2.4s ease-in-out calc(var(--i) * 2s) infinite; }
+@keyframes sparkle { 0%, 60%, 100% { opacity: 0.35; } 25% { opacity: 1; } }
+/* Knopf zum Gedrückthalten: Der Ring füllt sich */
+.hold .ignition { width: 138px; height: 138px; touch-action: none; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+.hold .ignition small { max-width: 88px; letter-spacing: 0.02em; text-transform: none; line-height: 1.2; }
+.kristall .ignition { background: radial-gradient(circle at 50% 34%, #7a2558, #250c28 72%) padding-box, conic-gradient(#ffd98a calc(var(--near) * 180deg), #ff7ab4 calc(var(--near) * 360deg), rgb(255 233 196 / 0.22) 0) border-box; box-shadow: 0 0 0 5px #120614, 0 0 34px rgb(255 122 180 / 0.55), inset 0 0 18px rgb(0 0 0 / 0.7); }
+.kristall .ignition small { color: #ffe0a0; }
+.kristall .ignition.held { transform: scale(0.95); box-shadow: 0 0 0 5px #120614, 0 0 52px rgb(255 217 138 / 0.8), inset 0 0 22px rgb(255 74 153 / 0.6); animation: none; }
 .reveal-speed { min-height: 1.3em; color: #8df8ff; font-family: var(--font-display); font-size: 1.7rem !important; font-variant-numeric: tabular-nums; }
 .reveal-speed:empty { display: none; }
 
@@ -848,11 +898,11 @@ body:not([data-screen="menu"], [data-screen="skins"], [data-screen="end"]) :is(.
 /* Seit einigen Sekunden keine Berührung: Auch alles andere ruht, bis wieder etwas passiert (stir in js/ui.js).
    Nur die Platte, die gerade spielt, dreht sich weiter. */
 :root[data-rest] :is(.deko, #dekoTop) *, :root[data-rest] :is(.deko, #dekoTop) *::before, :root[data-rest] :is(.deko, #dekoTop) *::after,
-:root[data-rest] :is(.buddy, .hat, .foil, .ring, .gold-rays, .reveal-rays, .street *, .notes i, .deck .vinyl, .ignition, .reveal-lights i, .turntable .spin, .gold-disc .spin),
+:root[data-rest] :is(.buddy, .hat, .foil, .ring, .gold-rays, .reveal-rays, .street *, .course *, .notes i, .deck .vinyl, .ignition, .reveal-lights i, .turntable .spin, .gold-disc .spin),
 :root[data-rest] :is(.foil, .buddy, .avatar-box, .deck, .gold, .menu-disc)::before, :root[data-rest] :is(.foil, .buddy, .avatar-box, .deck, .gold, .menu-disc)::after { animation-play-state: paused !important; }
 /* Akku sparen (Einstellungen): von vornherein nichts, was sich endlos bewegt */
 :root[data-saver] :is(.deko, #dekoTop) *, :root[data-saver] :is(.deko, #dekoTop) *::before, :root[data-saver] :is(.deko, #dekoTop) *::after,
-:root[data-saver] :is(.spin, .buddy, .hat, .foil, .ring, .gold-rays, .reveal-rays, .street *, .deck .vinyl, .timer),
+:root[data-saver] :is(.spin, .buddy, .hat, .foil, .ring, .gold-rays, .reveal-rays, .street *, .course *, .deck .vinyl, .timer),
 :root[data-saver] .foil::before { animation-play-state: paused !important; }
 :root[data-saver] .notes { display: none; }
 :root[data-saver] .arm-move { transition: none; }
@@ -863,7 +913,7 @@ body:not([data-screen="menu"], [data-screen="skins"], [data-screen="end"]) :is(.
   .buddy { animation: none !important; }
   .screen, dialog.sheet[open] { animation: none; }
   .foil, .fx { display: none; }
-  .ignition, .reveal-lights i { animation: none !important; }
+  .ignition, .reveal-lights i, .course * { animation: none !important; }
   .g-fill, .g-needle { transition: none; }
 }
 
