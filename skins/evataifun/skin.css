@@ -95,15 +95,15 @@ dialog.sheet::backdrop { background: rgb(16 4 18 / 0.7); }
 
 /* ---------- Schallplatte und Pult ---------- */
 .vinyl { background: #210c23; }
-.vinyl .spin { background: url("img/vinyl.webp?v=17") center / 100% 100% no-repeat; }
+.vinyl .spin { background: url("img/vinyl.webp?v=18") center / 100% 100% no-repeat; }
 .vinyl .grooves, .vinyl .label { display: none; }
 .now .mini.pic .spin { background: none; }
 .now .mini.pic .grooves { display: block; }
 .turntable::before { display: none; }
 /* Der Kristallring dreht sich hinter Eva und Taifun */
-.menu-disc::before { content: ""; position: absolute; z-index: -1; inset: -10%; background: url("img/halo.svg?v=17") center / contain no-repeat; animation: spin 40s linear infinite; }
+.menu-disc::before { content: ""; position: absolute; z-index: -1; inset: -10%; background: url("img/halo.svg?v=18") center / contain no-repeat; animation: spin 40s linear infinite; }
 .menu-disc { isolation: isolate; }
-.menu-disc .foil { -webkit-mask-image: url("img/dj-folie.webp?v=17"); mask-image: url("img/dj-folie.webp?v=17"); }
+.menu-disc .foil { -webkit-mask-image: url("img/dj-folie.webp?v=18"); mask-image: url("img/dj-folie.webp?v=18"); }
 .menu-disc .foil, .menu-disc .buddy[data-pic="dj"] { animation: none; } /* Folie und Bild müssen genau übereinanderliegen */
 .foil { opacity: 0.8; }
 .foil::before { background-image: linear-gradient(90deg, rgb(182 249 255 / 0) 0, rgb(182 249 255 / 0.8) 12%, rgb(199 167 255 / 0.3) 24%, rgb(255 122 180 / 0.75) 40%, rgb(255 255 255 / 1) 47%, rgb(255 217 138 / 0.85) 54%, rgb(199 167 255 / 0) 74%, rgb(182 249 255 / 0) 100%); }
@@ -126,14 +126,14 @@ dialog.sheet::backdrop { background: rgb(16 4 18 / 0.7); }
 .ribbon, .gift .bow, .bow-box, .sleeve span { display: none; }
 .paper, .sleeve { border-radius: 10px; }
 .paper { box-shadow: 0 5px 12px -2px rgb(0 0 0 / 0.75), inset 0 0 0 1px rgb(255 224 160 / 0.6); }
-.gift::before { content: ""; position: absolute; inset: 4%; left: 14%; right: -6%; border-radius: 50%; background: url("img/vinyl.webp?v=17") center / 100% 100%; } /* die Platte schaut heraus */
+.gift::before { content: ""; position: absolute; inset: 4%; left: 14%; right: -6%; border-radius: 50%; background: url("img/vinyl.webp?v=18") center / 100% 100%; } /* die Platte schaut heraus */
 .gift.half::before { display: none; }
-.g0 .paper, .sleeve.g0 { background: url("img/sleeve-sun.webp?v=17") center / cover; }
-.g1 .paper, .sleeve.g1 { background: url("img/sleeve-dots.webp?v=17") center / cover; }
-.g2 .paper, .sleeve.g2 { background: url("img/sleeve-waves.webp?v=17") center / cover; }
-.g3 .paper, .sleeve.g3 { background: url("img/sleeve-stripes.webp?v=17") center / cover; }
-.g4 .paper, .sleeve.g4 { background: url("img/waiting.webp?v=17") 50% 92% / 82% no-repeat, radial-gradient(circle at 50% 58%, rgb(255 224 160 / 0.75), transparent 58%), repeating-radial-gradient(circle at 50% 58%, #a8326c 0 5%, #8c1f57 5% 10%); }
-.g5 .paper, .sleeve.g5 { background: url("img/choose.webp?v=17") 50% 92% / 84% no-repeat, linear-gradient(118deg, #b6f9ff, #d9c2ff 34%, #ffb3d2 62%, #ffe6b3); }
+.g0 .paper, .sleeve.g0 { background: url("img/sleeve-sun.webp?v=18") center / cover; }
+.g1 .paper, .sleeve.g1 { background: url("img/sleeve-dots.webp?v=18") center / cover; }
+.g2 .paper, .sleeve.g2 { background: url("img/sleeve-waves.webp?v=18") center / cover; }
+.g3 .paper, .sleeve.g3 { background: url("img/sleeve-stripes.webp?v=18") center / cover; }
+.g4 .paper, .sleeve.g4 { background: url("img/waiting.webp?v=18") 50% 92% / 82% no-repeat, radial-gradient(circle at 50% 58%, rgb(255 224 160 / 0.75), transparent 58%), repeating-radial-gradient(circle at 50% 58%, #a8326c 0 5%, #8c1f57 5% 10%); }
+.g5 .paper, .sleeve.g5 { background: url("img/choose.webp?v=18") 50% 92% / 84% no-repeat, linear-gradient(118deg, #b6f9ff, #d9c2ff 34%, #ffb3d2 62%, #ffe6b3); }
 .g4 .paper::before, .sleeve.g4::before, .g5 .paper::before, .sleeve.g5::before { content: "?"; position: absolute; right: 5%; top: 5%; width: 24%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: #3a1433; color: #fff; box-shadow: 0 0 0 2px #f3bd62; font: 900 calc(var(--card, 220px) * 0.145) / 1 var(--font-display); }
 .sleeve { box-shadow: 0 18px 40px -16px #000, 0 0 34px rgb(255 74 153 / 0.45), inset 0 0 0 1px rgb(255 224 160 / 0.6); }
 /* Aufgerissen wird die Holo-Folie, die Hülle bleibt heil */
@@ -147,8 +147,8 @@ dialog.sheet::backdrop { background: rgb(16 4 18 / 0.7); }
 
 /* ---------- Siegerehrung ---------- */
 .gold { isolation: isolate; }
-.gold::before { content: ""; position: absolute; z-index: -1; left: 50%; bottom: -8%; width: 122%; aspect-ratio: 1; margin-left: -61%; background: url("img/halo.svg?v=17") center / contain no-repeat; animation: spin 32s linear infinite; }
-.gold .foil { inset: auto; left: 5%; bottom: -10%; width: 90%; aspect-ratio: 1; -webkit-mask-image: url("img/winner-folie.webp?v=17"); mask-image: url("img/winner-folie.webp?v=17"); }
+.gold::before { content: ""; position: absolute; z-index: -1; left: 50%; bottom: -8%; width: 122%; aspect-ratio: 1; margin-left: -61%; background: url("img/halo.svg?v=18") center / contain no-repeat; animation: spin 32s linear infinite; }
+.gold .foil { inset: auto; left: 5%; bottom: -10%; width: 90%; aspect-ratio: 1; -webkit-mask-image: url("img/winner-folie.webp?v=18"); mask-image: url("img/winner-folie.webp?v=18"); }
 .gold .buddy[data-pic="winner"] { animation: none; }
 .gold-disc { box-shadow: 0 16px 34px -12px #000, 0 0 0 4px #210c23, 0 0 0 6px #f3bd62, 0 0 40px 6px rgb(255 122 180 / 0.5); }
 .gold-disc .grooves { display: none; }

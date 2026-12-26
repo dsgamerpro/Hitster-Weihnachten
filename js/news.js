@@ -5,10 +5,10 @@
 // Neuerungen in NEWS eintragen. Die Logiktests schlagen an, wenn eins davon fehlt.
 // Zu sehen ist davor immer eine 1: Aus 17 wird „Version 1.17“. Intern bleibt es bei der ganzen Zahl, denn daran
 // erkennen auch ältere Versionen auf anderen Handys, dass es etwas Neues gibt (lookForUpdate).
-import { $, h, icon, calm, onClosed, openSheet, sheetOpen } from './ui.js?v=17';
-import { SKINS, isLocked } from './skin.js?v=17';
+import { $, h, icon, calm, onClosed, openSheet, sheetOpen } from './ui.js?v=18';
+import { SKINS, isLocked } from './skin.js?v=18';
 
-export const VERSION = 17;
+export const VERSION = 18;
 /** So steht die Version in der App: 17 → „1.17“ */
 export const label = (v) => `1.${v}`;
 
@@ -18,6 +18,11 @@ export const label = (v) => `1.${v}`;
  *   { skin, title, text, free }            eigene Seite mit großem Bild. free: beide Texte, falls der gesperrte Skin hier schon frei ist
  */
 export const NEWS = {
+  18: [
+    ['music', 'Karneval gründlich geprüft', 'Über 3.000 Karnevals- und Partysongs neu abgeglichen, von Bläck Fööss und Höhner bis Mickie Krause.'],
+    ['check', 'Doppelt so viele feste Jahre', 'Über 20.000 Songs haben jetzt ein geprüftes Jahr. Deine Playlists übernehmen es von selbst.'],
+    ['search', 'Versteht Kölsch', '„Mer sin eins“ oder „Mir sinn eins“? Beides klappt. Und Karnevals-Sampler verfälschen das Jahr nicht mehr.'],
+  ],
   17: [
     { skin: 'evastandard', title: 'Neuer Skin: Eva Standard', text: 'Eva am DJ-Pult in Rosa und Blau, mit Klangwellen, schlagendem Herz und Kaugummi-Pop. Liegt ab sofort unter „Skins“ bereit.' },
     { skin: 'evataifun', title: 'Zu gewinnen: Eva & Taifun Holo', text: 'Gewinnt Taifuns Turnier: fünf Prüfungen von Klasse E bis zum Großen Preis, höchstens eine pro Partie. Den Weg dorthin zeigt „Skins“.', free: ['Neuer Skin: Eva & Taifun Holo', 'Kristalle, Hufgetrappel und Holo-Folie. Auf diesem Handy schon freigeschaltet, zu finden unter „Skins“.'] },

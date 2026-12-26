@@ -1,8 +1,8 @@
 // Musikauswahl: gespeicherte Playlists, an- und abgewählte Songs, geprüfte Erscheinungsjahre.
 // Alles liegt nur auf diesem Gerät (localStorage).
-import * as sp from './spotify.js?v=17';
-import { YearChecker, useSpotify, useHints, baseTitle, norm } from './years.js?v=17';
-import { loadBook, bookYear, hintYear, fullKey } from './yearbook.js?v=17';
+import * as sp from './spotify.js?v=18';
+import { YearChecker, useSpotify, useHints, baseTitle, norm } from './years.js?v=18';
+import { loadBook, bookYear, hintYear, fullKey } from './yearbook.js?v=18';
 
 const LS_LISTS = 'merryhits.playlists';
 const LS_YEARS = 'merryhits.jahre';
@@ -225,7 +225,7 @@ export async function checkYears(list, again = false) {
 
 /** Beim Start der App und später im Hauptmenü: Unterbrochene und unsichere Prüfungen fortsetzen, die gewählte Playlist zuerst. */
 let resumed = 0;
-const DETAILS = 2; // Stand der Angaben je Song. Ab 2 steht dabei, ob das Album ein Sampler ist (k)
+const DETAILS = 3; // Stand der Angaben je Song. Ab 2 steht dabei, ob das Album ein Sampler ist (k), ab 3 auch bei Karneval, Hütte und Mallorca
 /** Playlist aus einer älteren Version: Angaben zu den Songs nachtragen. Welche Songs dabei sind, ändert sich nicht. */
 async function addDetails(list) {
   if (list.v === DETAILS || !sp.isLoggedIn()) return;
@@ -250,5 +250,6 @@ export async function resumeChecks() {
   resumed = Date.now();
   const sel = selectedPlaylist();
   if (!state.lists.length) return;
+  if (await loadBook()) emit('check'); // zuerst, damit nach einem Update die neue Jahresliste sofort gilt
   for (const l of [sel, ...state.lists.filter((x) => x !== sel)]) { await addDetails(l); if (state.lists.includes(l)) await checkYears(l); }
 }

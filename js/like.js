@@ -1,9 +1,9 @@
 // „Zu Lieblingssongs“: Nach der Auflösung kann jeder den gehörten Song im eigenen Spotify-Konto speichern.
 // Den Knopf gibt es nur beim Spiel mit mehreren Handys und nur, wo das Handy selbst mit Spotify verbunden ist.
 // Gespeichert wird direkt bei Spotify, der Gastgeber erfährt davon nichts.
-import * as sp from './spotify.js?v=17';
-import { sound } from './sound.js?v=17';
-import { $, h, icon, toast, animate, buzz, burst } from './ui.js?v=17';
+import * as sp from './spotify.js?v=18';
+import { sound } from './sound.js?v=18';
+import { $, h, icon, toast, animate, buzz, burst } from './ui.js?v=18';
 
 const CALM = 900; // ms: Ein versehentlicher zweiter Tipp soll den Song nicht gleich wieder entfernen
 

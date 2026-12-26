@@ -1,19 +1,19 @@
 // Designs: Welches ist gerade an, und was gehört dazu? Farben und Muster (skin.css), Texte, Bilder, Deko, Töne.
 // Neues Design: Ordner unter skins/ anlegen und hier in die Liste eintragen, siehe README.
-import weihnachten from '../skins/weihnachten/skin.js?v=17';
-import standard from '../skins/standard/skin.js?v=17';
-import lunastandard from '../skins/lunastandard/skin.js?v=17';
-import lunaretro from '../skins/lunaretro/skin.js?v=17';
-import fabiostandard from '../skins/fabiostandard/skin.js?v=17';
-import dariostandard from '../skins/dariostandard/skin.js?v=17';
-import evastandard from '../skins/evastandard/skin.js?v=17';
-import lunalegende from '../skins/lunalegende/skin.js?v=17';
-import fabiomustang from '../skins/fabiomustang/skin.js?v=17';
-import darioglasfaser from '../skins/darioglasfaser/skin.js?v=17';
-import evataifun from '../skins/evataifun/skin.js?v=17';
+import weihnachten from '../skins/weihnachten/skin.js?v=18';
+import standard from '../skins/standard/skin.js?v=18';
+import lunastandard from '../skins/lunastandard/skin.js?v=18';
+import lunaretro from '../skins/lunaretro/skin.js?v=18';
+import fabiostandard from '../skins/fabiostandard/skin.js?v=18';
+import dariostandard from '../skins/dariostandard/skin.js?v=18';
+import evastandard from '../skins/evastandard/skin.js?v=18';
+import lunalegende from '../skins/lunalegende/skin.js?v=18';
+import fabiomustang from '../skins/fabiomustang/skin.js?v=18';
+import darioglasfaser from '../skins/darioglasfaser/skin.js?v=18';
+import evataifun from '../skins/evataifun/skin.js?v=18';
 
 export const SKINS = [weihnachten, standard, lunastandard, lunaretro, fabiostandard, dariostandard, evastandard, lunalegende, fabiomustang, darioglasfaser, evataifun]; // Belohnungen ans Ende
-const VERSION = '?v=17';
+const VERSION = '?v=18';
 const KEY = 'merryhits.design'; // liest auch der Kopf von index.html, damit gleich die richtigen Farben da sind
 
 const byId = (id) => SKINS.find((s) => s.id === id);

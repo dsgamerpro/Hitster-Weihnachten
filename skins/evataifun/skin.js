@@ -2,7 +2,7 @@
 // Gesperrt, bis an diesem Handy alle fünf Prüfungen im Turnier bestanden sind: siehe lock und js/reward.js.
 // Was hier fehlt (einige Texte), kommt aus dem Standard-Design. Ein eigenes Design bauen: siehe README, Abschnitt „Designs“.
 
-import { askTilt, shimmer, redraw } from '../holo.js?v=17';
+import { askTilt, shimmer, redraw } from '../holo.js?v=18';
 
 const noise = (i) => { const s = Math.sin(i * 12.9898) * 43758.5453; return s - Math.floor(s); };
 const rnd = (from, to) => from + Math.random() * (to - from);
@@ -218,7 +218,7 @@ const TESTS = [
   { id: 'l', name: 'Klasse L: Enge Wendung', how: 'Song richtig zwischen zwei eigene Karten legen, die höchstens 5 Jahre auseinanderliegen', got: (f) => f.tightest <= 5 },
   { id: 'm', name: 'Klasse M: Dreifache Kombination', how: 'Drei richtige Songs in einer Partie zwischen zwei eigene Karten legen, nicht an den Rand', got: (f) => f.between >= 3 },
   { id: 's', name: 'Klasse S: Großer Preis', how: 'Vier richtige Songs in Folge und dazu die Partie gewinnen', got: (f) => f.streak >= 4 && f.won },
-].map((p) => ({ ...p, pic: `${IMG}schleife-${p.id}.svg?v=17` }));
+].map((p) => ({ ...p, pic: `${IMG}schleife-${p.id}.svg?v=18` }));
 
 const MOODS = ['Taifun scheut noch vor dem Sturm. Klasse E wartet.', 'Der Himmel reißt auf. Weiter geht es mit Klasse A.', 'Taifun findet den Takt. Klasse L steht an.', 'Es klart auf. Jetzt kommt Klasse M.', 'Nur noch der Große Preis!', 'Alle fünf Schleifen! Der Sturm ist vorbei.'];
 
@@ -250,7 +250,7 @@ function course(done) {
     <path d="M0 104q46-26 96-10t92-8 88 6 84-12v90H0z" fill="${mix('#2e1636', '#a03c78', k)}"/><path d="M0 116q70-14 150-4t210-6v64H0z" fill="${mix('#3b1d3f', '#c05a80', k)}"/>
     <path d="M0 130q180-12 360 0v40H0z" fill="${mix('#5b3a52', '#e9b48c', k)}"/><path d="M0 131q180-12 360 0" fill="none" stroke="${mix('#7a5470', '#ffe2b8', k)}" stroke-width="2"/>
     ${TESTS.map(jump).join('')}${hops}${TESTS.map((_, i) => (i < n ? '' : cloud(i))).join('')}
-    <ellipse cx="${x}" cy="${BASE + 24}" rx="15" ry="3" fill="#1c0c22" opacity=".45"/><circle cx="${x}" cy="${BASE + 4}" r="17" fill="${mix('#6b4873', '#ff8dbb', k)}"/><image href="${IMG}idle.webp?v=17" x="${x - 24}" y="${BASE - 21}" width="72" height="72" clip-path="url(#coTai)"/><circle cx="${x}" cy="${BASE + 4}" r="17" fill="none" stroke="#2a122d" stroke-width="4.500"/><circle cx="${x}" cy="${BASE + 4}" r="17" fill="none" stroke="#ffd98a" stroke-width="2.400"/></svg>`;
+    <ellipse cx="${x}" cy="${BASE + 24}" rx="15" ry="3" fill="#1c0c22" opacity=".45"/><circle cx="${x}" cy="${BASE + 4}" r="17" fill="${mix('#6b4873', '#ff8dbb', k)}"/><image href="${IMG}idle.webp?v=18" x="${x - 24}" y="${BASE - 21}" width="72" height="72" clip-path="url(#coTai)"/><circle cx="${x}" cy="${BASE + 4}" r="17" fill="none" stroke="#2a122d" stroke-width="4.500"/><circle cx="${x}" cy="${BASE + 4}" r="17" fill="none" stroke="#ffd98a" stroke-width="2.400"/></svg>`;
 }
 
 export default {
@@ -284,7 +284,7 @@ export default {
     how: 'Reite mit Taifun durch den Sturm',
     shadow: `${IMG}locked.webp`,
     still: `${IMG}unlock.webp`,
-    foil: `${IMG}unlock-folie.webp?v=17`,
+    foil: `${IMG}unlock-folie.webp?v=18`,
     lights: [[7.4, 73.4, 9], [10.5, 69.5, 12], [16, 81.3, 11], [24.2, 85.2, 12], [35.2, 87.1, 12], [42.6, 86.7, 9], [54.7, 86.3, 9], [68, 86.700, 13], [85.2, 78.9, 13], [65.8, 64.8, 11], [23.3, 42.2, 8], [48.8, 88.7, 15], [42.4, 28.9, 10]], // Edelsteine im Bild: links, oben, Größe in Prozent. Sie leuchten in dieser Reihenfolge auf
     colors: ['#ff4a99', '#ffd98a', '#b6f9ff', '#ffffff', '#ffc2dc', '#f9bc55'],
     hold: 2600, // so lange muss man die Hand hinhalten, bis Taifun Vertrauen fasst

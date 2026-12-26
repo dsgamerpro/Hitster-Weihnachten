@@ -114,7 +114,7 @@
 2012|Et jitt kei Wood|Cat Ballou
 2013|Hück steiht de Welt still|Cat Ballou
 2015|Immer immer widder|Cat Ballou
-2018|Liebe deine Stadt|Cat Ballou
+2016|Liebe deine Stadt|Cat Ballou
 1999|I Want You to Need Me|Céline Dion
 1997|My Heart Will Go On|Céline Dion
 1960|Please Come Home for Christmas|Charles Brown
@@ -288,7 +288,7 @@
 1996|Killing Me Softly With His Song|Fugees
 1984|Another Rock and Roll Christmas|Gary Glitter
 1978|Kreuzberger Nächte|Gebrüder Blattschuss
-1983|Bruttosozialprodukt|Geier Sturzflug
+1982|Bruttosozialprodukt|Geier Sturzflug
 1950|Frosty the Snowman|Gene Autry
 1947|Here Comes Santa Claus|Gene Autry
 1949|Rudolph the Red-Nosed Reindeer|Gene Autry
@@ -575,8 +575,8 @@
 2003|Hey Ya!|OutKast
 2012|Let Her Go|Passenger
 1979|Wonderful Christmastime|Paul McCartney
-1997|Buenos Dias Matthias|Paveier
-1992|Heut brennt mein Iglu|Paveier
+1987|Buenos Dias Matthias|Paveier
+1986|Heut brennt mein Iglu|Paveier
 2015|Leev Marie|Paveier
 1965|Mit 17 hat man noch Träume|Peggy March
 2016|Hallelujah|Pentatonix

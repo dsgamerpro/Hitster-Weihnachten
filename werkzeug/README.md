@@ -23,6 +23,13 @@ Zeile in `jahresliste/entschieden.txt` ergänzen (`1983|99 Luftballons|Nena`), d
 
 Wikidata und die Kerndaten von MusicBrainz sind frei nutzbar (CC0). In die Liste kommt nur, was beide Datenbanken aufs Jahr genau gleich angeben, dazu die von Hand entschiedenen Songs. Alles andere aus Wikidata liegt als Hinweis bei und zählt in der App als eine Stimme von mehreren.
 
+Danach kommen zwei Dateien dazu, die nicht neu gebaut, sondern im Repository gepflegt werden:
+
+- `jahresliste/bestaetigt.txt`: Hinweise aus Wikidata, die mindestens eine weitere, unabhängige Quelle bestätigt oder berichtigt hat (Dezember 2026, Abgleich mit dem frei nutzbaren Datenabzug von Discogs, Apple und dem Wissen eines Sprachmodells). In einer Stichprobe stimmten davon rund 97 von 100 aufs Jahr. Was sich nicht bestätigen ließ, blieb Hinweis.
+- `jahresliste/karneval.txt`: Karnevals- und Partysongs je Interpret, abgeglichen mit MusicBrainz, Discogs, Apple, Deutscher Nationalbibliothek und Wikipedia. Aufgenommen ist das früheste Jahr, das mehrere Quellen nennen. Hinter ` ~ ` stehen andere Schreibweisen von Titel und Interpret. Live-Fassungen und Remixe lässt `bauen.mjs` weg.
+
+Widersprechen sich die Dateien, gilt `entschieden.txt`, dann `karneval.txt`, dann die beiden Datenbanken, zuletzt `bestaetigt.txt`.
+
 ## Prüfstand
 
 `pruefstand/songs.txt` enthält Songs, deren Jahr feststeht, `pruefstand/messwerte.json` die Antworten der Quellen dazu. Weil fast alle diese Songs von Hand entschieden sind, rechnet die Messung so, als kenne die App sie nicht. Sonst wäre das Ergebnis geschönt. So lässt sich jede Änderung an `js/years.js` sofort messen. Wichtigste Regel: Ein falsches Jahr darf nie als sicher gelten, lieber bleibt der Song unsicher.

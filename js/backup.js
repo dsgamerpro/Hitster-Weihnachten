@@ -3,7 +3,7 @@
 //
 // Die Kopie besteht aus zwei Teilen: den Songs (groß, ändern sich nicht, kommen einmal in Stücken) und dem Spielstand
 // (klein, kommt nach jedem Schritt). Angezeigt wird davon nichts, sonst wäre der laufende Song verraten.
-import { makeDeck } from './game.js?v=17';
+import { makeDeck } from './game.js?v=18';
 
 const PIECE = 12_000; // Zeichen je Stück
 

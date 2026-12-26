@@ -8,7 +8,7 @@
 //   der App bei), Apple Music und Spotify selbst (gibt es den Song auch auf einem älteren Album?).
 // Jede Quelle verteilt Vertrauen auf Jahre, so viel, wie sie im Test verdient hat. Reicht es zusammen nicht für ein
 // eindeutiges Ergebnis, gilt der Song als „unsicher“. Fällt eine Quelle aus, springen die anderen ein.
-import { sleep } from './common.js?v=17';
+import { sleep } from './common.js?v=18';
 
 const MB_URL = 'https://musicbrainz.org/ws/2';
 const IT_URL = 'https://itunes.apple.com/search';
@@ -166,7 +166,9 @@ export function yearFromIsrc(code) {
 
 /** Sampler, Best-of und Konzertalben: Ihr Erscheinungsjahr sagt nichts über die Songs darauf. album: { name, album_type } von Spotify */
 const BEST_OF = /\b(best of|(the )?very best|greatest( hits)?|hits|hit ?collection|collection|collected|anthology|essentials?|ultimate|definitive|platinum|singles|gold|classics|retrospective|das beste|die besten|beste|grö(ß|ss)ten?|gro(ß|ss)e erfolge|erfolge|schlagerjuwelen|kult|jahre|years|jubiläum|anniversary|deluxe|expanded|remaster(ed)?|collector|edition|party|mix|nonstop|top \d+|now that'?s)\b/i;
-export const isLateAlbum = (album) => !!album && (album.album_type === 'compilation' || BEST_OF.test(album.name || '') || VERSION.test(album.name || ''));
+// Sampler zu Karneval, Hütte und Mallorca heißen selten „Best of“, sind aber welche. Alben und Singles einzelner Songs bleiben außen vor
+const PARTY = /\b(karneval(s\S*)?|fas(t|ch)nacht\S*|fasching(s\S*)?|fastelovends?\S*|(mega)?jeck \d+|megajeck|alaaf|helau|loss mer singe|närrische\S*|büttenmarsch|kölsche? (evergreens?|leeder|lieder|klassiker|krätzche[nr]?|tön|musik|weihnacht)|apr(e|è)s[ -]?ski|ballermann|oktoberfest|wiesn|hütten\S*|stimmungs\S*|mallorca (\d|opening|style|closing|charts)\S*|session \d+|schlager\S*)/i;
+export const isLateAlbum = (album) => !!album && (album.album_type === 'compilation' || BEST_OF.test(album.name || '') || (album.album_type !== 'single' && PARTY.test(album.name || '')) || VERSION.test(album.name || ''));
 
 /**
  * Auf Konzertalben steht am einzelnen Song oft nicht, dass er live ist. Dann verrät es der Albumname.

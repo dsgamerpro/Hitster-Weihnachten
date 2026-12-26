@@ -841,7 +841,7 @@ dialog.reveal[open] { display: flex; flex-direction: column; align-items: center
 .reveal.glas.garage { background: radial-gradient(circle at 50% 40%, #2b1042 0, #14071f 50%, #080210 84%); }
 .glas .reveal-luna { filter: brightness(0) drop-shadow(0 0 10px rgb(255 47 168 / 0.8)) drop-shadow(0 0 16px rgb(64 252 255 / 0.5)); }
 .glas.open .reveal-luna { filter: drop-shadow(0 14px 22px rgb(0 0 0 / 0.5)); }
-.glas .reveal-rays { inset: -6%; border-radius: 0; background: url("../skins/darioglasfaser/img/halo.svg?v=17") center / contain no-repeat; -webkit-mask: none; mask: none; animation-duration: 24s; }
+.glas .reveal-rays { inset: -6%; border-radius: 0; background: url("../skins/darioglasfaser/img/halo.svg?v=18") center / contain no-repeat; -webkit-mask: none; mask: none; animation-duration: 24s; }
 .glas .reveal-kicker, .glas .reveal-later { color: #ffb3dc; }
 .reveal.glas h2 { color: #ff8fd0; background-image: linear-gradient(100deg, #ff6fbf, #ffc4e8 36%, #b9a8ff 64%, #40fcff); }
 .glas .reveal-go { color: #fff; background: linear-gradient(100deg, #e20074, #b30a9c 52%, #6421df); box-shadow: 0 16px 30px -14px rgb(255 47 168 / 0.9), 0 0 0 1.5px rgb(255 176 224 / 0.65), inset 0 1px 0 rgb(255 255 255 / 0.5), inset 0 -3px 0 rgb(30 0 60 / 0.35); }
@@ -857,7 +857,7 @@ dialog.reveal[open] { display: flex; flex-direction: column; align-items: center
 .kristall.open .reveal-luna { filter: drop-shadow(0 14px 22px rgb(0 0 0 / 0.5)); }
 .hold .reveal-lights { position: absolute; inset: 0; }
 .hold.garage :is(.reveal-luna, .reveal-lights) { transform: translateY(calc((1 - var(--near)) * -7%)) scale(calc(0.66 + var(--near) * 0.34)); }
-.kristall .reveal-rays { inset: -7%; border-radius: 0; background: url("../skins/evataifun/img/halo.svg?v=17") center / contain no-repeat; -webkit-mask: none; mask: none; animation-duration: 28s; }
+.kristall .reveal-rays { inset: -7%; border-radius: 0; background: url("../skins/evataifun/img/halo.svg?v=18") center / contain no-repeat; -webkit-mask: none; mask: none; animation-duration: 28s; }
 .kristall.garage .reveal-rays { opacity: calc(var(--near) * 0.75); transition: none; }
 .kristall .reveal-kicker, .kristall .reveal-later { color: #ffd98a; }
 .reveal.kristall h2 { font-size: clamp(1.6rem, 8.2vw, 2.4rem); color: #ffd98a; background-image: linear-gradient(100deg, #fff1cf, #f9bc55 34%, #ff9cc4 68%, #ffd3e4); }

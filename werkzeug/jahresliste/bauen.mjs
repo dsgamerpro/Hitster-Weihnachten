@@ -3,7 +3,7 @@
 //   hinweise    data/hinweise.txt: Songs, zu denen Wikidata ein Jahr nennt, das noch niemand bestätigt hat
 //   automatisch dasselbe ohne die von Hand entschiedenen, zum Messen
 //   pruefliste  Einträge, zu denen 5-frueher.py gezielt nach einer älteren Fassung sucht
-import { fullKey } from './js/yearbook.js';
+import { fullKey, parseBook } from './js/yearbook.js';
 import { norm, baseTitle, mainArtist, bareArtist, isOtherVersion } from './js/years.js';
 
 const load = (f) => { try { return JSON.parse(read(`jahresliste/daten/${f}`)); } catch { return {}; } };
@@ -119,14 +119,21 @@ for (const [id, song] of Object.entries(songs)) {
 // Zwei Songs mit gleichem Namen vom selben Interpreten: nur als Hinweis
 for (const [k, v] of book) if (v.clash) { hints.set(k, Math.min(...v.clash)); book.delete(k); }
 
-// Von Hand entschiedene Songs gehen vor: jahr|titel|interpret, „-“ statt Jahr streicht den Eintrag
-for (const line of read('jahresliste/entschieden.txt').split('\n')) {
-  if (mode === 'automatisch') break;
-  if (!line || line[0] === '#') continue;
-  const [y, t, a] = line.split('|');
-  for (const n of a.split(' ~ ')) {
-    const k = fullKey({ t, a: n });
-    if (y === '-') { book.delete(k); hints.delete(k); } else book.set(k, { y: Number(y) });
+// Dazu kommen bestätigte Hinweise (nur wo die Datenbanken nichts Sicheres haben), Karneval und von Hand Entschiedenes. Die letzten beiden gehen vor
+if (mode !== 'automatisch') {
+  for (const [k, y] of parseBook(read('jahresliste/bestaetigt.txt'))) if (!book.has(k)) book.set(k, { y });
+  for (const file of ['karneval.txt', 'entschieden.txt']) {
+    for (const line of read(`jahresliste/${file}`).split('\n')) {
+      if (!line || line[0] === '#') continue;
+      const [y, titles, names] = line.split('|'); // „-“ statt Jahr streicht den Eintrag
+      const all = file === 'karneval.txt' ? titles.split(' ~ ').filter((t) => !isOtherVersion(t)) : [titles];
+      for (const t of all) {
+        for (const a of names.split(' ~ ')) {
+          const k = fullKey({ t, a });
+          if (y === '-') { book.delete(k); hints.delete(k); } else book.set(k, { y: Number(y) });
+        }
+      }
+    }
   }
 }
 

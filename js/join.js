@@ -1,17 +1,17 @@
 // Bildschirm „Mitspielen“: Code eingeben, Name und Bild wählen, warten, bis der Gastgeber startet.
 // Verteilt danach, was vom Gastgeber kommt: Warteraum, Partie oder Siegerehrung.
-import * as guest from './guest.js?v=17';
-import * as party from './party.js?v=17';
-import * as sp from './spotify.js?v=17';
-import { openFinale } from './finale.js?v=17';
-import { claim, celebrate } from './reward.js?v=17';
-import { cleanCode } from './net.js?v=17';
-import { chooseFace, faceEl, resolveFace, loadAccount, spotifyFace, onAccount, me, saveMe } from './faces.js?v=17';
-import { playerColor } from './game.js?v=17';
-import { drawOffer } from './like.js?v=17';
-import { sound } from './sound.js?v=17';
-import { nice, drawRoomCode } from './room.js?v=17';
-import { $, fx, h, icon, toast, ask, keepAwake, plural, openSheet, closeSheet } from './ui.js?v=17';
+import * as guest from './guest.js?v=18';
+import * as party from './party.js?v=18';
+import * as sp from './spotify.js?v=18';
+import { openFinale } from './finale.js?v=18';
+import { claim, celebrate } from './reward.js?v=18';
+import { cleanCode } from './net.js?v=18';
+import { chooseFace, faceEl, resolveFace, loadAccount, spotifyFace, onAccount, me, saveMe } from './faces.js?v=18';
+import { playerColor } from './game.js?v=18';
+import { drawOffer } from './like.js?v=18';
+import { sound } from './sound.js?v=18';
+import { nice, drawRoomCode } from './room.js?v=18';
+import { $, fx, h, icon, toast, ask, keepAwake, plural, openSheet, closeSheet } from './ui.js?v=18';
 
 const KEY = 'merryhits.gast'; // { code, at, in: noch dabei, host: Name }: Nach einem Neuladen geht es ohne Nachfrage weiter
 const BACK = 12 * 3600_000;   // so lange steht „Zurück in die Runde“ im Hauptmenü

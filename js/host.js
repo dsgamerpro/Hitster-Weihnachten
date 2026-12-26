@@ -11,13 +11,13 @@
 //
 // Gastgeber kann jedes Handy werden. In jeder Nachricht steht deshalb, in welcher Amtszeit (e) und von wem (h) sie
 // kommt. Taucht der frühere Gastgeber wieder auf, erkennt er an der höheren Amtszeit den Wechsel und spielt als Gast mit.
-import * as G from './game.js?v=17';
-import { Room, canZip, newCode, newId } from './net.js?v=17';
-import { songPieces, gameRest, heirs } from './backup.js?v=17';
-import { faceKey, resolveFace } from './faces.js?v=17';
-import { storeSaved, savedGame, clearSaved, newYear } from './play.js?v=17';
-import { calm, keepAwake } from './ui.js?v=17';
-import { onLibraryChange, checker, setYear } from './library.js?v=17';
+import * as G from './game.js?v=18';
+import { Room, canZip, newCode, newId } from './net.js?v=18';
+import { songPieces, gameRest, heirs } from './backup.js?v=18';
+import { faceKey, resolveFace } from './faces.js?v=18';
+import { storeSaved, savedGame, clearSaved, newYear } from './play.js?v=18';
+import { calm, keepAwake } from './ui.js?v=18';
+import { onLibraryChange, checker, setYear } from './library.js?v=18';
 
 export const PROTO = 2;      // ändert sich, wenn alte und neue Fassung nicht mehr zusammenpassen
 const KEY = 'merryhits.raum';
