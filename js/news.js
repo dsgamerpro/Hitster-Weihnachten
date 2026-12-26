@@ -2,7 +2,8 @@
 // Seite zum Durchwischen, das Neueste zuerst. Zu geht das Fenster dann erst mit dem Knopf auf der letzten Seite.
 //
 // Bei jeder neuen Version gehört hier ein Eintrag dazu: VERSION erhöhen (dieselbe Zahl wie in ?v=…) und die
-// Neuerungen in NEWS eintragen. Die Logiktests schlagen an, wenn eins davon fehlt.
+// Neuerungen in NEWS eintragen. Die Logiktests schlagen an, wenn eins davon fehlt. Soll eine Version still kommen, bleibt
+// ihre Liste leer: Dann geht für sie kein Fenster auf.
 // Zu sehen ist davor immer eine 1: Aus 17 wird „Version 1.17“. Intern bleibt es bei der ganzen Zahl, denn daran
 // erkennen auch ältere Versionen auf anderen Handys, dass es etwas Neues gibt (lookForUpdate).
 import { $, h, icon, calm, onClosed, openSheet, sheetOpen } from './ui.js?v=19';
@@ -18,11 +19,7 @@ export const label = (v) => `1.${v}`;
  *   { skin, title, text, free }            eigene Seite mit großem Bild. free: beide Texte, falls der gesperrte Skin hier schon frei ist
  */
 export const NEWS = {
-  19: [
-    ['music', 'Noch mehr Karneval', '177 bekannte Karnevalssongs mehr haben ein festes Jahr, auch Live-Fassungen und Remixe.'],
-    ['search', 'Willi Ostermann im Original', 'Rund 50 Lieder von 1909 bis 1935, die meisten nach den Nummern der alten Schellackplatten datiert.'],
-    ['check', 'Neue Quelle aus Köln', 'Das Liederarchiv der Akademie för uns kölsche Sproch hat beim Prüfen geholfen. Zwölf ältere Jahre sind korrigiert.'],
-  ],
+  19: [], // nur neue Karnevalsjahre, auf Wunsch ohne Fenster
   18: [
     ['music', 'Karneval gründlich geprüft', 'Über 3.000 Karnevals- und Partysongs neu abgeglichen, von Bläck Fööss und Höhner bis Mickie Krause.'],
     ['check', 'Doppelt so viele feste Jahre', 'Über 20.000 Songs haben jetzt ein geprüftes Jahr. Deine Playlists übernehmen es von selbst.'],
@@ -136,7 +133,7 @@ function next() {
 /** Erster Start nach einem Update: alles Verpasste zeigen. Liefert true, wenn das Fenster aufgegangen ist. */
 export function newsDue() {
   const from = last();
-  if (from >= VERSION) { remember(); return false; }
+  if (from >= VERSION || !pages(from).length) { remember(); return false; } // nichts verpasst oder nur stille Versionen
   if (sheetOpen()) return false;
   openNews(from, true);
   return true;

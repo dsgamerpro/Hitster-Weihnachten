@@ -229,7 +229,7 @@ Neue Skins halten sich von selbst daran, solange ihre Deko in den Kästen von `b
 Die Versionen heißen **1.17, 1.18** und so weiter. Im Code steht davon nur die Zahl hinter dem Punkt (17, 18, …), die „1.“ setzt die App davor.
 
 1. Diese Zahl überall um eins erhöhen: `?v=…` in allen Dateien, `VERSION` in `js/skin.js` und `VERSION` in `js/news.js`.
-2. In `js/news.js` unter `NEWS` eintragen, was neu ist: kurze Punkte mit Symbol oder eine eigene Seite mit großem Skin-Bild. Beim ersten Start nach dem Update öffnet sich ein Fenster zum Durchwischen. Wer Versionen übersprungen hat, sieht alle verpassten, das Neueste zuerst. Zu geht es erst mit *Alles klar* auf der letzten Seite. Nachlesen geht unter *Einstellungen → Was ist neu?*.
+2. In `js/news.js` unter `NEWS` eintragen, was neu ist: kurze Punkte mit Symbol oder eine eigene Seite mit großem Skin-Bild. Beim ersten Start nach dem Update öffnet sich ein Fenster zum Durchwischen. Wer Versionen übersprungen hat, sieht alle verpassten, das Neueste zuerst. Zu geht es erst mit *Alles klar* auf der letzten Seite. Nachlesen geht unter *Einstellungen → Was ist neu?*. Soll eine Version ohne Fenster kommen, bekommt sie eine leere Liste (`19: []`).
 3. Ändert sich, was die Handys einander schicken: `PROTO` in `js/host.js` erhöhen.
 
 Liegt auf der Webseite schon eine neuere Version, bietet das Hauptmenü sie zum Laden an.
