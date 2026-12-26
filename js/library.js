@@ -1,8 +1,8 @@
 // Musikauswahl: gespeicherte Playlists, an- und abgewählte Songs, geprüfte Erscheinungsjahre.
 // Alles liegt nur auf diesem Gerät (localStorage).
-import * as sp from './spotify.js?v=19';
-import { YearChecker, useSpotify, useHints, baseTitle, norm } from './years.js?v=19';
-import { loadBook, bookYear, hintYear, fullKey } from './yearbook.js?v=19';
+import * as sp from './spotify.js?v=20';
+import { YearChecker, useSpotify, useHints, baseTitle, norm } from './years.js?v=20';
+import { loadBook, bookYear, hintYear, fullKey } from './yearbook.js?v=20';
 
 const LS_LISTS = 'merryhits.playlists';
 const LS_YEARS = 'merryhits.jahre';
@@ -47,13 +47,14 @@ export const selectedPlaylist = () => getPlaylist(state.sel) || state.lists[0] |
 /**
  * Welches Jahr gilt? Zuerst zählt, was ihr selbst eingetragen habt, dann die geprüfte Jahresliste, dann die Prüfung im Netz.
  * song: { id, t, a, s }. st: manual, ok, fix, unsure oder open (noch nicht geprüft). list: Das Jahr steht in der Jahresliste.
+ * book: bei eigenen Jahren das aus der Jahresliste, falls sie den Song kennt.
  */
 export function yearInfo(song) {
   const key = keyOf(song);
   const rec = years[song.id];
-  if (fixed[key]) return { y: fixed[key][0], st: 'manual' };
-  if (rec && rec[1] === 'manual') return { y: rec[0], st: 'manual' };
   const y = bookYear(key);
+  if (fixed[key]) return { y: fixed[key][0], st: 'manual', book: y };
+  if (rec && rec[1] === 'manual') return { y: rec[0], st: 'manual', book: y };
   if (y) return { y, st: !song.s || Math.abs(song.s - y) <= 1 ? 'ok' : 'fix', list: true };
   if (rec) return { y: rec[0], st: rec[1] };
   return { y: song.s || null, st: 'open' };
@@ -192,7 +193,7 @@ export function resetYear(song) {
 /** Alle Songs einer Playlist mit Jahr als Text, zum Prüfen oder Aufheben: Titel, Interpret, Jahr, Stand, Jahr bei Spotify, ISRC */
 export function yearReport(list) {
   const word = { ok: 'geprüft', fix: 'korrigiert', unsure: 'unsicher', open: 'offen', manual: 'von uns' };
-  const rows = list.songs.map((s) => { const { y, st, list: listed } = yearInfo(s); return [s.t, s.a, y || '', listed ? `${word[st]} (Liste)` : word[st], s.s || '', s.i || ''].map((x) => String(x).replace(/[\t\n]/g, ' ')).join('\t'); });
+  const rows = list.songs.map((s) => { const { y, st, list: listed, book } = yearInfo(s); return [s.t, s.a, y || '', listed ? `${word[st]} (Liste)` : book && book !== y ? `${word[st]} (Liste sagt ${book})` : word[st], s.s || '', s.i || ''].map((x) => String(x).replace(/[\t\n]/g, ' ')).join('\t'); });
   return [`# ${list.name}, ${list.songs.length} Songs`, ['# Titel', 'Interpret', 'Jahr', 'Stand', 'Spotify', 'ISRC'].join('\t'), ...rows].join('\n');
 }
 

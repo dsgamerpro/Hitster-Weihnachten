@@ -1,10 +1,10 @@
 // Bildschirm „Musikauswahl“: Playlists hinzufügen, auswählen, aufklappen, Songs an- und abwählen.
-import * as sp from './spotify.js?v=19';
-import * as lib from './library.js?v=19';
-import { extractSpotifyPlaylistId, extractSpotifyId, isSpotifyShortLink } from './common.js?v=19';
-import { $, h, icon, cover, toast, ask, openSheet, closeSheet, plural } from './ui.js?v=19';
-import { openYearSheet } from './year-sheet.js?v=19';
-import { norm } from './years.js?v=19';
+import * as sp from './spotify.js?v=20';
+import * as lib from './library.js?v=20';
+import { extractSpotifyPlaylistId, extractSpotifyId, isSpotifyShortLink } from './common.js?v=20';
+import { $, h, icon, cover, toast, ask, openSheet, closeSheet, plural } from './ui.js?v=20';
+import { openYearSheet } from './year-sheet.js?v=20';
+import { norm } from './years.js?v=20';
 
 const FILTERS = [
   ['all', 'Alle'],
@@ -248,7 +248,7 @@ function buildSongs(id) {
 // ---------------------------------------------------------------- Jahr von Hand ändern
 
 function editYear(s) {
-  const { y, st, list } = lib.yearInfo(s);
+  const { y, st, list, book } = lib.yearInfo(s);
   const spotify = s.s ? ` Bei Spotify steht ${s.s}.` : '';
   openYearSheet({
     song: s, y,
@@ -257,7 +257,7 @@ function editYear(s) {
       ok: list ? 'Geprüft: Das Jahr steht in der Jahresliste der App.' : 'Geprüft: Mehrere Angaben stimmen überein.',
       fix: `${list ? 'Aus der geprüften Jahresliste der App.' : 'Korrigiert.'} Bei Spotify steht ${s.s}, das ist aber nur das Jahr des Albums.`,
       unsure: y ? `Unsicher: Die Quellen sind sich nicht einig.${s.s !== y ? spotify : ''} Weißt du es genau, trag es hier ein.` : 'Zu diesem Song war kein Jahr zu finden. Er kommt erst dran, wenn du eins einträgst.',
-      manual: `Von euch festgelegt.${spotify}`,
+      manual: `Von euch festgelegt.${book && book !== y ? ` In der geprüften Jahresliste der App steht ${book}.` : spotify}`,
     }[st],
     save: (year) => { lib.setYear(s, year); toast(`Gemerkt: „${s.t}“ ist von ${year}.`); },
     reset: st === 'manual' ? () => { lib.resetYear(s); toast('Die App prüft das Jahr wieder selbst.'); } : null,

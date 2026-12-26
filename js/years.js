@@ -8,7 +8,7 @@
 //   der App bei), Apple Music und Spotify selbst (gibt es den Song auch auf einem älteren Album?).
 // Jede Quelle verteilt Vertrauen auf Jahre, so viel, wie sie im Test verdient hat. Reicht es zusammen nicht für ein
 // eindeutiges Ergebnis, gilt der Song als „unsicher“. Fällt eine Quelle aus, springen die anderen ein.
-import { sleep } from './common.js?v=19';
+import { sleep } from './common.js?v=20';
 
 const MB_URL = 'https://musicbrainz.org/ws/2';
 const IT_URL = 'https://itunes.apple.com/search';
@@ -289,7 +289,8 @@ class Busy extends Error { constructor(wait = 0) { super('busy'); this.wait = wa
  * nicht, hat sie erst einmal Ruhe, und die Prüfung läuft ohne sie weiter.
  */
 export class Source {
-  constructor(gap, { tries = 2, pause = 1500, rest = 60_000 } = {}) { Object.assign(this, { gap, tries, pause, rest }); this.tail = Promise.resolve(); this.last = 0; this.bad = 0; this.until = 0; }
+  /** limit: so viele Absagen hintereinander, bis die Quelle Ruhe hat. Keine Antwort zählt strenger, dann fehlt meist das Netz. */
+  constructor(gap, { tries = 2, pause = 1500, rest = 60_000, limit = 3 } = {}) { Object.assign(this, { gap, tries, pause, rest, limit }); this.tail = Promise.resolve(); this.last = 0; this.bad = 0; this.until = 0; }
   get asleep() { return Date.now() < this.until; }
   /** Ergebnis von fn oder null, wenn die Quelle nicht zu erreichen ist. */
   async ask(fn) {
@@ -303,8 +304,9 @@ export class Source {
         this.bad += 1;
         if (e.wait > 5000) { this.until = Date.now() + e.wait; return null; }
         this.cut = !(e instanceof Busy); // keine Antwort, also wohl kein Netz
-        if (this.bad >= 3) { this.until = Date.now() + this.rest * Math.min(8, this.bad - 2); return null; }
-        await sleep(e instanceof Busy ? this.pause * (i + 1) : 600);
+        const limit = this.cut ? 3 : this.limit;
+        if (this.bad >= limit) { this.until = Date.now() + this.rest * Math.min(8, this.bad - limit + 1); return null; }
+        await sleep(this.cut ? 600 : this.pause * Math.min(i + 1, 3));
       }
     }
     return null;
@@ -323,7 +325,8 @@ export class Source {
   }
 }
 const lanes = {
-  mb: new Source(1100, { tries: 4, pause: 1200, rest: 30_000 }), // MusicBrainz erlaubt eine Anfrage pro Sekunde
+  // MusicBrainz erlaubt eine Anfrage pro Sekunde. Ist dort viel los, lehnt es jede zweite ab („gleich noch einmal“): Dranbleiben lohnt sich
+  mb: new Source(1100, { tries: 7, pause: 1100, rest: 30_000, limit: 9 }),
   isrc: new Source(1100, { tries: 3, pause: 1200, rest: 30_000 }), // kommt nur dran, wenn die Suche nicht antwortet
   wd: new Source(1000, { tries: 1 }),
   it: new Source(3200, { pause: 8000 }), // Apple erlaubt rund 20 Anfragen pro Minute
@@ -431,7 +434,7 @@ export async function checkSong(song) {
  * onResult(song, { y, st }) kommt für jeden geprüften Song, onChange() bei jedem Fortschritt.
  */
 export class YearChecker {
-  constructor({ onResult, onChange, check = checkSong } = {}) {
+  constructor({ onResult, onChange, check = checkSong, later = 45_000 } = {}) {
     this.onResult = onResult || (() => {});
     this.onChange = onChange || (() => {});
     this.check = check;
@@ -442,6 +445,10 @@ export class YearChecker {
     this.quiet = false;     // während einer Partie: nur, was gerade gebraucht wird
     this.wanted = new Set();
     this.fails = 0;
+    this.later = later;     // so lange warten, bis Songs noch einmal drankommen, bei denen eine Quelle fehlte (ms)
+    this.late = [];
+    this.tries = new Map(); // Song-ID → wie oft schon nachgeholt
+    this.timer = 0;
   }
 
   get active() { return this.queue.length > 0 || this.running > 0; }
@@ -477,6 +484,7 @@ export class YearChecker {
 
   remove(ids) {
     const drop = new Set(ids);
+    this.late = this.late.filter((s) => !drop.has(s.id));
     this.queue = this.queue.filter((s) => {
       if (!drop.has(s.id)) return true;
       this.known.delete(s.id);
@@ -499,6 +507,15 @@ export class YearChecker {
     while (this.running < 3 && this.queue.length && !this.offline && (!this.quiet || this.wanted.has(this.queue[0].id))) this.work(this.queue.shift());
   }
 
+  /** Eine Quelle war nicht zu erreichen und das Jahr ist deshalb unsicher: später noch einmal, höchstens dreimal. */
+  postpone(song) {
+    const n = (this.tries.get(song.id) || 0) + 1;
+    if (n > 3) return;
+    this.tries.set(song.id, n);
+    this.late.push(song);
+    if (!this.timer) this.timer = setTimeout(() => { this.timer = 0; this.add(this.late.splice(0)); }, this.later);
+  }
+
   async work(song) {
     this.running += 1;
     try {
@@ -506,6 +523,7 @@ export class YearChecker {
       this.fails = 0;
       this.known.delete(song.id);
       this.onResult(song, r);
+      if (r.part) this.postpone(song);
     } catch {
       this.fails += 1;
       this.queue.push(song); // später nochmal

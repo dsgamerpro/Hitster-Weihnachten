@@ -16,6 +16,24 @@
 2014|Und die Hände gehen so...|3 Colonias ~ Die 3 Colonias
 1996|Wir sind die Haie (Remake 2008) ~ Wir sind die Haie! (Version 2013) ~ Wir sind die Haie|3 Colonias ~ Die 3 Colonias
 2014|Ich dräume met offene Auge vun dir|3 Colonias ~ Die 3 Colonias
+2000|Nur Kölsch hält uns in Schuss ~ Nur Kölsch hält uns in Schuss (Altbier mäht blöd) ~ Nur Kölsch hält uns in Schuß! (Altbier macht blöd) ~ Nor Kölsch häld uns en Schuss (Aldbier mäht blöd)|3 Colonias ~ Die 3 Colonias
+2002|D'r Schötzekünning (Irgendwann in mingem Levve) ~ D'r Schötzekünning ~ D’r Schötzekünning (Irjendwann in mingem Levve) ~ Der Schötzekünning (Irjendwann en mingem Levve)|3 Colonias ~ Die 3 Colonias
+1999|Dat letzte Kölsch|3 Colonias ~ Die 3 Colonias
+2008|Et Muss ja nit immer d'r Karneval sein ~ Et muss jo nit immer der Karneval sin|3 Colonias ~ Die 3 Colonias
+2010|Stelle Naach|3 Colonias ~ Die 3 Colonias
+1996|Kann dat dat Vera|3 Colonias ~ Die 3 Colonias
+2005|Die Fröschelche ~ Die Fröschelchen ~ Die Fröschelcher 1|3 Colonias ~ Die 3 Colonias
+2000|In Kölle bliev keiner allein ~ En Kölle bliev keiner allein|3 Colonias ~ Die 3 Colonias
+1999|D'r Hillije Mann, Dat Künnt D'r Papa Sin ~ Der hellige Mann, dat künnt der Papa sin|3 Colonias ~ Die 3 Colonias
+2009|Sie will frei sin op ner Harley ~ Et well frei sin op ner Harley|3 Colonias ~ Die 3 Colonias
+2009|Un dann Dräume ich von dir ~ Un dann dräume ich vun dir|3 Colonias ~ Die 3 Colonias
+2012|Lasst uns Freunde sein|3 Colonias ~ Die 3 Colonias
+1996|En decke Trumm, en Quetsch un en Fleut|3 Colonias ~ Die 3 Colonias
+2003|Ich ben dä Jung us Bergheim|3 Colonias ~ Die 3 Colonias
+1996|Sommerfess in d'r Jadekolonie ~ Sommerfess en der Gaadekolonie|3 Colonias ~ Die 3 Colonias
+1993|Trudsche ~ Trudche|3 Colonias ~ Die 3 Colonias
+1981|In uns'rer Badewann do schimmb e Krokodil ~ En unser Badewann do schwemmp e Krokodil|3 Colonias ~ Die 3 Colonias
+1996|Loß mer kuschele|3 Colonias ~ Die 3 Colonias
 2019|Breaking Free ~ Breaking Free (feat. DJ Biene & DJ Kim) ~ Breaking Free (feat. Deejay Biene & DJ Kim)|Almklausi
 2006|Deine Schwester ist ein richtig geiles Luder ~ Deine Schwester ist ein richtig geiles Luder 2011|Almklausi
 2021|Der Hahn klemmt|Almklausi
@@ -67,6 +85,8 @@
 2009|Durch die Nacht|Alt Schuss
 2014|Hast'n Duda?|Alt Schuss
 2014|Du bist die Stadt|Alt Schuss
+2009|Düsseldorfer Pänz|Alt Schuss
+2014|Düsseldorf mer danke dir|Alt Schuss
 2024|08 Yaris (feat. Jay Sanon)|Aluis
 2025|100 Each|Aluis
 2024|10m² (feat. Druckluft)|Aluis
@@ -120,6 +140,12 @@
 2023|Trumpet Sounds ~ Trumpet Sounds (Bonus Track)|Aluis
 2026|Voulez-Vous e Kölsch avec moi?|Aluis
 2025|WHAT A SZN|Aluis
+2021|Danzmarieche|Aluis
+2021|Wenn Kölle danz|Aluis
+2020|Bes de Sonn opjeiht ~ Bes de Sonn opgeiht|Aluis
+2022|Strandbar|Aluis
+2023|Realität|Aluis
+2023|Föreinander doh ~ Föreinander do|Aluis
 2023|1 Million rote Rosen|Anna-Maria Zimmermann
 2018|1, 2, 3, 4: Heute Nacht da feiern wir!|Anna-Maria Zimmermann
 2013|100 % ich|Anna-Maria Zimmermann
@@ -395,6 +421,78 @@
 1993|Widderlich ~ Widderlich (Remastered 2006)|BAP ~ Niedeckens BAP
 1993|Wie die Sichel vum Mohnd|BAP ~ Niedeckens BAP
 1984|Zwesche Salzjebäck un Bier|BAP ~ Niedeckens BAP
+1979|Wahnsinn ~ Waahnsinn ~ Wahnsinn (Die Hits Von 79-95) ~ Wahnsinn (Remastered 2006) ~ Wahnsenn|BAP ~ Niedeckens BAP
+1990|Sie määt süchtig ~ Se mäht süchtig|BAP ~ Niedeckens BAP
+1982|Wellenreiter|BAP ~ Niedeckens BAP
+2008|Songs sinn Dräume ~ Songs sinn Dräume (Plugged Version) ~ Songs sin Dräum|BAP ~ Niedeckens BAP
+1996|Wie 'ne blaue Ballon|BAP ~ Niedeckens BAP
+2016|Unendlichkeit|BAP ~ Niedeckens BAP
+1999|Besser wöhr et schon ~ Besser wöhr et schon (Probesessions Elba, Mai 1998) ~ Besser wör et schon|BAP ~ Niedeckens BAP
+1993|Blonde Mohikaner|BAP ~ Niedeckens BAP
+2011|Chlodwigplatz|BAP ~ Niedeckens BAP
+1996|Bein bess ahn de Ääd ~ Bein bes an de Ääd|BAP ~ Niedeckens BAP
+1996|Asphaltpirate|BAP ~ Niedeckens BAP
+1979|Das große Schu-bi-du ~ Das große Schubidu|BAP ~ Niedeckens BAP
+1990|Domohls ~ Domols|BAP ~ Niedeckens BAP
+2011|Enn Dreidüüvelsname ~ En Dreidüüvelsname|BAP ~ Niedeckens BAP
+1979|Et neuste Testament|BAP ~ Niedeckens BAP
+1999|Fette Ratten ~ Fette Ratte|BAP ~ Niedeckens BAP
+1993|Endlich Ens Ruh' ~ Endlich ens Rauh|BAP ~ Niedeckens BAP
+1999|Du kapiers et nit ~ Do kapiers et nit|BAP ~ Niedeckens BAP
+1986|Globus|BAP ~ Niedeckens BAP
+1990|Happy End|BAP ~ Niedeckens BAP
+1999|Josephine, sechs Uhr|BAP ~ Niedeckens BAP
+1990|Land en Sicht ~ Land en Sich|BAP ~ Niedeckens BAP
+2005|Nähxte Stadt ~ Nächste Stadt|BAP ~ Niedeckens BAP
+1993|Met Wolke Schwaade|BAP ~ Niedeckens BAP
+2008|Prädestiniert|BAP ~ Niedeckens BAP
+1980|Pardong ~ Pardon|BAP ~ Niedeckens BAP
+2008|Noh Gulu|BAP ~ Niedeckens BAP
+2001|Eddie's Radioshow ~ Eddie’s Radio Show|BAP ~ Niedeckens BAP
+2001|Irjenden Rock ’n’ Roll-Band ~ Irjenden Rock'n'Roll-Band ~ Irgenden Rock’n’Roll Band|BAP ~ Niedeckens BAP
+1999|Miss Samantha’s Exclusiv‐Discount‐Jeschenkbotik (Ur‐Version, Probesessions Elba, Mai 1998) ~ Miss Samantha’s Exclusiv‐Discount‐Jeschenkboutik ~ Miss Samantha's Exclusiv-Discount-Geschenkboutik|BAP ~ Niedeckens BAP
+1981|Südstadt verzäll nix|BAP ~ Niedeckens BAP
+1982|Zehnter Juni|BAP ~ Niedeckens BAP
+1982|Wenn et Bedde sich lohne däät ~ Wenn et Bedde sich lohne dät|BAP ~ Niedeckens BAP
+1981|Wo mer endlich Sommer hann ~ Wo mer endlich Sommer han|BAP ~ Niedeckens BAP
+1982|Wie 'ne Stein|BAP ~ Niedeckens BAP
+1988|Stadt im Niemandsland ~ Stadt em Niemandsland|BAP ~ Niedeckens BAP
+1984|Zofall un 'e janz klei bessje Glöck ~ Zofall un e ganz klei bessche Glöck|BAP ~ Niedeckens BAP
+2011|Un donoh ess dä Karneval vorbei ~ Un donoh es der Karneval vörbei|BAP ~ Niedeckens BAP
+2011|Woröm dunn ich mir dat eijentlich ahn? ~ Woröm dun ich mir das eigentlich aan?|BAP ~ Niedeckens BAP
+2016|Vision vun Europa ~ F Vision vun Europa|BAP ~ Niedeckens BAP
+2016|Zeitverschwendung|BAP ~ Niedeckens BAP
+2016|Sankt Florian ~ F Sankt Florian|BAP ~ Niedeckens BAP
+2004|Absolut ziellos|BAP ~ Niedeckens BAP
+2011|All the Young Dudes|BAP ~ Niedeckens BAP
+1999|Allerletzte Chance|BAP ~ Niedeckens BAP
+1996|Amok|BAP ~ Niedeckens BAP
+2001|Die Moritat vun Jan un Griet|BAP ~ Niedeckens BAP
+2008|Dä letzte Winter em letzte Kreech ~ Der letzte Winter em letzte Kreeg|BAP ~ Niedeckens BAP
+2004|Die Welt ess jrausam ~ De Welt es grausam|BAP ~ Niedeckens BAP
+2004|Einfach ussortiert ~ Einfach uszortiert|BAP ~ Niedeckens BAP
+2004|Et ess vorbei ~ Et es vörbei|BAP ~ Niedeckens BAP
+1988|Flüchtig|BAP ~ Niedeckens BAP
+2004|Ein für allemohle ~ Ein för allemole|BAP ~ Niedeckens BAP
+1982|Du kanns zaubre ~ Do kanns zaubere|BAP ~ Niedeckens BAP
+2008|Duude Bloome ~ Dude Blome|BAP ~ Niedeckens BAP
+2004|Jedenfalls vermess|BAP ~ Niedeckens BAP
+2011|Karl-Heinz|BAP ~ Niedeckens BAP
+2011|Immerhin|BAP ~ Niedeckens BAP
+2004|Jedanke em Treibsand ~ Gedanke em Treibsand|BAP ~ Niedeckens BAP
+1993|Hoffnungslos hin|BAP ~ Niedeckens BAP
+2001|Istanbul|BAP ~ Niedeckens BAP
+1999|Jede Draum jedräump ~ Jede Draum gedräump|BAP ~ Niedeckens BAP
+2008|Magdalena (weil Maria hatt ich schon) ~ Magdalena (weil Maria hatte ich schon)|BAP ~ Niedeckens BAP
+2011|Keine Droppe mieh ~ Keine Droppe mih|BAP ~ Niedeckens BAP
+2001|Mau Mau|BAP ~ Niedeckens BAP
+2011|Niemohls ~ Niemols|BAP ~ Niedeckens BAP
+1999|Nie zo spät ~ Nie zo späd|BAP ~ Niedeckens BAP
+2009|Millione Meile|BAP ~ Niedeckens BAP
+1993|Queen vun dä Ihrestrooss ~ Queen vun der Ihrestroß|BAP ~ Niedeckens BAP
+2001|Noh Zahle mohle ~ Noh Zahle mole|BAP ~ Niedeckens BAP
+1999|Widder su'ne Sonndaachmorje ~ Widder su ne Sonndagmorge|BAP ~ Niedeckens BAP
+2004|Unger Linde in Berlin ~ Unger Linde, en Berlin|BAP ~ Niedeckens BAP
 2004|Anmoderation|Bernd Stelter
 2017|Ausgeh'n|Bernd Stelter
 1999|Camping|Bernd Stelter
@@ -486,6 +584,44 @@
 2026|Der Mann met däm Hoot|Björn Heuser
 2016|Spitze vum Dom: Köln Marathon Song|Björn Heuser
 2015|Jubiläumsmarsch 111 Jahre (feat. Chor der Bürgergarde blau-gold)|Björn Heuser
+2014|Frohe Weihnacht leev Mamm ~ Fruhe Weihnaach, leev Mamm|Björn Heuser
+2017|Südstadtnächte ~ Südstadtnääch|Björn Heuser
+2018|Niemols|Björn Heuser
+2005|Met dir|Björn Heuser
+2017|Leeven Häns ~ Leeve Häns|Björn Heuser
+2017|Jet Neues ~ Jet Neues (Radio Version)|Björn Heuser
+2020|Diamante|Björn Heuser
+2017|Schmetterling|Björn Heuser
+2018|Dofür lieb ich dich ~ Doför lieb ich dich|Björn Heuser
+2018|Wunder|Björn Heuser
+2023|Mer fange der Wind|Björn Heuser
+2018|Vürm Opstonn|Björn Heuser
+2024|Nie janz weg ~ Nie ganz weg|Björn Heuser
+2023|Noch ens Kind sin|Björn Heuser
+2018|Körnerstross|Björn Heuser
+2018|Letzte Odemzoch ~ Letzte Odemzog|Björn Heuser
+2018|Wolke|Björn Heuser
+2023|Zwei Ringe us Jold ~ Zwei Ringe us Gold|Björn Heuser
+2023|Kölle singt zor Weihnachtszick ~ Kölle singk zor Weihnachtszigg|Björn Heuser
+2023|Zweite Weihnachtsdaach ~ Zweite Weihnachtsdag|Björn Heuser
+2018|Zweite Chance|Björn Heuser
+2017|Meddendren|Björn Heuser
+2023|Et fünfte Kääzje ~ Et fünfte Kääzche|Björn Heuser
+2023|Weihnachtsmann|Björn Heuser
+2023|Neues Johr, neues Jlöck ~ Neues Johr, neues Glöck|Björn Heuser
+2022|Veezich Winter|Björn Heuser
+2023|Zofredde alt|Björn Heuser
+2017|Wie schön do bes|Björn Heuser
+2023|Zwesche de Johr|Björn Heuser
+2024|Satt vüür Jlöck ~ Satt vür Glöck|Björn Heuser
+2024|Einmol em Johr ~ Eimol em Johr|Björn Heuser
+2017|Loss mich trecke|Björn Heuser
+2017|Breef ahn mieh Levve ~ Breef an mi Levve|Björn Heuser
+2024|Die jeilste Johre ~ Die geilste Johre|Björn Heuser
+2017|Verjiss nie woher do küss ~ Vergess nie woher do küss|Björn Heuser
+2003|Ihrefeld läv|Björn Heuser
+2007|Jede Naach|Björn Heuser
+2011|Schloflos|Björn Heuser
 1987|... endlich frei!|Bläck Fööss
 2020|50 Johr|Bläck Fööss
 1983|Achterbahn|Bläck Fööss
@@ -597,9 +733,9 @@
 1986|Party-Service|Bläck Fööss
 1982|Schötzefess|Bläck Fööss
 2018|Su schön wie augenblecklich|Bläck Fööss
-1992|Tarzan|Bläck Fööss
+1991|Tarzan|Bläck Fööss
 2000|Unsere  Stammbaum ~ Unsere Stammbaum (with WDR Funkhausorchester)|Bläck Fööss
-2003|Wenn mir Kölsche singe|Bläck Fööss
+2001|Wenn mir Kölsche singe|Bläck Fööss
 1987|Wochenplan|Bläck Fööss
 1987|Äppel, Nöß un Marzipan ~ Äppel, Nöss und Marzipan|Bläck Fööss
 2007|Ävver bitte, bitte met Jeföhl ~ Ävver bitte bitte met Jeföhl (Krätzje Version)|Bläck Fööss
@@ -619,6 +755,77 @@
 2019|Sing mich noh Hus|Bläck Fööss
 2016|Schön dat mir noch zosamme sin|Bläck Fööss
 1975|Wenn De Sonn Schön Schingk|Bläck Fööss
+1985|Et Stina muss 'ne Mann han ~ Et Stina muss ene Mann han|Bläck Fööss
+1974|Leev Linda Lou|Bläck Fööss
+1977|Rita Schnell|Bläck Fööss
+1977|Sirtaki|Bläck Fööss
+1970|Rievkooche Walzer ~ Rievkooche-Walzer ~ Rievkoche Walzer ~ Rievkoochewalzer|Bläck Fööss
+1983|Polterovend|Bläck Fööss
+1996|Wenn et Leech usjing em Roxy ~ Wenn et Leech usjeiht em Roxy|Bläck Fööss
+1986|Kölle am Rhing|Bläck Fööss
+1994|Mir Kölsche|Bläck Fööss
+2004|Rut un wiess ~ Rut und wiess ~ Rud un wieß|Bläck Fööss
+2006|Loss mer singe|Bläck Fööss
+2005|Mir sin die Weltmeister vum Rhing|Bläck Fööss
+2004|Schäl Sick ~ Schäl Sick 1|Bläck Fööss
+1977|Loss mer jet Schunkele|Bläck Fööss
+2011|Am Ovend wood jesunge ~ Am Ovend woodt gesunge|Bläck Fööss
+1980|Anglerleed|Bläck Fööss
+2006|An üch darf ich nit denke|Bläck Fööss
+1981|Danzschull|Bläck Fööss
+2010|Danke ~ Danke (Zutjes aan) ~ Danke (Zutjes)|Bläck Fööss
+1998|De Scheffschöckelbremsermeisterprüfung|Bläck Fööss
+1985|Drachenfels|Bläck Fööss
+1980|De Pänz sin us dem Hus ~ De Pänz sin us dem Huus|Bläck Fööss
+1977|Engelbät ~ Engelbäät|Bläck Fööss
+1986|Herman the German|Bläck Fööss
+2016|Schön dat mer noch zosamme sin (with WDR Funkhausorchester) ~ Schön dat mir noch zosamme sin ~ Schön, dat mer noch zesamme sin|Bläck Fööss
+1996|Alles dringk jetz Knollegold ~ Alles dringk jetz Knollejold ~ Alles drink jetz Knollegold|Bläck Fööss
+1996|D'r decke Pitter ~ D´r decke Pitter ~ Der Decke Pitter|Bläck Fööss
+1979|Et Wohrzeiche vun Kölle ~ Et Wohrzeichen vun Kölle|Bläck Fööss
+1982|Am A***h der Welt ~ Am Arsch der Welt|Bläck Fööss
+1985|Vür'm Hus do blös d'r Wind ~ Vürm Huus do blös der Wind|Bläck Fööss
+1985|Kutt erop! Kutt erop! Kutt erop!|Bläck Fööss
+2000|Kriesch Doch Nit|Bläck Fööss
+1983|Leeve Klös ~ Leeve Klöös|Bläck Fööss
+2014|Wenn doch jede Daach Weihnachte wör ~ Wenn doch jede Dag Weihnachte wör|Bläck Fööss
+1979|Annemie ich kann nit mih|Bläck Fööss
+1980|Alfons dä Ampmann|Bläck Fööss
+1986|Bei de Buure|Bläck Fööss
+1996|Au yes Marie|Bläck Fööss
+2016|7000 Treuemärkche ~ 7000 Treuemärkcher|Bläck Fööss
+2011|Bliev noch jet|Bläck Fööss
+1985|Bruno|Bläck Fööss
+1987|Bonn – Bonn – Bonn|Bläck Fööss
+1983|Copa Cabana ~ Copacabana|Bläck Fööss
+1981|Computer|Bläck Fööss
+2011|Bliev cool, Mann!|Bläck Fööss
+1982|D’r Minsch muss singe Schlof han ~ Der Minsch muss singe Schlof han|Bläck Fööss
+2016|Dann häs de mich|Bläck Fööss
+1979|Dä Manni us Ossheim|Bläck Fööss
+2008|Dä ein säät su, dä andere su ~ Dä ein säht su, dä andre su|Bläck Fööss
+2016|Dä Labbes|Bläck Fööss
+1985|Dem Schmitz sing Frau es durchjebrannt ~ Däm Schmitz sing Frau es durchgebrannt|Bläck Fööss
+2022|E Levve donoh|Bläck Fööss
+1998|En d’r Südstadt jeiht et Leech aan ~ En der Südstadt geiht et Leech aan|Bläck Fööss
+2016|Et jit esu vill Leeder ~ Et gitt esu vill Leeder|Bläck Fööss
+1982|He, du an dä Quetsch ~ He do an dä Quetsch|Bläck Fööss
+1982|Fahrrad ~ Fahrradd|Bläck Fööss
+1983|Finanzamp|Bläck Fööss
+1986|Halt mich feß ~ Hald mich fess|Bläck Fööss
+1982|Hausmann|Bläck Fööss
+2011|Güle Güle|Bläck Fööss
+1985|Hein (Le Mont St. Michel)|Bläck Fööss
+1985|Idole|Bläck Fööss
+1981|Horoskop|Bläck Fööss
+2011|Karussell|Bläck Fööss
+2011|Kölle es cool|Bläck Fööss
+2004|Katharina Henot|Bläck Fööss
+1978|Weia oweia|Bläck Fööss
+1984|Sporthall|Bläck Fööss
+1981|Schäle Schäng ~ Schääle Schäng|Bläck Fööss
+1981|Wenn dann de Musik spillt|Bläck Fööss
+1985|Schöne Bescherung|Bläck Fööss
 2026|Danz met mir (1 2 3 4)|Bohei
 2025|Jlitzer|Bohei
 2026|Kölsch em Anjebot|Bohei
@@ -684,6 +891,9 @@
 2020|Wunder ~ Wunder (Ein Million Wunder)|Boore ~ De Boore
 2021|1000 Nächte, 1000 Träume|Boore ~ De Boore
 2016|Was wäre wenn|Boore ~ De Boore
+1999|De weet mät jetzz de Lampe us ~ Dä weet mät jetzz de Lampe us ~ Dä Weed mät jetzz de Lampe us ~ Dä Weet mät jetz de Lampe us ~ Dä Weet mät jetzz die Lampe us ~ Der Weet mäht jetz de Lampe us|Boore ~ De Boore
+2001|Et Schlösselleed ~ Et Schlössel-Leed|Boore ~ De Boore
+2018|So oder su ~ Su oder su|Boore ~ De Boore
 2024|14. Juli|Brings
 2004|A Beautiful Day ~ A Beautyful Day|Brings
 2011|Adios|Brings
@@ -792,6 +1002,63 @@
 1991|Zwei Zoote  Minsche|Brings
 2002|Äschermittwochmorje ~ Äschermittwochmorje (single edit)|Brings
 2022|Mir sin Kölsche|Brings
+2016|Wenn et dunkel weed ~ Wenn et dunkel weed - Café Cologne Edit|Brings
+1993|Dat is alles ~ Dat es alles|Brings
+1991|Am Engk vun d'r Wieße Ling ~ Am Engk vun dä wieße Ling|Brings
+2003|90 Johr|Brings
+1992|Et ränt en d'r Rhing ~ Et rähnt en der Rhing|Brings
+1992|Glück un Leid ~ Glöck un Leid|Brings
+1992|Et is Schluß ~ Et es Schluss|Brings
+1997|Keine Fröhling in Kalk ~ Keine Fröhling en Kalk|Brings
+1992|Kattowitz|Brings
+2008|Immer Widder|Brings
+1991|Levve - Yasamak (Ali)|Brings
+1992|Op Tour|Brings
+1992|Nix för lau|Brings
+2011|Scheissejal ~ Scheißegal|Brings
+2003|Willkumme in Kölle ~ Wellkumme en Kölle|Brings
+2012|Leise rieselt der Schnee ~ F Leise rieselt der Schnee (Cocain)|Brings
+2005|Dich verjess ich nie ~ Dich verjesse ich nie ~ Dich vergess' ich nie|Brings
+2012|Pitter un Marie ~ Pitter und Marie|Brings
+2014|Alle in die Disco|Brings
+2014|Der Deserteur|Brings
+1993|Amsterdam|Brings
+1993|Du wills immer dat ~ Do wells immer dat ...|Brings
+2003|För nix ze fies|Brings
+1997|Fünf|Brings
+2005|Drieß jet drop|Brings
+2008|Endlich Sommer|Brings
+1999|Et Wasser vum Rhing|Brings
+2003|E pa Wöder för et Hätz ~ E paar Wööder för et Hätz|Brings
+2011|Do hin|Brings
+2003|Himmel Blau|Brings
+2005|Ich fahr...|Brings
+2004|Han ich dir jesaht ~ Han ich dir gesaht|Brings
+2016|Indianerland|Brings
+1997|Handvoll ze fresse|Brings
+1993|Hoffnungslos|Brings
+2008|Kombibad ~ Kombibadd|Brings
+1991|Letzte Naach|Brings
+2005|Koot oder lang|Brings
+1993|Loss di Maske falle ~ Loss de Maske falle|Brings
+1999|Loß jet vun dir hüre|Brings
+2003|Layla|Brings
+2007|Loss dir nix jefalle ~ Loss dir nix gefalle|Brings
+2011|Nüssele ~ Nüsele|Brings
+2004|Ne helle Stän ~ Ne helle Stään|Brings
+2014|Mer sin en Insel|Brings
+2008|Muttersproch|Brings
+2005|Stäne sinn ~ Stääne sinn|Brings
+1991|Schinnestrang|Brings
+2014|Schötzefess|Brings
+2005|Spring|Brings
+2014|Unsre Draum ~ Unse Draum|Brings
+2008|Verliebt ~ Verlieb|Brings
+2011|Wunderbar|Brings
+2003|Wohin?|Brings
+2013|Uns Weihnachtsshow|Brings
+1999|Zweite Chance|Brings
+1999|Zu dir ~ Zu dir (Bei dich)|Brings
 2011|Achterbahn|Cat Ballou
 2021|Alles bunt|Cat Ballou
 2018|Alles perfekt|Cat Ballou
@@ -878,6 +1145,11 @@
 2018|WWW|Cat Ballou
 2013|Zom Jlöck|Cat Ballou
 2016|Zosamme sin mir nit allein|Cat Ballou
+2014|De jroße Welt ~ F De große Welt|Cat Ballou
+2015|Immer wieder ~ Immer widder|Cat Ballou
+2011|Kokusnuss ~ Kokosnuss|Cat Ballou
+1981|Wenn mir zwei des Morjens opstonn ~ Wenn mir zwei des Morgens opstonn|Colonia Duett
+2000|Kölsche Mädche sin jefährlich ~ Kölsche Mädcher sin gefährlich|Colör
 2009|10 Meter geh’n|Cöllner
 2014|Angelina|Cöllner
 2008|Dann jonn de Lampe ahn (Mädchen mit den traurigen Augen) ~ Dann jonn de Lampe ahn|Cöllner
@@ -915,6 +1187,15 @@
 2011|Zacka Zacka|Cöllner
 2017|Zwoa Herzen (Ösi-Kölsch Version)|Cöllner
 2014|Ich luur op mih Kölle|Cöllner
+2018|Uns Sproch es Heimat|Cöllner
+2015|Hey Mädche|Cöllner
+2011|Ävver Mer Blieve|Cöllner
+2011|Fröher Wor Alles vill Schöner|Cöllner
+1983|Camelle us Cölle ~ Camelle us Kölle|Eilemann-Trio
+1988|Oh de Colonia|Eilemann-Trio
+1980|Si Si, Olé, Alaaf|Eilemann-Trio
+1981|Bau dingem Auto d'r Motor us ~ Bau dingem Auto der Motor us|Eilemann-Trio
+1961|Das Hätt' Ja Noch Viel Schlimmer Kumme Künne ~ Dat hätt jo noch viel schlemmer kumme künne|Eilemann-Trio
 2006|Immer wenn du vör m'r stehst ~ Immer wenn Du vör mir stehst ~ Immer wenn Du vür m’r stehst|De Fetzer
 2010|Samba Sandra|De Fetzer
 1995|Schatzemann|De Fetzer
@@ -926,6 +1207,7 @@
 2017|Wieder in der Altstadt|De Fetzer
 2013|Dat is uns janz ejal|De Fetzer
 2009|Fründe Ston zesamme|De Fetzer
+1993|Kumm dunn widder laache ~ Kumm, dun widder laache|De Fetzer
 2025|Et Lävve kütt vür' m Dud|fiasko
 2026|Klein Fünkche Hoffnung|Höösch ~ The Höösch
 2023|Et ärme Dier|Höösch ~ The Höösch
@@ -1103,6 +1385,14 @@
 2022|Zo Hus|Domstürmer
 2019|Övverdosis Jlöck|Domstürmer
 2021|Wann häs do|Domstürmer
+2021|De Fleech|Domstürmer
+2013|Naturbeklopp|Domstürmer
+2012|Frei sin un fleeje ~ Frei sin un fleege|Domstürmer
+2012|Strosse en Kölle|Domstürmer
+2020|Nur Zesamme ~ Nor zesamme|Domstürmer
+2012|Op Jöck|Domstürmer
+2012|Hallo Hallo (Kneipen-Version) ~ Hallo Hallo|Domstürmer
+2018|Alles em Fluss nit ~ Alles em Fluss|Domstürmer
 2026|11 von 11|Druckluft
 2021|Alaaf ~ Alaaf (Radio Edit)|Druckluft
 2026|Amore & Goodbye|Druckluft
@@ -1117,6 +1407,8 @@
 2026|Irjendwer wach? (feat. Druckluft)|Eldorado
 2025|Annalena|Eldorado
 2019|Cabrio|Eldorado
+2019|Verlieb' Dich nie (Thekenmädche)|Eldorado
+2018|1,2 oder 3 (Kein Ende)|Eldorado
 1973|Auf einmal ist man fünfzig|Ernst Neger
 1952|Heile, heile Gänsje|Ernst Neger
 1964|Humbta-Tätärä ~ Humbta Tatard ~ Humpta tätärä|Ernst Neger
@@ -1130,12 +1422,57 @@
 2017|Schwerelos|Fiasko
 2019|Immer wenn et Naach weed|Fiasko
 2022|Anita|Fiasko
+2015|Su sin mir ~ Su sin mir (Version 2016)|Fiasko
+2018|För Dich ~ För Dich (Pänz Version)|Fiasko
+2021|Kaffee in Paris ~ Kaffee en Paris|Fiasko
+2023|Hätze sin rut|Fiasko
+2020|Flaschenpost (feat. Felix Hohleich) ~ Flaschenpost|Fiasko
+2024|Jeckstase|Fiasko
+2022|Bliev|Fiasko
+2024|Eine Daach wie domols ~ Eine Dag wie domols|Fiasko
+2023|Zohus|Fiasko
+2014|Danze ~ Danze (Partymix)|Fiasko
+2024|Himmel un Ääd|Fiasko
+2024|Leider widder eskaliert|Fiasko
+2022|Rambazamba|Fiasko
+2022|För immer un iwig|Fiasko
+2022|Wie 'ne Draum ~ Wie ene Draum|Fiasko
+2022|Zesamme allein|Fiasko
+2022|Widdersinn|Fiasko
+2024|Bröder|Fiasko
+2024|Zesamme|Fiasko
+2024|Wenn mir all nor Engel wöre|Fiasko
+2024|Räänboge|Fiasko
+2024|Kölsch|Fiasko
 2010|Jawoll mein Schatz|Filue
 2008|Kleine süße Maus|Filue
 2008|Wenn et Trömmelche widder spillt|Filue
 2009|Wenn ich einmal groß bin|Filue
 2012|Wer gibt die nächste Runde?|Filue
 2004|Övverall wo mir Kölsche sin|Filue
+2015|Em Veedel brennt noch Licht ~ Em Veedel brennt noch Leech|Filue
+1996|10 Liter Kölsch ~ 10 Litter Kölsch|Filue
+2016|Im Garten Eden|Filue
+1999|Kölle Alaaf|Filue
+2021|Loss mer levve|Filue
+1999|Fröhliche Weihnacht un 3 x Kölle Alaaf|Filue
+1998|Ävver heimjonn ~ Ävver heim gonn|Filue
+2001|Mir sin all e Stück vun Kölle ~ Mir sin all e Stöck vun Kölle|Filue
+2014|Et jitt nix op d'r Welt ~ Et gitt nix op der Welt|Filue
+1999|Mer blieve noch e Stündche|Filue
+1999|Jo uns Stadt litt am Rhing|Filue
+1999|Ap op die Couch ~ Av op de Couch|Filue
+1999|Papp un Mamm|Filue
+1999|Die Trumm ~ De Trumm|Filue
+1996|Irgendwo am Himmel|Filue
+1996|Doch mer hatten Eu.|Filue
+1996|Mir Junge he am Rhing ~ Mir Junge hee am Rhing|Filue
+1996|Hey Jung pass op|Filue
+1996|Maach Dir et Levve nit su schwer|Filue
+1999|Domols|Filue
+1996|Wat mer nit dürfe|Filue
+1999|Wat sin muss, dat muss sin|Filue
+1996|Ich hannere keine mie ~ Ich han ere keine mih|Filue
 1991|Absolut gut ~ Absolut gut (Single-Version) ~ Absolut gut (Unschulds-Version)|Frank Zander
 1982|Ach, du weißt ja nicht wie gut dir’s geht|Frank Zander
 1983|Aerobiegsam|Frank Zander
@@ -1225,7 +1562,7 @@
 2014|D.A.N.Z.E. ~ D.A.N.Z.E. (R.e.m.i.x.)|Funky Marys
 2007|Danz de janze Naach met mir|Funky Marys
 2026|Dat kölsche 1x1|Funky Marys
-2006|Die Mädche vum Rhing ~ Die Mädche vum Ring|Funky Marys
+2002|Die Mädche vum Rhing ~ Die Mädche vum Ring|Funky Marys
 2013|E Stöck vun mir|Funky Marys
 2018|En Woch lang wach|Funky Marys
 2026|Fehler|Funky Marys
@@ -1256,6 +1593,16 @@
 2025|Stadtbeben|Funky Marys
 2005|Un dat wor schön ~ Un dat wor schön (2015) ~ Un dat wor schön (Radio Edit)|Funky Marys
 2011|Zo mir oder dir|Funky Marys
+2004|Wunderbar ~ Wunderbar (Funky Walzer)|Funky Marys
+2008|Ohne dich|Funky Marys
+2009|Dä ahle Baum ~ Dä aale Baum|Funky Marys
+2009|Hätz us Stein|Funky Marys
+2009|Et deiht mer wieh ~ Et deit mer wih|Funky Marys
+2009|Janz Vun Vürre ~ Ganz vun vürre|Funky Marys
+2009|Bin ich in Frankreich ~ Ben ich in Frankreich|Funky Marys
+2009|Nur en Naach ~ Nor en Naach|Funky Marys
+2009|Wat kann dat sin|Funky Marys
+2004|La Bamba|Funky Marys
 2002|An der Ostsee küsste...|Gebrüder Blattschuss
 2002|Auf Wiedersehen du Deutsche Mark (Reggae) ~ Auf Wiedershen, du deutsche Mark|Gebrüder Blattschuss
 1977|Fritz der Flitzer ~ Fritz der Flitzer (The streak)|Gebrüder Blattschuss
@@ -1330,6 +1677,18 @@
 2013|Prima|Hanak
 2009|Sunnesching|Hanak
 2013|Wör esu|Hanak
+2013|Mer halde zesamme KEC!|Hanak
+2010|Widdersin (Heyo) ~ Widdersin ~ Widdersinn (Heyo)|Hanak
+2012|Durch de Naach ~ Durch de Naach (Vampire)|Hanak
+2016|Danze em Rään ~ Danze em Rään (Usjestöpselt)|Hanak
+2012|Durch die Naach (Vampire)|Hanak
+2018|Durch et Füer ~ Durch et Füür|Hanak
+2019|Veedel|Hanak
+2016|Pänz vum Dom|Hanak
+2016|Manchmol|Hanak
+2016|Dreijesteen en Kölle ~ Dreigesteen en Kölle|Hanak
+2016|Es nit schlimm Jim ~ Es nit schlemmn Jim|Hanak
+2016|Wunderbares Lied|Hanak
 2005|(Is This the Way to) Amarillo ~ (Is This The Way To) Amarillo [feat. Tony Christie] ~ Amarillo (Sing-a-Long)|Hermes House Band
 2004|All Come Together|Hermes House Band
 2016|Back To Brazil|Hermes House Band
@@ -1491,7 +1850,7 @@
 2007|Irgendwann (ist jeder einmal dran)|Höhner ~ De Höhner
 2021|Irjendwann sin mer uns widder ~ Irjendwann sin mer uns widder (feat. Anne Gladbach)|Höhner ~ De Höhner
 2012|IstamPool|Höhner ~ De Höhner
-2003|I’m a Part of It ~ I'm a Part of It (Ein Teil dieser Welt) ~ I'm a part of it (Naturallianz-Version)|Höhner ~ De Höhner
+2002|I’m a Part of It ~ I'm a Part of It (Ein Teil dieser Welt) ~ I'm a part of it (Naturallianz-Version)|Höhner ~ De Höhner
 1998|Jetzt geht's los ~ Jetzt geht's los (Radio Edit) ~ Jetzt geht’s los (11 + 11 Version)|Höhner ~ De Höhner
 2024|Jlöcksmomente|Höhner ~ De Höhner
 2015|Julia ~ Julia (piano)|Höhner ~ De Höhner
@@ -1519,9 +1878,9 @@
 2014|Steh auf, mach laut! ~ Steh auf, mach laut! (FC Version)|Höhner ~ De Höhner
 1996|Sulang du deine Füße unter meinen Tisch stellst ~ Solang' du deine Füsse unter meinen Tisch stellst...|Höhner ~ De Höhner
 2003|Viva Colonia (Da simmer dabei, dat is prima!) ~ Viva Colonia ~ Viva Colonia (5 Jahre Jubiläums Edition) ~ Viva Colonia (FC-Version)|Höhner ~ De Höhner
-1991|Vorbei Es Vorbei|Höhner ~ De Höhner
-1994|wann jeiht der himmel widder op|Höhner ~ De Höhner
-1994|Wann jeiht der Himmel widder pp ~ Wann jeiht dr Himmel widder op?|Höhner ~ De Höhner
+1988|Vorbei Es Vorbei|Höhner ~ De Höhner
+1990|wann jeiht der himmel widder op|Höhner ~ De Höhner
+1990|Wann jeiht der Himmel widder pp ~ Wann jeiht dr Himmel widder op?|Höhner ~ De Höhner
 1994|Wartesaal Der Träume|Höhner ~ De Höhner
 2016|Wenn et Hätz dich röf ~ Wenn et Hätz dich rööf|Höhner ~ De Höhner
 2005|Wenn nicht jetzt, wann dann? ~ Wenn nicht jetzt, wann dann? (Weltmeister Version) ~ Wenn nicht jetzt, wann dann? (Offizieller WM-Song der deutschen Handball-Nationalmannschaft)|Höhner ~ De Höhner
@@ -1535,6 +1894,52 @@
 1998|Mer stonn zo dir, FC Kölle-Hymne auf den 1. FC Köln|Höhner ~ De Höhner
 2001|Wo mir sin is Kölle|Höhner ~ De Höhner
 2020|So jung|Höhner ~ De Höhner
+1986|Kölsche Klüngel|Höhner ~ De Höhner
+2010|Ne besondere Kalender|Höhner ~ De Höhner
+2010|Weihnachtsphantasie|Höhner ~ De Höhner
+1994|Minsche wie mir|Höhner ~ De Höhner
+2008|Wann weed dat sin?|Höhner ~ De Höhner
+1987|Anna's Ananas|Höhner ~ De Höhner
+1983|Billa|Höhner ~ De Höhner
+2005|Dat Spell ~ Dat Spill|Höhner ~ De Höhner
+2012|Du bist die Schönste|Höhner ~ De Höhner
+2005|He föhl ich mich zohus ~ Hee föhl' ich mich zo Hus|Höhner ~ De Höhner
+1984|Feuerwehr|Höhner ~ De Höhner
+1986|Hinger Kölle fängk dr Dschungel an ~ Hinger Kölle fängk dr Dschungel an (Cottonfields) ~ Hinger Kölle fängk der Dschungel aan|Höhner ~ De Höhner
+1996|Ich bin immer noch Jungfrau ~ Ich ben immer noch Jungfrau|Höhner ~ De Höhner
+1994|Ich fahr' voll op dich ab ~ Ich fahr voll op dich av|Höhner ~ De Höhner
+1980|Ich ben Clown|Höhner ~ De Höhner
+1996|Bethlehem es üvverall ~ Betlehem es üvverall|Höhner ~ De Höhner
+2018|Kinderauge|Höhner ~ De Höhner
+1998|Sibbe Daach de Woch ~ Sibbe Dag de Woch|Höhner ~ De Höhner
+2018|Dat kütt mer spanisch vör ~ Dat kütt mer spanisch vür|Höhner ~ De Höhner
+2014|Zesammeston ~ Zesammestonn|Höhner ~ De Höhner
+2019|Anna Havanna 3:21 ~ Anna Havanna|Höhner ~ De Höhner
+2005|68|Höhner ~ De Höhner
+1986|Bei uns es alles klor|Höhner ~ De Höhner
+1983|Bei Wind un bei Wedder|Höhner ~ De Höhner
+2018|Bes do dann bei mir?|Höhner ~ De Höhner
+2005|Demm Rievkoochebuudbesitzersingfrauihre‐Blues ~ Dem Rievkochebude-besetzersingerfrauehre-Blues|Höhner ~ De Höhner
+1983|Dat Faaß es leer|Höhner ~ De Höhner
+1983|Danz Danz|Höhner ~ De Höhner
+2018|Dat kütt mir spanisch vür|Höhner ~ De Höhner
+1983|Dä zweihundertjöhrije Suffkopp ~ Dä zweihundertjöhrige Suffkopp|Höhner ~ De Höhner
+1990|Einsam|Höhner ~ De Höhner
+1997|Et määt einfach Spaß ~ Et mäht einfach Spass|Höhner ~ De Höhner
+2001|Et jeiht immer öm et Jeld ~ Et geiht immer öm et Geld|Höhner ~ De Höhner
+2014|Do musste durch ~ Do muss de durch|Höhner ~ De Höhner
+2001|Do kammer dran föhle ~ Do ka' mer dran föhle|Höhner ~ De Höhner
+2015|Frog mich jrad nit ~ Frog mich grad nit|Höhner ~ De Höhner
+2015|Fröher oder späder|Höhner ~ De Höhner
+1984|Et Schulze Jretche ~ Et Schulze Gretche|Höhner ~ De Höhner
+1983|Et Pitterche|Höhner ~ De Höhner
+1983|Fluhmaat|Höhner ~ De Höhner
+1996|Hillich Ovend ben ich doheim ~ Helligovend ben ich doheim|Höhner ~ De Höhner
+1996|Huus us kölsche Tön|Höhner ~ De Höhner
+1981|Jamaika|Höhner ~ De Höhner
+1984|Jeiht dat he immer su zo? ~ Geiht dat hee immer su zo?|Höhner ~ De Höhner
+2009|Jung us’m Levve ~ Jung usem Levve|Höhner ~ De Höhner
+1978|Kumm, loß dr Mot nit sinke ~ Kumm, loss der Mod nit sinke|Höhner ~ De Höhner
 2017|Alle auf Malle|Ikke Hüftgold
 2016|Alle Blau (Bella Ciao) ~ Alle Blau (DJ Edit) ~ Alle blau (Reloaded) ~ Alle Blau ~ Alle Blau (Original) ~ Alles Blau|Ikke Hüftgold
 2019|Allez Allez Allez|Ikke Hüftgold
@@ -1675,6 +2080,9 @@
 2016|Niemols|Jot Drop
 2020|Wie 'ne Magnet|Jot Drop
 2010|Zwei Apfelsinen im Haar (A Banda)|Jot Drop
+2009|Die Letzte Rund ~ De letzte Rund|Jot Drop
+2009|Ich Jon En Die Stadt ~ Ich gonn en de Stadt|Jot Drop
+2010|Der Dom drieht sich öm mich ~ Der Dom driht sich öm mich|Jot Drop
 2023|Arielle|Julian Sommer
 2025|Bax Banni|Julian Sommer
 2021|Bunga Bunga|Julian Sommer
@@ -1715,6 +2123,9 @@
 1974|Wer Weiss, Was Morgen Noch Alles Uns Blüht|Jupp Schmitz
 1966|Wie Soll Das Enden?|Jupp Schmitz
 1979|Zwei Linse op en Brett genählt|Jupp Schmitz
+1969|Em Sommer kann m'r bade ~ Em Sommer kann mer bade|Jupp Schmitz
+1971|Die Schwimmbotz ~ De Schwemmbotz|Jupp Schmitz
+1952|Wir kommen alle in den Himmel ~ Wir kommen alle, alle in den Himmel|Jupp Schmitz
 2011|(Hooray, Hooray, Hey Yo!) Ich will Dein Pirat sein|Jürgen Drews
 2025|100 Jahre gute Laune|Jürgen Drews
 1981|A Lot of Things|Jürgen Drews
@@ -1859,6 +2270,8 @@
 1936|Heidewitzka, Herr Kapitän|Karl Berbuer
 1959|Jedem Dierche Sie Pläsierche! ~ Jedem Dierche sing Pläsierche|Karl Berbuer
 1948|Trizonesien-Song ~ Trizonesian Song ~ Trizonesien-Song (Wir sind die Eingeborenen von Trizonesien)|Karl Berbuer
+1948|Wir sind die Eingeborenen von Trizonesien ~ Trizonesien-Song ~ Der Trizonesien-Song ~ Trizonesien-Lied|Karl Berbuer
+1962|Das Lahma ~ Das Lama|Karl Berbuer
 2014|Aff jeiht die wilde Fahrt|Kasalla
 2014|Alle Jläser huh|Kasalla
 2018|Alle su yeah!|Kasalla
@@ -1971,6 +2384,12 @@
 2026|Vitamin K|Kempes Feinest
 2015|Wenn du nit danze kanns ~ Wenn do nit danze kanns|Kempes Feinest
 2024|Wenn et Leech usjeiht|Kempes Feinest
+2017|Halt mich ~ Hald mich|Kempes Feinest
+2017|Springe|Kempes Feinest
+2017|Liebesleeder|Kempes Feinest
+2017|Momente|Kempes Feinest
+2017|Wat do nit weiss|Kempes Feinest
+2017|Abschiedsleed ~ Abschiedslied|Kempes Feinest
 1977|Is' dat denn nix Marie|King Size Dick
 1979|Karnevalsjeck|King Size Dick
 1980|Letzte Naach|King Size Dick
@@ -1981,6 +2400,33 @@
 2017|Dna Colonia (feat. J.P. Weber)|King Size Dick
 2016|Summernaach|King Size Dick
 2016|Dat es ming Heimat|King Size Dick
+1987|Kölle am Rhing (New York, New York) ~ Kölle am Rhing|King Size Dick
+1995|Weihnachten bei Dir|King Size Dick
+1995|Dat schönste Jeschenk ~ Dat schönste Geschenk|King Size Dick
+2009|C’est la vie leev Marie|King Size Dick
+1995|Wat es loss|King Size Dick
+1989|Leer sin de Stroße ~ Leer sin die Stroße|King Size Dick
+1995|Freut üch all|King Size Dick
+1995|Halleluja|King Size Dick
+1980|Loss mer jet schunkele|King Size Dick
+1995|Gloria|King Size Dick
+1995|Alles Weed Jold ~ Alles weed Gold|King Size Dick
+1995|Doheim|King Size Dick
+1995|Su schön wie nie ~ Su schön wie nie (You fill my days with memories)|King Size Dick
+1991|Louise|King Size Dick
+2002|Fläschje Bier ~ Fläschche Bier|King Size Dick
+2003|Jeseechter vun mir ~ Geseechter vun mir|King Size Dick
+2000|Kumm loss mer jet singe ~ 33. Kumm loss mer jet singe|King Size Dick
+1996|Trümmer-Leed|King Size Dick
+2005|Ich will Dräume ~ Ich well dräume|King Size Dick
+2007|Wann de Sonn Deef Versink|King Size Dick
+2003|Rosalie - C'est la vie|King Size Dick
+2003|Stroßebahn|King Size Dick
+2012|Samba de Cologne|King Size Dick
+2011|Hätzlich willkumme ~ Hätzlich wellkumme|King Size Dick
+1991|Ich han kein Loss|King Size Dick
+1995|Dat wor Weihnachten, wo ich su off drahn denk ~ Dat wor Weihnachte, wo ich su off dran denk|King Size Dick
+2005|Jo jede kölsche Jung (Dä schlät och ens de Trumm) ~ Jo, jede kölsche Jung|King Size Dick
 1992|Aber schön muss sie sein|Klaus & Klaus
 2003|Aloha Heya He ~ Aloah Heya He ~ Aloha Heya He (Extended Version) ~ Aloha Heya He (Radio Version) ~ Aloha Heya He (Sansibar-Dance Version)|Klaus & Klaus
 1984|An der Nordseeküste ~ An de Noordseeküste ~ An der Nordseeküste (2010-Version) ~ An der Nordseeküste (feat. United 4) [Party-Rock-Version] ~ An der Nordseeküste (Party-Rock-Version) ~ An der Nordseeküste (Reggae-Version) ~ An der Nordseeküste (maxi version) ~ Die Nordseeküste (Kneipenversion mit Kumpels)|Klaus & Klaus
@@ -2062,6 +2508,20 @@
 2016|Wo die Stääne sin|Klüngelköpp
 2012|Wä einmol Kölle sing Heimat nennt|Klüngelköpp
 2004|Zoröck En Kölle ~ Zoröck En Kölle (Maxi Version) ~ Zoröck en Kölle (Radio Version)|Klüngelköpp
+2010|Wenn am Himmel die Flocke danze ~ Wenn am Himmel de Flocke danze|Klüngelköpp
+2011|Karneval em Veedel|Klüngelköpp
+2011|Geld|Klüngelköpp
+2011|Sandburg|Klüngelköpp
+2011|Fründe|Klüngelköpp
+2011|Ich Will Nit Mih Waade ~ Ich well nit mih waade|Klüngelköpp
+2014|Ich kumm Heim zor Chrissnaach ~ Ich kumm heim zor Chressnaach|Klüngelköpp
+2012|Heidi|Klüngelköpp
+2007|Schicki Micki|Klüngelköpp
+2006|Ratz Fatz|Klüngelköpp
+2007|Der Clown|Klüngelköpp
+2008|Su jung|Klüngelköpp
+2009|Musik, Musik, Musik|Klüngelköpp
+2009|Hoch soll Se leben|Klüngelköpp
 2017|Jeck erst recht (Remastered 2022) ~ Jeck erst recht|Kokolores
 2022|Schubidu|Kokolores
 2015|Düsseldorfer Mädchen|Kokolores
@@ -2077,6 +2537,31 @@
 1992|Schau mir in die Augen ~ Schau mir in die Augen (Party Version)|Kolibris ~ Die Kolibris
 2001|Sirtaki met Claudia ~ Sirtaki Mit Claudia|Kolibris ~ Die Kolibris
 1992|Wenn die Jecke widder trecke|Kolibris ~ Die Kolibris
+1994|En Pappnas, e Kölsch un e Mädche|Kolibris ~ Die Kolibris
+1992|Denn wenn et Trömmelche Jeiht (Party Version) ~ Denn wenn et Trömmelche jeiht ~ Denn wenn et Trömmelche geiht|Kolibris ~ Die Kolibris
+1992|Dat es d'r kölsche Fastelovend ~ Dat es der kölsche Fastelovend|Kolibris ~ Die Kolibris
+1992|Bei uns am Rhing|Kolibris ~ Die Kolibris
+2005|Jeck sin, laache, Musik maache|Kolibris ~ Die Kolibris
+1999|Junge usem Levve|Kolibris ~ Die Kolibris
+1994|Die Frau Schmitz un die Frau Latz|Kolibris ~ Die Kolibris
+1999|D'r Höhner Kebap ~ Der Höhner Kebap|Kolibris ~ Die Kolibris
+1993|Mer han noch Loss|Kolibris ~ Die Kolibris
+1992|Wenn Ich d'r Dom nit sin ~ Wenn ich der Dom nit sinn|Kolibris ~ Die Kolibris
+1994|Wenn die Blosmusik nit wör ~ Wenn de Blosmusik nit wör|Kolibris ~ Die Kolibris
+2008|Bumm bumm Danz ~ BummBummDanz ~ Bummbumm-Danz|Kolibris ~ Die Kolibris
+1992|Mädche häng de Fahn erus|Kolibris ~ Die Kolibris
+1992|Latänemann ~ Latäänemann|Kolibris ~ Die Kolibris
+1999|Hölle en Kölle|Kolibris ~ Die Kolibris
+1995|Em Dunkle, em Helle|Kolibris ~ Die Kolibris
+1996|Willemännche|Kolibris ~ Die Kolibris
+1996|Schötzefeß en Budapeß|Kolibris ~ Die Kolibris
+1999|Ohne Bützje läuf' nix ~ Ohne Bützche läuf nix|Kolibris ~ Die Kolibris
+1994|Lass Mal Von Dir Hören|Kolibris ~ Die Kolibris
+1996|Du häs mir mi Hätz jeklaut ~ Do häs mir mi Hätz geklaut|Kolibris ~ Die Kolibris
+1994|Südamerika Oder Leever Südsee|Kolibris ~ Die Kolibris
+1994|Kei Mädche Es Su Leev Wie Du ~ Kei Mädche es su leev wie do|Kolibris ~ Die Kolibris
+1996|Bei d'r mamm doheim ~ Bei der Mamm doheim|Kolibris ~ Die Kolibris
+1994|De Schönste Johre|Kolibris ~ Die Kolibris
 2024|Alles für die Liebe|Kuhl un de Gäng
 2019|Bes et Leech usjeiht|Kuhl un de Gäng
 2025|Dreimol vun Hätze (Kölle Alaaf)|Kuhl un de Gäng
@@ -2094,6 +2579,12 @@
 2021|Rut un Wiess|Kuhl un de Gäng
 2026|Safe hab ich Bock auf Karneval|Kuhl un de Gäng
 2012|Su|Kuhl un de Gäng
+2013|Ich han dich jän ~ Ich han dich gään|Kuhl un de Gäng
+2014|Et Eng vum Johr (Auld Lang Syne)|Kuhl un de Gäng
+2019|Kummer Mer Drieve Et Bunt ~ Kumm, mer drieven et bunt|Kuhl un de Gäng
+2019|Hey Jupp|Kuhl un de Gäng
+2019|Pulverfass|Kuhl un de Gäng
+2013|Kölscher Muezzin ~ F Kölscher Muezzin|Köbes Underground
 1994|Alles hät en Zick|L.S.E.
 1992|Arsch huh - Zäng ussenander I ~ Arsch huh - Zäng ussenander!|L.S.E.
 1996|Champignon ~ Chamiognon|L.S.E.
@@ -2124,6 +2615,12 @@
 1992|Sein lassen|L.S.E.
 1992|Stinkefinger|L.S.E.
 1996|Tommihawk|L.S.E.
+1992|Leck ens am Asch ~ Leck ens am Aasch|L.S.E.
+1992|Dräume|L.S.E.
+1992|Trudi|L.S.E.
+1992|Em Wald|L.S.E.
+1992|Loss mich falle|L.S.E.
+1992|Stänekrank ~ Stäänekrank|L.S.E.
 2024|1,2,3 Feuerwehr|Lorenz Büffel
 2023|100 Liter Bier ~ 100 Liter Bier (feat. DJ Juanjo)|Lorenz Büffel
 2017|Abriss Charlie (Gib Dir) ~ Abriss Charlie ~ Abriss Charlie (Gib Dir) (DJ Ostkurve edit) ~ Abriss Charlie (Gib Dir) (DJ Ostkurve radio edit)|Lorenz Büffel
@@ -2194,6 +2691,17 @@
 2023|Et gilt et Brauchtum zo bewahre (feat. Joachim Wüst, Klimpermännche Thomas Cüpper, J.P. Weber, Zwei Hillije & Lucky Kids)|Ludwig Sebus
 2025|Damengarde Marsch|Ludwig Sebus
 2024|Die wiesse Duuv|Ludwig Sebus
+1961|Am Ostermann-Brunne ~ Am Ostermann-Brunnen|Ludwig Sebus
+2002|Bei d'r schwazze Madonna ~ Bei d'r schwazze Madonna (Radio Version) ~ Bei der schwatze Madonna (en der Koffergass)|Ludwig Sebus
+1976|Och Verwandte, dat sin Minsche|Ludwig Sebus
+1976|Ne miese Lade|Ludwig Sebus
+1968|Wat e paar Bein|Ludwig Sebus
+1981|Uns kölsche Siel|Ludwig Sebus
+2024|Süpers Häns|Ludwig Sebus
+2008|Romanisch kölsche Kirche stonn|Ludwig Sebus
+1997|Wähl' 112, die Feuerwehr ~ Wähle 112, die Feuerwehr|Ludwig Sebus
+1975|Tünnes un Schäl|Ludwig Sebus
+2008|Romanisch kölsche Kirche|Ludwig Sebus
 2020|Nit mieh janz su knusprig|Ludwig Sebus & Ludwig Sebus Fanclub ~ Ludwig Sebus
 2018|Abenteuerleed|Lupo
 2018|Claudia|Lupo
@@ -2212,6 +2720,17 @@
 2017|Niemols still|Lupo
 2016|Schöne Frau|Lupo
 2026|Unjeckbar|Lupo
+2015|Jespenster|Lupo
+2015|Ohne dich|Lupo
+2020|Rhing eraf ~ Rhing erav|Lupo
+2015|Fründe|Lupo
+2015|Stärker als allein|Lupo
+2015|Antwort|Lupo
+2015|Danzmarie|Lupo
+2020|Kölsch un Kabänes|Lupo
+2015|Sommer|Lupo
+2022|Hätz em Sale|Lupo
+2021|Et Ärme Dier|Lupo
 1993|Aber jetzt die Hände hoch|Mainzer Hofsänger
 1993|Hundert volle Gläser|Mainzer Hofsänger
 1982|Karneval|Mainzer Hofsänger
@@ -2241,10 +2760,42 @@
 2010|Mäht Nix|Marie-Luise Nikuta ~ Marie Luise Nikuta
 2009|Ne Grümmel in dr Tröt ~ Ne Grümmel en dr Tröt|Marie-Luise Nikuta ~ Marie Luise Nikuta
 2014|Social jeck - kunterbunt vernetzt|Marie-Luise Nikuta ~ Marie Luise Nikuta
-1979|Strassenbahn-Song|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1978|Strassenbahn-Song|Marie-Luise Nikuta ~ Marie Luise Nikuta
 2007|Uns Kulturkamelle|Marie-Luise Nikuta ~ Marie Luise Nikuta
 2008|Unser Fastelovend - himmlisch jeck (Mottolied 2008/2009) ~ Unser Fastelovend - himmlisch jeck|Marie-Luise Nikuta ~ Marie Luise Nikuta
 2013|Zokunf - mer spingkse wat kütt|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1978|Straßenbahn-Song ~ Stroßebahn-Song|Marie-Luise Nikuta ~ Marie Luise Nikuta
+2006|Mir all sin Kölle|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1983|Uns Stadt heißt Colonia ~ Uns Stadt heiss Colonia|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1977|E paar Grosche för Ihs ~ E Paar Grosche Für Ies ~ E paar Grosche för Ies|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1986|Einmol em Johr (Janz Kölle dräump) ~ Eimol em Johr ~ Einmol em Johr ~ Einmol im Johr|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1984|Loss m'r levve, un levve losse ~ Loos m’r levve, un levve losse ~ Loss mer levve un levve losse ~ Loss mer levve un levve looße|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1997|Wenn dat et Chreßkindche süht ~ Wann dat et Chresskindche süht|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1991|Et kütt, wie et kütt|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1975|Wenn de Engelcher Ens Fastelovend Fiere|Marie-Luise Nikuta ~ Marie Luise Nikuta
+2002|Klaaf und Tratsch op kölsche Aat ~ Klaaf un Tratsch op Kölsche Aat|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1981|Wenn ich dich nit hätt ~ Wenn Ich Dich Nit Hät|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1977|Kölsche Fasteloovend ~ Kölsche Fastelovend ~ Kölsche Fastelovend (Mer fiere Fastelovend)|Marie-Luise Nikuta ~ Marie Luise Nikuta
+2010|Danke, Bläck Fööss|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1973|Ich Hann Dich, Un Du Häs Mich ~ Ich han dich - un do häs mich|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1989|Hereinspaziert, Hereinspaziert (Zur Grössten Schau Der Welt)|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1992|Entweder m'r hät et, oder m'r hät et nit ~ Entweder mer hät et, oder mer hät et nit|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1983|Kölle Alaaf!|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1987|Colonia feiert Feste ~ Colonia feiert Feste (Kölle Alaaf)|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1991|Fastelovend sin m’r all jet jeck ~ Fastelovend sinn mr all jet jeck ~ Em Fastelovend sin mer all jet jeck|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1992|Sinfonie en Doll|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1996|Sparwalzer|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1980|Ich han ne Jung us Kölle|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1983|Dä Aldermaat em Hätze vun Kölle ~ Der Aldermaat em Hätze vun Kölle|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1986|D'r Willi hät 'ne Schlips an ~ Der Willy hät ne Schlips an|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1976|Nemm Mich, Wie Ich Ben|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1986|Fastelovend in Kölle ~ Fastelovend en Kölle|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1985|Marieche, Marieche|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1974|Kölsch, Kölsch, Kölsch|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1997|Fastelovend un d'r Dom ~ Fastelovend un der Dom|Marie-Luise Nikuta ~ Marie Luise Nikuta
+2006|Zwei Mädche us Kölle ~ Zwei Mädcher us Kölle|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1983|Wenn m’r alles sage täte ~ Wann mer alles sage däte|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1976|Rockefeller (Wat Uns Fehlt, Dat Es Ene...) ~ Rockefeller (Wat uns fählt, dat es ene ...)|Marie-Luise Nikuta ~ Marie Luise Nikuta
 2025|Bei uns in Kölle|Marita Köllner
 2010|Bleibtreusee|Marita Köllner
 2015|Böse Mädchen ~ Böse Mädchen (Mallorca Version)|Marita Köllner
@@ -2569,6 +3120,10 @@
 2022|Wohin do jeihs|Miljö
 2016|Wolkeplatz|Miljö
 2020|Zigg zoröck|Miljö
+2021|Schenk vum Lävve en ~ Schenk vum Levve en|Miljö
+2020|Wurm em Ohr|Miljö
+2017|Muus un Katz|Miljö
+2021|Büdcheliebe ~ Büdchenliebe|Miljö
 2015|10 Tage Rich ~ 10 Tage Rich (feat. Moe Mitchell)|Mo-Torres
 2018|24 7|Mo-Torres
 2018|4 Wände|Mo-Torres
@@ -2673,6 +3228,7 @@
 2020|Zuhause|Mo-Torres
 2016|Ärmste Sau der Welt|Mo-Torres
 2023|Übertrieben schön|Mo-Torres
+2024|Rakete|Mätropolis
 2009|1000 und 1 Nacht (Zoom!)|Nico Schwanz
 2013|Marmor, Stein und Eisen bricht|Nico Schwanz
 2009|Nur mit dir|Nico Schwanz
@@ -2889,6 +3445,69 @@
 1992|Wo es uns Heimat|Paveier ~ De Paveier
 2026|Zinter Klös|Paveier ~ De Paveier
 1991|Ävver met ner Quetsch ~ Ävver met e ner Quetsch|Paveier ~ De Paveier
+2005|Jo su sin mir Kölsche Jecke ~ Jo su sin mir Kölsche Jecke (Radio-Edit)|Paveier ~ De Paveier
+2004|Rosalie|Paveier ~ De Paveier
+1983|Ich nemm d’r Dom met ~ Ich nemm der Dom met|Paveier ~ De Paveier
+2005|Kölsche Näächte die sin lang ~ Kölsche Nächte die sin lang ~ Kölsche Nääch, die sin lang|Paveier ~ De Paveier
+2004|Düxer Strandclub|Paveier ~ De Paveier
+1999|De Kneip es leer|Paveier ~ De Paveier
+1987|Staats es d’r Bock ~ Staats es der Bock|Paveier ~ De Paveier
+1991|Hinger de Stäne ~ Hinger de Stääne|Paveier ~ De Paveier
+2016|Wor et nur ne Draum ~ Wor et nor ene Draum|Paveier ~ De Paveier
+1996|Rashida|Paveier ~ De Paveier
+2000|Un de Zäng Sage Tschüss|Paveier ~ De Paveier
+1991|Blue Jeans|Paveier ~ De Paveier
+2003|Driess drop|Paveier ~ De Paveier
+1993|Forell à la Mademoiselle|Paveier ~ De Paveier
+1996|Kumm liehn mer ens di Schnüßje ~ Kumm, liehn mir ens di Schnüssche|Paveier ~ De Paveier
+1994|Kenns Du dat Jeföhl (2009 digital remaster) ~ Kenns du dat Jeföhl ~ Kenns do dat Geföhl|Paveier ~ De Paveier
+2000|Unger d'r Sonn ~ Unger der Sonn|Paveier ~ De Paveier
+2000|Nur danze kann se nit ~ Nor danze kann se nit|Paveier ~ De Paveier
+1993|Wenn ich mieh Hätz verlier ~ Wann ich mi Hätz verlier|Paveier ~ De Paveier
+2006|Woröm löss Du uns he allein ~ Woröm lööß do uns hee allein|Paveier ~ De Paveier
+2008|Wenn et Chresskind op uns Ääd kütt ~ Wann et Chresskind op uns Ääd kütt|Paveier ~ De Paveier
+2001|Su vill Stääne|Paveier ~ De Paveier
+1996|Lang schon vorbei|Paveier ~ De Paveier
+2016|Dä ärme Schniemann ~ Dä ärme Schneimann|Paveier ~ De Paveier
+2011|Wenn im Ovve et Holz knack ~ Wenn em Ovve et Holz knack|Paveier ~ De Paveier
+2016|Dä ahle Mann ~ Dä aale Mann|Paveier ~ De Paveier
+1995|Dä Sepp, dä Depp|Paveier ~ De Paveier
+1995|Dat es Kölle|Paveier ~ De Paveier
+2002|20 lange Johre|Paveier ~ De Paveier
+1991|En d'r Maathall Morjens öm vier ~ En der Maathall morgens öm vier|Paveier ~ De Paveier
+2000|Guten Morgen|Paveier ~ De Paveier
+2016|Du löss mich nit loss ~ Do lööß mich nit loss|Paveier ~ De Paveier
+2010|Ens einmol donevve benemme|Paveier ~ De Paveier
+1994|Herring’s Düres|Paveier ~ De Paveier
+2006|Existentiell|Paveier ~ De Paveier
+1994|Jambo|Paveier ~ De Paveier
+2006|Ich komme gleich|Paveier ~ De Paveier
+1989|Jlockeklang ~ Glockeklang|Paveier ~ De Paveier
+2006|Hück will ich dir d’r Himmel schenke ~ Hügg well ich dir der Himmel schenke|Paveier ~ De Paveier
+1993|Ich will widder heim ~ Ich well widder heim|Paveier ~ De Paveier
+1995|Möd unger'm Tannebaum|Paveier ~ De Paveier
+1994|Love heißt Liebe|Paveier ~ De Paveier
+1995|Kleine Hampelmann|Paveier ~ De Paveier
+2012|Kurve Kriegen|Paveier ~ De Paveier
+2002|Keine Liegen mehr zu kriegen|Paveier ~ De Paveier
+1993|Loss mich dräume|Paveier ~ De Paveier
+1993|Leeve kleine Printemann|Paveier ~ De Paveier
+2006|Kumm hück Naach zo mir ~ Kumm hügg Naach zo mir|Paveier ~ De Paveier
+2000|Kölle uns Heimat|Paveier ~ De Paveier
+2006|Spätzünder ~ Spädzünder|Paveier ~ De Paveier
+2016|Schlof schön|Paveier ~ De Paveier
+1994|Trümmerfrau|Paveier ~ De Paveier
+2002|Wenn du allein bes ~ Wann do allein bes|Paveier ~ De Paveier
+2012|Wat Es Kunst ~ Wat es Kuns|Paveier ~ De Paveier
+2002|Wä will schon in d’r Himmel ~ Wä well schon en der Himmel|Paveier ~ De Paveier
+1995|Oh Maria hilf|Paveier ~ De Paveier
+2009|Spill noch einmol dat Leed ~ Spill noch eimol dat Leed|Paveier ~ De Paveier
+2006|Stina|Paveier ~ De Paveier
+1991|Nä wat es dat he schön ~ Nä, wat es dat hee schön|Paveier ~ De Paveier
+2016|Ohne dich|Paveier ~ De Paveier
+2016|Walli, Walli|Paveier ~ De Paveier
+2002|Wä will schon en d' Himmel|Paveier ~ De Paveier
+2000|Stroßecafé|Paveier ~ De Paveier
 2008|[EM-Party-Hits - football's coming home] ; EM Party Hits - football's coming home ~ EM Party Hits [EM-Party-Hits] - ohne England fahren wir zur EM|Peter Wackel
 2008|Adios Amor|Peter Wackel
 2016|All die geilen Jahre|Peter Wackel
@@ -2963,6 +3582,11 @@
 2021|Vorbei|Planschemalöör
 2026|Wo sind die Freaks?|Planschemalöör
 2021|Wääch noh Huss|Planschemalöör
+2019|Fähnche em Wind|Planschemalöör
+2019|Mambo|Planschemalöör
+2019|Halt dich an mir fess ~ Hald dich an mir fass|Planschemalöör
+2021|Mieh vun dir ~ Mih vun dir|Planschemalöör
+2021|Plansche (feat. Dan O'Clock) ~ Plansche|Planschemalöör
 2016|Dat hööt nit op|Pläsier
 2016|För dich do ~ För Dich Do (A Cappella)|Pläsier
 2018|Ihrefeld - Veedel vun Welt|Pläsier
@@ -2970,6 +3594,7 @@
 2022|Zosamme (Em Karneval)|Pläsier
 2015|Em Hätze ne Funk|Pläsier
 2016|Helde|Pläsier
+2019|Lalali-Lalalai (Schlofmötz)|Pläsier
 2016|Abkalken|Querbeat
 2021|Allein|Querbeat
 2011|Allez Olé Alaaf ~ Allez Olé Alaaf (Dance Version) ~ Allez Olé Alaaf (Radio Edit)|Querbeat
@@ -3083,13 +3708,26 @@
 2014|Wenn ich dich han|Rabaue ~ De Rabaue
 2012|Wenn uns Kölle erwaach|Rabaue ~ De Rabaue
 2025|Wer einmol he in Kölle wor ~ Wer einmol he in Kölle wor (Extended Version) ~ Wer einmol he in Kölle wor (Radio Edit) ~ Wer einmol he in Kölle wor (feat. Volker Weininger)|Rabaue ~ De Rabaue
+2014|Einfach ech ~ Einfach echt|Rabaue ~ De Rabaue
+2010|Kumm, loss m'r Singe ~ Kumm, loss mer singe|Rabaue ~ De Rabaue
+2006|Mach flöck e Dürche op ~ Maach flöck e Dürche op|Rabaue ~ De Rabaue
+2014|Ärm Sau|Rabaue ~ De Rabaue
+2011|La La Lied ~ La la Leed|Rabaue ~ De Rabaue
 2016|Ich han dat Marieche jebütz|Rockemarieche
 2017|Ovends wenn et dunkel weed|Rockemarieche
+2019|Jeckes Ding! ~ Jeck Ding|Rockemarieche
+2018|Wenn ich danz|Rockemarieche
+2014|Rockemarieche sin jeck ~ Rockemariecher sin jeck|Rockemarieche
+2019|Kölle am Rhing|Rockemarieche
+2019|Luur doch|Rockemarieche
+2019|Miau|Rockemarieche
+2019|Et es nie zo spät ~ Et es nie zo späd|Rockemarieche
+2019|Käjelstour no Prummenau|Rockemarieche ~ Peggy Sugarhill ~ Peggy Sugarhill & Rockemarieche
 2004|Allah, Sei Mir Gnädig ~ Allah, sei mir gnädig (Remake 2005)|Räuber ~ De Räuber ~ Die Räuber
 2021|Alle für Kölle|Räuber ~ De Räuber ~ Die Räuber
 2000|Alles für die Katz ~ Alles für die Katz (Partymix)|Räuber ~ De Räuber ~ Die Räuber
 1996|Am Ballermann Es Musik|Räuber ~ De Räuber ~ Die Räuber
-1995|Am Eigelstein es Musik|Räuber ~ De Räuber ~ Die Räuber
+1994|Am Eigelstein es Musik|Räuber ~ De Räuber ~ Die Räuber
 2024|Bär|Räuber ~ De Räuber ~ Die Räuber
 2007|Colonia|Räuber ~ De Räuber ~ Die Räuber
 2000|Da wa ja ma Ha da|Räuber ~ De Räuber ~ Die Räuber
@@ -3113,10 +3751,10 @@
 1996|Kumm ahn de Thek ~ Kumm ahn de Thek (Mighty Quinn)|Räuber ~ De Räuber ~ Die Räuber
 2019|Kumm loss jonn|Räuber ~ De Räuber ~ Die Räuber
 1992|Köbes|Räuber ~ De Räuber ~ Die Räuber
-1995|Kölsche Junge bütze joot|Räuber ~ De Räuber ~ Die Räuber
+1994|Kölsche Junge bütze joot|Räuber ~ De Räuber ~ Die Räuber
 1998|Kölsches Bloot|Räuber ~ De Räuber ~ Die Räuber
 2026|Künnigin vum Rhing|Räuber ~ De Räuber ~ Die Räuber
-1995|Manchmol denk ich ahn doheim|Räuber ~ De Räuber ~ Die Räuber
+1994|Manchmol denk ich ahn doheim|Räuber ~ De Räuber ~ Die Räuber
 1992|Mädel leih mir dein Herz|Räuber ~ De Räuber ~ Die Räuber
 2023|Oben Unten ~ Oben unten (Party Edit)|Räuber ~ De Räuber ~ Die Räuber
 1992|Oh waat|Räuber ~ De Räuber ~ Die Räuber
@@ -3145,11 +3783,75 @@
 2013|Meine Kleine|Räuber ~ De Räuber ~ Die Räuber
 2011|Nubbeldanz|Räuber ~ De Räuber ~ Die Räuber
 2011|Boogie Woogie und Beethoven|Räuber ~ De Räuber ~ Die Räuber
+2004|Ding Auge|Räuber ~ De Räuber ~ Die Räuber
+2019|Ohne Dich (Schlof ich hück Naach nit en) ~ Ohne Dich (Schlof ich hück Naach nit in) ~ Ohne Dich (schlof ich hügg Naach nit en)|Räuber ~ De Räuber ~ Die Räuber
+2020|He am Dom ~ Hee am Dom|Räuber ~ De Räuber ~ Die Räuber
+2020|Ming janzes Levve lang ~ Mi ganz Levve lang|Räuber ~ De Räuber ~ Die Räuber
+1995|Jeck bliev Jeck|Räuber ~ De Räuber ~ Die Räuber
+2002|Kleine Trumm|Räuber ~ De Räuber ~ Die Räuber
+2003|Hück oder nie Marie ~ Hügg oder nie, Marie|Räuber ~ De Räuber ~ Die Räuber
+1995|Kölsche Jung|Räuber ~ De Räuber ~ Die Räuber
+1993|Ich sprech Kölsch|Räuber ~ De Räuber ~ Die Räuber
+1998|Oh welch ein Malör ~ Oh, welch ein Malheur|Räuber ~ De Räuber ~ Die Räuber
+1995|Mädcher Polka|Räuber ~ De Räuber ~ Die Räuber
+1993|Marie die Patie ~ Marie, die Partie|Räuber ~ De Räuber ~ Die Räuber
+2009|Sing, Kölsche Jung sing ~ Sing, kölsche Jung, sing (Sing Irish Men, Sing)|Räuber ~ De Räuber ~ Die Räuber
+1993|Wat weed sin ~ Wat weed sin (Che sara)|Räuber ~ De Räuber ~ Die Räuber
+2005|M'r nemme doch nix met ~ M'r nemme doch nix mit ~ Mer nemme doch nix met|Räuber ~ De Räuber ~ Die Räuber
+2016|Eijentlich ~ Eigentlich|Räuber ~ De Räuber ~ Die Räuber
+2008|Veedel|Räuber ~ De Räuber ~ Die Räuber
+2002|Dat jeit doch nit ~ Dat geiht doch nit|Räuber ~ De Räuber ~ Die Räuber
+1996|Am Eng|Räuber ~ De Räuber ~ Die Räuber
+1993|Bye, Bye Cherie|Räuber ~ De Räuber ~ Die Räuber
+1998|Annabell|Räuber ~ De Räuber ~ Die Räuber
+2002|Dat wor unser Veedel jestern ~ Dat wor uns Veedel gester|Räuber ~ De Räuber ~ Die Räuber
+2002|Der Präsident|Räuber ~ De Räuber ~ Die Räuber
+1996|Denk nit zuvill ~ Denk nit su vill|Räuber ~ De Räuber ~ Die Räuber
+2003|Dann es Karneval|Räuber ~ De Räuber ~ Die Räuber
+1996|Dat es ne Hammer ~ Dat es ene Hammer|Räuber ~ De Räuber ~ Die Räuber
+2005|D'r Rhing erop und erav ~ Der Rhing erop un erav|Räuber ~ De Räuber ~ Die Räuber
+1998|Dat wat dä hätt ~ Dat, wat dä hät|Räuber ~ De Räuber ~ Die Räuber
+1995|Baggersee-Reggae|Räuber ~ De Räuber ~ Die Räuber
+2012|Dat Hätz vun d'r Mamm ~ Et Hätz vun der Mamm|Räuber ~ De Räuber ~ Die Räuber
+2003|Laach doch ens|Räuber ~ De Räuber ~ Die Räuber
+2012|Immer nur op die Kleine|Räuber ~ De Räuber ~ Die Räuber
+1998|Jode Naach ~ Gode Naach|Räuber ~ De Räuber ~ Die Räuber
+1997|Himmel op d'r Äd ~ Himmel op der Ääd|Räuber ~ De Räuber ~ Die Räuber
+1996|Fiesta Colonia|Räuber ~ De Räuber ~ Die Räuber
+2001|Ich han dich immer noch jähn ~ Ich han dich immer noch gään|Räuber ~ De Räuber ~ Die Räuber
+1995|Du bes nit vun Kölle ~ Do bes nit vun Kölle|Räuber ~ De Räuber ~ Die Räuber
+1993|Ich jevv doch alles ~ Ich gevv doch alles|Räuber ~ De Räuber ~ Die Räuber
+1997|Staatse Mädcher bruch d'r Mann ~ Staatse Mädcher bruch der Mann|Räuber ~ De Räuber ~ Die Räuber
+1996|Musik, Bier un e Mädche|Räuber ~ De Räuber ~ Die Räuber
+1995|Noch e Ründche|Räuber ~ De Räuber ~ Die Räuber
+2006|Oh wat es dat schön|Räuber ~ De Räuber ~ Die Räuber
+2003|Mir singe Kölsch|Räuber ~ De Räuber ~ Die Räuber
+1993|Sellerie|Räuber ~ De Räuber ~ Die Räuber
+2012|Summerdraum ~ Sommerdraum|Räuber ~ De Räuber ~ Die Räuber
+1996|Namibia|Räuber ~ De Räuber ~ Die Räuber
+1995|Lore|Räuber ~ De Räuber ~ Die Räuber
+1998|Leever laache|Räuber ~ De Räuber ~ Die Räuber
+2005|Luur ens in mie Hätz ~ Luur ens en mi Hätz|Räuber ~ De Räuber ~ Die Räuber
+2005|Schiddi Widdi Witt|Räuber ~ De Räuber ~ Die Räuber
+2002|Pumpeleed|Räuber ~ De Räuber ~ Die Räuber
+1998|Woröm|Räuber ~ De Räuber ~ Die Räuber
+1998|Wie Du widder ussühs ~ Wie do widder ussühs|Räuber ~ De Räuber ~ Die Räuber
+1995|Wat es loss?|Räuber ~ De Räuber ~ Die Räuber
+1998|Wenn Sorje Geld wör ~ Wann Sorge Geld wör|Räuber ~ De Räuber ~ Die Räuber
+2002|Wat och passeet|Räuber ~ De Räuber ~ Die Räuber
 2013|Jünger|Schang ~ Schäng
 2018|Schöne Musik|Schang ~ Schäng
+2018|Wahnsinns Jeföhl ~ Wahnsenns Geföhl|Schang ~ Schäng
+2012|Isch liebe disch ~ Ich liebe dich|Schang ~ Schäng
+2012|Us em Levve ~ Usem Levve|Schang ~ Schäng
+2016|Piratenpolonäse (Heimatmix)|Schang ~ Schäng
+2012|Fastelovend em Blot ~ Fastelovend em Blod|Schang ~ Schäng
+2012|Jummitwist ~ Gummitwist|Schang ~ Schäng
 2021|Danzoffizier|Scharmöör
 2022|Dat jeiht nur he|Scharmöör
 2023|Scharmööre ~ Scharmöör|Scharmöör
+2019|Ming Stadt|Scharmöör
+2020|11:11|Scharmöör
 2022|Ahle Kess|Stadtrand
 2022|Alles för die Liebe|Stadtrand
 2023|En kölsches Leed|Stadtrand
@@ -3157,7 +3859,10 @@
 2021|Janz ejal|Stadtrand
 2018|Orjenal|Stadtrand
 2020|Ejal wo de bes|Stadtrand
+2019|Halver Aach|Stadtrand
 2007|Do un ich|Stefan Knittler & Fründe ~ Stefan Knittler
+2014|Himmel un Ääd|Stefan Knittler & Fründe ~ Stefan Knittler
+2006|Kumm loss mer singe|Stefan Knittler & Fründe ~ Stefan Knittler
 2026|Das Leben ist schön (feat. Laut Aber Schief) ~ Das Leben ist schön|Swinging Funfares
 2022|Der Abend vor dem Morgen danach|Swinging Funfares
 2026|Du lebst nur einmal|Swinging Funfares
@@ -3166,6 +3871,7 @@
 2025|Nie mehr Aschermittwoch ~ Nie mehr Aschermittwoch (Feierversion)|Swinging Funfares
 2019|Düsseldorfer Nächte|Swinging Funfares
 2021|Allez, Allez (Stadt mit D)|Swinging Funfares
+2012|Lasst uns Freunde sein|Swinging Funfares
 2020|Wir feiern das Leben (Mottolied 2020/2021)|Swinging Funfares & KG Regenbogen ~ Swinging Funfares
 2025|Kann mir einer sagen, wo ich gestern Abend war?|Tacheles
 2025|3 Matrosen|Tim Toupet
@@ -3248,7 +3954,12 @@
 2010|Wilde Bloome|Tommy Engel
 2016|Ze vill Jepäck|Tommy Engel
 2016|Ävver et Hätz bliev en Kölle ~ Ävver et Hätz bliev he en Kölle|Tommy Engel
+2004|Heimweh nach Köln|Tommy Engel
+2002|Do kanns zaubre ~ Do kanns zaubere|Tommy Engel
+2013|Jänsebrode ~ Gänsebrode|Tommy Engel
+2007|Verdamp lang her ~ Verdammp lang her|Tommy Engel
 1970|Matratzenball-Cha-Cha|Toni Steingass
+1950|Der schönste Platz ist immer an der Theke|Steingass-Terzett ~ Toni Steingass ~ Toni Steingass Terzett ~ Steingass Terzett ~ Das Steingass-Terzett
 1983|Ach laß mich doch in deinem Wald der Oberförster sein|Tony Marshall
 1986|Adios Amigos (Das Lied von Mexico) ~ Adioa Amigos ~ Adios Amigos (Das Lied Von Mexiko)|Tony Marshall
 1966|Aline ~ Aline (Version 2011) ~ Aline (Version 1998)|Tony Marshall
@@ -3322,12 +4033,49 @@
 1960|So schön wie du ~ So schön wie du (From "Schlager-Raketen")|Trude Herr
 1961|Tschitschibum|Trude Herr
 1961|Weil ich so sexy bin ~ Weil ich so sexy bin (mono)|Trude Herr
+1987|Manchmol ~ Manchmol (Mandy)|Trude Herr
+1987|Die Hipp vum Nümaat ~ Die Hipp vum Nüümaat (Beast Of Burden)|Trude Herr
+1987|Ich weiss jenau wat de meinz ~ Ich weiß genau, wat de meins (I Want To Know What Love Is)|Trude Herr
 2011|Ich sag nur Alaaf|Wanderer ~ De Wanderer
 2012|Nur met dir|Wanderer ~ De Wanderer
+2006|Kumm Papa (loss mer fiere) ~ Kumm Papa, loss mer fiere (Motorcycle)|Wanderer ~ De Wanderer
 2009|Uns kölsche Korps|Wicky Junggeburth
 2006|Wie kütt dä Nüggel en dä Ääpelschloot|Wicky Junggeburth
 2003|Zom Tschingderassa|Wicky Junggeburth
 1993|Eimol Prinz zo sinn in Kölle am Rhing|Wicky Junggeburth
+2008|Dat wor de Kirmes en d'r Zojaß ~ Dat wor de Kirmes en der Zoogass|Wicky Junggeburth
+2001|Am Elfte Em Elfte ~ Am Elfte em Elfte (Save The Last Dance For Me)|Wicky Junggeburth
+2005|Un wenn die janze Welt ~ Un wenn de ganze Welt|Wicky Junggeburth
+2008|Die Kölsch Lektion|Wicky Junggeburth
+2008|Mer künnte Weltstadt sin|Wicky Junggeburth
+2004|Schön bruchs de hück nit uszesinn ~ Schön bruchs de hügg nit uszesinn|Wicky Junggeburth
+2004|Ich dräume immer noch vun dir|Wicky Junggeburth
+2002|Et Jrößte, wat kann dat schon sin ~ Et Jröste, wat kann dat schon sin ~ Et Größte, wat kann dat schon sin|Wicky Junggeburth
+2008|Ich un minge Caravan|Wicky Junggeburth
+2009|Bläcke Fööss ~ Bläcke Föß|Wicky Junggeburth
+2006|Doröm loss mer noch ens op d'r Fastelovend jon ~ Doröm loss mer noch ens op der Fastelovend gonn|Wicky Junggeburth
+2008|Dä Fahrlehrer ~ Der Fahrlehrer|Wicky Junggeburth
+2005|Et Mimmelim|Wicky Junggeburth
+2002|Fräulein Angela|Wicky Junggeburth
+2002|Met Denne Han Mer Nix Ze Dun|Wicky Junggeburth
+1994|Loß se schwade, wat se welle ~ Loss se schwaade, wat se welle|Wicky Junggeburth
+1995|Endlich es et widder su wick ~ Endlich es et widder su wigg|Wicky Junggeburth
+2001|Wo Et Jet Ömsönz Jitt ~ Wo et jet ömsöns jitt ~ Wo et jet ömsöns gitt|Wicky Junggeburth
+2001|Wemmer Fuffzich Weed ~ We' mer fuffzig weed|Wicky Junggeburth
+2001|Ajuja un Alaaf|Wicky Junggeburth
+2001|Sulang bei uns en Kölle Fastelovend weed jefiert ~ Su lang bei uns en Kölle Fastelovend weed gefiert|Wicky Junggeburth
+2001|Fundbüro ~ Fundbüro (Amboss-Polka)|Wicky Junggeburth
+2001|Do es sie Aap vum Baum erafjefalle ~ Do es die Aap vum Baum eravgefalle|Wicky Junggeburth
+1993|Einmol Prinz zo sin ~ Eimol Prinz zo sin|Wicky Junggeburth
+1995|Ävver singe, danze, schlucke ~ Ävver singe, danze, schlecke|Wicky Junggeburth
+1993|Jecke Sache met zomache dat es Karneval ~ Jecke Saache metzemaache, dat es Karneval (Babicka)|Wicky Junggeburth
+1999|Wenn die Ahl dann op Schluffe kütt ~ Wenn die Aal dann op de Schluffe kütt|Wicky Junggeburth
+1997|Dat hammer vun d'r Mmam jeliert ~ Dat ha' mer vun der Mamm geliert|Wicky Junggeburth
+2000|Mir kölsche Jecke|Wicky Junggeburth
+1996|Fastelovend bei uns am Rhing|Wicky Junggeburth
+1994|Kölle ming Stadt am Rhing|Wicky Junggeburth
+2015|Dat jit et alles jetz em Internet ~ Dat gitt et alles jetz em Internet|Wicky Junggeburth
+1998|Apeelsine-Funke-Marsch ~ Appelsine-Funke-Marsch|Wicky Junggeburth
 1936|Heimweh nach Köln ~ Heimweh nach Köln (Ich mööch zo Foß noh Kölle gon)|Willi Ostermann
 1929|Ich trinke auf dein Wohl|Willi Ostermann
 1929|Ich trinke auf dein Wohl, mein Schatz|Willi Ostermann
@@ -3397,6 +4145,12 @@
 1960|Wenn dieses Lied ein Schlager wird|Willy Millowitsch
 1964|Wir Sind Alle Kleine Sünderlein ~ Wir sind alle kleine Sünderlein ('s war immer so) ~ Sind Alle Kleine Sünderlein|Willy Millowitsch
 1971|Kölsche Jung|Willy Millowitsch
+1985|Der treue Husar|Willy Millowitsch
+1969|Ne Besuch em Zoo ~ Ne Besuch im Zoo ~ Ene Besuch 1 em Zoo|Willy Millowitsch
+1991|Wenn Dat Wötche "Wenn" Nit Wör ~ Wenn dat Wöödche "wenn" nit wör|Willy Millowitsch
+1982|Dat sin vum Ferke de Schnüssger... ~ Dat sin vum Ferke de Schnüssjer… ~ Dat sin vum Ferke de Schnüsscher ...|Willy Millowitsch
+1969|Ene Besuch im Zoo|Willy Millowitsch
+1980|Urgels Palm ~ Orgels Palm|Willy Millowitsch
 1989|Der Volkssänger Willy Schneider|Willy Schneider
 1965|Es war einmal|Willy Schneider
 1963|Hochzeitsnacht Im Paradies ~ Hochzeitsnacht im Paradies (Querschnitt)|Willy Schneider
@@ -3404,6 +4158,7 @@
 1963|Maske In Blau ~ Maske in Blau (Querschnitt)|Willy Schneider
 1963|Saison In Salzburg ~ Saison in Salzburg (Querschnitt)|Willy Schneider
 1965|Und da sah ich dich|Willy Schneider
+1937|Kornblumenblau|Willy Schneider
 1979|...und w-w-wer küsst mich (She's gonna win) ~ Und w-w-wer küßt mich?|Wolfgang Petry
 2018|80|Wolfgang Petry
 2000|Am Weihnachtsbaume (da hängt 'ne Pflaume) ~ Am Weihnachtsbaume (da hängt 'ne Pflaume) [Tanzbar!] ~ Am Weihnachtsbaume - da hängt 'ne Pflaume|Wolfgang Petry
@@ -3601,7 +4356,7 @@
 1934|Mein kleiner grüner Kaktus|Comedian Harmonists
 1976|Anita ~ Anita (Französische Version) ~ Anita (Neuaufnahme 1995) ~ Anita (Rerecorded) ~ Anita (Spanische Version)|Costa Cordalis
 1976|Die Blumen der Nacht|Costa Cordalis
-2008|Arschkruffe ~ Arschkruffe (Dance Version)|De Vajabunde
+2000|Arschkruffe ~ Arschkruffe (Dance Version)|De Vajabunde
 2010|Guckst de he (Kölsche Single Version) ~ Guckst De he (Klingelton)|De Vajabunde
 2017|Als Je Gaat|Dennie Christian
 2011|Autokino Samstags um halb zehn|Dennie Christian

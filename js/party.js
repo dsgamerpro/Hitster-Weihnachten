@@ -1,13 +1,13 @@
 // Ansicht beim Spiel mit mehreren Handys, auf jedem Handy dieselbe, auch auf dem des Gastgebers.
 // Sie bekommt den Stand (host.js oder guest.js) und zeigt daraus, was für dieses Handy gerade wichtig ist:
 // selbst spielen, den anderen zusehen oder warten. Tippt jemand, geht ein Wunsch an den Gastgeber.
-import * as stage from './stage.js?v=19';
-import { buzz, keepAwake, calm, setText, preloadCover, toast } from './ui.js?v=19';
-import { sound } from './sound.js?v=19';
-import { formatTime } from './common.js?v=19';
-import { t } from './skin.js?v=19';
-import { openYearSheet } from './year-sheet.js?v=19';
-import { setYear } from './library.js?v=19';
+import * as stage from './stage.js?v=20';
+import { buzz, keepAwake, calm, setText, preloadCover, toast } from './ui.js?v=20';
+import { sound } from './sound.js?v=20';
+import { formatTime } from './common.js?v=20';
+import { t } from './skin.js?v=20';
+import { openYearSheet } from './year-sheet.js?v=20';
+import { setYear } from './library.js?v=20';
 
 const { el } = stage;
 

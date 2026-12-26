@@ -137,6 +137,13 @@ if (mode !== 'automatisch') {
   }
 }
 
+// Kölner Lieder, die nur eine Quelle kennt: als Hinweis, wo es sonst noch gar nichts gibt
+for (const line of read('jahresliste/karneval-hinweise.txt').split('\n')) {
+  if (!line || line[0] === '#') continue;
+  const [y, titles, names] = line.split('|');
+  for (const t of titles.split(' ~ ').filter((x) => !isOtherVersion(x))) for (const a of names.split(' ~ ')) { const k = fullKey({ t, a }); if (!hints.has(k)) hints.set(k, Number(y)); }
+}
+
 const write = (map, extra = () => '') => {
   const by = new Map();
   for (const [k, y] of map) {

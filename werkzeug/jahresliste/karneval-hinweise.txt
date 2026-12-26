@@ -1,0 +1,585 @@
+# Lieder, deren Jahr bisher nur die Kölner Liedersammlung nennt: jahr|titel ~ andere Schreibweise|interpret. Zählen in der App als eine Stimme von mehreren
+2010|En Schlittefahrt mem Rita|3 Colonias ~ Die 3 Colonias
+2007|Hügg es Hellige Ovend|3 Colonias ~ Die 3 Colonias
+1979|Jo, de Oma well noh Palma|3 Colonias ~ Die 3 Colonias
+1998|Leeve Willy, maach wigger|3 Colonias ~ Die 3 Colonias
+2009|Sag im, hä soll sich si Geld an der Hot steche|3 Colonias ~ Die 3 Colonias
+2010|Su wie jedes Johr (Babicka)|3 Colonias ~ Die 3 Colonias
+2010|Wann de Mama Plätzcher mäht|3 Colonias ~ Die 3 Colonias
+2010|Winter em Park|3 Colonias ~ Die 3 Colonias
+2002|Zint Määte|3 Colonias ~ Die 3 Colonias
+2014|Ich ben ich (Ich ben ne chte Düsseldorfer Jung)|Alt Schuss
+2014|Ich wör su gään am Rhing|Alt Schuss
+2013|Alles, wat ich zo gään wör|BAP ~ Niedeckens BAP
+2020|Amelie, av doför|BAP ~ Niedeckens BAP
+2001|Av un zo|BAP ~ Niedeckens BAP
+2020|Besser du geihs jetzt|BAP ~ Niedeckens BAP
+1990|Bläck-Fööss-Band (Intro)|BAP ~ Niedeckens BAP
+2016|Der Herrgodd meint et god met mir|BAP ~ Niedeckens BAP
+2020|Do häs dich arrangeet|BAP ~ Niedeckens BAP
+1995|Drei Engel|BAP ~ Niedeckens BAP
+1991|Ex, hopp & weg ~ Ex, hopp un weg|BAP ~ Niedeckens BAP
+1979|Hang on Sloopy|BAP ~ Niedeckens BAP
+2020|Hauptgewenn|BAP ~ Niedeckens BAP
+1999|Iwige Avhängerei|BAP ~ Niedeckens BAP
+1993|Nachtigall|BAP ~ Niedeckens BAP
+1982|Nit für Koche|BAP ~ Niedeckens BAP
+1993|Paar Dag fröher|BAP ~ Niedeckens BAP
+2004|Rüvver noh Tanger|BAP ~ Niedeckens BAP
+1996|Sag, wat es bloß passiert?|BAP ~ Niedeckens BAP
+2016|Schräg hinger mir|BAP ~ Niedeckens BAP
+1996|Selver un Gold|BAP ~ Niedeckens BAP
+2001|Souvenirs|BAP ~ Niedeckens BAP
+1979|Stell dir vür|BAP ~ Niedeckens BAP
+1983|Su 'ne Morje ~ Su ne Morge|BAP ~ Niedeckens BAP
+2004|Su lang do spills|BAP ~ Niedeckens BAP
+2001|Suwiesu|BAP ~ Niedeckens BAP
+1996|Talk Show|BAP ~ Niedeckens BAP
+2011|Vergess Babylon|BAP ~ Niedeckens BAP
+1995|Vill passiert zickher|BAP ~ Niedeckens BAP
+1999|Vum donnernde Levve|BAP ~ Niedeckens BAP
+1996|Völlig egal|BAP ~ Niedeckens BAP
+1999|Vör Johr un Dag|BAP ~ Niedeckens BAP
+2011|Waad ens grad|BAP ~ Niedeckens BAP
+2001|Wat e Johr|BAP ~ Niedeckens BAP
+2001|Wat schriev mer en su'enem Fall ~ Wat schriev mer en su enem Fall?|BAP ~ Niedeckens BAP
+1983|Weiß de noch?|BAP ~ Niedeckens BAP
+2001|Wenn se laach|BAP ~ Niedeckens BAP
+2004|Wie schön dat wör|BAP ~ Niedeckens BAP
+2004|Wie, wo un wann?|BAP ~ Niedeckens BAP
+1996|Wirklich noch nie|BAP ~ Niedeckens BAP
+1999|Wo bes do jetz|BAP ~ Niedeckens BAP
+1993|Woför?|BAP ~ Niedeckens BAP
+2008|All die Dräum|Björn Heuser
+2007|Am Eng|Björn Heuser
+2005|Bes ant Eng vun der Welt|Björn Heuser
+2008|Bliev bei mir|Björn Heuser
+2021|Blödsenn (Spökes)|Björn Heuser
+2009|Clara|Björn Heuser
+2011|Clown us Sielefleisch|Björn Heuser
+2007|Dat dät god|Björn Heuser
+2005|Dat wees do nie|Björn Heuser
+2003|Einfach su|Björn Heuser
+2007|Em Schatte vum Mond|Björn Heuser
+2013|Et rähnt üvver Kölle|Björn Heuser
+2011|Froge|Björn Heuser
+2020|Ganz wigg fott|Björn Heuser
+2009|Gester - Hügg - Morge|Björn Heuser
+2008|Gesök un gefunge|Björn Heuser
+2011|Gode Fründ|Björn Heuser
+2008|Hingerhoff|Björn Heuser
+2013|Irgendwann|Björn Heuser
+2008|Johnny|Björn Heuser
+2011|Kei Kinderspill|Björn Heuser
+2003|Keine Bleck zoröck|Björn Heuser
+2008|Kenia|Björn Heuser
+2011|Kölle, stand op!|Björn Heuser
+2005|Leed för ne Fründ|Björn Heuser
+2013|Levvenslänglich|Björn Heuser
+2013|Lieb mich|Björn Heuser
+2011|Loss mer singe|Björn Heuser
+2007|Luff hee am Rhing|Björn Heuser
+2005|Morge|Björn Heuser
+2008|Müll Leed|Björn Heuser
+2018|Naachs|Björn Heuser
+2005|Nix doför|Björn Heuser
+2011|Reck mir ding Hand|Björn Heuser
+2008|Sarajevo|Björn Heuser
+2003|Schloss us Sand|Björn Heuser
+2007|September|Björn Heuser
+2008|Stein oder Strüh|Björn Heuser
+2011|Su wie do|Björn Heuser
+2007|Trone vun gester|Björn Heuser
+2008|Unbeschreiblich|Björn Heuser
+2007|Ungerwähs|Björn Heuser
+2005|Wann do jetz geihs|Björn Heuser
+2023|Winterzigg|Björn Heuser
+2007|Wo sin die Johre?|Björn Heuser
+2008|Wo wells do hin?|Björn Heuser
+2007|Woröm un wofür?|Björn Heuser
+2005|Zefridde allein|Björn Heuser
+2024|Zwei Köpp, eine Gedanke|Björn Heuser
+1976|Bei uns em Verein|Bläck Fööss
+2004|Dat woodt alles för uns gemaht|Bläck Fööss
+2004|De puckelige Verwandtschaff|Bläck Fööss
+1987|Der Dud wor hügg do|Bläck Fööss
+2008|Der Weihnachtsmann|Bläck Fööss
+1993|Do bes dä neue Dag|Bläck Fööss
+1987|Dä hellige Zinter Määtes|Bläck Fööss
+1979|Familliedag|Bläck Fööss
+2021|Fierdag|Bläck Fööss
+2016|Gode Morge mi Kölle|Bläck Fööss
+1976|Hallo Mädche|Bläck Fööss
+1993|Hellige Mann|Bläck Fööss
+2011|Ich frog mich ...|Bläck Fööss
+1987|Kindergebootsdag|Bläck Fööss
+2011|Kriesche un Laache|Bläck Fööss
+1987|Kölsche Weetschaff|Bläck Fööss
+1977|Lange Samsdag en der City|Bläck Fööss
+2003|Leeve Godd gevv uns Zigg|Bläck Fööss
+1994|Liebe deine Feinde|Bläck Fööss
+1973|Loss d'r Kopp nit hänge ~ Loss der Kopp nit hänge|Bläck Fööss
+2016|Loss de Jecke an de Maach!|Bläck Fööss
+1994|Loss mich trecke|Bläck Fööss
+1984|Loss se kumme|Bläck Fööss
+2013|Mer wolle niemols erwahße weede|Bläck Fööss
+1984|MGV Concordia|Bläck Fööss
+1983|Minge allerschwerste Dag|Bläck Fööss
+2018|Minge Broder un ich|Bläck Fööss
+1983|Minge Drache|Bläck Fööss
+1984|Mir klevve am Levve|Bläck Fööss
+2000|Mir künnte Fründe weede|Bläck Fööss
+2008|Mir sin et Volk|Bläck Fööss
+1982|Morge morge – Yarinlarda|Bläck Fööss
+1982|Morgens halver vier|Bläck Fööss
+1980|MS Monika|Bläck Fööss
+2018|Mutter Colonia röf dich|Bläck Fööss
+1986|Müllabfuhr|Bläck Fööss
+1977|Müllers Plaat|Bläck Fööss
+1985|Nervös|Bläck Fööss
+1983|Nichttänzer|Bläck Fööss
+2011|Nur für Dich|Bläck Fööss
+2000|Oh Herr|Bläck Fööss
+2000|Oh Häär, sorg doför|Bläck Fööss
+1988|Richmodis vun Aducht|Bläck Fööss
+1991|Rocknaach en Schladderoth|Bläck Fööss
+1977|Rollbredd|Bläck Fööss
+1994|Ruf doch mal an|Bläck Fööss
+1985|S. D. L. (Mir hevven av)|Bläck Fööss
+1998|Scheiß Mondagmorge|Bläck Fööss
+1984|Schicky Micky|Bläck Fööss
+1985|Schlacht bei Worringen|Bläck Fööss
+1979|Schwemmbadd|Bläck Fööss
+1986|Schwester Inge|Bläck Fööss
+1982|Schöne Hubäät|Bläck Fööss
+1973|Sid doch nett zoenander|Bläck Fööss
+1994|Sonnesigg|Bläck Fööss
+1988|Stelldichein|Bläck Fööss
+1984|Stroßefess|Bläck Fööss
+2006|Sunny-Baby|Bläck Fööss
+1984|Surfen am Fühlinger See|Bläck Fööss
+1982|Taxi Nr. 832|Bläck Fööss
+2006|Thekenturnverein|Bläck Fööss
+1982|Top, ävver beklopp|Bläck Fööss
+1979|Treck noch ens dat Kleid aan|Bläck Fööss
+2011|Un dann ha' mer dat Geföhl, dat mer noch levve|Bläck Fööss
+1994|Un iwig läuf der Rhing hin nohm Meer|Bläck Fööss
+1986|Ungerm Adler|Bläck Fööss
+1998|Uns geiht et god|Bläck Fööss
+2004|Uns Grundgesetz|Bläck Fööss
+1976|Unse Aldreuscher|Bläck Fööss
+1989|Unse Baum|Bläck Fööss
+2011|Urlaub op dem Buurehoff|Bläck Fööss
+2011|Veedel noh zwölf|Bläck Fööss
+2006|Vill ze heiß|Bläck Fööss
+1977|Volksgaade|Bläck Fööss
+2006|Vollmond|Bläck Fööss
+1991|Wann es de Schull endlich us|Bläck Fööss
+2018|Wau wau Hunde AA|Bläck Fööss
+2003|Weihnacht ist bald|Bläck Fööss
+2011|Weihnacht, Weihnacht|Bläck Fööss
+2011|Weihnachte kütt immer vill ze flöck|Bläck Fööss
+2018|Wenn der Mond üvver Kölle hängk|Bläck Fööss
+1978|Wenn ich Beatles hür|Bläck Fööss
+1986|Wettermann|Bläck Fööss
+2008|Widdersinn|Bläck Fööss
+2018|Wie e Scheff|Bläck Fööss
+1986|Wigg es der Wäg noh Kevelaer|Bläck Fööss
+1997|Winterdag|Bläck Fööss
+2004|Wo es mi Laache|Bläck Fööss
+1987|Wochemaat en Kölle|Bläck Fööss
+2016|Wägen dir|Bläck Fööss
+2008|Zollstock|Bläck Fööss
+2001|Zom neue Johr|Bläck Fööss
+2008|Zwesche Kölle, Brabant un Flandere|Bläck Fööss
+2018|Dat föhlt sich god aan|Boore ~ De Boore
+2018|Immer wenn mer fiere|Boore ~ De Boore
+2014|Ola Ole|Boore ~ De Boore
+2019|Rud un wieß|Boore ~ De Boore
+2000|Alles kütt zurück ~ Alles kütt zoröck|Brings
+2012|Am Hellige Ovend (Last Christmas)|Brings
+2008|Bläckfoß durch de Höll|Brings
+2011|De Zigg|Brings
+1993|Do bes|Brings
+2011|Do bes nit allein|Brings
+2007|Do Figur|Brings
+1993|Dräum nit nor dovun|Brings
+2005|Dräume gonn|Brings
+2000|Dä Spanier|Brings
+2011|Et Beste|Brings
+2008|FC es uns Geföhl|Brings
+1997|Geschrevve ent Geseech|Brings
+2007|Gitta-Mann|Brings
+2003|Godd es dud|Brings
+2019|Hügg rähnt et Kölsch|Brings
+2007|Kumm met|Brings
+1993|Lass die Maske fallen ~ Loss die Maske fallen ~ Loss de Maske falle|Brings
+2000|Leev Lück|Brings
+2011|Levve pur|Brings
+2000|Linke Spur|Brings
+2008|Neue Dag|Brings
+1997|Niemols em Levve|Brings
+1992|Nix es vergesse|Brings
+1991|Nor mir zwei|Brings
+1991|Papp|Brings
+2010|Rähn|Brings
+2004|Stell dich hin|Brings
+2012|Stell wie nie|Brings
+2000|Stelle Poss|Brings
+2012|Stille Nacht|Brings
+1993|Stopp|Brings
+2007|Su ne Dag|Brings
+2014|Su wie do|Brings
+2000|Supergeile Zigg|Brings
+1997|Toni, bütz der Asphalt|Brings
+2007|Un dann gonn de Leechter us|Brings
+1993|Wann do et wirklich wells|Brings
+1993|Well nor dich|Brings
+2000|Zickdäm do do bes|Brings
+2003|Äschermeddwochmorge|Brings
+2014|De Stääne stonn god|Cat Ballou
+2011|Et 11. Gebodd|Cat Ballou
+2013|Fahr met mir ant Meer|Cat Ballou
+2018|Glitzer|Cat Ballou
+2019|Heimwih|Cat Ballou
+2013|Hügg steiht de Welt stell|Cat Ballou
+2018|Loss mer fleege|Cat Ballou
+2018|Su noh bei dir su god|Cat Ballou
+2018|Wiesu weshalv wohin|Cat Ballou
+2015|Ganz Kölle steiht hügg op dem Kopp|Cöllner
+2008|Mi Ein un Alles dat bes do|Cöllner
+2013|Wir sind die Nummer 1 vom Rhein|Cöllner
+2016|Han ich dir hügg schon gesaht|Domstürmer
+2008|Hügg es die Naach|Domstürmer
+2016|Ich ben Fan (vun dir)|Domstürmer
+2011|Maach et god|Domstürmer
+2014|Minge Wäg|Domstürmer
+2014|Op de god aal Zigg|Domstürmer
+2009|Tag un Hallo|Domstürmer
+1982|Et Höhnerleed|Eilemann-Trio
+1988|Ich ben ne Jung usem Levve|Eilemann-Trio
+2018|An dich kütt keiner draan|Eldorado
+2020|Sorgeloss|Fiasko
+1999|Et deit mer god|Filue
+1996|Lömmelömm|Filue
+2014|Vun der ander Sigg|Filue
+2008|Wor dat ne Dag|Filue
+2011|Die kleine Kneipe en unserem Veedel (Het kleine Cafe aan de Haven)|Funky Marys
+2006|Ich well dich jeden Dag|Funky Marys
+2009|Mer gevve Gas|Funky Marys
+2015|Tak (Welt us – Musik aan)|Funky Marys
+2016|Alles weed god|Hanak
+2013|Dat mäht alles de Zigg|Hanak
+2009|Et Levve häld nit stell|Hanak
+2013|Goden Ovend, gode Naach|Hanak
+2013|Ich gevv alles|Hanak
+2013|Intro Käpt'n Karneval|Hanak
+2015|Alles nor geloge|Höhner ~ De Höhner
+2004|Alles weed god|Höhner ~ De Höhner
+2018|Ch - Et letzte Glas|Höhner ~ De Höhner
+1987|Dat aale Huus|Höhner ~ De Höhner
+2018|De Welt es god|Höhner ~ De Höhner
+1981|Der Mörder|Höhner ~ De Höhner
+1999|Die Unschuld|Höhner ~ De Höhner
+2009|Do föhls dich god aan|Höhner ~ De Höhner
+2012|Draum vum Glöck|Höhner ~ De Höhner
+2015|Du häs ne Fründ ~ Do häs ene Fründ|Höhner ~ De Höhner
+1996|Dür an Dür|Höhner ~ De Höhner
+1996|E bessche Fridde|Höhner ~ De Höhner
+2005|Et es nie zo späd|Höhner ~ De Höhner
+1996|Frohe Weihnacht|Höhner ~ De Höhner
+1984|För der Rusemondag en Kölle|Höhner ~ De Höhner
+2019|För ze Bütze bruch mer immer zwei|Höhner ~ De Höhner
+1983|Gääle Botze|Höhner ~ De Höhner
+2004|Hat ehr dat gesinn?|Höhner ~ De Höhner
+2011|Hee brennt de Luff|Höhner ~ De Höhner
+1998|Hee triff sich Godd un de Welt|Höhner ~ De Höhner
+2015|Heimwih|Höhner ~ De Höhner
+1980|Höhnerhoff-Tango|Höhner ~ De Höhner
+2004|Hügg es die Naach|Höhner ~ De Höhner
+2001|Ich luur dich gään aan|Höhner ~ De Höhner
+1980|Jläuv Jo nit ~ Gläuv jo nit|Höhner ~ De Höhner
+1994|Jung, bliev wie do bes|Höhner ~ De Höhner
+1980|Keine gode Dag|Höhner ~ De Höhner
+2018|Kleine Trommler-Jung|Höhner ~ De Höhner
+1996|Kleines Städtchen Bethlehem|Höhner ~ De Höhner
+1981|Kruffes|Höhner ~ De Höhner
+2004|Kröver Nacktarsch|Höhner ~ De Höhner
+2001|Kumm eren!|Höhner ~ De Höhner
+1994|Kumm hald mich fess|Höhner ~ De Höhner
+2004|Kumm vörbei|Höhner ~ De Höhner
+1998|Kumm, loss mer uns verdrage|Höhner ~ De Höhner
+2004|Kutt erop!|Höhner ~ De Höhner
+2024|Kölle mi Levvenselixier|Höhner ~ De Höhner
+1981|Kölle weed wach|Höhner ~ De Höhner
+1982|Laach doch ens|Höhner ~ De Höhner
+1994|Laach, su lang do laache kanns|Höhner ~ De Höhner
+1999|Leeve Papp|Höhner ~ De Höhner
+1992|Leever en Mösch en der Hand|Höhner ~ De Höhner
+1996|Leich hät et keiner|Höhner ~ De Höhner
+2018|Läv, läv, läv!|Höhner ~ De Höhner
+1979|Maach der nix drus|Höhner ~ De Höhner
+2014|Maht et god|Höhner ~ De Höhner
+1992|Marie-Marie|Höhner ~ De Höhner
+1991|Mariellche|Höhner ~ De Höhner
+1990|Mer han alles em Greff|Höhner ~ De Höhner
+1978|Met Kölle han ich nix mih am Hot|Höhner ~ De Höhner
+1981|Mi Levve|Höhner ~ De Höhner
+1984|Minge Ingenieur|Höhner ~ De Höhner
+2007|Mir geiht et god|Höhner ~ De Höhner
+2009|Mir maache hee uns Ding|Höhner ~ De Höhner
+2009|Mir sin doför|Höhner ~ De Höhner
+1981|Mir zwei blieve hügg ens em Beddche|Höhner ~ De Höhner
+1992|Mona Lisa|Höhner ~ De Höhner
+2018|Morge|Höhner ~ De Höhner
+1985|Morge es och noch ene Dag|Höhner ~ De Höhner
+2003|Musik es mi Levve|Höhner ~ De Höhner
+1981|Muuzepuckel|Höhner ~ De Höhner
+2018|Mädche us Kölle am Rhing|Höhner ~ De Höhner
+1984|Ne Mann, dä nit ...|Höhner ~ De Höhner
+2015|Normal nit|Höhner ~ De Höhner
+1979|Och späder, Jung|Höhner ~ De Höhner
+1979|Otto Hammer|Höhner ~ De Höhner
+2004|Paranormal|Höhner ~ De Höhner
+2015|Rund ist der Ball|Höhner ~ De Höhner
+1980|Rusemondag es vörbei|Höhner ~ De Höhner
+1984|Rähn|Höhner ~ De Höhner
+2003|Sag mer, wo de Blome sin|Höhner ~ De Höhner
+1994|Sag mir, dat do mich mags|Höhner ~ De Höhner
+2012|Schenk noch jet en (Red Solo Cup )|Höhner ~ De Höhner
+2004|Schön hee met dir|Höhner ~ De Höhner
+1998|Schöne gode Morge|Höhner ~ De Höhner
+1987|Seifeblose|Höhner ~ De Höhner
+1996|Skyline vun Kölle|Höhner ~ De Höhner
+2007|Spar ding Dräum nit op för morge!|Höhner ~ De Höhner
+2015|Stelle Helde|Höhner ~ De Höhner
+2015|Tattoo|Höhner ~ De Höhner
+1996|Türm vum Dom|Höhner ~ De Höhner
+1978|Uns kölsche Sproch|Höhner ~ De Höhner
+1979|Verzäll doch noch ens|Höhner ~ De Höhner
+1994|Villleich klapp et jo doch|Höhner ~ De Höhner
+1994|Waade|Höhner ~ De Höhner
+1979|Wanderdag em Künningsfors|Höhner ~ De Höhner
+1983|Wedderbeschwörungschoral|Höhner ~ De Höhner
+1996|Weihnaach|Höhner ~ De Höhner
+1987|Weihnachtsmaat|Höhner ~ De Höhner
+1991|Wenn dat Wöödche "wenn" nit wör|Höhner ~ De Höhner
+1981|Wenn de Presse kütt|Höhner ~ De Höhner
+1983|Wenn em Sommer de Naach wärm weed|Höhner ~ De Höhner
+2015|Wie es der Wäg|Höhner ~ De Höhner
+1996|Wie mer et mäht ...|Höhner ~ De Höhner
+1998|Wie vill Dräum|Höhner ~ De Höhner
+1998|Willi Wichtig|Höhner ~ De Höhner
+2024|Wo dr Himmel begennt|Höhner ~ De Höhner
+1990|Wochenengk|Höhner ~ De Höhner
+2015|Wä es dä Typ?|Höhner ~ De Höhner
+1996|Wä zoletz laach ...|Höhner ~ De Höhner
+1984|Zantpings-Rap|Höhner ~ De Höhner
+2008|Fastelovend hee bei uns em Dorf|Jot Drop
+2008|Hallo Anne-Marie|Jot Drop
+2008|He, kleine Panz|Jot Drop
+2008|Jetz stonn ich an der Thek|Jot Drop
+2008|Och der Düüvel wor ens ne Engel|Jot Drop
+2008|Ralle|Jot Drop
+2012|Uraste|Jot Drop
+2004|Wä zom Düüvel hät et Kölsch verstoche?|Jot Drop
+1971|La Pääd - La Fott - La Finster|Karl Berbuer
+2012|Der verkehte Knopp|Kasalla
+2022|E ganz klei bessche|Kasalla
+2022|Gröne Papageie|Kasalla
+2014|Jung met der Gitta|Kasalla
+2013|Kumm mer levve|Kasalla
+2017|Doch es su|Kempes Feinest
+2017|Ganz genau su|Kempes Feinest
+1993|Dag för Dag|King Size Dick
+1983|Der Willi Ostermann, dat wor ne kölsche Jung|King Size Dick
+1995|Et Köbes Leed|King Size Dick
+1993|Ich gläuv, ich steigen us|King Size Dick
+2001|Maria|King Size Dick
+1993|Naach för Naach|King Size Dick
+1991|Schloof wigger ~ Schlof wigger|King Size Dick
+2000|Schold es nor der Ostermann|King Size Dick
+1991|Wat es et Lääve wert / What is a life in this world ~ Wat es et Levve wäät (What Is a Life In This World)|King Size Dick
+1995|Weihnachtszigg|King Size Dick
+1991|Yvonne|King Size Dick
+2004|Aldbier|Klüngelköpp
+2011|Dat weed immer su blieve|Klüngelköpp
+2014|Dä Dag|Klüngelköpp
+2014|Dä lange Wäg|Klüngelköpp
+2004|Egal, egal|Klüngelköpp
+2011|Et Levve|Klüngelköpp
+2004|Hald dich ganz fess an mich|Klüngelköpp
+2003|Laach doch ens, et weed widder wääde|Klüngelköpp
+2008|Masel|Klüngelköpp
+1992|Alles Gode zom Gebootsdag|Kolibris ~ Die Kolibris
+2004|Ciao, ciao bes morge|Kolibris ~ Die Kolibris
+1995|Jeder kritt genog|Kolibris ~ Die Kolibris
+1999|Loss mer all zesamme Blödsenn maache|Kolibris ~ Die Kolibris
+1999|Nix Radau, söns gitt et Kakao|Kolibris ~ Die Kolibris
+2005|Sin mer drop - sin mer god|Kolibris ~ Die Kolibris
+2013|Aeschermeddwoch|Kuhl un de Gäng
+2013|Fastelovend hee am Rhing|Kuhl un de Gäng
+2013|Rusemondag|Kuhl un de Gäng
+2012|Su wie et es|Kuhl un de Gäng
+1992|Alles hät en Zigg|L.S.E.
+1996|Eimol em Levve|L.S.E.
+1992|För et Hätz un gägen der Kopp|L.S.E.
+1996|Rähndag|L.S.E.
+1985|De Prinzenproklamation|Ludwig Sebus
+1997|Drei-Künninge-Leed|Ludwig Sebus
+1986|Ihrefelder Heimatlied ~ Ihrefelder Heimatleed (Marsch der Bürgergarde blau-gold)|Ludwig Sebus
+1994|Jubiläums-Bütten-Marsch der "FALKENSTEINER von 1931 e.V.|Ludwig Sebus
+1994|Jubiläums-Fest-Marsch der Kölner Narrengilde e.V.|Ludwig Sebus
+1995|Wat immerzo et Johr lang blöht|Ludwig Sebus
+2015|Ich gläuv janz fest dodran|Lupo
+2020|Kumm ens her|Lupo
+1974|Ald widder en Rechnung|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1992|Der Papa, dä darf alles esse|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1983|Dä Hot vun der Frau Müller|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1995|Eeschtens kütt et anders|Marie-Luise Nikuta ~ Marie Luise Nikuta
+2009|En Kölle gebütz|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1978|Et hät noch immer god gegange|Marie-Luise Nikuta ~ Marie Luise Nikuta
+2008|Et Hötche Leed|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1974|God Duuve kumme widder|Marie-Luise Nikuta ~ Marie Luise Nikuta
+2001|Ich han nor eine Wunsch|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1983|Jo, dat sin Hits us Kölle|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1999|Kölle, loss gonn|Marie-Luise Nikuta ~ Marie Luise Nikuta
+2013|Mer spingkse, wat kütt|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1986|Met dir han mer ne Fang gemaht|Marie-Luise Nikuta ~ Marie Luise Nikuta
+2010|Mäht nix, Marie|Marie-Luise Nikuta ~ Marie Luise Nikuta
+2003|Pünkelche om ...i|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1997|Rude Funke Biwak|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1987|Stein em Bredd|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1982|Su lang mer et künne|Marie-Luise Nikuta ~ Marie Luise Nikuta
+2008|Unse Fastelovend|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1980|Wat mer hät, dat weiß mer|Marie-Luise Nikuta ~ Marie Luise Nikuta
+1983|Zom Fiere finge mer immer ne Grund|Marie-Luise Nikuta ~ Marie Luise Nikuta
+2013|Dat hät de Welt noch nit gesinn|Miljö
+2013|Der Morgesonn entgäge|Miljö
+2014|Ene zerresse Dag|Miljö
+2019|Hügg nor höösch|Miljö
+2017|Godd un de Welt|Mo-Torres
+2006|M-M-M-Mädchen (Ich Bin 'Ne Kölsche Jung) ~ Mmmädche, ich ben ne kölsche Jung|Olaf Henning
+1991|Alsu tschüss, maach et god|Paveier ~ De Paveier
+2012|Am Jüngste Dag|Paveier ~ De Paveier
+1996|Blechbert|Paveier ~ De Paveier
+1993|Dat es god|Paveier ~ De Paveier
+1996|Die Welt ist schön|Paveier ~ De Paveier
+2012|Do bes alles, wat schön es|Paveier ~ De Paveier
+1991|Do un ich (un die decke Backe Musik)|Paveier ~ De Paveier
+2012|Egal wä do och frögs|Paveier ~ De Paveier
+2009|Et Nubbelleed|Paveier ~ De Paveier
+2009|Et nötz jo nix|Paveier ~ De Paveier
+1995|Et Tröteleed|Paveier ~ De Paveier
+1991|Frieda us Köln-Poll|Paveier ~ De Paveier
+1996|God gelaunt|Paveier ~ De Paveier
+1993|Heidewitzka|Paveier ~ De Paveier
+1993|Helde|Paveier ~ De Paveier
+1989|Herrmann Wachsam ~ Hermann Wachsam|Paveier ~ De Paveier
+1996|Hilly Billy|Paveier ~ De Paveier
+2009|Ich treck' mi Segel widder huh|Paveier ~ De Paveier
+2012|Jetz bes do su wigg weg|Paveier ~ De Paveier
+1989|Kumm god heim, leeve Klöös|Paveier ~ De Paveier
+1993|Kölsche Huhzigg|Paveier ~ De Paveier
+1996|Maach et hügg|Paveier ~ De Paveier
+2014|Maht et Leech aan|Paveier ~ De Paveier
+2009|Manchmol do denk ich, wie et fröher wor|Paveier ~ De Paveier
+1991|Mer sin Finsterpützer|Paveier ~ De Paveier
+2009|Mir drinke noch eine zesammen|Paveier ~ De Paveier
+2009|Mir vun der Schmier|Paveier ~ De Paveier
+1996|Morge hür' ich op|Paveier ~ De Paveier
+1996|Naachs|Paveier ~ De Paveier
+1996|Nor noch eimol met dir durch der Rähn gonn|Paveier ~ De Paveier
+2012|Sag niemols nie|Paveier ~ De Paveier
+2014|Uns geiht et god|Paveier ~ De Paveier
+2009|Wann ich wöss, wie et ging|Paveier ~ De Paveier
+1993|Wat dat god rüch|Paveier ~ De Paveier
+1993|Weihnachtszigg|Paveier ~ De Paveier
+2012|Wenn do wells|Paveier ~ De Paveier
+1999|Winterzigg em aale Kölle|Paveier ~ De Paveier
+2019|Fotto|Planschemalöör
+2019|Katerping|Planschemalöör
+2013|Hügg oder nie!|Querbeat
+2012|Stand op un danz|Querbeat
+2009|De Aaschkaat|Rabaue ~ De Rabaue
+2003|En rude Nas|Rabaue ~ De Rabaue
+2010|Et es Weihnaach|Rabaue ~ De Rabaue
+2003|Et hät noch immer god gegange|Rabaue ~ De Rabaue
+2009|God gemaht|Rabaue ~ De Rabaue
+2003|Kumm doch heim|Rabaue ~ De Rabaue
+2009|Marie, Marie der Chresboom brennt ~ Marie, Marie, der Chressbaum brennt|Rabaue ~ De Rabaue
+2003|Mir sin stolz op Kölle am Rhing|Rabaue ~ De Rabaue
+2003|Zoröck noh Kölle|Rabaue ~ De Rabaue
+2014|Ärme Sau ~ Ärm Sau|Rabaue ~ De Rabaue
+2019|Beste Zigg|Rockemarieche
+2019|Ganz oder gar nit|Rockemarieche
+2019|Maach et god|Rockemarieche
+2015|Adios|Räuber ~ De Räuber ~ Die Räuber
+2020|Alles usser normal|Räuber ~ De Räuber ~ Die Räuber
+2015|Bliev mir treu|Räuber ~ De Räuber ~ Die Räuber
+1995|Do Ei|Räuber ~ De Räuber ~ Die Räuber
+1996|E bessche lege|Räuber ~ De Räuber ~ Die Räuber
+2003|Es jo nit schlemm|Räuber ~ De Räuber ~ Die Räuber
+1996|Fass op der Ääd|Räuber ~ De Räuber ~ Die Räuber
+2008|Fruhe Weihnaach un e glöcklich Neujohr|Räuber ~ De Räuber ~ Die Räuber
+1996|Hügg noch hee, morge do|Räuber ~ De Räuber ~ Die Räuber
+1997|Kölsch Blod|Räuber ~ De Räuber ~ Die Räuber
+2009|Lange Finger|Räuber ~ De Räuber ~ Die Räuber
+2009|Läv dingen Draum|Räuber ~ De Räuber ~ Die Räuber
+2006|Maach e nett Geseech|Räuber ~ De Räuber ~ Die Räuber
+2005|Maht et god|Räuber ~ De Räuber ~ Die Räuber
+2015|MI Kölle|Räuber ~ De Räuber ~ Die Räuber
+2015|Nur met dir ~ Nor met dir|Räuber ~ De Räuber ~ Die Räuber
+2015|Pappnäsche|Räuber ~ De Räuber ~ Die Räuber
+2009|Rattepack|Räuber ~ De Räuber ~ Die Räuber
+2005|Weil do hügg bei mir bes|Räuber ~ De Räuber ~ Die Räuber
+1995|Wäschbredd-Jupp|Räuber ~ De Räuber ~ Die Räuber
+2012|Ze Hus|Räuber ~ De Räuber ~ Die Räuber
+2013|Zokunf|Räuber ~ De Räuber ~ Die Räuber
+2010|Do gonn mer hin|Schang ~ Schäng
+2010|Weil do ne Kölsche bes|Schang ~ Schäng
+2021|Ganz egal|Stadtrand
+2018|Orgenal|Stadtrand
+2019|Doch wenn do well|Stefan Knittler & Fründe ~ Stefan Knittler
+2012|Eigentlich|Stefan Knittler & Fründe ~ Stefan Knittler
+2008|Fastelovend|Stefan Knittler & Fründe ~ Stefan Knittler
+2008|God gelaunte Minsche|Stefan Knittler & Fründe ~ Stefan Knittler
+2008|Kölsch un god|Stefan Knittler & Fründe ~ Stefan Knittler
+2010|Ne schöne Groß us Kölle (Goden Dag)|Stefan Knittler & Fründe ~ Stefan Knittler
+2018|Alles Stuss|Tacheles
+2018|Kölsche Leeder|Tacheles
+2018|Mi Kölle|Tacheles
+2018|Wenn mer su well|Tacheles
+1992|Saunaboy|Tommy Engel
+1977|Dat Leed vum Tünnemann|Toni Steingass
+2008|Bütze es gesund|Wanderer ~ De Wanderer
+2008|Der Wanderer|Wanderer ~ De Wanderer
+2008|Dreimol Alaaf op dich|Wanderer ~ De Wanderer
+2011|En Kölle gebütz|Wanderer ~ De Wanderer
+2010|Hee gebore|Wanderer ~ De Wanderer
+2008|Himmlisch jeck|Wanderer ~ De Wanderer
+2011|Ich sag nor Alaaf|Wanderer ~ De Wanderer
+2008|Ich well levve|Wanderer ~ De Wanderer
+2012|Jedem Jeck sing rude Nas|Wanderer ~ De Wanderer
+2012|Nor met dir|Wanderer ~ De Wanderer
+2008|Op dem Weihnachtsmaat en Kölle|Wanderer ~ De Wanderer
+2011|Se kütt em Bikini|Wanderer ~ De Wanderer
+1999|Bitte kein Klütte|Wicky Junggeburth
+1998|Cölle am Rhing|Wicky Junggeburth
+2001|Dat es kölsch Milieu|Wicky Junggeburth
+1995|Der Schrebergaade|Wicky Junggeburth
+2001|Der Ömzog|Wicky Junggeburth
+1995|Die Falte bleibt|Wicky Junggeburth
+2012|Die großen Leute|Wicky Junggeburth
+1995|Häs de nix Bess'res vür|Wicky Junggeburth
+2012|Ich ben doheim en mingem Kölle|Wicky Junggeburth
+1998|Kumm god heim|Wicky Junggeburth
+1995|Leeve Jung|Wicky Junggeburth
+1994|Mer hätte gään geholfe|Wicky Junggeburth
+2012|Mer söke noch Adresse|Wicky Junggeburth
+1995|Minge Papagei|Wicky Junggeburth
+1994|Nit üvverdrieve (Gold und Silber lieb ich sehr)|Wicky Junggeburth
+1993|Opgepass, et gitt jetz große Spass|Wicky Junggeburth
+1995|Statt Fleisch ess Obs|Wicky Junggeburth
+1987|Asi met Niveau|Zeltinger Band ~ Zeltinger
+1994|Ene mene la le lu|Zeltinger Band ~ Zeltinger
