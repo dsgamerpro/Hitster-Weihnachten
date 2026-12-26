@@ -1,9 +1,9 @@
 // Der Skins-Bereich im Hauptmenü: oben groß der Skin, den man gerade ansieht, darunter die ganze Sammlung.
 // Antippen heißt ansehen, „Anziehen“ wechselt. Gesperrte Skins stehen als Schattenriss dabei und verraten, wie man sie bekommt.
-import { $, h, icon, animate, burst, fx, toast, calm } from './ui.js?v=21';
-import { SKINS, currentSkin, useSkin, isLocked } from './skin.js?v=21';
-import { built, openShop, redeem } from './reward.js?v=21';
-import { sound } from './sound.js?v=21';
+import { $, h, icon, animate, burst, fx, toast, calm } from './ui.js?v=22';
+import { SKINS, currentSkin, useSkin, isLocked } from './skin.js?v=22';
+import { built, openShop, redeem } from './reward.js?v=22';
+import { sound } from './sound.js?v=22';
 
 /** Stufen, von „von Anfang an dabei“ bis „hart erarbeitet“ (rank in skin.js) */
 const RANKS = { basis: 'Basis', figur: 'Charakter', legende: 'Legendär', holo: 'Holo' };
@@ -82,9 +82,8 @@ function pick(s, dir = 0) {
   picked = s;
   drawHero(dir);
   mark();
-  const b = $(`#skins [data-id="${s.id}"]`);
-  if (b && dir) b.scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' });
-  if (!dir) window.scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' }); // die Vorschau steht oben
+  // Beim Blättern und Wischen bleibt die Seite stehen. Nur wer unten in der Sammlung antippt, kommt zur Vorschau nach oben
+  if (!dir) window.scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' });
 }
 /** Zum Nachbarn, am Ende geht es vorn weiter */
 function turn(d) { pick(SKINS[(SKINS.indexOf(picked) + d + SKINS.length) % SKINS.length], d); sound('tap'); }

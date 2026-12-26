@@ -1,8 +1,8 @@
 // Raumcode zeigen: auf jedem Handy, nicht nur beim Gastgeber. So kommt jederzeit wieder rein, wer rausgeflogen ist.
-import { APP_NAME } from './config.js?v=21';
-import { qrSvg } from './qr.js?v=21';
-import { redirectUri } from './spotify.js?v=21';
-import { $, h, icon, toast, openSheet } from './ui.js?v=21';
+import { APP_NAME } from './config.js?v=22';
+import { qrSvg } from './qr.js?v=22';
+import { redirectUri } from './spotify.js?v=22';
+import { $, h, icon, toast, openSheet } from './ui.js?v=22';
 
 /** Lesbar in zwei Gruppen: „ABC DEF“ */
 export const nice = (code) => (code ? `${code.slice(0, 3)} ${code.slice(3)}` : '');

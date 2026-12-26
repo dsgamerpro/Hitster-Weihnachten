@@ -8,10 +8,10 @@
 //   'fig:🦊'         Figur
 //   'fig:luna'       gezeichnete Figur, Bild liegt bei der App (siehe DRAWN)
 //   'abc'           Buchstabe
-import * as sp from './spotify.js?v=21';
-import { newId } from './net.js?v=21';
-import { $, h, icon, toast, openSheet, closeSheet, onClosed } from './ui.js?v=21';
-import { SKINS, isLocked } from './skin.js?v=21';
+import * as sp from './spotify.js?v=22';
+import { newId } from './net.js?v=22';
+import { $, h, icon, toast, openSheet, closeSheet, onClosed } from './ui.js?v=22';
+import { SKINS, isLocked } from './skin.js?v=22';
 
 const KEY = 'merryhits.spotifybild'; // { url, name }
 const SIZE = 160;                    // Kantenlänge eigener Fotos
@@ -25,6 +25,8 @@ const DRAWN = { // gezeichnete Figuren
   fabio: ['skins/fabiostandard/img/avatar.webp', 'Fabio'],
   dario: ['skins/dariostandard/img/avatar.webp', 'Dario'],
   eva: ['skins/evastandard/img/avatar.webp', 'Eva'],
+  david: ['skins/davidstandard/img/avatar.webp', 'David'],
+  rena: ['skins/renastandard/img/avatar.webp', 'Rena'],
   // Diese gibt es erst mit dem Design zusammen
   lunalegende: ['skins/lunalegende/img/avatar.webp', 'Luna Legendär'],
   fabiomustang: ['skins/fabiomustang/img/avatar.webp', 'Fabio Mustang Holo'],
@@ -93,7 +95,7 @@ export function faceEl(face, name, cls = 'face') {
   const box = h('i', { class: cls, 'aria-hidden': 'true' });
   if (face && face.startsWith('fig:') && !drawn(face)) { box.textContent = face.slice(4); box.classList.add('fig'); return box; }
   box.textContent = initial(name);
-  const url = drawn(face) ? `${drawn(face)[0]}?v=21` : safe(face);
+  const url = drawn(face) ? `${drawn(face)[0]}?v=22` : safe(face);
   if (url) {
     const img = h('img', { src: url, alt: '', draggable: 'false', referrerpolicy: 'no-referrer' });
     img.addEventListener('error', () => img.remove()); // dann bleibt der Buchstabe

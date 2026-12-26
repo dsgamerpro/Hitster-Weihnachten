@@ -1,8 +1,8 @@
 // Musikauswahl: gespeicherte Playlists, an- und abgewählte Songs, geprüfte Erscheinungsjahre.
 // Alles liegt nur auf diesem Gerät (localStorage).
-import * as sp from './spotify.js?v=21';
-import { YearChecker, useSpotify, useHints, baseTitle, norm } from './years.js?v=21';
-import { loadBook, bookYearOf, hintYear, fullKey } from './yearbook.js?v=21';
+import * as sp from './spotify.js?v=22';
+import { YearChecker, useSpotify, useHints, baseTitle, norm } from './years.js?v=22';
+import { loadBook, bookYearOf, hintYear, fullKey } from './yearbook.js?v=22';
 
 const LS_LISTS = 'merryhits.playlists';
 const LS_YEARS = 'merryhits.jahre';

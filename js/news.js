@@ -6,10 +6,10 @@
 // ihre Liste leer: Dann geht für sie kein Fenster auf.
 // Zu sehen ist davor immer eine 1: Aus 17 wird „Version 1.17“. Intern bleibt es bei der ganzen Zahl, denn daran
 // erkennen auch ältere Versionen auf anderen Handys, dass es etwas Neues gibt (lookForUpdate).
-import { $, h, icon, calm, onClosed, openSheet, sheetOpen } from './ui.js?v=21';
-import { SKINS, isLocked } from './skin.js?v=21';
+import { $, h, icon, calm, onClosed, openSheet, sheetOpen } from './ui.js?v=22';
+import { SKINS, isLocked } from './skin.js?v=22';
 
-export const VERSION = 21;
+export const VERSION = 22;
 /** So steht die Version in der App: 17 → „1.17“ */
 export const label = (v) => `1.${v}`;
 
@@ -19,6 +19,12 @@ export const label = (v) => `1.${v}`;
  *   { skin, title, text, free }            eigene Seite mit großem Bild. free: beide Texte, falls der gesperrte Skin hier schon frei ist
  */
 export const NEWS = {
+  22: [
+    { skin: 'davidstandard', title: 'Neuer Skin: David Standard', text: 'David am DJ-Pult in Petrol und Orange, mit Blitz, Zielflagge und E-Gitarre. Liegt ab sofort unter „Skins“ bereit.' },
+    { skin: 'renastandard', title: 'Neuer Skin: Rena Standard', text: 'Rena am DJ-Pult in Kirschrot und Mint, mit Schallringen, tanzenden Noten und Big Band. Auch dieser Skin ist sofort dabei.' },
+    ['shirt', 'Skins ruhig durchblättern', 'Mit den Pfeilen und beim Wischen bleibt die Seite jetzt stehen und rutscht nicht mehr nach unten.'],
+    ['camera', 'Neue Profilbilder', 'David und Rena gibt es auch als Profilbild, egal welchen Skin du trägst.'],
+  ],
   21: [], // berichtigte Jahre und bessere Titelsuche
   20: [], // Karnevalsjahre und geduldigere Prüfung, auf Wunsch ohne Fenster
   19: [], // nur neue Karnevalsjahre, auf Wunsch ohne Fenster

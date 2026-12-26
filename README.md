@@ -20,7 +20,7 @@ Am Ende gibt es eine Siegerehrung mit Statistik. Danach: nochmal mit allen Karte
 
 Kleine Regeln: Jeder startet mit einer Karte, die zum Ziel zählt. Bei gleichem Jahr sind beide Seiten richtig. Läuft die Zeit ab, zählt die gerade gewählte Lücke. Ist der Haufen leer, gewinnt, wer die meisten Karten hat.
 
-**Toneffekte:** Papier raschelt, Glöckchen klingeln, vor der Auflösung gibt es einen Trommelwirbel. Jedes Design klingt anders: Luna Standard nach Glas und E-Piano, Luna Retro nach Orgel, Bongos und Wah-Wah, Luna Legendär nach Harfe, Fanfare und Applaus, alle drei mit Bellen, Schnuppern und Winseln. Fabio Standard klingt nach DJ-Pult, Fabio Mustang Holo nach V8 und Synthesizer. Dario Standard klingt nach Wähltönen, Piano und Fingerschnipsen, Dario Ultra Glasfaser nach Glas, Lichtimpulsen und einem alten Modem. Eva Standard klingt nach Kaugummi-Pop, Eva & Taifun Holo nach Hufgetrappel, Jagdhorn und Kristall. An- und ausschalten lassen sie sich im Spielmenü und in den Einstellungen. Ist das iPhone stumm geschaltet, sind sie unter Umständen nur zu hören, solange Musik läuft.
+**Toneffekte:** Papier raschelt, Glöckchen klingeln, vor der Auflösung gibt es einen Trommelwirbel. Jedes Design klingt anders: Luna Standard nach Glas und E-Piano, Luna Retro nach Orgel, Bongos und Wah-Wah, Luna Legendär nach Harfe, Fanfare und Applaus, alle drei mit Bellen, Schnuppern und Winseln. Fabio Standard klingt nach DJ-Pult, Fabio Mustang Holo nach V8 und Synthesizer. Dario Standard klingt nach Wähltönen, Piano und Fingerschnipsen, Dario Ultra Glasfaser nach Glas, Lichtimpulsen und einem alten Modem. Eva Standard klingt nach Kaugummi-Pop, David Standard nach E-Gitarre und Donner, Rena Standard nach Big Band, Eva & Taifun Holo nach Hufgetrappel, Jagdhorn und Kristall. An- und ausschalten lassen sie sich im Spielmenü und in den Einstellungen. Ist das iPhone stumm geschaltet, sind sie unter Umständen nur zu hören, solange Musik läuft.
 
 Tipp: Auf dem Handy über „Zum Home-Bildschirm“ hinzufügen, dann startet die App wie eine normale App.
 
@@ -76,6 +76,8 @@ Im Hauptmenü führt *Skins* in einen eigenen Bereich: oben die große Vorschau 
 | Fabio Standard, Comic am DJ-Pult in Kobaltblau, Weiß und Rot, mit Scratches, Beats und Lufthupe | `skins/fabiostandard/` |
 | Dario Standard, Comic am DJ-Pult in Magenta, Weiß und Schwarz, mit Wähltönen, Piano und Fingerschnipsen | `skins/dariostandard/` |
 | Eva Standard, Comic am DJ-Pult in Rosa und Blau, mit Klangwellen, Herz und Kaugummi-Pop | `skins/evastandard/` |
+| David Standard, Comic am DJ-Pult in Petrol und Orange, mit Zielflagge, Blitz und E-Gitarre | `skins/davidstandard/` |
+| Rena Standard, Comic am DJ-Pult in Kirschrot und Mint, mit Schallringen, Noten und Big Band | `skins/renastandard/` |
 | 👑 Luna Legendär, Weltstar in Schwarz und Gold, mit Harfe, Fanfare und Applaus (**erst nach einem Sieg**) | `skins/lunalegende/` |
 | 🏁 Fabio Mustang Holo, Neonnacht mit Holo-Folie, V8, Hupe und Synthesizer (**erst mit allen fünf Teilen aus der Werkstatt**) | `skins/fabiomustang/` |
 | 🌐 Dario Ultra Glasfaser, Lichtfasern in Magenta und Türkis mit Holo-Folie, Laser und Modem (**erst mit allen fünf Abschnitten der Leitung**) | `skins/darioglasfaser/` |
@@ -90,6 +92,8 @@ In Weihnachten legt ein **Schneemann** auf, in Standard eine **singende Schallpl
 In den Dario-Designs legt **Dario** auf, mal im Sakko, mal in der leuchtenden Jacke. Auch Dario lässt sich antippen und ist in jedem Design als Profilbild dabei.
 
 In den Eva-Designs legt **Eva** auf, im Holo-Skin zusammen mit dem Pferd **Taifun**. Antippen lohnt sich: Taifun schnaubt oder wiehert, und die Edelsteine blitzen. Eva gibt es in jedem Design als Profilbild.
+
+In David Standard legt **David** auf, in Rena Standard **Rena**. Beim Antippen sprühen Funken oder klingen Noten, und bei der Auflösung rauscht die Zielflagge durch oder eine Notenzeile spielt sich nach oben. Beide sind in jedem Design als Profilbild dabei.
 
 ### Luna Legendär freispielen
 
@@ -267,6 +271,6 @@ Reine statische Seite ohne Server und ohne Build, gehostet über GitHub Pages au
 
 Playlists, Jahre, Profilbilder, freigespielte Designs, die laufende Partie und die Anmeldung liegen nur im `localStorage` des Handys unter dem Präfix `merryhits.`. Alle Seiten unter `dsgamerpro.github.io` teilen sich denselben Speicher, deshalb braucht jede App dort einen eigenen Präfix.
 
-GitHub Pages lässt Browser Dateien 10 Minuten zwischenspeichern. Deshalb hängt an allen CSS-, JS- und Icon-Verweisen eine Versionsnummer (`?v=21`). Bei jeder Änderung überall um eins erhöhen (siehe „Neue Version herausbringen“), dann laden Handys sofort die neuen Dateien.
+GitHub Pages lässt Browser Dateien 10 Minuten zwischenspeichern. Deshalb hängt an allen CSS-, JS- und Icon-Verweisen eine Versionsnummer (`?v=22`). Bei jeder Änderung überall um eins erhöhen (siehe „Neue Version herausbringen“), dann laden Handys sofort die neuen Dateien.
 
 Die frühere Fassung mit gedruckten Karten steckt in der Git-Historie (Commit `02bc33f`).

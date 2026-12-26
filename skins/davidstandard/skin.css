@@ -1,0 +1,163 @@
+/* Design „David Standard“: Comic am DJ-Pult. Petrol, Eisblau und Orange mit fast schwarzen Konturen, Zielflagge und Blitz als Muster. */
+:root {
+  --bg: #f1f9fb;
+  --surface: #ffffff;
+  --panel: #e2f1f5;          /* leicht abgesetzte Flächen */
+  --track: #c8dfe6;          /* Balken und Schalter im Ruhezustand */
+  --off: #93abb4;            /* gesperrter Knopf */
+  --ink: #071c28;
+  --ink-rgb: 7 28 40;
+  --soft-ink: #2a4553;
+  --muted: #4a6370;
+  --line: rgb(7 28 40 / 0.16);
+  --shade: 7 28 40;          /* Schatten */
+  --main: #006674;           /* Hauptfarbe: weiße Schrift muss darauf lesbar sein */
+  --main-rgb: 0 102 116;
+  --main-dark: #004a55;
+  --main-soft: #d6eff4;
+  --second: #ad4600;         /* zweite Farbe */
+  --second-rgb: 173 70 0;
+  --good: #2b7a12;           /* richtig und falsch haben hier eigene Farben */
+  --good-rgb: 43 122 18;
+  --bad: #c4142f;
+  --bad-soft: #ffe3e5;
+  --accent: #ff790b;
+  --accent-ink: #a04000;     /* Akzentfarbe, dunkel genug für Schrift */
+  --ok-soft: #e2f5d8;
+  --ok-ink: #1d4f0b;
+  --warn-soft: #fff0cc;
+  --warn-ink: #664500;
+  --stripes: linear-gradient(105deg, #006674 0 40%, #fff 40% 44%, #ff790b 44% 72%, #fff 72% 76%, #9de4ef 76%);
+  --ring: conic-gradient(from 30deg, #ff790b 0 38%, #fff 38% 42%, #006674 42% 60%, #fff 60% 64%, #ff790b 64%);
+  --deck: linear-gradient(160deg, #17414f, #071c28 72%);
+  --deck-edge: #ff790b;
+  --deko-top: 12px;
+  --font-display: "Avenir Next", "Avenir", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+
+/* ---------- Deko: Rennstrecke zwischen zwei Zielflaggen (baut skin.js) ---------- */
+.tape { position: fixed; z-index: 30; left: 0; right: 0; top: 0; height: calc(10px + var(--safe-top)); background: repeating-conic-gradient(#071c28 0 25%, #fff 0 50%) left bottom / 10px 10px repeat-x, var(--bg); pointer-events: none; }
+.lane { position: absolute; left: -30%; right: -30%; top: 15svh; height: 38svh; transform: rotate(-21deg); background: radial-gradient(circle, rgb(157 228 239 / 0.24) 0 21%, transparent 24%) 0 0 / 15px 15px, linear-gradient(100deg, #00535f, #0a7c8c); box-shadow: 0 0 0 26px #ff790b, 0 0 0 31px #fff, 0 0 0 34px #071c28; }
+.lane p { position: absolute; left: 0; right: 0; height: 32px; margin: 0; overflow: hidden; background: #fff; }
+.lane p:first-child { top: -2px; border-bottom: 3px solid #071c28; }
+.lane p:last-child { bottom: -2px; border-top: 3px solid #071c28; }
+.lane i { position: absolute; inset: 0 -64px 0 0; background: repeating-conic-gradient(#071c28 0 25%, #fff 0 50%) 0 0 / 32px 32px; }
+.raster { position: absolute; right: -12%; bottom: -8%; width: 80%; height: 42%; background: radial-gradient(circle, #2bb3c0 0 23%, transparent 26%) 0 0 / 15px 15px; opacity: 0.5; -webkit-mask: radial-gradient(closest-side, #000, transparent); mask: radial-gradient(closest-side, #000, transparent); }
+body[data-screen="menu"] .lane i, body[data-screen="end"] .lane i, body[data-screen="game"]:has(#deck[data-state="playing"]) .lane i { animation: pass-by 2.4s linear infinite; }
+.lane p:last-child i { animation-direction: reverse !important; }
+@keyframes pass-by { to { transform: translateX(-64px); } }
+body:not([data-screen="menu"]) .lane { opacity: 0.09; }
+body:not([data-screen="menu"]) .raster { opacity: 0.16; }
+@media (prefers-reduced-motion: reduce) { .lane i { animation: none !important; } }
+
+/* ---------- Schräge Schrift, dunkle Konturen, Knöpfe ---------- */
+.logo h1, .bar h1, .primary, .secondary, .handoff h2, .hand-sub, .end-name, .end-h, .verdict-text b, .pile-text h2, .status, .menu-item b, .sheet-head h2, .ask h2, .prose h3, .ty, .now p b, .podium .step, .tile b, .switcher b, .awards b, .scores b, .hero-text h2, .skin-tile b, .news b { font-style: italic; }
+.logo h1 { color: #fff; letter-spacing: -0.02em; text-shadow: 2.5px 0 #071c28, -2.5px 0 #071c28, 0 2.5px #071c28, 0 -2.5px #071c28, 1.8px 1.8px #071c28, -1.8px 1.8px #071c28, 1.8px -1.8px #071c28, -1.8px -1.8px #071c28, 4px 5px 0 #ff790b, 5px 6px 0 #ff790b; padding-right: 6px; }
+.logo h1 span + span { color: #fff; text-shadow: 2.5px 0 #071c28, -2.5px 0 #071c28, 0 2.5px #071c28, 0 -2.5px #071c28, 1.8px 1.8px #071c28, -1.8px 1.8px #071c28, 1.8px -1.8px #071c28, -1.8px -1.8px #071c28, 4px 5px 0 #006674, 5px 6px 0 #006674; }
+.card, .menu-item, .board, .awards li, .table-wrap, .icon-btn, .tcard { border: 2px solid #071c28; }
+.card, .menu-item, .board, .awards li, .table-wrap { box-shadow: 4px 4px 0 rgb(0 102 116 / 0.24); }
+.icon-btn, .tcard { box-shadow: 2px 2px 0 rgb(0 102 116 / 0.24); }
+.primary, .secondary { border-radius: 14px; }
+.primary { border: 2.5px solid #071c28; background: linear-gradient(90deg, #00535f, #006f7e calc(100% - 43px), #071c28 calc(100% - 43px) calc(100% - 40.5px), #ff790b calc(100% - 40.5px) calc(100% - 28px), transparent calc(100% - 28px)), repeating-conic-gradient(#071c28 0 25%, #fff 0 50%) right top / 14px 14px; background-clip: padding-box; box-shadow: 0 5px 0 #071c28; }
+.primary:active { background: var(--main-dark); transform: translateY(4px); box-shadow: 0 1px 0 #071c28; }
+.primary:disabled { background: var(--off); border-color: rgb(7 28 40 / 0.3); }
+.primary.calm { background: #fff; box-shadow: 0 5px 0 #071c28; }
+.secondary { background: #fff; border: 2.5px solid #071c28; box-shadow: 0 5px 0 #071c28; }
+.secondary:active { background: var(--panel); transform: translateY(4px); box-shadow: 0 1px 0 #071c28; }
+.secondary.armed { background: #ffdcbc; box-shadow: 0 5px 0 #071c28; }
+.chip { border: 2px solid #071c28; }
+.chip.strong { border-color: #071c28; }
+.tile span, .switcher span { border-width: 2px; }
+.menu-item { background: linear-gradient(#fff, #eef8fa); }
+.menu-item > svg:first-child { color: #d95f00; }
+.menu-row { gap: 6px 8px; }
+.menu .text-btn { padding: 6px 12px; font-size: 0.92rem; border-radius: 12px; background: #fff; border: 2px solid #071c28; }
+.turntable::before { display: none; }
+.menu-disc .turntable .ring { display: none; }
+.scores li { box-shadow: 0 0 0 1.5px #071c28; }
+.scores li.on { box-shadow: 0 0 0 1.5px #071c28, 0 4px 0 #071c28; }
+.scores li.done { box-shadow: 0 0 0 1.5px #071c28, inset 0 0 0 3px var(--c); }
+.avatar { box-shadow: 0 0 0 5px #fff, 0 0 0 8px #071c28, 6px 8px 0 5px rgb(255 121 11 / 0.45); }
+.pod-face { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #071c28; }
+.dock, .verdict { border-top: 2.5px solid #071c28; }
+dialog.sheet { box-shadow: 0 0 0 2.5px #071c28, 0 -20px 60px rgb(var(--ink-rgb) / 0.3); }
+.tcard.ok { border-color: #071c28; box-shadow: 0 0 0 3px var(--good), 5px 6px 0 1px rgb(var(--good-rgb) / 0.35); }
+.tcard.bad { border-color: #071c28; box-shadow: 0 0 0 3px var(--bad); }
+.tcard.secret { border: 4px solid transparent; box-shadow: 0 0 0 2px #071c28; }
+.tcard.missed { border: 2.5px dashed rgb(var(--ink-rgb) / 0.45); box-shadow: none; }
+.mystery { box-shadow: 0 0 0 2px #071c28, 0 4px 0 1px #071c28; }
+
+/* ---------- Schallplatte: fertiges Bild, es dreht sich um die Mitte ---------- */
+.vinyl { background: #071c28; }
+.vinyl .spin { background: url("img/vinyl.webp?v=22") center / 100% 100% no-repeat; }
+.vinyl .grooves, .vinyl .label { display: none; }
+.now .mini.pic .spin, .gold-disc .spin { background: none; }
+.now .mini.pic .grooves, .gold-disc .grooves { display: block; }
+.deck { box-shadow: 0 0 0 2.5px #071c28, 6px 8px 0 2px rgb(255 121 11 / 0.45), inset 0 -6px 0 var(--deck-edge); }
+.deck::after { background: #17414f radial-gradient(circle, #ffd3a8 0 2.5%, transparent 3%); }
+/* Der Hinweis „Start“ oder „Pause“ steht sonst auf dem Etikett */
+.deck .vinyl::after { content: ""; position: absolute; inset: 0; border-radius: 50%; opacity: 0; transition: opacity 0.2s; background: rgb(var(--ink-rgb) / 0.5) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23fff'/%3E%3C/svg%3E") center / 46% no-repeat; }
+.deck[data-state="tap"] .vinyl::after, .deck[data-state="paused"] .vinyl::after { opacity: 1; }
+.notes i { text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff, 0 0 5px #fff; }
+.notes i:nth-child(even) { color: #071c28; }
+
+/* ---------- Kopfhörer sitzen mittig auf dem Bild, Krone gerade ---------- */
+.menu-disc .hat { display: none; }
+.avatar-box .hat { width: 126%; right: -13%; top: -10%; animation: nod 0.84s ease-in-out infinite; transform: none; transform-origin: 50% 80%; }
+@keyframes nod { 50% { transform: translateY(3px) rotate(-2deg); } }
+.pod-face .hat { width: 78%; right: 11%; top: -44%; transform: none; }
+
+/* ---------- Plattenhüllen: vier Bilder und zwei aus Figur und Muster ---------- */
+.ribbon, .gift .bow, .bow-box, .sleeve span { display: none; }
+.paper, .sleeve { border-radius: 10px; }
+.paper { box-shadow: 0 4px 9px -2px rgb(var(--shade) / 0.5), 0 0 0 2px #071c28; }
+.paper::after { opacity: 0.6; }
+.gift::before { content: ""; position: absolute; inset: 4%; left: 14%; right: -6%; border-radius: 50%; background: url("img/vinyl.webp?v=22") center / 100% 100%; } /* die Platte schaut heraus */
+.gift.half::before { display: none; }
+.g0 .paper, .sleeve.g0 { background: url("img/sleeve-sun.webp?v=22") center / cover; }
+.g1 .paper, .sleeve.g1 { background: url("img/sleeve-dots.webp?v=22") center / cover; }
+.g2 .paper, .sleeve.g2 { background: url("img/sleeve-waves.webp?v=22") center / cover; }
+.g3 .paper, .sleeve.g3 { background: url("img/sleeve-stripes.webp?v=22") center / cover; }
+.g4 .paper, .sleeve.g4 { background: url("img/waiting.webp?v=22") 50% 100% / 82% no-repeat, radial-gradient(circle, #ffa04d 0 24%, transparent 27%) 0 0 / 9% 9%, linear-gradient(#ff790b, #ff790b); }
+.g5 .paper, .sleeve.g5 { background: url("img/choose.webp?v=22") 50% 100% / 88% no-repeat, repeating-conic-gradient(#071c28 0 25%, #fff 0 50%) 0 0 / 14% 14% repeat-x, repeating-conic-gradient(#071c28 0 25%, #fff 0 50%) 0 100% / 14% 14% repeat-x, repeating-linear-gradient(118deg, #9de4ef 0 12%, #c5f0f6 12% 24%); }
+.g4 .paper::before, .sleeve.g4::before { content: "?"; position: absolute; right: 6%; top: 6%; width: 25%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: #071c28; color: #fff; box-shadow: 0 0 0 2px #fff; font: italic 900 calc(var(--card, 220px) * 0.16) / 1 var(--font-display); }
+.sleeve { box-shadow: 0 18px 40px -16px rgb(var(--shade) / 0.6), 0 0 0 3px #071c28; }
+/* Aufgerissen wird die Folie, die Hülle bleibt heil */
+.gift.half .paper { background: linear-gradient(112deg, rgb(157 228 239 / 0.55), rgba(255, 255, 255, 0.15) 26%, rgba(255, 255, 255, 0.9) 44%, rgb(255 160 77 / 0.4) 60%, rgba(255, 255, 255, 0.65)); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.9), 0 8px 20px -10px rgb(var(--shade) / 0.5); }
+.gift.half .paper::before { display: none; }
+
+/* ---------- Siegerehrung ---------- */
+.gold-disc { background: #ff790b; box-shadow: 0 0 0 5px #fff, 0 0 0 8px #071c28, 8px 10px 0 5px rgb(var(--ink-rgb) / 0.5); }
+.gold-disc .grooves { background: repeating-radial-gradient(circle, #ffd3a8 0 1.4px, #ff9a45 1.4px 3px); }
+.gold-rays { background: repeating-conic-gradient(rgb(255 121 11 / 0.32) 0 9deg, transparent 9deg 15deg, rgb(0 102 116 / 0.3) 15deg 24deg, transparent 24deg 30deg); }
+.podium .step { border: 2.5px solid #071c28; background: linear-gradient(#3f5d6b, #17303d); }
+.podium .p1 .step { background: linear-gradient(#ff9233, #d95f00); }
+.podium .p2 .step { background: linear-gradient(#128091, #005561); }
+.podium .p3 .step { background: linear-gradient(#3f5d6b, #17303d); }
+
+/* ---------- Auflösung (fx in skin.js), immer hinter den Karten ---------- */
+/* Richtig: Die Zielflagge rauscht durch, vorneweg der Blitz */
+.dash > div { position: absolute; left: 0; right: 0; height: 84px; margin-top: -42px; overflow: hidden; }
+.dash p { position: absolute; right: 100%; top: 0; height: 100%; width: 130%; margin: 0; animation: dash 1.25s cubic-bezier(.35,.1,.6,1) both; }
+.dash i { position: absolute; left: 0; right: 40px; top: 22px; height: 40px; border: solid #071c28; border-width: 2.5px 0; background: repeating-conic-gradient(#071c28 0 25%, #fff 0 50%) 0 0 / 20px 20px; -webkit-mask: linear-gradient(90deg, transparent, #000 55%); mask: linear-gradient(90deg, transparent, #000 55%); opacity: 0.8; }
+.dash svg { position: absolute; right: 0; top: 0; width: 84px; height: 84px; transform: rotate(24deg); }
+.dash svg, .fuse svg, .sparks svg { fill: #ff790b; stroke: #071c28; stroke-width: 5; stroke-linejoin: round; }
+@keyframes dash { to { transform: translateX(178%); } }
+/* Falsch: Kurzschluss, der Blitz geht aus */
+.fuse > div { position: absolute; left: 0; right: 0; height: 90px; margin-top: -45px; display: flex; align-items: center; gap: 10px; animation: fuse 1.4s ease both; }
+.fuse i { flex: 1; height: 7px; border: 2px solid #071c28; border-width: 2px 0; background: #ff790b; animation: dead 0.1s linear 0.52s both; }
+.fuse svg { flex: none; width: 88px; height: 88px; animation: flicker 0.56s steps(1) both, dead 0.1s linear 0.56s both, droop 0.6s ease-in 0.6s both; }
+@keyframes fuse { 0% { opacity: 0; } 10%, 72% { opacity: 0.75; } 100% { opacity: 0; } }
+@keyframes flicker { 0%, 100% { opacity: 1; } 18% { opacity: 0.15; } 30% { opacity: 1; } 48% { opacity: 0.1; } 56% { opacity: 0.9; } 78% { opacity: 0.2; } 88% { opacity: 1; } }
+@keyframes dead { to { fill: #9fb3bb; background: #9fb3bb; } }
+@keyframes droop { to { transform: rotate(-16deg) translateY(12px); } }
+/* David angetippt: Funken */
+.sparks svg { position: absolute; width: 40px; height: 40px; margin: -20px 0 0 -20px; animation: spark 0.8s cubic-bezier(.15,.7,.4,1) var(--d) both; }
+.sparks svg:nth-child(3n) { fill: #9de4ef; }
+@keyframes spark { 0% { opacity: 0; transform: rotate(var(--a)) translateY(0) scale(0.2); } 25% { opacity: 1; } 65% { opacity: 1; } 100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(var(--far) * -1)) scale(var(--s)); } }
+
+/* ---------- Konfetti: Blitz, Karo, Punkt ---------- */
+.flake { width: 20px; height: 22px; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M58 2L14 56h27L31 98l52-60H53z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M58 2L14 56h27L31 98l52-60H53z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.flake.check { width: 15px; height: 15px; border: 1.5px solid #071c28; -webkit-mask: none; mask: none; background-image: repeating-conic-gradient(#071c28 0 25%, #fff 0 50%) !important; }
+.flake.dot { width: 9px; height: 9px; border-radius: 50%; -webkit-mask: none; mask: none; }

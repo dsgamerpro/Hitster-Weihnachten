@@ -5,8 +5,8 @@
 // Die Musik läuft im Player von Spotify und bleibt davon unberührt: Dieses Modul fasst weder den Player
 // noch die Audio-Einstellungen des Handys an. Klappt etwas nicht, bleibt es einfach still.
 
-import { skinSound } from './skin.js?v=21';
-import { animate, fx } from './ui.js?v=21';
+import { skinSound } from './skin.js?v=22';
+import { animate, fx } from './ui.js?v=22';
 
 let ctx = null;
 let kit = null;
@@ -31,6 +31,7 @@ export function makeKit(c) {
   /** Lautstärke-Verlauf: schnell da, weich weg. hold: so lange bleibt der Ton voll stehen (0 bis 1, Anteil der Dauer) */
   const fade = (t, dur, gain, attack, hold = 0) => {
     const g = c.createGain();
+    g.gain.value = 0.0001; // sonst ist der Regler bis zum ersten Punkt ganz offen, und es knackt am Anfang
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(gain, t + attack);
     if (hold) g.gain.setValueAtTime(gain, Math.max(t + attack, t + dur * hold));

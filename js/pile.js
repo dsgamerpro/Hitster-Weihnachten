@@ -1,9 +1,9 @@
 // Der Kartenhaufen: Karten lassen sich mit dem Finger wegziehen und bleiben liegen, wo man sie loslässt.
 // Ein Tipp wählt eine Karte aus.
-import { h, animate, buzz } from './ui.js?v=21';
-import { t } from './skin.js?v=21';
-import { sound } from './sound.js?v=21';
-import { clamp } from './game.js?v=21';
+import { h, animate, buzz } from './ui.js?v=22';
+import { t } from './skin.js?v=22';
+import { sound } from './sound.js?v=22';
+import { clamp } from './game.js?v=22';
 
 const MOVE_START = 8;   // ab so vielen Pixeln ist es ein Ziehen und kein Tipp
 const TAP_MAX = 700;    // länger gedrückt halten heißt: doch nicht auswählen

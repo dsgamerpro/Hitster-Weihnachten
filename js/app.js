@@ -1,29 +1,29 @@
 // Start der App: Bildschirme wechseln, Hauptmenü, Einstellungen, Spotify-Anmeldung.
-import { initNews, newsDue, menuNews } from './news.js?v=21'; // zuerst: sieht nach, ob die App hier schon in Gebrauch war
-import { APP_NAME } from './config.js?v=21';
-import * as sp from './spotify.js?v=21';
-import * as lib from './library.js?v=21';
-import * as G from './game.js?v=21';
-import * as play from './play.js?v=21';
-import { Player } from './player.js?v=21';
-import { initMusic, openMusic } from './music.js?v=21';
-import { initSetup, openSetup, drawRoom, peopleChanged, hostMany, wantsRoom } from './setup.js?v=21';
-import * as host from './host.js?v=21';
-import * as party from './party.js?v=21';
-import { initStage } from './stage.js?v=21';
-import { initJoin, openJoin, leaveJoin, codeFromLink, autoReturn, followUp, lastRoom, rejoin } from './join.js?v=21';
-import { nice, drawRoomCode } from './room.js?v=21';
-import * as guest from './guest.js?v=21';
-import { initFaces, loadAccount, forgetAccount, spotifyFace, faceEl, me } from './faces.js?v=21';
-import { openFinale, stopFinale } from './finale.js?v=21';
-import { setSound, initSound, sound, restSound } from './sound.js?v=21';
-import { t, initSkin, onSkin, currentSkin } from './skin.js?v=21';
-import { initReward, claim, celebrate } from './reward.js?v=21';
-import { initSkins, openSkins, newSkins } from './skins.js?v=21';
-import { initLike, drawOffer } from './like.js?v=21';
-import { initYearSheet } from './year-sheet.js?v=21';
-import { wakeSources } from './years.js?v=21';
-import { $, h, icon, toast, burst, fx, animate, onClosed, initSheets, openSheet, closeSheet, ask, fillDisc, plural, stir, mood, onRest, setSaver } from './ui.js?v=21';
+import { initNews, newsDue, menuNews } from './news.js?v=22'; // zuerst: sieht nach, ob die App hier schon in Gebrauch war
+import { APP_NAME } from './config.js?v=22';
+import * as sp from './spotify.js?v=22';
+import * as lib from './library.js?v=22';
+import * as G from './game.js?v=22';
+import * as play from './play.js?v=22';
+import { Player } from './player.js?v=22';
+import { initMusic, openMusic } from './music.js?v=22';
+import { initSetup, openSetup, drawRoom, peopleChanged, hostMany, wantsRoom } from './setup.js?v=22';
+import * as host from './host.js?v=22';
+import * as party from './party.js?v=22';
+import { initStage } from './stage.js?v=22';
+import { initJoin, openJoin, leaveJoin, codeFromLink, autoReturn, followUp, lastRoom, rejoin } from './join.js?v=22';
+import { nice, drawRoomCode } from './room.js?v=22';
+import * as guest from './guest.js?v=22';
+import { initFaces, loadAccount, forgetAccount, spotifyFace, faceEl, me } from './faces.js?v=22';
+import { openFinale, stopFinale } from './finale.js?v=22';
+import { setSound, initSound, sound, restSound } from './sound.js?v=22';
+import { t, initSkin, onSkin, currentSkin } from './skin.js?v=22';
+import { initReward, claim, celebrate } from './reward.js?v=22';
+import { initSkins, openSkins, newSkins } from './skins.js?v=22';
+import { initLike, drawOffer } from './like.js?v=22';
+import { initYearSheet } from './year-sheet.js?v=22';
+import { wakeSources } from './years.js?v=22';
+import { $, h, icon, toast, burst, fx, animate, onClosed, initSheets, openSheet, closeSheet, ask, fillDisc, plural, stir, mood, onRest, setSaver } from './ui.js?v=22';
 
 // ---------------------------------------------------------------- Einstellungen
 

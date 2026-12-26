@@ -1,0 +1,171 @@
+/* Design „Rena Standard“: Comic am DJ-Pult. Kirschrot, Creme und Mint mit nachtblauen Konturen, Schallringe und Noten als Muster. */
+:root {
+  --bg: #fffaf0;
+  --surface: #ffffff;
+  --panel: #fdf0da;          /* leicht abgesetzte Flächen */
+  --track: #eedfc3;          /* Balken und Schalter im Ruhezustand */
+  --off: #b3a78f;            /* gesperrter Knopf */
+  --ink: #141c35;
+  --ink-rgb: 20 28 53;
+  --soft-ink: #38405f;
+  --muted: #5b5f78;
+  --line: rgb(20 28 53 / 0.16);
+  --shade: 20 28 53;         /* Schatten */
+  --main: #d0062c;           /* Hauptfarbe: weiße Schrift muss darauf lesbar sein */
+  --main-rgb: 208 6 44;
+  --main-dark: #9f0420;
+  --main-soft: #ffe4e4;
+  --second: #0c6a56;         /* zweite Farbe */
+  --second-rgb: 12 106 86;
+  --good: #0b7a55;           /* richtig und falsch haben hier eigene Farben: Rot ist schon die Hauptfarbe */
+  --good-rgb: 11 122 85;
+  --bad: #96480a;
+  --bad-soft: #ffe8cf;
+  --accent: #e90932;
+  --accent-ink: #b80526;     /* Akzentfarbe, dunkel genug für Schrift */
+  --ok-soft: #d9f7ea;
+  --ok-ink: #0a4f38;
+  --warn-soft: #fff0cc;
+  --warn-ink: #664500;
+  --stripes: linear-gradient(105deg, #e90932 0 40%, #fff2d8 40% 44%, #99ebcb 44% 72%, #fff2d8 72% 76%, #141c35 76%);
+  --ring: conic-gradient(from 30deg, #e90932 0 38%, #fff2d8 38% 42%, #99ebcb 42% 60%, #fff2d8 60% 64%, #e90932 64%);
+  --deck: linear-gradient(160deg, #2c3963, #141c35 72%);
+  --deck-edge: #e90932;
+  --deko-top: 8px;
+  --font-display: "Avenir Next", "Avenir", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+}
+
+/* ---------- Deko: Schallringe (baut skin.js) ---------- */
+.tape { position: fixed; z-index: 30; left: 0; right: 0; top: 0; height: calc(6px + var(--safe-top)); background: linear-gradient(90deg, #e90932 0 52%, #fff2d8 52% 54%, #99ebcb 54% 88%, #fff2d8 88% 90%, #141c35 90%) bottom / 100% 6px no-repeat, var(--bg); pointer-events: none; }
+.hoops { position: absolute; left: 50%; top: 30svh; }
+.hoops i { position: absolute; width: var(--z); height: var(--z); left: calc(var(--z) / -2); top: calc(var(--z) / -2); border-radius: 50%; background: var(--k); }
+.hoops i:nth-child(1) { --z: max(176vw, 78svh); --k: #99ebcb radial-gradient(circle, rgb(20 28 53 / 0.12) 0 21%, transparent 24%) 50% 50% / 16px 16px; }
+.hoops i:nth-child(2) { --z: max(146vw, 65svh); --k: #fff2d8; }
+.hoops i:nth-child(3) { --z: max(136vw, 60svh); --k: #e90932; }
+.hoops i:nth-child(4) { --z: max(108vw, 48svh); --k: #ff5a70; }
+.hoops i:nth-child(5) { --z: max(97vw, 43svh); --k: radial-gradient(circle, #d0062c, #e90932 66%); }
+body[data-screen="menu"] .hoops i, body[data-screen="end"] .hoops i, body[data-screen="game"]:has(#deck[data-state="playing"]) .hoops i { animation: boom 1.08s ease-in-out infinite; }
+.hoops i:nth-child(4) { animation-delay: 0.09s !important; }
+.hoops i:nth-child(3) { animation-delay: 0.18s !important; }
+.hoops i:nth-child(2) { animation-delay: 0.27s !important; }
+.hoops i:nth-child(1) { animation-delay: 0.36s !important; }
+@keyframes boom { 0%, 60%, 100% { transform: none; } 18% { transform: scale(1.035); } }
+.raster { position: absolute; right: -14%; bottom: -8%; width: 80%; height: 36%; background: radial-gradient(circle, #e90932 0 21%, transparent 24%) 0 0 / 15px 15px; opacity: 0.22; -webkit-mask: radial-gradient(closest-side, #000, transparent); mask: radial-gradient(closest-side, #000, transparent); }
+body:not([data-screen="menu"]) .hoops { opacity: 0.09; }
+body:not([data-screen="menu"]) .raster { opacity: 0.1; }
+@media (prefers-reduced-motion: reduce) { .hoops i { animation: none !important; } }
+
+/* ---------- Schräge Schrift, dunkle Konturen, Knöpfe ---------- */
+.logo h1, .bar h1, .primary, .secondary, .handoff h2, .hand-sub, .end-name, .end-h, .verdict-text b, .pile-text h2, .status, .menu-item b, .sheet-head h2, .ask h2, .prose h3, .ty, .now p b, .podium .step, .tile b, .switcher b, .awards b, .scores b, .hero-text h2, .skin-tile b, .news b { font-style: italic; }
+.logo h1 { color: #fff8e8; letter-spacing: -0.02em; text-shadow: 2.5px 0 #141c35, -2.5px 0 #141c35, 0 2.5px #141c35, 0 -2.5px #141c35, 1.8px 1.8px #141c35, -1.8px 1.8px #141c35, 1.8px -1.8px #141c35, -1.8px -1.8px #141c35, 4px 5px 0 #e90932, 5px 6px 0 #e90932; padding-right: 6px; }
+.logo h1 span + span { color: #fff8e8; text-shadow: 2.5px 0 #141c35, -2.5px 0 #141c35, 0 2.5px #141c35, 0 -2.5px #141c35, 1.8px 1.8px #141c35, -1.8px 1.8px #141c35, 1.8px -1.8px #141c35, -1.8px -1.8px #141c35, 4px 5px 0 #3bbd90, 5px 6px 0 #3bbd90; }
+.card, .menu-item, .board, .awards li, .table-wrap, .icon-btn, .tcard { border: 2px solid #141c35; }
+.card, .menu-item, .board, .awards li, .table-wrap { box-shadow: 4px 4px 0 rgb(233 9 50 / 0.2); }
+.icon-btn, .tcard { box-shadow: 2px 2px 0 rgb(233 9 50 / 0.2); }
+.primary, .secondary { border-radius: 999px; }
+.primary { border: 2.5px solid #141c35; background: radial-gradient(circle at calc(100% - 25px) 50%, #fff2d8 0 4px, #141c35 4.5px 9px, #fff2d8 9.5px 11.5px, #141c35 12px 15px, #99ebcb 15.5px 17.5px, transparent 18px), linear-gradient(100deg, #bd0427, #dc0a33 60%); box-shadow: 0 5px 0 #141c35; }
+.primary:active { background: var(--main-dark); transform: translateY(4px); box-shadow: 0 1px 0 #141c35; }
+.primary:disabled { background: var(--off); border-color: rgb(20 28 53 / 0.3); }
+.primary.calm { background: #fff; box-shadow: 0 5px 0 #141c35; }
+.secondary { background: #fff; border: 2.5px solid #141c35; box-shadow: 0 5px 0 #141c35; }
+.secondary:active { background: var(--panel); transform: translateY(4px); box-shadow: 0 1px 0 #141c35; }
+.secondary.armed { background: #ffd5d5; box-shadow: 0 5px 0 #141c35; }
+.chip { border: 2px solid #141c35; }
+.chip.strong { border-color: #141c35; }
+.tile span, .switcher span { border-width: 2px; }
+.menu-item { background: linear-gradient(#fff, #fff6e6); }
+.menu-item > svg:first-child { color: #e90932; }
+.menu-row { gap: 6px 8px; }
+.menu .text-btn { padding: 6px 12px; font-size: 0.92rem; border-radius: 999px; background: #fff; border: 2px solid #141c35; }
+.turntable::before { display: none; }
+.menu-disc .turntable .ring { display: none; }
+.scores li { box-shadow: 0 0 0 1.5px #141c35; }
+.scores li.on { box-shadow: 0 0 0 1.5px #141c35, 0 4px 0 #141c35; }
+.scores li.done { box-shadow: 0 0 0 1.5px #141c35, inset 0 0 0 3px var(--c); }
+.avatar { box-shadow: 0 0 0 5px #fff, 0 0 0 8px #141c35, 6px 8px 0 5px rgb(153 235 203 / 0.95); }
+.pod-face { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #141c35; }
+.dock, .verdict { border-top: 2.5px solid #141c35; }
+dialog.sheet { box-shadow: 0 0 0 2.5px #141c35, 0 -20px 60px rgb(var(--ink-rgb) / 0.3); }
+.tcard.ok { border-color: #141c35; box-shadow: 0 0 0 3px var(--good), 5px 6px 0 1px rgb(var(--good-rgb) / 0.35); }
+.tcard.bad { border-color: #141c35; box-shadow: 0 0 0 3px var(--bad); }
+.tcard.secret { border: 4px solid transparent; box-shadow: 0 0 0 2px #141c35; }
+.tcard.missed { border: 2.5px dashed rgb(var(--ink-rgb) / 0.45); box-shadow: none; }
+.mystery { box-shadow: 0 0 0 2px #141c35, 0 4px 0 1px #141c35; }
+
+/* ---------- Schallplatte: fertiges Bild, es dreht sich um die Mitte ---------- */
+.vinyl { background: #141c35; }
+.vinyl .spin { background: url("img/vinyl.webp?v=22") center / 100% 100% no-repeat; }
+.vinyl .grooves, .vinyl .label { display: none; }
+.now .mini.pic .spin, .gold-disc .spin { background: none; }
+.now .mini.pic .grooves, .gold-disc .grooves { display: block; }
+.deck { box-shadow: 0 0 0 2.5px #141c35, 6px 8px 0 2px rgb(153 235 203 / 0.95), inset 0 -6px 0 var(--deck-edge); }
+.deck::after { background: #2c3963 radial-gradient(circle, #ffd0d5 0 2.5%, transparent 3%); }
+/* Der Hinweis „Start“ oder „Pause“ steht sonst auf dem Etikett */
+.deck .vinyl::after { content: ""; position: absolute; inset: 0; border-radius: 50%; opacity: 0; transition: opacity 0.2s; background: rgb(var(--ink-rgb) / 0.5) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23fff'/%3E%3C/svg%3E") center / 46% no-repeat; }
+.deck[data-state="tap"] .vinyl::after, .deck[data-state="paused"] .vinyl::after { opacity: 1; }
+.notes i { text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff, 0 0 5px #fff; }
+.notes i:nth-child(even) { color: #141c35; }
+
+/* ---------- Kopfhörer sitzen mittig auf dem Bild, Krone gerade ---------- */
+.menu-disc .hat { display: none; }
+.avatar-box .hat { width: 126%; right: -13%; top: -10%; animation: nod 1.08s ease-in-out infinite; transform: none; transform-origin: 50% 80%; }
+@keyframes nod { 50% { transform: translateY(3px) rotate(3deg); } }
+.pod-face .hat { width: 78%; right: 11%; top: -44%; transform: none; }
+
+/* ---------- Plattenhüllen: vier Bilder und zwei aus Figur und Muster ---------- */
+.ribbon, .gift .bow, .bow-box, .sleeve span { display: none; }
+.paper, .sleeve { border-radius: 10px; }
+.paper { box-shadow: 0 4px 9px -2px rgb(var(--shade) / 0.5), 0 0 0 2px #141c35; }
+.paper::after { opacity: 0.6; }
+.gift::before { content: ""; position: absolute; inset: 4%; left: 14%; right: -6%; border-radius: 50%; background: url("img/vinyl.webp?v=22") center / 100% 100%; } /* die Platte schaut heraus */
+.gift.half::before { display: none; }
+.g0 .paper, .sleeve.g0 { background: url("img/sleeve-sun.webp?v=22") center / cover; }
+.g1 .paper, .sleeve.g1 { background: url("img/sleeve-dots.webp?v=22") center / cover; }
+.g2 .paper, .sleeve.g2 { background: url("img/sleeve-waves.webp?v=22") center / cover; }
+.g3 .paper, .sleeve.g3 { background: url("img/sleeve-stripes.webp?v=22") center / cover; }
+.g4 .paper, .sleeve.g4 { background: url("img/waiting.webp?v=22") 50% 100% / 82% no-repeat, repeating-radial-gradient(circle at 50% 58%, #99ebcb 0 7%, #6fd3ad 7% 11%); }
+.g5 .paper, .sleeve.g5 { background: url("img/choose.webp?v=22") 50% 100% / 88% no-repeat, repeating-conic-gradient(from 6deg at 50% 62%, #fff8e8 0 9deg, #ffc9ce 9deg 18deg); }
+.g4 .paper::before, .sleeve.g4::before { content: "?"; position: absolute; right: 6%; top: 6%; width: 25%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: #141c35; color: #fff; box-shadow: 0 0 0 2px #fff; font: italic 900 calc(var(--card, 220px) * 0.16) / 1 var(--font-display); }
+.sleeve { box-shadow: 0 18px 40px -16px rgb(var(--shade) / 0.6), 0 0 0 3px #141c35; }
+/* Aufgerissen wird die Folie, die Hülle bleibt heil */
+.gift.half .paper { background: linear-gradient(112deg, rgb(233 9 50 / 0.35), rgba(255, 255, 255, 0.15) 26%, rgba(255, 255, 255, 0.9) 44%, rgb(153 235 203 / 0.6) 60%, rgba(255, 255, 255, 0.65)); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.9), 0 8px 20px -10px rgb(var(--shade) / 0.5); }
+.gift.half .paper::before { display: none; }
+
+/* ---------- Siegerehrung ---------- */
+.gold-disc { background: #e90932; box-shadow: 0 0 0 5px #fff, 0 0 0 8px #141c35, 8px 10px 0 5px rgb(var(--ink-rgb) / 0.5); }
+.gold-disc .grooves { background: repeating-radial-gradient(circle, #ffc2c9 0 1.4px, #f7556a 1.4px 3px); }
+.gold-rays { background: repeating-conic-gradient(rgb(233 9 50 / 0.26) 0 9deg, transparent 9deg 15deg, rgb(95 207 166 / 0.42) 15deg 24deg, transparent 24deg 30deg); }
+.podium .step { border: 2.5px solid #141c35; background: linear-gradient(#4a5680, #232d50); }
+.podium .p1 .step { background: linear-gradient(#f3304f, #b80526); }
+.podium .p2 .step { background: linear-gradient(#2f8f74, #14604b); }
+.podium .p3 .step { background: linear-gradient(#4a5680, #232d50); }
+
+/* ---------- Notenzeile bei der Auflösung (fx in skin.js), immer hinter den Karten ---------- */
+.staff > div { position: absolute; left: 0; right: 0; height: 80px; margin-top: -40px; animation: staff 1.4s ease both; }
+.staff p { position: absolute; inset: 0; margin: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.staff i { height: 2.5px; background: #141c35; opacity: 0.5; transform-origin: 0 50%; animation: draw 0.4s cubic-bezier(.3,.6,.3,1) both; }
+.staff svg { position: absolute; width: 40px; height: 40px; }
+.staff svg, .sing svg { fill: #e90932; stroke: #141c35; stroke-width: 6; stroke-linejoin: round; }
+.staff svg:nth-of-type(3n+2) { fill: #99ebcb; }
+@keyframes staff { 0% { opacity: 0; } 10%, 76% { opacity: 0.85; } 100% { opacity: 0; } }
+@keyframes draw { from { transform: scaleX(0); } }
+.staff.play svg { animation: hop 0.42s cubic-bezier(.3,1.7,.5,1) var(--d) both; }
+@keyframes hop { from { opacity: 0; transform: translateY(38px) scale(0.3); } 60% { opacity: 1; } to { transform: none; } }
+/* Falsch: Die Zeile hängt schief, die Noten purzeln heraus */
+.staff.tumble svg { fill: #b9bccb; animation: tumble 0.8s cubic-bezier(.5,0,.9,.6) calc(0.26s + var(--d) * 0.6) both; }
+.staff.tumble p { transform-origin: 0 0; animation: slump 0.7s cubic-bezier(.5,0,.4,1.5) 0.2s both; }
+@keyframes tumble { 15% { transform: translateY(-9px); } to { opacity: 0; transform: translateY(130px) rotate(var(--r)); } }
+@keyframes slump { to { transform: rotate(4deg); } }
+/* Rena angetippt: Schallringe und Noten */
+.sing b { position: absolute; width: var(--z); height: var(--z); margin: calc(var(--z) / -2) 0 0 calc(var(--z) / -2); border-radius: 50%; border: 7px solid #e90932; box-shadow: 0 0 0 2px #141c35, inset 0 0 0 2px #141c35; animation: ripple 0.9s cubic-bezier(.2,.6,.4,1) var(--d) both; }
+.sing b:nth-child(2) { border-color: #99ebcb; }
+.sing svg { position: absolute; width: 38px; height: 38px; animation: rise 1.25s cubic-bezier(.2,.7,.4,1) var(--d) both; }
+.sing svg:nth-of-type(3n) { fill: #99ebcb; }
+@keyframes ripple { 0% { opacity: 0; transform: scale(0.3); } 25% { opacity: 0.9; } 100% { opacity: 0; transform: scale(1.25); } }
+@keyframes rise { 0% { opacity: 0; transform: scale(0); } 20% { opacity: 1; transform: scale(var(--s)); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), -150px) scale(var(--s)); } }
+
+/* ---------- Konfetti: Note, Ring, Punkt ---------- */
+.flake { width: 19px; height: 20px; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M36 12l50-10v62a17 14 0 1 1-11-13V26L47 32v46a17 14 0 1 1-11-13z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M36 12l50-10v62a17 14 0 1 1-11-13V26L47 32v46a17 14 0 1 1-11-13z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.flake.hoop { width: 17px; height: 17px; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4a46 46 0 1 0 .1 0zM50 26a24 24 0 1 1-.1 0z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4a46 46 0 1 0 .1 0zM50 26a24 24 0 1 1-.1 0z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.flake.dot { width: 9px; height: 9px; border-radius: 50%; -webkit-mask: none; mask: none; }
