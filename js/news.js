@@ -19,11 +19,7 @@ export const label = (v) => `1.${v}`;
  *   { skin, title, text, free }            eigene Seite mit großem Bild. free: beide Texte, falls der gesperrte Skin hier schon frei ist
  */
 export const NEWS = {
-  20: [
-    ['music', 'Rund 750 Kölner Songs mehr', 'Von Bläck Fööss bis Fiasko, jetzt mit festem Jahr. Auch „Trizonesien“ (1948) und „Polterovend“ (1983) stimmen.'],
-    ['check', 'Bekannte Songs berichtigt', '„Wann jeiht der Himmel widder op“ ist von 1990, „Kölsche Junge bütze joot“ von 1994. Dazu neun weitere.'],
-    ['search', 'Prüfung bleibt dran', 'Ist eine Musikdatenbank überlastet, fragt die App geduldig weiter und schaut später noch einmal nach.'],
-  ],
+  20: [], // Karnevalsjahre und geduldigere Prüfung, auf Wunsch ohne Fenster
   19: [], // nur neue Karnevalsjahre, auf Wunsch ohne Fenster
   18: [
     ['music', 'Karneval gründlich geprüft', 'Über 3.000 Karnevals- und Partysongs neu abgeglichen, von Bläck Fööss und Höhner bis Mickie Krause.'],
