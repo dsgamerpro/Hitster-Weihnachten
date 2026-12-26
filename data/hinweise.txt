@@ -5,7 +5,7 @@
 30 seconds to mars~1997	closer to the edge=2010	edge of the earth=2003	from yesterday=2006	hurricane=2010
 3oh 3~2003	dont trust me=2010
 4 united	dont close your eyes=2004
-50 cent~1981	best friend=2006	do you think about me=2010	dont worry bout it=2014	follow my lead=2008	hands up=2006	ill whip ya head boy=2006	jimmy crack corn=2007
+50 cent~1981	best friend=2006	do you think about me=2010	dont worry bout it=2014	follow my lead=2008	hands up=2006	ill whip ya head boy=2006	jimmy crack corn=2007	pimp=2003
 5miinust	narkootikumidest ei tea me midagi=2023	nendest narkootikumidest ei tea me kull midagi=2023
 a ha~1981	analogue all i want=2006	train of thought=1986
 aaa~2004	aitai riyu dream after dream yume kara sameta yume=2010	aitai riyu dream after dream=2010	heart and soul=2010	makenai kokoro=2010
@@ -27,7 +27,7 @@ adoniran barbosa~1916	joga a chave=1951	tiro ao alvaro=1960
 adriano celentano~1944	you are my destiny=1958
 aerosmith~1968	back in the saddle=1977	cant stop lovin you=2013	darkness=1986	jaded=2000	the other side=1990
 afrojack~1993	lunar=2011	selecta=2011
-afroman~1980	because i got high song=2001	because i got high=2001
+afroman~1980	because i got high song=2001
 agnes carlsson~1994	i need you now=2009	sometimes i forget=2010	stranded=2006
 agustin lara~6	piensa en mi=1935
 ahmad jamal~1936	suicide is painless=1970
@@ -104,7 +104,7 @@ amanda lear~1945	diamonds=1980	egal=1981
 amanda murray~1989	blau=2017
 amber~1997	warrior=2015
 ames brothers	i cant believe that youre in love with me=1926
-ami suzuki~1988	fantastic=2006	like a love=2006	o k funky god=2007	one=2008	sore mo kitto shiawase=2007
+ami suzuki~1988	fantastic=2006	like a love=2006	ok funky god=2007	one=2008	sore mo kitto shiawase=2007
 amil~1984	i got that=2000
 amr diab~1967	tamally maak=1999
 ana maria gonzalez~1924	cucurrucucu paloma=1954
@@ -148,6 +148,7 @@ antonio carlos jobim~1933	agua de beber=1961	garota de ipanema=1962
 apocalyptica~1992	i dont care=2008
 apsilon~2004	sommermarchen=2026
 aqua~1988	good morning sunshine=1998	itsy bitsy spider=1995	my mamma said=2009
+ar rahman~1972	o saya=2008
 ara gevorgyan~1966	artsakh=1999
 aranda	all i ever wanted=2009
 arash~1983	i adore you=2024	she makes me go=2012
@@ -170,13 +171,14 @@ artie shaw and his orchestra	blues in the night=1941	the japanese sandman=1920
 asaf avidan~1986	one day reckoning song wankelmut remix=2008
 ashanti~1986	breakup 2 makeup=2004	dont let them=2005	still on it=2005	the way that i love you=2008
 ashe~1999	stop the wedding=2026
+ashlee simpson~1990	love=2005
 ashley tisdale~1991	fabulous=2007	i want it all=2008	you are the music in me=2007
 asian kung fu generation~1995	blue train=2005	fujisawa loser=2008	kimi no machi made=2004	mirai no kakera=2003	re re=2004
 asp~1998	ich will brennen=2004
 astro~2002	want u back=2012
 atb~1979	killer=1989
 athena manoukian~2000	chains on you=2020
-atomic kitten~1997	someone like me=2004	whole again=2001
+atomic kitten~1997	someone like me=2004
 atsushi~1986	furusato=2012
 atvara~1999	ena=2025
 audrey hepburn~1935	moon river=1960
@@ -194,15 +196,12 @@ aya kamiki~1991	w b x=2009
 aya matsuura~1992	chocolate damashii=2009	egao=2007	kizuna=2008
 aya nakamura~2001	baby=2023
 ayah marar~1986	thinking about you=2013
-aygun kazimova~1977	s u s lied=2017	s u s=2017
-aygun kazımova~1977	s u s lied=2017	s u s=2017
+aygun kazimova~1977	sus lied=2017	sus=2017
+aygun kazımova~1977	sus lied=2017	sus=2017
 aylin vatankos~1976	yaz bitti=1992
 ayumi hamasaki~1984	and=2003	carols=2004	crossroad=2010	evolution=2001	feel the love merry go round=2013	free and easy=2002	heaven=2005	how beautiful you are=2012	kanariya=1999	l=2010	m=2000	never ever=2001	startin born to be=2006	talkin 2 myself=2007	terminal=2014	you were ballad=2009	zutto last minute walk=2014
 azealia banks~1997	212=2011	escapades=2017
 azis~1984	sen trope=2011
-b b king~1931	dont get around much anymore=1940
-b j thomas~1948	always on my mind=1972	here you come again=1975
-b o b~1994	nothin on you=2010
 baby lasagna~2001	eurodab=2025	rim tim tagi dim=2024
 babymetal~2009	ijime dame zettai=2013
 bach~6	la madelon=1914
@@ -215,7 +214,6 @@ baha men~1990	who let the dogs out=2000
 balkanika~1997	nova deca=2018
 bambie thug~1999	doomsday blue=2023
 band	i shall be released=1967	this wheels on fire=1987
-bangles~1980	eternal flame=1989
 bap~1975	alles wat ich zo gaan wor=2013	amelie av dofor=2020	av un zo=2001	besser du geihs jetzt=2020	black fooss band=1990	der herrgodd meint et god met mir=2016	do has dich arrangeet=2020	drei engel=1995	ex hopp and weg=1991	ex hopp un weg=1991	hang on sloopy=1979	hauptgewenn=2020	iwige avhangerei=1999	nachtigall=1993	nit fur koche=1982	paar dag froher=1993	ruvver noh tanger=2004	sag wat es bloss passiert=1996	schrag hinger mir=2016	selver un gold=1996	souvenirs=2001	stell dir vur=1979	su lang do spills=2004	su ne morge=1983	su ne morje=1983	suwiesu=2001	talk show=1996	vergess babylon=2011	vill passiert zickher=1995	vollig egal=1996	vor johr un dag=1999	vum donnernde levve=1999	waad ens grad=2011	wat e johr=2001	wat schriev mer en su enem fall=2001	wat schriev mer en suenem fall=2001	weiss de noch=1983	wenn se laach=2001	wie schon dat wor=2004	wie wo un wann=2004	wirklich noch nie=1996	wo bes do jetz=1999	wofor=1993
 barbara~1936	vienne=1972
 barbara tucker~1973	give me something=2002
@@ -230,6 +228,8 @@ basshunter~1990	dota=2007
 bastille~2009	oblivion=2014
 basto~1981	212=2011
 bathory~1982	equimanthorn=1987
+bb king~1931	dont get around much anymore=1940	rock me baby=1956
+bb queens	odoru pompokolin=1990
 bbc big band~1927	fanfare for the common man=1942
 bc jean~1993	if i were a boy=2008
 bea miller~2005	feel something=2019
@@ -241,6 +241,7 @@ bebe rexha~1995	new religion=2026	not 20 anymore=2019
 beck~1976	sissyneck=1997
 beck hansen~1976	sissyneck=1997
 becky g~2003	oath=2012	pa mis muchachas=2021
+bee gees~1957	ioio=1970
 beele~2009	algo tu=2026
 begin~1988	nada soso=1998
 beginner	ahnma=2016
@@ -301,7 +302,7 @@ billy grammer~1931	gotta travel on=1958
 billy idol~1961	eyes without a face=1984
 billy j kramer	ill be on my way=1964
 billy joe royal~1948	i never promised you a rose garden=1967	rose garden=1967
-billy joel~1955	and so it goes=1983	big shot=1979	travelin prayer=1974	until the night=1979
+billy joel~1955	and so it goes=1983	back in the ussr=1968	big shot=1979	travelin prayer=1974	until the night=1979
 billy lee riley~1939	dance with me honey=1973
 billy may~1922	thou swell=1927
 billy murray~6	charley my boy=1924	some sunday morning=1917	the yankee doodle boy=1904
@@ -311,18 +312,20 @@ billy vaughn~1925	the world we knew=1967
 bing crosby~1909	a kiss to build a dream on=1951	amor=1944	baby face=1926	chicago that toddling town=1922	chicago=1922	count your blessings instead of sheep=1954	count your blessings=1954	dont get around much anymore=1940	down by the riverside=1918	eternally=1952	exactly like you=1930	if i had you=1928	ill remember april=1942	it aint necessarily so=1935	it had to be you=1924	mamae eu quero=1937	moonglow=1933	my funny valentine=1937	quizas quizas quizas=1947	stardust=1929	swingin down the lane=1923	thanks for the memory=1938	the second time around=1960	thou swell=1927	too marvelous for words=1937	try a little tenderness=1932	whats new=1939	wrap your troubles in dreams and dream your troubles away=1931	wrap your troubles in dreams=1931	you do something to me=1929	you go to my head=1938
 bing slamet~1933	bengawan solo=1940	soleram=1965	suriram=1965
 bingo players~2005	get up=2012
+birdman~1975	yu mad=2011
 birgit oigemeel~1994	et uus saaks alguse=2012
 birthe wilke~1942	skibet skal sejle i nat=1957	uh jeg ville ønske jeg var dig=1959
 bix beiderbecke~1909	thou swell=1927
+bj thomas~1948	always on my mind=1972	here you come again=1975	hooked on a feeling=1968	raindrops keep fallin on my head=1969
 bjork~1971	all is full of love=1999	hyperballad=1996	i miss you=1997	the comet song=2010	the dull flame of desire=2008
 bjorn heuser	all die draum=2008	am eng=2007	bes ant eng vun der welt=2005	bliev bei mir=2008	blodsenn=2021	clara=2009	clown us sielefleisch=2011	dat dat god=2007	dat wees do nie=2005	einfach su=2003	em schatte vum mond=2007	et rahnt uvver kolle=2013	froge=2011	ganz wigg fott=2020	gesok un gefunge=2008	gester=2009	gode frund=2011	hingerhoff=2008	irgendwann=2013	johnny=2008	kei kinderspill=2011	keine bleck zorock=2003	kenia=2008	kolle stand op=2011	leed for ne frund=2005	levvenslanglich=2013	lieb mich=2013	loss mer singe=2011	luff hee am rhing=2007	morge=2005	mull leed=2008	naachs=2018	nix dofor=2005	reck mir ding hand=2011	sarajevo=2008	schloss us sand=2003	september=2007	stein oder struh=2008	su wie do=2011	trone vun gester=2007	unbeschreiblich=2008	ungerwahs=2007	wann do jetz geihs=2005	winterzigg=2023	wo sin die johre=2007	wo wells do hin=2008	worom un wofur=2007	zefridde allein=2005	zwei kopp eine gedanke=2024
 bjørn tidmand~1946	sangen om dig=1964
 black eyed peas~1994	alive=2010	bebot=2006	bep empire get original=2000	pump it=2006	request line=2001	whenever=2011
-black fooss~1969	bei uns em verein=1976	da hellige zinter maates=1987	dat woodt alles for uns gemaht=2004	de puckelige verwandtschaff=2004	der dud wor hugg do=1987	der weihnachtsmann=2008	do bes da neue dag=1993	familliedag=1979	fierdag=2021	gode morge mi kolle=2016	hallo madche=1976	hellige mann=1993	ich frog mich=2011	kindergebootsdag=1987	kolsche weetschaff=1987	kriesche un laache=2011	lange samsdag en der city=1977	leeve godd gevv uns zigg=2003	liebe deine feinde=1994	loss de jecke an de maach=2016	loss der kopp nit hange=1973	loss dr kopp nit hange=1973	loss mich trecke=1994	loss se kumme=1984	mer wolle niemols erwahsse weede=2013	mgv concordia=1984	minge allerschwerste dag=1983	minge broder un ich=2018	minge drache=1983	mir klevve am levve=1984	mir kunnte frunde weede=2000	mir sin et volk=2008	morge morge=1982	morgens halver vier=1982	ms monika=1980	mullabfuhr=1986	mullers plaat=1977	mutter colonia rof dich=2018	nervos=1985	nichttanzer=1983	nur fur dich=2011	oh haar sorg dofor=2000	oh herr=2000	richmodis vun aducht=1988	rocknaach en schladderoth=1991	rollbredd=1977	ruf doch mal an=1994	s d l=1985	scheiss mondagmorge=1998	schicky micky=1984	schlacht bei worringen=1985	schone hubaat=1982	schwemmbadd=1979	schwester inge=1986	sid doch nett zoenander=1973	sonnesigg=1994	stelldichein=1988	strossefess=1984	sunny baby=2006	surfen am fuhlinger see=1984	taxi nr 832=1982	thekenturnverein=2006	top avver beklopp=1982	treck noch ens dat kleid aan=1979	un dann ha mer dat gefohl dat mer noch levve=2011	un iwig lauf der rhing hin nohm meer=1994	ungerm adler=1986	uns geiht et god=1998	uns grundgesetz=2004	unse aldreuscher=1976	unse baum=1989	urlaub op dem buurehoff=2011	veedel noh zwolf=2011	vill ze heiss=2006	volksgaade=1977	vollmond=2006	wagen dir=2016	wann es de schull endlich us=1991	wau wau hunde aa=2018	weihnacht ist bald=2003	weihnacht weihnacht=2011	weihnachte kutt immer vill ze flock=2011	wenn der mond uvver kolle hangk=2018	wenn ich beatles hur=1978	wettermann=1986	widdersinn=2008	wie e scheff=2018	wigg es der wag noh kevelaer=1986	winterdag=1997	wo es mi laache=2004	wochemaat en kolle=1987	zollstock=2008	zom neue johr=2001	zwesche kolle brabant un flandere=2008
+black fooss~1969	bei uns em verein=1976	da hellige zinter maates=1987	dat woodt alles for uns gemaht=2004	de puckelige verwandtschaff=2004	der dud wor hugg do=1987	der weihnachtsmann=2008	do bes da neue dag=1993	familliedag=1979	fierdag=2021	gode morge mi kolle=2016	hallo madche=1976	hellige mann=1993	ich frog mich=2011	kindergebootsdag=1987	kolsche weetschaff=1987	kriesche un laache=2011	lange samsdag en der city=1977	leeve godd gevv uns zigg=2003	liebe deine feinde=1994	loss de jecke an de maach=2016	loss der kopp nit hange=1973	loss dr kopp nit hange=1973	loss mich trecke=1994	loss se kumme=1984	mer wolle niemols erwahsse weede=2013	mgv concordia=1984	minge allerschwerste dag=1983	minge broder un ich=2018	minge drache=1983	mir klevve am levve=1984	mir kunnte frunde weede=2000	mir sin et volk=2008	morge morge=1982	morgens halver vier=1982	ms monika=1980	mullabfuhr=1986	mullers plaat=1977	mutter colonia rof dich=2018	nervos=1985	nichttanzer=1983	nur fur dich=2011	oh haar sorg dofor=2000	oh herr=2000	richmodis vun aducht=1988	rocknaach en schladderoth=1991	rollbredd=1977	ruf doch mal an=1994	scheiss mondagmorge=1998	schicky micky=1984	schlacht bei worringen=1985	schone hubaat=1982	schwemmbadd=1979	schwester inge=1986	sdl=1985	sid doch nett zoenander=1973	sonnesigg=1994	stelldichein=1988	strossefess=1984	sunny baby=2006	surfen am fuhlinger see=1984	taxi nr 832=1982	thekenturnverein=2006	top avver beklopp=1982	treck noch ens dat kleid aan=1979	un dann ha mer dat gefohl dat mer noch levve=2011	un iwig lauf der rhing hin nohm meer=1994	ungerm adler=1986	uns geiht et god=1998	uns grundgesetz=2004	unse aldreuscher=1976	unse baum=1989	urlaub op dem buurehoff=2011	veedel noh zwolf=2011	vill ze heiss=2006	volksgaade=1977	vollmond=2006	wagen dir=2016	wann es de schull endlich us=1991	wau wau hunde aa=2018	weihnacht ist bald=2003	weihnacht weihnacht=2011	weihnachte kutt immer vill ze flock=2011	wenn der mond uvver kolle hangk=2018	wenn ich beatles hur=1978	wettermann=1986	widdersinn=2008	wie e scheff=2018	wigg es der wag noh kevelaer=1986	winterdag=1997	wo es mi laache=2004	wochemaat en kolle=1987	zollstock=2008	zom neue johr=2001	zwesche kolle brabant un flandere=2008
 black ingvars~1994	oops i did it again=1999
 black keys~2000	the moan=2004
 black m~1990	comme moi=2017	je ne parle pas francais=2018
-black sabbath~1967	changes=2003	supernaut=1990	the devil cried=2007
+black sabbath~1967	changes=2003	nib=2000	supernaut=1990	the devil cried=2007
 black tiger~1978	1 city 1 song=2013
 blake shelton~1982	medicine=2014
 bligg~1982	rosalie=2008
@@ -337,6 +340,7 @@ blur~1987	charmless man=1996
 bo carter~6	corrine corrina=1928
 bo diddley~1934	mona i need you baby=1990	mona=1990
 boa~1992	amazing kiss=2001	dakishimeru=2005	eien universe believe in love=2009	every heart=2002	jewel song beside you boku o yobu koe=2002	jewel song beside you=2002	kimochi wa tsutawaru=2001	kiseki no 1=2002	listen to my heart=2002	mamoritai white wishes=2009	mamoritai=2009	nanairo no ashita brand new beat your color=2006	nanairo no ashita your color=2006	quincy kono yo no shirushi=2004
+bob~1959	dont let me fall=2010	magic=2010	nothin on you=2010	so good=2012
 bob and alf pearson	that lucky old sun just rolls around heaven all day=1949	that lucky old sun=1949
 bob b soxx	zip a dee doo dah=1946
 bob benny~1932	hou toch van mij=1959
@@ -390,7 +394,7 @@ bring me the horizon~2003	oh no=2016
 brings	alles kutt zorock=2000	alles kutt zuruck=2000	am hellige ovend=2012	aschermeddwochmorge=2003	blackfoss durch de holl=2008	da spanier=2000	de zigg=2011	do bes nit allein=2011	do bes=1993	do figur=2007	draum nit nor dovun=1993	draume gonn=2005	et beste=2011	fc es uns gefohl=2008	geschrevve ent geseech=1997	gitta mann=2007	godd es dud=2003	hugg rahnt et kolsch=2019	kumm met=2007	lass die maske fallen=1993	leev luck=2000	levve pur=2011	linke spur=2000	loss die maske fallen=1993	neue dag=2008	niemols em levve=1997	nix es vergesse=1992	nor mir zwei=1991	papp=1991	rahn=2010	stell dich hin=2004	stell wie nie=2012	stelle poss=2000	stille nacht=2012	stopp=1993	su ne dag=2007	su wie do=2014	supergeile zigg=2000	toni butz der asphalt=1997	un dann gonn de leechter us=2007	wann do et wirklich wells=1993	well nor dich=1993	zickdam do do bes=2000
 britney spears~1987	chris cox megamix=2004	hands=2016	ive just begun=2004	matches britney spears and backstreet boys song=2020	matches=2020	mind your business=2023	mood ring=2020	swimming in the stars=2020
 brownie mcghee~1921	sportin life blues=1948
-bruce springsteen~1955	fire=1987	im goin down=1985	streets of philadelphia=1994
+bruce springsteen~1955	fire=1987	im goin down=1985
 bruno mars~1991	count on me=2011	gorilla=2013	nothin on you=2010	runaway baby=2011	treasure=2013
 bryan adams~1965	cloud number nine=1999	heaven=1985	one night love affair=1985	thought id died and gone to heaven=1992
 bryan ferry~1951	baby i dont care=1957	help me make it through the night=1969	youre so square baby i dont care=1957
@@ -401,7 +405,7 @@ buckethead~1975	jordan=2009
 bud powell~1930	almost like being in love=1947
 buddy guy~1942	watch yourself=1970
 buddy holly~1942	baby i dont care=1957	crying waiting hoping=1959	it doesnt matter anymore=1959	youre so square baby i dont care=1957
-buffalo daughter~1992	o k funky god=2007
+buffalo daughter~1992	ok funky god=2007
 buffy sainte marie~1947	universal soldier=1964
 buju banton~1979	runnin from tha police=1995	runnin=1995
 bulat okudzhava~1930	we need one victory=1970	нам нужна одна победа=1970
@@ -417,7 +421,6 @@ byun baek hyun~1998	take you home=2017
 byun baekhyun~1998	take you home=2017
 bz~1987	konya tsuki no mieru oka ni=2000	sayonara kizu darake no hibi yo=2011	shodo=2006	yuruginai mono hitotsu=2006
 bzikebi	on replay=2026
-c c catch~1970	big time=1989	house of mystic lights=1988	unborn love=2010
 cab calloway~1913	moonglow=1933
 caesars~1994	jerk it out=2003
 cage the elephant~2005	cold cold cold=2017
@@ -475,6 +478,7 @@ cat ballou	de staane stonn god=2014	et 11 gebodd=2011	fahr met mir ant meer=2013
 cat stevens~1954	wild world=1969
 caterina valente~1937	einen ring mit zwei blutroten steinen=1960	quando quando quando=1962	rosalie musst nicht weinen=1960	schau ich zum himmelszelt=1959
 cc~2002	so what=2008
+cc catch~1970	big time=1989	cause you are young=1985	house of mystic lights=1988	i can lose my heart tonight=1985	soul survivor 98=1998	unborn love=2010
 cecile~1983	gold dust=2008
 celeste~2000	lullaby=2025
 celine~2006	tranen aus kajal=2020	zu besuch=2020
@@ -509,6 +513,7 @@ chatgpt	lighter=2026
 chava alberstein~1952	donna donna=1960
 chaz jankel~1958	ai no corrida=1980
 cheb mami~1972	desert rose=2000
+chelsea fc~1904	blue is the colour=1972
 chemical brothers~1988	galvanize=2005
 cher~1952	alive again=2002	couldve been you=1992	dancing queen=1976	sos=1975	super trouper=1980	the name of the game=1977	try some buy some=1971	we all sleep alone=1988
 cher lloyd~1999	oath=2012	want u back=2012
@@ -542,7 +547,7 @@ christoph maria herbst~1972	lass das mal den papa machen=2014
 christopher bridges~1983	all around the world=2012	rest of my life=2012	wet the bed=2011
 christopher cross~1957	sailing=1980
 christopher lee~1928	the magic of the wizards dream=2005
-chuck berry	im talking about you=1961	you go to my head=1938
+chuck berry	back in the usa=1959	im talking about you=1961	you go to my head=1938
 chuu~2005	chuu=2017
 ciara~1991	and i=2005	get up=2006	never ever=2009	stepped on my jz=2008
 cidinho	rap das armas=2008
@@ -589,10 +594,9 @@ cookin on 3 burners~1996	this girl=2016
 corrs~1989	goodbye=2006	heart like a wheel old town=2005	love to love you=1996	rebel heart=2000	so young=1998
 corry brokken~1938	heel de wereld=1958	la mamma=1963	voorgoed voorbij=1956
 count basie~1910	chicago that toddling town=1922	chicago=1922	i cant believe that youre in love with me=1926
-cradle of filth~1990	babalon a d so glad for the madness=2003	babalon a d=2003
+cradle of filth~1990	babalon ad so glad for the madness=2003	babalon ad=2003
 craig david~1987	rise and fall=2003	wheres your love=2008
 cranberries~1988	hollywood=1997
-crazy town~1994	butterfly=2000
 creed~1993	whats this life for=1998	with arms wide open=2000
 creedence clearwater revival~1967	hey tonight=1971
 crystal waters~1967	destination calabria=2007
@@ -688,7 +692,7 @@ didier barbelivien~1960	pour toi armenie=1989
 dido~1977	feels like fire=2003	quiet times=2009	thank you=2000
 die 3 colonias	en schlittefahrt mem rita=2010	hugg es hellige ovend=2007	jo de oma well noh palma=1979	leeve willy maach wigger=1998	sag im ha soll sich si geld an der hot steche=2009	su wie jedes johr=2010	wann de mama platzcher maht=2010	winter em park=2010	zint maate=2002
 die arzte~1981	die arzte=1987	elke live=1988	geschwisterliebe=1986
-die beatles~1959	12 bar original=1996	a beginning=1996	a day in the life=1967	a hard days night=1964	across the universe=1969	all ive got to do=1963	all my loving=1963	all together now=1967	all you need is love=1967	and i love her=1964	and your bird can sing=1966	another girl=1965	any time at all=1964	baby youre a rich man=1967	babys in black=1964	back in the u s s r=1968	because=1969	being for the benefit of mr kite=1967	birthday=1968	blackbird=1968	blue jay way=1967	cant buy me love=1964	carnival of light=1967	carry that weight=1969	cayenne=1995	christmas time is here again=1967	christmas time=1967	cry baby cry=1968	day tripper=1965	dear prudence=1968	dig a pony=1970	dig it=1970	doctor robert=1966	dont bother me=1963	dont let me down=1967	dont pass me by=1968	drive my car=1965	eight days a week=1964	eleanor rigby=1966	every little thing=1964	everybodys got something to hide except me and my monkey=1968	fancy my chances with you=2021	fixing a hole=1967	flying=1967	for no one=1966	for you blue=1970	free as a bird=1977	from me to you=1963	get back=1969	getting better=1967	girl=1965	glass onion=1968	golden slumbers=1969	good day sunshine=1966	good morning good morning=1967	good night=1968	got to get you into my life=1966	happiness is a warm gun=1968	hello goodbye=1967	help=1965	helter skelter=1968	her majesty=1969	here comes the sun=1969	here there and everywhere=1966	hey bulldog=1969	hey jude=1968	hold me tight=1963	honey pie=1968	i am the walrus=1967	i call your name=1963	i dont want to spoil the party=1964	i feel fine=1964	i got to find my baby=1994	i me mine=1970	i need you=1965	i saw her standing there=1963	i should have known better=1964	i wanna be your man=1963	i want to hold your hand=1963	i want to tell you=1996	i want you shes so heavy=1969	i want you=1969	i will=1968	if i fell=1964	if i needed someone=1965	if you love me=1964	if youve got trouble=1996	ill be back=1964	ill cry instead=1964	ill follow the sun=1964	ill get you=1963	im a loser=1964	im down=1965	im happy just to dance with you=1964	im only sleeping=1966	im so tired=1968	in my life=1965	it wont be long=1963	its all too much=1967	ive got a feeling=1970	julia=1968	lady madonna=1968	let it be=1970	little child=1963	lonesome tears in my eyes=1994	long long long=1968	love you to=1966	lovely rita=1967	lucy in the sky with diamonds=1967	magical mystery tour=1967	martha my dear=1968	maxwells silver hammer=1969	mean mr mustard=1969	michelle=1965	misery=1963	mother natures son=1968	no reply=1964	norwegian wood=1965	nowhere man=1965	ob la di ob la da=1968	octopuss garden=1969	oh darling=1969	one after 909=1970	only a northern song=1967	pantomime everywhere its christmas=1966	pantomime=1966	paperback writer=1966	penny lane=1967	piggies=1968	please please me=1963	polythene pam=1969	rain=1966	real love=1988	revolution 9=1968	revolution=1968	rocky raccoon=1968	run for your life=1965	savoy truffle=1968	sexy sadie=1968	sgt peppers lonely hearts club band=1967	she came in through the bathroom window=1969	she loves you=1963	she said she said=1966	shes a woman=1964	shes leaving home=1967	shirleys wild accordion=2012	so how come=1994	something=1969	strawberry fields forever=1967	sun king=1969	taxman=1966	tell me what you see=1965	tell me why=1964	thank you girl=1963	that means a lot=1965	the ballad of john and yoko=1969	the beatles sixth christmas record=1968	the continuing story of bungalow bill=1968	the end=1969	the fool on the hill=1967	the inner light=1968	the long and winding road=1970	the night before=1965	theres a place=1963	things we said today=1964	think for yourself=1965	this boy=1963	ticket to ride=1964	two of us=1970	we can work it out=1965	what goes on=1965	what youre doing=1964	whats the new mary jane=1995	when i get home=1964	when im sixty four=1966	while my guitar gently weeps=1968	why dont we do it in the road=1968	wild honey pie=1968	with a little help from my friends=1967	within you without you=1967	yellow submarine=1966	yer blues=1968	yes it is=1964	yesterday=1965	you cant do that=1964	you know my name look up the number=1970	you know my name=1970	you know what to do=1964	you like me too much=1965	you never give me your money=1969	you wont see me=1965	youll be mine=1995	your mother should know=1967	youre going to lose that girl=1965	youve got to hide your love away=1965
+die beatles~1959	12 bar original=1996	a beginning=1996	a day in the life=1967	a hard days night=1964	across the universe=1969	all ive got to do=1963	all my loving=1963	all together now=1967	all you need is love=1967	and i love her=1964	and your bird can sing=1966	another girl=1965	any time at all=1964	baby youre a rich man=1967	babys in black=1964	back in the ussr=1968	because=1969	being for the benefit of mr kite=1967	birthday=1968	blackbird=1968	blue jay way=1967	cant buy me love=1964	carnival of light=1967	carry that weight=1969	cayenne=1995	christmas time is here again=1967	christmas time=1967	cry baby cry=1968	day tripper=1965	dear prudence=1968	dig a pony=1970	dig it=1970	doctor robert=1966	dont bother me=1963	dont let me down=1967	dont pass me by=1968	drive my car=1965	eight days a week=1964	eleanor rigby=1966	every little thing=1964	everybodys got something to hide except me and my monkey=1968	fancy my chances with you=2021	fixing a hole=1967	flying=1967	for no one=1966	for you blue=1970	free as a bird=1977	from me to you=1963	get back=1969	getting better=1967	girl=1965	glass onion=1968	golden slumbers=1969	good day sunshine=1966	good morning good morning=1967	good night=1968	got to get you into my life=1966	happiness is a warm gun=1968	hello goodbye=1967	help=1965	helter skelter=1968	her majesty=1969	here comes the sun=1969	here there and everywhere=1966	hey bulldog=1969	hey jude=1968	hold me tight=1963	honey pie=1968	i am the walrus=1967	i call your name=1963	i dont want to spoil the party=1964	i feel fine=1964	i got to find my baby=1994	i me mine=1970	i need you=1965	i saw her standing there=1963	i should have known better=1964	i wanna be your man=1963	i want to hold your hand=1963	i want to tell you=1996	i want you shes so heavy=1969	i want you=1969	i will=1968	if i fell=1964	if i needed someone=1965	if you love me=1964	if youve got trouble=1996	ill be back=1964	ill cry instead=1964	ill follow the sun=1964	ill get you=1963	im a loser=1964	im down=1965	im happy just to dance with you=1964	im only sleeping=1966	im so tired=1968	in my life=1965	it wont be long=1963	its all too much=1967	ive got a feeling=1970	julia=1968	lady madonna=1968	let it be=1970	little child=1963	lonesome tears in my eyes=1994	long long long=1968	love you to=1966	lovely rita=1967	lucy in the sky with diamonds=1967	magical mystery tour=1967	martha my dear=1968	maxwells silver hammer=1969	mean mr mustard=1969	michelle=1965	misery=1963	mother natures son=1968	no reply=1964	norwegian wood=1965	nowhere man=1965	ob la di ob la da=1968	octopuss garden=1969	oh darling=1969	one after 909=1970	only a northern song=1967	pantomime everywhere its christmas=1966	pantomime=1966	paperback writer=1966	penny lane=1967	piggies=1968	please please me=1963	polythene pam=1969	rain=1966	real love=1988	revolution 9=1968	revolution=1968	rocky raccoon=1968	run for your life=1965	savoy truffle=1968	sexy sadie=1968	sgt peppers lonely hearts club band=1967	she came in through the bathroom window=1969	she loves you=1963	she said she said=1966	shes a woman=1964	shes leaving home=1967	shirleys wild accordion=2012	so how come=1994	something=1969	strawberry fields forever=1967	sun king=1969	taxman=1966	tell me what you see=1965	tell me why=1964	thank you girl=1963	that means a lot=1965	the ballad of john and yoko=1969	the beatles sixth christmas record=1968	the continuing story of bungalow bill=1968	the end=1969	the fool on the hill=1967	the inner light=1968	the long and winding road=1970	the night before=1965	theres a place=1963	things we said today=1964	think for yourself=1965	this boy=1963	ticket to ride=1964	two of us=1970	we can work it out=1965	what goes on=1965	what youre doing=1964	whats the new mary jane=1995	when i get home=1964	when im sixty four=1966	while my guitar gently weeps=1968	why dont we do it in the road=1968	wild honey pie=1968	with a little help from my friends=1967	within you without you=1967	yellow submarine=1966	yer blues=1968	yes it is=1964	yesterday=1965	you cant do that=1964	you know my name look up the number=1970	you know my name=1970	you know what to do=1964	you like me too much=1965	you never give me your money=1969	you wont see me=1965	youll be mine=1995	your mother should know=1967	youre going to lose that girl=1965	youve got to hide your love away=1965
 die dorfrocker	freibierotto=2014
 die fantastischen vier~1985	frohes fest=1992
 die firma	die eine=1996
@@ -785,6 +789,7 @@ ed townsend~1935	dont get around much anymore=1940
 eddie cantor~6	ma hes making eyes at me=1921	ma=1921
 eddie miller~1925	release me and let me love again=1962
 eddie tower~6	florentinische nachte=1948
+eddy huntington~1971	ussr=1986
 eden~1995	yom huledet=1999
 edgardo franco~1974	rica y apretadita=1994
 edith piaf~1921	mon legionnaire=1936
@@ -792,7 +797,6 @@ eduard anatoljewitsch chil~1940	i am very glad because im finally going home=196
 eduard khil~1940	i am very glad because im finally going home=1966	ich bin so froh dass ich endlich nach hause komme=1966
 edward maya~1992	desert rain=2011	this is my life=2010
 edwin evers~1977	koningin van alle mensen=2013
-edwin hawkins~1949	oh happy day=1967
 egg	love dont let me go walking away=2006	love dont let me go=2006
 eiichi uchida~1907	shinano no kuni=1931
 eilemann trio	et hohnerleed=1982	ich ben ne jung usem levve=1988
@@ -830,7 +834,7 @@ emilie autumn~1985	by the sword=2001
 emilio pericoli~1934	quando quando quando=1962
 emilio tuero~1918	besame mucho=1940
 emily autumn fritzges~1985	by the sword=2001
-eminem~1978	ass like that=2005	business=2003	drop the world=2010	forgot about dre=2000	hell breaks loose=2009	higher=2020	jimmy crack corn=2007	killer eminem lied=2021	killer=2021	lace it=2023	one day at a time ems version=2004	one day at a time=2004	romans revenge=2010	shake that=2006	sing for the moment=2003	thats all she wrote=2011	throw that=2012	writers block=2011
+eminem~1978	3 am=2009	ass like that=2005	business=2003	drop the world=2010	forgot about dre=2000	hell breaks loose=2009	higher=2020	jimmy crack corn=2007	killer eminem lied=2021	killer=2021	lace it=2023	one day at a time ems version=2004	one day at a time=2004	romans revenge=2010	shake that=2006	sing for the moment=2003	thats all she wrote=2011	throw that=2012	writers block=2011
 emma bedschanjan~1990	boom boom=2011
 emma muscat~2005	out of sight=2022
 emma thompson~1965	beauty and the beast=1991
@@ -887,7 +891,6 @@ exo~2011	electric kiss=2018	unfair=2015
 extize	subways of your mind=1984
 eydie gorme~1934	blame it on the bossa nova=1963	dont get around much anymore=1940	the facts of life=1960
 eyehategod~1987	ruptured heart theory=1994
-f x~2008	all mine f x song=2016	all mine song=2016
 fabolous~1983	breathe fabolous lied=2004	breathe=2004
 fadhili william~1944	malaika=1960
 fahree~2001	ozunlə apar=2024
@@ -922,6 +925,7 @@ feodor chaliapin~6	lied der wolgaschlepper=1917	the song of the volga boatmen=19
 fergie~1981	clumsy=2007	finally=2008	here i come=2008	life goes on=2016
 ferlin husky~1931	there goes my everything=1965
 ferrante~1946	just my imagination running away with me=1971	just my imagination=1971
+ferry graf~1937	der kuk kalypso=1959
 fex	subways of your mind=1984
 fiasko	sorgeloss=2020
 fiend~1982	woof=1998
@@ -943,6 +947,7 @@ forever the sickest kids	whoa oh me vs everyone=2008	whoa oh=2008
 four preps~1955	love of the common people=1967
 four seasons~1959	bye bye baby=1965
 fourty~2001	mitternacht=2020
+fr david~1953	words=1982
 frances ruffelle~1971	lonely symphony we will be free=1994	lonely symphony=1994	we will be free lonely symphony=1994	we will be free=1994
 francesco gabbani~1988	foglie al gelo=2016
 francis bebey~1935	whole thing=2007
@@ -968,6 +973,7 @@ freddy martin~1912	blame it on my youth=1934
 freddy quinn~1937	17 soldaten=1977	alle abenteuer dieser erde=1969	alle menschen dieser erde=1999	allein wie du=1962	along the shore=1965	als ich noch ein junge war das gehort zu mir=1969	als ich noch ein junge war=1969	atlantis=1971	auf der strasse der unendlichkeit=1975	bang bang lucky luke=1983	bel sante=1955	bombay billy=1966	brauchst du gewalt wirst du nicht alt=1964	brauchst du gewalt=1964	cowboys tango=1964	dan d derby=1975	deine welt meine welt=1968	der groschen fallt manchmal zu spat=1980	die reise=1974	dieciseis toneladas=1957	ein armer mulero=1957	einmal in tampico=1957	gib mir dein wort=1962	in the wild wild west=1964	la botella=1960	loreen=1978	love is a golden ring=1957	siempre=1957	so geht das jede nacht=1956	the banana boat song=1956	unsere oma geht so gerne mit auf kaffee fahrt=1981
 frederik ndoci~1966	hear my plea=2007
 fredi~1948	varjoon suojaan=1967	varjoon=1967
+freeez	iou=1983
 freemasons~2003	heartbreak make me a dancer=2009	heartbreak=2009
 french montana~1990	freaks=2013	hurtin me=2017	medicine=2019	same girl=2014
 frida gold~2006	zeig mir wie du tanzt=2010
@@ -984,8 +990,7 @@ funky marys	die kleine kneipe en unserem veedel=2011	ich well dich jeden dag=200
 future~1989	cold=2017	fxck up the world=2025	love me=2013
 g dragon~1994	heartbreaker=2009
 g eazy~1995	i mean it=2014
-g g anderson~1955	mama lorraine=1981
-g unit~1998	stunt 101=2003	wanna get to know you=2004
+g unit~1998	pimp=2003	stunt 101=2003	wanna get to know you=2004
 gabriella cilmi~1997	dont wanna go to bed now=2008
 gabriella ferri~1948	hasta siempre comandante=1965	hasta siempre=1965
 gabrielle~1975	when a woman=2000
@@ -1019,6 +1024,7 @@ gerhard gundermann~1961	gras=1992	linda=1993
 gertrude lawrence~6	someone to watch over me=1926
 gesaffelstein~1991	killah=2025
 getter jaani~1999	nyc taxi=2012	valged ood=2011
+gg anderson~1955	mama lorraine=1981
 ghulam ali~1946	chupke chupke raat din=1976
 giacomo rondinella~1929	malafemmena=1951
 gianna nannini~1960	limmensita=1967
@@ -1087,7 +1093,6 @@ gusttavo lima~1995	balada tche tcherere tche tche=2011
 guy lombardo and his royal canadians~1916	charmaine=1926
 gwen stefani~1975	4 in the morning=2007	crash=2006
 gzuz~1994	ahnma=2016	taxi=2022
-h e r~2003	the journey=2023
 ha ash~2001	lo aprendi de ti=2014	perdon perdon=2014
 hadise~1991	my body=2008
 haftbefehl~1991	chabos wissen wer der babo ist=2013
@@ -1142,6 +1147,7 @@ henry burr~6	after youve gone=1918	im sorry i made you cry=1916
 henry clay work~6	my grandfathers clock=2002
 henry mancini	all his children=1972	suicide is painless=1970
 henry mancini orchestra	moon river=1960
+her~2003	i cant breathe=2020	the journey=2023
 hera bjork~1978	scared of heights=2024
 herb alpert~1941	a banda=1967	a taste of honey=1960	diamonds=1987
 herbie mann~1936	right now=1962
@@ -1245,7 +1251,6 @@ iyaz~1993	so big=2010
 izel~1975	iki dakika=1991
 j cole~1991	cant get enough=2011	no role modelz=2015
 j harold murray~6	autumn in new york=1937
-j j cale~1944	after midnight=1966
 jacek kaczmarski~1963	mury=1981
 jack dejohnette~1948	ahmad the terrible=1984
 jack halloran singers	little drummer boy=1941	the little drummer boy=1941
@@ -1296,7 +1301,8 @@ jax jones~1993	never be lonely=2024	tequila=2020
 jay hardway~1997	proxy=2014
 jay park~1993	unlock it=2017
 jay sean~1987	each tear=2010	tonight=2009
-jay z~1975	hollywood=2007	things that u do=2000
+jay z~1975	doa=2009	hollywood=2007	things that u do=2000
+jb lenoir~1935	mama talk to your daughter=1954	mamma talk to your daughter=1954
 jbs~2011	unendlichkeit=2023
 jd davis~1979	in love with myself=2004	the world is mine=2004
 jean bretonniere~1930	sous le ciel de paris=1951
@@ -1344,6 +1350,7 @@ jimmy fontana~1940	che sara=1971
 jimmy makulis~1941	am strand von mindanao=1958
 jisoo~2001	click=2026
 jiva~1988	just go=2026
+jj cale~1944	after midnight=1966	cajun moon=1974	call me the breeze=1972	cocaine=1976
 jo stafford~1923	it could happen to you=1943	too marvelous for words=1937
 joachim witt~1955	gloria=2012
 joan baez~1947	hasta siempre comandante=1965	hasta siempre=1965	heres to you=1971	txoria txori=1968
@@ -1414,7 +1421,7 @@ jot drop	fastelovend hee bei uns em dorf=2008	hallo anne marie=2008	he kleine pa
 joyce barbour~1907	you took advantage of me=1928
 juan gabriel~1956	debo hacerlo=1987	hasta que te conoci=1986	se me olvido otra vez=1974
 juan magan~1984	un momento=2010
-juanes~1978	fotografia=2003	la camisa negra=2005
+juanes~1978	fotografia=2003
 jud conlon chorus	alice in wonderland=1951
 judas priest~1968	freewheel burning=1983
 judeline~2009	bby wow=2026
@@ -1526,7 +1533,7 @@ kingston trio~1956	it was a very good year=1961	jackson=1963
 kino~1980	konchitsya leto=1991	the star called sun=1989
 kiri te kanawa~1950	world in union=1991
 kirsti sparboe~1952	dukkemann=1967
-kis my ft2~2004	ai no beat=2012	ki su u ma i kiss your mind s o s smile on smile=2013	ki su u ma i s o s=2013	my resistance tashikana mono unmei girl=2013
+kis my ft2~2004	ai no beat=2012	ki su u ma i kiss your mind sos smile on smile=2013	ki su u ma i sos=2013	my resistance tashikana mono unmei girl=2013
 kiss~1972	forever=1990	rise to it=1990
 kitschkrieg	gut genug=2026
 kitty kallen~1927	its been a long long time=1945
@@ -1555,9 +1562,9 @@ kt tunstall~1981	black horse and the cherry tree=2005	other side of the world=20
 kuban cossack choir	rosprjahajte chlopzi koni=1935	rozpryahayte khloptsi koni=1935
 kuhl un de gang	aeschermeddwoch=2013	fastelovend hee am rhing=2013	rusemondag=2013	su wie et es=2012
 kui lee~1938	ill remember you=1966
-kumi koda~1988	4 times=2011	ai o tomenaide=2011	birthday eve=2005	but aisho=2007	can we go back=2010	candy=2006	color of soul=2001	d d d=2005	dreaming now=2013	gentle words=2003	go to the top=2012	gossip candy=2010	hotel=2014	its all love=2009	kamen=2006	kiseki=2004	lies=2006	love and honey=2004	love me back=2011	no regret=2006	so into you=2002	stay with me=2008	summer trip=2013	you=2005
+kumi koda~1988	4 times=2011	ai o tomenaide=2011	birthday eve=2005	but aisho=2007	can we go back=2010	candy=2006	color of soul=2001	ddd=2005	dreaming now=2013	gentle words=2003	go to the top=2012	gossip candy=2010	hotel=2014	its all love=2009	kamen=2006	kiseki=2004	lies=2006	love and honey=2004	love me back=2011	no regret=2006	so into you=2002	stay with me=2008	summer trip=2013	you=2005
 kumiko osugi~1957	doraemon no uta=1979
-kungs~2002	substitution=2023	this girl=2016
+kungs~2002	substitution=2023
 kunt and the gang	boris johnson is a fucking cunt=2020
 kurt widmann~1912	lass die frau die dich liebt niemals weinen=1937
 ky mani marley~1982	royalty=2019
@@ -1565,7 +1572,6 @@ kygo~1997	forever yours tribute=2020	stargazing=2017	stranger things=2018	undeni
 kylie cantrall~2011	rotten to the core=2015
 kylie minogue~1974	chiggy wiggy=2009	giving you up=2005	golden=2018	i guess i like it like that=1991	in my arms=2008	shocked=1991
 kyu sakamoto~1947	if youre happy and you know it=1964
-l s e	alles hat en zigg=1992	eimol em levve=1996	for et hatz un gagen der kopp=1992	rahndag=1996
 la mala rodriguez~1985	bajo otra luz=2010
 labrinth~1995	express yourself=2012	let it go=2010	to be human=2017
 lacuna coil~1993	i wont tell you=2009	spellbound=2009
@@ -1611,7 +1617,7 @@ lee hazlewood~1935	sugar town=1966
 lee seung chul~1972	girls generation=2007
 lee wiley~1914	ive got a crush on you=1930
 leeds united~1918	leeds leeds leeds=2010	leeds united=1972	marching on together=2010
-leeds united f c~1918	leeds leeds leeds=2010	leeds united=1972	marching on together=2010
+leeds united fc~1918	leeds leeds leeds=2010	leeds united=1972	marching on together=2010
 leif bloms~1955	heal the world=1991
 leigh anne pinnock~1997	lullaby=2025
 lena horne~1923	i will wait for you=1964	one for my baby and one more for the road=1943	one for my baby=1943
@@ -1646,7 +1652,7 @@ lil cease~1986	crush on you=1997
 lil jon	patron tequila=2009	the anthem=2007
 lil kim~1980	crush on you=1997
 lil son jackson~1921	travelin alone=1951
-lil wayne~1988	drop the world=2010	high school=2012	let me love you=2016	love me=2013	poppin=2006	see you in my nightmares=2009	shooter=2006	turnin me on=2008
+lil wayne~1988	drop the world=2010	go dj=2004	high school=2012	let me love you=2016	love me=2013	poppin=2006	see you in my nightmares=2009	shooter=2006	turnin me on=2008	yu mad=2011
 lila downs~1974	palomo del comalito=2011
 lill babs~1944	april april=1961	teddybjornen fredriksson=1969
 lily allen~1991	true love=2013
@@ -1666,6 +1672,7 @@ little big town~1997	better man=2016
 little mix~2010	no time for tears nathan dawe and little mix song=2020	no time for tears=2020	word up=2014
 little richard and his band	im just a lonely guy=1955
 little walter~1936	just your fool=2010
+little willie littlefield~1937	kc loving=1952
 live~1987	lightning crashes=1995
 liza minnelli~1952	money money=1966
 lizzo~1994	boys=2018
@@ -1712,13 +1719,14 @@ louis prima and his orchestra	buona sera=1950
 louis tomlinson~1997	dont let it break your heart=2019
 louise plowright~1962	dancing queen=1976
 lourdes robles~1978	pero me acuerdo de ti=1991
+lse	alles hat en zigg=1992	eimol em levve=1996	for et hatz un gagen der kopp=1992	rahndag=1996
 lu han~1996	tian mi mi=2015
 lucas grabeel~1990	fabulous=2007	i want it all=2008
 luciano~2000	never know=2020
 lucille hegamin~6	hard hearted hannah the vamp of savannah=1924	hard hearted hannah=1924
 ludacris~1983	all around the world=2012	rest of my life=2012	wet the bed=2011
 ludwig ruth~6	lass die frau die dich liebt niemals weinen=1937
-ludwig sebus	de prinzenproklamation=1985	drei kunninge leed=1997	ihrefelder heimatleed=1986	ihrefelder heimatlied=1986	jubilaums butten marsch der falkensteiner von 1931 e v=1994	jubilaums fest marsch der kolner narrengilde e v=1994	wat immerzo et johr lang bloht=1995
+ludwig sebus	de prinzenproklamation=1985	drei kunninge leed=1997	ihrefelder heimatleed=1986	ihrefelder heimatlied=1986	jubilaums butten marsch der falkensteiner von 1931 ev=1994	jubilaums fest marsch der kolner narrengilde ev=1994	wat immerzo et johr lang bloht=1995
 luhan~1996	tian mi mi=2015
 luis fonsi~1984	vamos a marte=2021
 luis mariano~1920	laras theme=1965	weisst du wohin=1965
@@ -1730,9 +1738,9 @@ lupo	ich glauv janz fest dodran=2015	kumm ens her=2020
 lustra~1995	scotty doesnt know=2004
 lynn anderson~1953	i never promised you a rose garden=1967	rose garden=1967	top of the world=1972
 lys assia~1930	giorgio=1957
-m o p~1992	ill whip ya head boy=2006
 m pokora~1991	its alright=2006
 m shadows~1987	the river=2007
+ma rainey~6	cc rider=1925
 maarja kivi~1992	could you=2006	shine it on=2006
 maarja liis ilus~1986	kaelakee haal=1996
 maaya sakamoto~1986	gift=1997	hashiru=1998	mameshiba=2000
@@ -1869,6 +1877,7 @@ meryl streep~1955	dancing queen=1976	money money money=1976	slipping through my 
 metallica~1980	no leaf clover=2000	now that were dead=2017	sad but true=1993	the unforgiven ii=1998	the unnamed feeling=2004
 method man~1977	still on it=2005
 mgmt~2001	kids=2013
+mia~1981	bad girls=2012	franchise=2020	galang=2004	o saya=2008	xxxo=2010
 mia dimsic~1998	guilty pleasure=2022
 mia marianne och per filip	jul jul stralande jul=1921
 miami sound machine~1974	words get in the way=1986
@@ -1877,6 +1886,7 @@ michael jackson~1964	a brand new day=1979	another part of me=1986	behind the mas
 michael mind project~2006	nothing lasts forever=2012
 michael wilson hardy~1996	give heaven some hell=2021	truck bed=2023
 michail sacharowitsch schufutinski~1954	belye rozy=1989
+michalis rakintzis~1963	sagapo=2002
 michel sardou~1953	do you hear the people sing=1980
 michelle chappel	the wheels on the bus=1937
 michelle courtens~1987	out on my own=2001
@@ -1884,7 +1894,7 @@ mickey newbury~1946	just dropped in=1967
 mieze katz~1985	lililiebe=2025
 miguel matamoros~6	lagrimas negras=1929
 miho komatsu~1980	anata ga iru kara=2000
-mika~1989	big girl you are beautiful=2008	blame it on the girls=2010	grace kelly=2007	popular song=2013
+mika~1989	big girl you are beautiful=2008	blame it on the girls=2010	popular song=2013
 mike oldfield~1959	in high places=1987
 mike singer~2006	als ob du mich liebst=2021	fehler=2022	karma=2016	lass mich los=2022	warum bist du so=2022
 mike will made it~1995	23=2013
@@ -1896,7 +1906,7 @@ mikis theodorakis~1931	zorbas=1965
 mildred bailey~1913	together=1928
 miles davis~1932	you go to my head=1938
 milet	koi kogare=2023
-miley~1998	23=2013	angels like you=2020	breakout=2009	fly on the wall=2008	i thought i lost you=2008	lighter miley cyrus song=2015	lighter=2015	start all over=2008	when i look at you=2010	wrecking ball=2013
+miley~1998	23=2013	angels like you=2020	breakout=2009	fly on the wall=2008	i thought i lost you=2008	lighter miley cyrus song=2015	lighter=2015	party in the usa=2009	start all over=2008	when i look at you=2010	wrecking ball=2013
 miljo	dat hat de welt noch nit gesinn=2013	der morgesonn entgage=2013	ene zerresse dag=2014	hugg nor hoosch=2019
 milleniumkid~2006	unendlichkeit=2023
 mills brothers~1924	paper doll=1930
@@ -1911,11 +1921,12 @@ misono~1990	its all love=2009
 mississippi john hurt~6	frankie and johnny=1904
 mississippi sheiks	corrine corrina=1928
 missy elliott~1977	we run this=2006	work=2009
-mistah f a b~1988	life of da party=2008
+mistah fab~1988	life of da party=2008
 mistinguett~6	je cherche apres titine=1917
 mitch miller~1917	beer barrel polka=1927	bel sante=1955	happy days are here again=1929	march from the river kwai=1958	rosamunde=1927	the river kwai march=1958
 mittageisen~1980	automaten=1985
 mkto~2009	bad girls mkto lied=2015	bad girls=2015
+mm keeravani~1967	naatu naatu=2021
 mo torres	godd un de welt=2017
 mobb deep~1991	shook ones part ii=1995	shook ones=1995
 moby~1971	slipping away=2006
@@ -1930,6 +1941,7 @@ monet192~2003	fehler=2022
 monica~1986	it all belongs to me=2012
 mono blanco~1976	la bamba=1983
 monty python~1968	holzfaller lied=1975	the lumberjack song=1975
+mop~1992	ante up=2000	ill whip ya head boy=2006
 morgan wallen~1999	i cant love you anymore=2026
 morgenshtern~2004	vot tak song=2018	vot tak=2018
 morning musume~1996	ai araba its all right=2004	chokkan 2 nogashita sakana wa okii zo=2005	chokkan 2=2005	iroppoi jirettai=2005	junjou evidence gyuu saretai dake na no ni=2020	wakuteka take a chance=2012
@@ -1947,7 +1959,6 @@ my chemical romance~2000	headfirst for halos=2004	planetary go=2011	planetary=20
 mylene farmer~1967	california=1996	cest une belle journee=2002	lamour nest rien=2006	peut etre toi=2006	redonne moi=2006	si javais au moins=2009
 myroslav starytskyi~1915	oy vershe miy vershe=1928
 myroslaw staryzkyj~1915	oy vershe miy vershe=1928
-n w a~1985	express yourself=1989
 nadau~1972	de cap ta limmortela=1978
 nadine shah~1992	lullaby=2025
 nai barghouti~2002	lullaby=2025
@@ -1992,6 +2003,7 @@ nena~1966	kleine taschenlampe brenn=1983
 nenad tintor	serbia strong=1993
 neneh cherry~1970	lullaby=2025
 neonbabies	blaue augen=1980
+nerd	hot n fun=2010	lemon=2017
 nerina pallot~1980	everybodys gone to war=2006
 nervo~2004	like home=2012	livin my love=2012
 ness~2010	in anderen armen=2024
@@ -2005,7 +2017,7 @@ nichya	nitschja=2003
 nick carter~1986	i got you=2003
 nickelback~1994	because of you=2004	breathe=2000	far away=2010	id come for you=2009	if everyone cared=2006	leader of men=2000	lullaby=2012	never again=2002	rockstar=2007	savin me=2006	shakin hands=2009	this afternoon=2010	too bad=2002	trying not to love you=2012
 nicki~1972	servus machs guat=1983
-nicki minaj~1988	bitch im madonna=2015	get low=2012	goodbye=2018	high school=2012	light my body up=2017	mama=2018	princess diana=2023	the boys=2012	you the boss=2011
+nicki minaj~1988	bitch im madonna=2015	get low=2012	goodbye=2018	high school=2012	light my body up=2017	mama=2018	princess diana=2023	the boys=2012	you the boss=2011	yu mad=2011
 nicky jam~1987	vida loca=2020
 nicky romero~1995	like home=2012
 nico~1944	das lied vom einsamen madchen=1952
@@ -2039,13 +2051,14 @@ noelle cordier~1950	tu ten vas=1974
 nora bayes~6	the japanese sandman=1920
 norma jean martine~1997	overdrive lied=2023	overdrive=2023
 norma john~2007	blackbird=2017
-notorious b i g~1978	crush on you=1997	one more chance=1995	runnin dying to live=1997	runnin from tha police=1995	runnin=1995
+notorious big~1978	been around the world=1997	big poppa=1994	crush on you=1997	dead wrong=1999	hypnotize=1996	nasty girl=2005	one more chance=1995	runnin dying to live=1997	runnin from tha police=1995	runnin=1995	this time around=1995
 now on air	gondola no uta=1915
 nu shooz~1978	i cant wait=1984
 nuclear whales saxophone orchestra	fanfare for the common man=1942
 nuno resende~1979	le grand soir=2005
 nusrat fatah ali khan~1954	mere rashke qamar=1988
 nusrat fateh ali khan~1954	mere rashke qamar=1988
+nwa~1985	appetite for destruction=1991	express yourself=1989
 oasis~1990	all around the world=1998	dont look back in anger=1996	falling down=2009	half the world away=2015
 odyssey~1976	going back to my roots=1981
 ofenbach~2013	overdrive lied=2023	overdrive=2023
@@ -2133,7 +2146,7 @@ pet shop boys~1980	integral=2007	you only tell me you love me when youre drunk=2
 pete seeger~1925	last night i had the strangest dream=1950	little boxes=1962	my rainbow race=1971	turn turn turn=1965	where have all the flowers gone=1955	which side are you on=1931
 peter	leaving on a jet plane=1966	san francisco bay blues=1954
 peter auty~1975	walking in the air=1985
-peter gabriel~1956	i go swimming=1983	what lies ahead bright side mix=2014	what lies ahead dark side mix=2014	what lies ahead=2014	whole thing=2007
+peter gabriel~1956	ai=2016	i go swimming=1983	what lies ahead bright side mix=2014	what lies ahead dark side mix=2014	what lies ahead=2014	whole thing=2007
 peter heppner~1973	dream of christmas=2012	god smoked=2012	heal yourself=2000	immer noch derselbe himmel=2018	wherever=2008
 peter horton~1947	warum es hunderttausend sterne gibt=1967
 peter kent~1954	its a real good feeling=1979
@@ -2160,12 +2173,15 @@ pitbull~1987	feel this moment=2013	i like how it feels=2011	rabiosa=2010	rock th
 pixie lott~1997	kiss the stars=2012
 pixies~1985	debaser=1997
 pj powers~1966	world in union=1991
+pj proby~1944	that means a lot=1965
 placebo~1993	bright lights=2010	protege moi=2004	special k=2001
 planschemaloor	fotto=2019	katerping=2019
 plastic ono band~1968	open your box=2007
 play~1999	inndia=2012
 pleasure p~1990	shone=2009
+pm dawn~1987	set adrift on memory bliss=1991
 pochonbo electronic ensemble	dont ask my name=1990
+pod~1991	alive=2001	boom=2001	goodbye for now=2005	satellite=2002	will you=2003
 pogues~1981	the irish rover=1987
 police~1976	when the world is running down you make the best of whats still around=2000
 porter wagoner	the last thing on my mind=1964
@@ -2188,8 +2204,6 @@ queen~1969	action this day=1981	delilah=1990	love of my life=1979	see what a foo
 queens of the stone age~1995	burn the witch=2006
 querbeat	hugg oder nie=2013	stand op un danz=2012
 quincy jones	ai no corrida=1980
-r e m~1979	strange currencies=1995	tongue=1995
-r i o~2006	can you feel it=2010	lay down=2010	like i love you=2011	megamix=2013	one heart=2010	one in a million=2014	r i o megamix=2013	sun is up=2015	thinking of you=2015
 r kelly~1973	bump n grind=1994	ignition remix=2003	the storm is over now=1998
 rabaue	arme sau=2014	de aaschkaat=2009	en rude nas=2003	et es weihnaach=2010	et hat noch immer god gegange=2003	god gemaht=2009	kumm doch heim=2003	marie marie der chresboom brennt=2009	marie marie der chressbaum brennt=2009	mir sin stolz op kolle am rhing=2003	zorock noh kolle=2003
 racey~1975	mickey=1982
@@ -2224,6 +2238,7 @@ red sovine~1923	teddy bear=1976
 redbone~1968	come and get your love=1973
 reinhard mey~1948	alle soldaten wolln nach haus=1990	mann aus alemannia=1974	zwei musketiere=2022
 relatives menschsein	die zeit=1993	tempel=1990	verflucht=1990
+rem~1979	bad day=2003	bang and blame=1995	nightswimming=1992	so central rain im sorry=1984	so central rain=1984	strange currencies=1995	tongue=1995	whats the frequency=1994
 rema~2006	goals=2026
 rene froger~1966	koningin van alle mensen=2013
 rex gildo~1942	vom stadtpark die laternen hey hey ole=1963
@@ -2241,11 +2256,12 @@ rihanna	pose=2017
 rimi natsukawa~1979	hagushichao=2005	nada soso=1998
 rina aiuchi~1986	i cant stop my love for you=2002	magic=2009	start=2004
 ringo starr~1946	its all down to goodnight vienna=1975	lucky man=1970
+rio~2006	animal=2011	can you feel it=2010	hot girl=2010	lay down=2010	like i love you=2011	megamix=2013	one heart=2010	one in a million=2014	ready or not rio song=2013	ready or not=2013	rio megamix=2013	something about you=2010	sun is up=2015	thinking of you=2015	turn this club around=2011	watching you=2010
 rise against~1998	audience of one=2009	life less frightening=2005	savior=2009	the good left undone=2007
 rita~1968	shara barkhovot=1990
 rita kleinstein~1968	shara barkhovot=1990
 rita montaner~6	siboney=1927
-rita ora~1996	r i p=2012	wheres your love=2008
+rita ora~1996	rip=2012	wheres your love=2008
 rita pavone~1951	che sara=1971
 rivers cuomo~1976	cant keep my hands off you=2011
 rizzle kicks~2007	dreamers=2012
@@ -2372,7 +2388,7 @@ serge gainsbourg~1934	lemon incest=1985
 sergio franchi~1932	quando quando quando=1962
 severija janusauskaite~1987	zu asche zu staub=2016
 shadows~1957	cavatina=1978	the young ones=1962
-shaggy~1974	angel=2001	habibi i need your love=2014	habibi=2014	i wanna=2010
+shaggy~1974	habibi i need your love=2014	habibi=2014	i wanna=2010
 shakespears sister~1987	stay=1991
 shakira~1983	algo tu=2026	comme moi=2017	el ultimo adios=2001	hay amores=2008	moscas en la casa=1999	no creo=2000	ojos asi=1999	ultima=2025
 shania twain~1971	i aint no quitter=2005	it only hurts when im breathing=2004	shes not just a pretty face=2003
@@ -2434,10 +2450,9 @@ small faces	afterglow of your love=1969
 small town singers~1966	idas sommarvisa=1973
 smap~1987	sekai ni hitotsu dake no hana=2003
 smashing pumpkins~1987	eye=1996
-smokie~1964	living next door to alice=1972
 sneaky sound system~2000	i will be here=2009
 snezana beric~1966	ljubim te pesmama=1992
-snoop dogg~1977	boyfriend=2011	doggy dogg world=1994	ghetto=2007	gin and juice=1994	la la la=2012	life of da party=2008	the wash=2002	vapors=1997
+snoop dogg~1977	boyfriend=2011	doggy dogg world=1994	ghetto=2007	gin and juice=1994	la la la=2012	life of da party=2008	pimp=2003	the wash=2002	vapors=1997
 snoop dogg whats my name pt 2	sweat=2010
 snow patrol~1993	chocolate=2004	how to be dead=2004	open your eyes=2007	shut your eyes=2007
 sofi marinova~1981	love unlimited=2011
@@ -2461,7 +2476,7 @@ sophie ellis bextor~1985	groovejet if this aint love=2000	heartbreak make me a d
 sophie garel~1948	nous vivrons damour=1968
 sophie tucker~6	after youve gone=1918	moanin low=1929	some of these days=1910
 sora	lighter=2026
-soulhead	d d d=2005
+soulhead	ddd=2005
 soulja boy~1996	bird walk=2008
 soundgarden~1983	bleed together=1997	ty cobb=1997
 soyou~1998	rain=2017
@@ -2519,6 +2534,7 @@ super junior~2004	marry u=2008
 supercell~2006	sayonara memories=2010
 surface~1982	the first time=1990
 susan boyle~1967	angel=1998	i can only imagine=2001	memory=1984	somewhere out there=1986	the music of the night=1986	up to the mountain=2006	you raise me up=2001
+susan raye~1950	la international airport=1971
 susana baca~1950	latinoamerica=2011
 syd barrett~1952	dark globe=1969
 sylver	livin my life=2003	turn the tide=1999
@@ -2528,10 +2544,8 @@ synyster gates~1987	the river=2007
 system of a down~1993	spiders=1999
 sza~1995	flower in a hurricane=2026
 søren torpegaard lund~2004	før vi gar hjem=2026
-t a t u~1998	220=2008	30 minut=2003	30 minutes=2003	bely plaschtschik=2008	gomenasai=2006	loves me not=2006	not gonna get us=2003
 t ara~2008	roly poly=2012	target=2013
 t bone walker~1916	call it stormy monday=1948
-t i~1986	dead and gone=2009	thats all she wrote=2011	whatever u like=2007
 t pain~1990	blame it=2009	boom=2011
 tacheles	alles stuss=2018	kolsche leeder=2018	mi kolle=2018	wenn mer su well=2018
 taio cruz~1986	falling in love=2012	fast car=2012	i just wanna know=2006	there she goes=2012
@@ -2554,6 +2568,7 @@ tarja turunen~1983	underneath=2011
 tate mcrae~2009	shes all i wanna be=2022
 tatiana sashko~1943	den pobedy=1975
 tatjana saschko~1943	den pobedy=1975
+tatu~1998	220=2008	30 minut=2003	30 minutes=2003	a simple motion=2002	all about us=2005	bely plaschtschik=2008	friend or foe=2005	gomenasai=2006	loves me not=2006	lyudi invalidy=2005	ne ver ne boysia=2003	ne wer ne boisja=2003	not gonna get us=2003	prostyje dwischenija=2002	show me love=2002	snegopady=2009
 tautumeitas~2014	bur man laimi=2024
 taxi	campari soda=1977
 taylor dayne~1968	love will lead you back=1990
@@ -2579,7 +2594,7 @@ teya dora~1998	ramonda=2024
 thad jones mel lewis orchestra	willow weep for me=1932
 thalia~1977	seduccion=2006	ten paciencia=2008	timida=2020	un alma sentenciada=2005
 thees uhlmann~1980	das hier ist fussball=2006
-theodor andrei~2010	d g t off and on=2022	d g t=2022
+theodor andrei~2010	dgt off and on=2022	dgt=2022
 theodore bikel~1930	donna donna=1960
 thom pace~1955	maybe=1979
 thomas anders~1969	sie sagte doch sie liebt mich=2018	when will i see you again=1974
@@ -2589,6 +2604,7 @@ thorleifs~1961	andante andante=1981	words=1967
 thory bernhards~1926	love is a golden ring=1957
 three days grace~1991	home=2004	i dont care=2008	just like you=2004	never too late=2007	riot=2007	the good life=2010
 three degrees~1962	when will i see you again=1974
+ti~1986	big shit poppin=2007	big things poppin do it=2007	big things poppin=2007	blurred lines=2013	dead and gone=2009	get back up=2010	got your back=2010	no matter what=2008	pacs life=2006	soldier=2005	thats all she wrote=2011	whatever u like=2007
 tiesto~1975	adagio for strings=2005	the motto=2020	who wants to be alone=2010
 tilmann otto~1981	ahnma=2016
 tim douwsma~1993	koningin van alle mensen=2013
@@ -2599,6 +2615,7 @@ timothy buckley~1953	song to the siren=1970
 tina arena~1973	the prayer=1999
 tina turner~1945	back stabbers=1972	disco inferno=1976	look me in the heart=1990	paradise is here=1987	what you get is what you see=1987
 tinashe~1999	dance like nobodys watching=2020
+tinie tempah~1994	rip=2012
 tino rossi~1913	petit papa noel=1946
 tiny tim~1938	juanita banana=1966
 tissy thiers~1957	survivor=2004
@@ -2668,7 +2685,7 @@ troye sivan~2001	1999=2018	2099=2019
 truck stop	take it easy altes haus=1979
 tsukishima kirari starring kusumi koharu	balalaika=2006	chance=2007	happy=2007
 tuan ngoc~1953	the prayer=1999
-tupac shakur~1977	ghetto gospel=2004	hail mary=1997	holler if ya hear me=1993	i dont give a fuck=2002	one day at a time ems version=2004	one day at a time=2004	papaz song=1993	playa cardz right=2008	runnin dying to live=1997	runnin from tha police=1995	runnin=1995	unconditional love=1999	until the end of time=1999	untouchable=2006
+tupac shakur~1977	ghetto gospel=2004	hail mary=1997	holler if ya hear me=1993	i dont give a fuck=2002	one day at a time ems version=2004	one day at a time=2004	papaz song=1993	playa cardz right=2008	runnin dying to live=1997	runnin from tha police=1995	runnin=1995	to live and die in la=1996	unconditional love=1999	until the end of time=1999	untouchable=2006
 turbonegro~1988	i got erection=1995
 tvxq~2002	if rainy night=2008	road=2018	sakuramichi=2015	明日は来るから=2006
 twenty one pilots~2008	car radio=2014	guns for hands=2012	heavydirtysoul=2016	house of gold=2013	ride=2016	the hype=2019
@@ -2681,7 +2698,7 @@ two of us	two of us=1985
 tyga~1995	do it again=2015	get low=2012	girls=2014
 tyla~2008	when im with you=2025
 tyssem~1990	takin back my love=2009
-u jean~2006	sun is up=2015
+u jean~2006	ready or not rio song=2013	sun is up=2015
 u2~1975	fireflies martin garrix and u2 song=2026	fireflies=2026	sometimes you cant make it on your own=2005	street of dreams=2026	stuck in a moment you cant get out of=2001	the greatest show on earth=2026	torn=2026
 udo jurgens~1940	als ich fortging=1985	die krone der schopfung=1999	es werde licht=2003	lieb vaterland=1971	na und=1991	vielen dank fur die blumen=1981	wort=1980
 udo lindenberg~1952	die klavierlehrerin=1988	kompass=2021

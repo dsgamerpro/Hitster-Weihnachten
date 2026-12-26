@@ -8,7 +8,7 @@
 //   der App bei), Apple Music und Spotify selbst (gibt es den Song auch auf einem älteren Album?).
 // Jede Quelle verteilt Vertrauen auf Jahre, so viel, wie sie im Test verdient hat. Reicht es zusammen nicht für ein
 // eindeutiges Ergebnis, gilt der Song als „unsicher“. Fällt eine Quelle aus, springen die anderen ein.
-import { sleep } from './common.js?v=20';
+import { sleep } from './common.js?v=21';
 
 const MB_URL = 'https://musicbrainz.org/ws/2';
 const IT_URL = 'https://itunes.apple.com/search';
@@ -19,6 +19,7 @@ const FIRST_YEAR = 1900;
 
 export function norm(s) {
   return String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/(^|[^\p{L}\p{N}])((?:\p{L}[.*] ?){2,}(?:\p{L}(?![\p{L}\p{N}]))?)/gu, (all, before, dotted) => `${before}${dotted.replace(/[.* ]/g, '')} `) // „Y.M.C.A.“ ist „YMCA“, „B. B. King“ ist „B.B. King“
     .replace(/ß/g, 'ss').replace(/&/g, ' and ').replace(/['’`´]/g, '')
     .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 }
@@ -26,7 +27,9 @@ export function norm(s) {
 /** „Song - Remastered 2011“, „Song (feat. X)“ → „Song“ */
 export function baseTitle(t) {
   const noDash = String(t || '').replace(/\s+[-–—]\s+.*$/, '');
-  const noBrackets = noDash.replace(/\s*[([][^)\]]*[)\]]/g, '').trim();
+  let noBrackets = noDash;
+  for (let last = ''; last !== noBrackets;) { last = noBrackets; noBrackets = last.replace(/\s*(\([^()[\]]*\)|\[[^()[\]]*\])/g, ''); } // von innen nach außen: „[… (TM) Song]“
+  noBrackets = noBrackets.replace(/\s*[([][^)\]]*[)\]]/g, '').trim();
   return noBrackets || noDash.trim() || String(t || '').trim();
 }
 

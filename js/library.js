@@ -1,8 +1,8 @@
 // Musikauswahl: gespeicherte Playlists, an- und abgewählte Songs, geprüfte Erscheinungsjahre.
 // Alles liegt nur auf diesem Gerät (localStorage).
-import * as sp from './spotify.js?v=20';
-import { YearChecker, useSpotify, useHints, baseTitle, norm } from './years.js?v=20';
-import { loadBook, bookYear, hintYear, fullKey } from './yearbook.js?v=20';
+import * as sp from './spotify.js?v=21';
+import { YearChecker, useSpotify, useHints, baseTitle, norm } from './years.js?v=21';
+import { loadBook, bookYearOf, hintYear, fullKey } from './yearbook.js?v=21';
 
 const LS_LISTS = 'merryhits.playlists';
 const LS_YEARS = 'merryhits.jahre';
@@ -17,6 +17,8 @@ const state = read(LS_LISTS, { sel: '', lists: [] });
 const years = read(LS_YEARS, {});
 /** Von euch berichtigte Jahre: Kennung des Songs → [Jahr, Titel, Interpret]. Gelten in jeder Playlist und wandern im Spiel auf die anderen Handys. */
 const fixed = read(LS_FIXED, {});
+// Ältere Versionen haben manche Kennung anders gebildet („Y.M.C.A.“): Was ihr eingetragen habt, gilt weiter
+for (const [k, [, t, a] = []] of Object.entries(fixed)) if (t && a) { const now = fullKey({ t, a }); if (now !== k) { if (!fixed[now]) fixed[now] = fixed[k]; delete fixed[k]; } }
 // Jahre aus einem älteren Stand der Prüfung werden im Hintergrund neu geprüft, bis dahin gelten sie weiter. Fehlte eine Quelle, steht hier 0.
 const CHECK = 3;
 useHints(hintYear);
@@ -24,7 +26,7 @@ useSpotify((q) => (sp.isLoggedIn() ? sp.searchTracks(q) : null));
 const keys = new Map(); // Song-ID → Kennung, damit sie nicht bei jedem Zeichnen neu gebildet wird
 const keyOf = (s) => { let k = keys.get(s.id); if (!k) keys.set(s.id, k = fullKey(s)); return k; };
 const isOwn = (s) => !!fixed[keyOf(s)] || (!!years[s.id] && years[s.id][1] === 'manual');
-const isDue = (s) => !isOwn(s) && !bookYear(keyOf(s)) && !(years[s.id] && years[s.id][2] === CHECK);
+const isDue = (s) => !isOwn(s) && !bookYearOf(s, keyOf(s)) && !(years[s.id] && years[s.id][2] === CHECK);
 
 const listeners = new Set();
 export function onLibraryChange(fn) { listeners.add(fn); return () => listeners.delete(fn); }
@@ -52,7 +54,7 @@ export const selectedPlaylist = () => getPlaylist(state.sel) || state.lists[0] |
 export function yearInfo(song) {
   const key = keyOf(song);
   const rec = years[song.id];
-  const y = bookYear(key);
+  const y = bookYearOf(song, key);
   if (fixed[key]) return { y: fixed[key][0], st: 'manual', book: y };
   if (rec && rec[1] === 'manual') return { y: rec[0], st: 'manual', book: y };
   if (y) return { y, st: !song.s || Math.abs(song.s - y) <= 1 ? 'ok' : 'fix', list: true };

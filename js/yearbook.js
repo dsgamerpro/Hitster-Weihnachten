@@ -4,10 +4,10 @@
 // (werkzeug/jahresliste). Damit steht das Jahr für viele Songs sofort fest, ohne Nachschlagen und auch dann,
 // wenn eine Quelle gerade nicht antwortet. Die Liste sagt nur etwas über Jahre. Welche Songs gespielt werden, bestimmt
 // allein die Playlist.
-import { baseTitle, bareArtist, isOtherVersion, mainArtist, norm } from './years.js?v=20';
+import { baseTitle, bareArtist, isOtherVersion, mainArtist, norm, yearInTitle } from './years.js?v=21';
 
-const FILE = 'data/jahre.txt?v=20';
-const HINTS = 'data/hinweise.txt?v=20'; // dasselbe Format: Jahre aus nur einer Datenbank (zählen als eine Stimme von mehreren) und ab wann es den Interpreten gibt
+const FILE = 'data/jahre.txt?v=21';
+const HINTS = 'data/hinweise.txt?v=21'; // dasselbe Format: Jahre aus nur einer Datenbank (zählen als eine Stimme von mehreren) und ab wann es den Interpreten gibt
 
 /** Kennung eines Songs, unabhängig von der Spotify-Nummer: „interpret|titel“. Titel nur aus Zeichen („?“) bleiben, wie sie sind */
 export const songKey = ({ t, a }) => `${bareArtist(mainArtist(a))}|${norm(baseTitle(t)) || norm(t) || String(t).trim()}`;
@@ -83,6 +83,13 @@ export function bookYear(key) {
     heard.set(key, (songs && songs.get(sound(key.slice(cut + 1)))) || null);
   }
   return heard.get(key);
+}
+/** Dasselbe für einen Song. „Song - 1984 Version“ ist keine Neuaufnahme, wenn der Song von 1984 ist */
+export function bookYearOf(song, key = fullKey(song)) {
+  const y = bookYear(key);
+  if (y) return y;
+  const named = yearInTitle(song.t);
+  return named && bookYear(songKey(song)) === named ? named : null;
 }
 /** Was die Hinweise über einen Song wissen: { y: Jahr, from: ab wann es den Interpreten gibt }. Lädt sie erst, wenn wirklich etwas nachzuschlagen ist. */
 export async function hintYear(song) {
