@@ -26,7 +26,7 @@ Wikidata und die Kerndaten von MusicBrainz sind frei nutzbar (CC0). In die Liste
 Danach kommen zwei Dateien dazu, die nicht neu gebaut, sondern im Repository gepflegt werden:
 
 - `jahresliste/bestaetigt.txt`: Hinweise aus Wikidata, die mindestens eine weitere, unabhängige Quelle bestätigt oder berichtigt hat (Dezember 2026, Abgleich mit dem frei nutzbaren Datenabzug von Discogs, Apple und dem Wissen eines Sprachmodells). In einer Stichprobe stimmten davon rund 97 von 100 aufs Jahr. Was sich nicht bestätigen ließ, blieb Hinweis.
-- `jahresliste/karneval.txt`: Karnevals- und Partysongs je Interpret, abgeglichen mit MusicBrainz, Discogs, Apple, Deutscher Nationalbibliothek und Wikipedia. Aufgenommen ist das früheste Jahr, das mehrere Quellen nennen. Hinter ` ~ ` stehen andere Schreibweisen von Titel und Interpret. Live-Fassungen und Remixe lässt `bauen.mjs` weg.
+- `jahresliste/karneval.txt`: Karnevals- und Partysongs je Interpret, abgeglichen mit MusicBrainz, Discogs, Apple, Deutscher Nationalbibliothek, Wikipedia und der Liedersammlung der Akademie för uns kölsche Sproch. Die Liedersammlung nennt oft das Jahr des Liedes, nicht der Aufnahme. Bei Schellackplatten zählt deshalb die Aufnahmesitzung, erkennbar an benachbarten Matrizennummern. Aufgenommen ist das früheste Jahr, das mehrere Quellen nennen. Hinter ` ~ ` stehen andere Schreibweisen von Titel und Interpret. Live-Fassungen und Remixe lässt `bauen.mjs` weg, sie stehen mit eigenem Jahr in `entschieden.txt`.
 
 Widersprechen sich die Dateien, gilt `entschieden.txt`, dann `karneval.txt`, dann die beiden Datenbanken, zuletzt `bestaetigt.txt`.
 

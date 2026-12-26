@@ -183,7 +183,7 @@ Welches Design neue Besucher sehen, bestimmt der erste Eintrag in `SKINS` und di
 Es zählt das Jahr, in dem genau diese Aufnahme zum ersten Mal erschienen ist, als Single oder auf einem Album. Ein Cover, eine Neuaufnahme oder ein Konzertmitschnitt zählt also mit seinem eigenen Jahr. Spotify kennt nur das Jahr des Albums, bei Best-of- und Remaster-Alben ist das oft Jahrzehnte zu spät. Deshalb geht die App so vor:
 
 1. **Eigene Korrekturen** gehen immer vor.
-2. **Jahresliste** ([`data/jahre.txt`](data/jahre.txt)): Über 20.000 bekannte Songs, bei denen zwei unabhängige Quellen aufs Jahr genau übereinstimmen, dazu rund 3.000 eigens abgeglichene Karnevals- und Partysongs und einige hundert einzeln entschiedene. Das steht sofort fest, ohne Internetabfrage. Mundart schreibt jeder anders, deshalb zählt beim selben Interpreten auch ein gleich klingender Titel („Mer sin eins“, „Mir sinn eins“). Die Liste ist nur ein Nachschlagewerk. Welche Songs gespielt werden, bestimmt allein die Playlist.
+2. **Jahresliste** ([`data/jahre.txt`](data/jahre.txt)): Über 20.000 bekannte Songs, bei denen zwei unabhängige Quellen aufs Jahr genau übereinstimmen, dazu rund 3.900 eigens abgeglichene Karnevals- und Partysongs und einige hundert einzeln entschiedene. Das steht sofort fest, ohne Internetabfrage. Mundart schreibt jeder anders, deshalb zählt beim selben Interpreten auch ein gleich klingender Titel („Mer sin eins“, „Mir sinn eins“). Die Liste ist nur ein Nachschlagewerk. Welche Songs gespielt werden, bestimmt allein die Playlist.
 3. **Prüfung** für alles andere: [MusicBrainz](https://musicbrainz.org) (über den Titel und über die Kennnummer der Aufnahme, ISRC), ältere Alben mit demselben Song bei Spotify, Apple und Wikidata. Das meiste aus Wikidata liegt der App als Hinweis bei ([`data/hinweise.txt`](data/hinweise.txt)). Übertragen werden nur Titel, Interpret und Kennnummer.
 
 So wird entschieden:
@@ -267,6 +267,6 @@ Reine statische Seite ohne Server und ohne Build, gehostet über GitHub Pages au
 
 Playlists, Jahre, Profilbilder, freigespielte Designs, die laufende Partie und die Anmeldung liegen nur im `localStorage` des Handys unter dem Präfix `merryhits.`. Alle Seiten unter `dsgamerpro.github.io` teilen sich denselben Speicher, deshalb braucht jede App dort einen eigenen Präfix.
 
-GitHub Pages lässt Browser Dateien 10 Minuten zwischenspeichern. Deshalb hängt an allen CSS-, JS- und Icon-Verweisen eine Versionsnummer (`?v=18`). Bei jeder Änderung überall um eins erhöhen (siehe „Neue Version herausbringen“), dann laden Handys sofort die neuen Dateien.
+GitHub Pages lässt Browser Dateien 10 Minuten zwischenspeichern. Deshalb hängt an allen CSS-, JS- und Icon-Verweisen eine Versionsnummer (`?v=19`). Bei jeder Änderung überall um eins erhöhen (siehe „Neue Version herausbringen“), dann laden Handys sofort die neuen Dateien.
 
 Die frühere Fassung mit gedruckten Karten steckt in der Git-Historie (Commit `02bc33f`).
