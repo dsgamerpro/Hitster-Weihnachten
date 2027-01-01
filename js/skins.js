@@ -1,9 +1,9 @@
 // Der Skins-Bereich im Hauptmenü: oben groß der Skin, den man gerade ansieht, darunter die ganze Sammlung.
 // Antippen heißt ansehen, „Anziehen“ wechselt. Gesperrte Skins stehen als Schattenriss dabei und verraten, wie man sie bekommt.
-import { $, h, icon, animate, burst, fx, toast, calm } from './ui.js?v=22';
-import { SKINS, currentSkin, useSkin, isLocked } from './skin.js?v=22';
-import { built, openShop, redeem } from './reward.js?v=22';
-import { sound } from './sound.js?v=22';
+import { $, h, icon, animate, burst, fx, toast, calm } from './ui.js?v=23';
+import { SKINS, currentSkin, useSkin, isLocked } from './skin.js?v=23';
+import { progress, openShop, redeem } from './reward.js?v=23';
+import { sound } from './sound.js?v=23';
 
 /** Stufen, von „von Anfang an dabei“ bis „hart erarbeitet“ (rank in skin.js) */
 const RANKS = { basis: 'Basis', figur: 'Charakter', legende: 'Legendär', holo: 'Holo' };
@@ -40,18 +40,18 @@ function drawHero(dir = 0) {
   const extras = [s.pics && 'Eigene Figur', s.sounds && 'Eigene Töne', s.fx && 'Effekte', s.foil && 'Holo-Folie'].filter(Boolean);
   $('#heroExtras').replaceChildren(...extras.map((x) => h('li', { text: x })));
 
-  const { parts, words } = s.lock || {};
+  const { words } = s.lock || {};
   const bar = $('#heroBar');
-  bar.hidden = !(locked && parts);
-  if (locked && parts) {
-    const n = built(s).length;
-    bar.style.setProperty('--part', n / parts.length);
-    $('b', bar).textContent = `${n} von ${parts.length} ${words.many}`;
+  bar.hidden = !(locked && words);
+  if (locked && words) {
+    const { n, of } = progress(s);
+    bar.style.setProperty('--part', n / of);
+    $('b', bar).textContent = `${n} von ${of} ${words.many}`;
   }
   const btn = $('#btnWear');
-  btn.disabled = on || (locked && !parts);
+  btn.disabled = on || (locked && !words);
   btn.dataset.sound = locked ? 'tap' : 'none';
-  btn.replaceChildren(icon(locked ? (parts ? 'play' : 'lock') : on ? 'check' : 'shirt'), h('span', { text: locked ? (parts ? words.open : 'Noch gesperrt') : on ? 'Angezogen' : 'Anziehen' }));
+  btn.replaceChildren(icon(locked ? (words ? 'play' : 'lock') : on ? 'check' : 'shirt'), h('span', { text: locked ? (words ? words.open : 'Noch gesperrt') : on ? 'Angezogen' : 'Anziehen' }));
   if (dir !== null) animate(img, [{ transform: `translateX(${dir * 46}px) scale(0.86)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.2,1.3,.4,1)', fill: 'none' });
 }
 
@@ -59,18 +59,18 @@ function drawHero(dir = 0) {
 
 function drawGrid() {
   const fresh = newSkins();
-  const n = owned().length;
-  $('#skinCount').textContent = `${n} von ${SKINS.length}`;
-  $('#skinCount').setAttribute('aria-label', `${n} von ${SKINS.length} Skins gehören dir`);
+  const mine = owned().length;
+  $('#skinCount').textContent = `${mine} von ${SKINS.length}`;
+  $('#skinCount').setAttribute('aria-label', `${mine} von ${SKINS.length} Skins gehören dir`);
   $('#skins').replaceChildren(...SKINS.map((s) => {
     const locked = isLocked(s);
     const on = s === currentSkin();
-    const parts = locked && s.lock.parts;
+    const { n, of } = locked && s.lock.words ? progress(s) : {};
     return h('button', {
       type: 'button', class: `skin-tile ${look(s)} ${on ? 'on' : ''}`, style: `--scene:${s.scene}`, 'data-id': s.id, 'aria-pressed': s === picked,
       'aria-label': `${s.label}, ${RANKS[s.rank]}${locked ? `, noch gesperrt. ${s.lock.how}` : on ? ', angezogen' : ''}`, onclick: () => pick(s),
     }, h('span', { class: 'pic' }, h('img', { src: face(s), alt: '', width: 96, height: 96, loading: 'lazy', draggable: 'false' }),
-      parts && h('em', { style: `--part:${built(s).length / parts.length}` }),
+      of && h('em', { style: `--part:${n / of}` }),
       locked ? icon('lock') : on ? icon('check') : fresh.includes(s) ? h('i', { text: 'Neu' }) : null),
     h('b', { text: s.label }));
   }));
@@ -90,7 +90,7 @@ function turn(d) { pick(SKINS[(SKINS.indexOf(picked) + d + SKINS.length) % SKINS
 
 function wear() {
   const s = picked;
-  if (isLocked(s)) { if (s.lock.parts) openShop(s); return; }
+  if (isLocked(s)) { if (s.lock.words) openShop(s); return; }
   if (s === currentSkin()) return;
   useSkin(s.id);
   sound('start'); // so klingt er

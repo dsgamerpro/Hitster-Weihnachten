@@ -188,6 +188,7 @@ function judge(cards, slot, year) {
     right: rightSlot(cards, year),
     miss: placed && !ok ? missBy(cards, slot, year) : 0,
     gap: placed && slot > 0 && slot < cards.length ? cards[slot].y - cards[slot - 1].y : null, // so weit war die Lücke, in Jahren
+    near: ok ? Math.min(...[cards[slot - 1], cards[slot]].filter(Boolean).map((c) => Math.abs(c.y - year))) : null, // so dicht liegt die nächste Karte daneben
   };
 }
 
@@ -353,9 +354,11 @@ export function champions(g) {
   return ranking(g).filter((r) => r.rank === 1 && r.hits >= (reason === 'stopped' ? 3 : 1)).map((r) => r.i);
 }
 
-/** Was hat eine Person in dieser Partie geschafft? Danach richten sich die Teile in der Werkstatt (js/reward.js). */
+/** Was hat eine Person in dieser Partie geschafft? Danach richten sich die Belohnungen, zum Beispiel die Teile in der Werkstatt (js/reward.js). */
 export function feats(g, p) {
-  const hits = g.log.filter((l) => l.p === p && l.ok);
+  const own = g.log.filter((l) => l.p === p);
+  const hits = own.filter((l) => l.ok);
+  const cards = g.players.map((x) => x.cards.length);
   return {
     won: champions(g).includes(p),
     hits: hits.length,
@@ -365,6 +368,11 @@ export function feats(g, p) {
     times: hits.map((l) => l.thinkMs).filter((ms) => ms > 0),
     tightest: Math.min(...hits.map((l) => l.gap).filter(Number.isInteger)), // engste Lücke zwischen zwei eigenen Karten
     between: hits.filter((l) => Number.isInteger(l.gap)).length, // so oft zwischen zwei eigene Karten gelegt statt an den Rand
+    first: !!own.length && own[0].ok, // gleich der erste eigene Song saß
+    comeback: own.some((l, i) => i > 0 && l.ok && own[i - 1].kind === 'place' && !own[i - 1].ok), // daneben gelegt, der nächste saß
+    decades: new Set(hits.map((l) => Math.floor(l.y / 10))).size,
+    closest: Math.min(...hits.map((l) => l.near).filter(Number.isInteger)), // kleinster Abstand zur Karte daneben
+    lead: cards[p] - Math.max(0, ...cards.filter((_, i) => i !== p)), // Karten Vorsprung vor allen anderen
   };
 }
 

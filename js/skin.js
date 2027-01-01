@@ -1,21 +1,23 @@
 // Designs: Welches ist gerade an, und was gehört dazu? Farben und Muster (skin.css), Texte, Bilder, Deko, Töne.
 // Neues Design: Ordner unter skins/ anlegen und hier in die Liste eintragen, siehe README.
-import weihnachten from '../skins/weihnachten/skin.js?v=22';
-import standard from '../skins/standard/skin.js?v=22';
-import lunastandard from '../skins/lunastandard/skin.js?v=22';
-import lunaretro from '../skins/lunaretro/skin.js?v=22';
-import fabiostandard from '../skins/fabiostandard/skin.js?v=22';
-import dariostandard from '../skins/dariostandard/skin.js?v=22';
-import evastandard from '../skins/evastandard/skin.js?v=22';
-import davidstandard from '../skins/davidstandard/skin.js?v=22';
-import renastandard from '../skins/renastandard/skin.js?v=22';
-import lunalegende from '../skins/lunalegende/skin.js?v=22';
-import fabiomustang from '../skins/fabiomustang/skin.js?v=22';
-import darioglasfaser from '../skins/darioglasfaser/skin.js?v=22';
-import evataifun from '../skins/evataifun/skin.js?v=22';
+import weihnachten from '../skins/weihnachten/skin.js?v=23';
+import standard from '../skins/standard/skin.js?v=23';
+import lunastandard from '../skins/lunastandard/skin.js?v=23';
+import lunaretro from '../skins/lunaretro/skin.js?v=23';
+import fabiostandard from '../skins/fabiostandard/skin.js?v=23';
+import dariostandard from '../skins/dariostandard/skin.js?v=23';
+import evastandard from '../skins/evastandard/skin.js?v=23';
+import davidstandard from '../skins/davidstandard/skin.js?v=23';
+import renastandard from '../skins/renastandard/skin.js?v=23';
+import lunalegende from '../skins/lunalegende/skin.js?v=23';
+import fabiomustang from '../skins/fabiomustang/skin.js?v=23';
+import darioglasfaser from '../skins/darioglasfaser/skin.js?v=23';
+import evataifun from '../skins/evataifun/skin.js?v=23';
+import renasuperwoman from '../skins/renasuperwoman/skin.js?v=23';
+import davideismeister from '../skins/davideismeister/skin.js?v=23';
 
-export const SKINS = [weihnachten, standard, lunastandard, lunaretro, fabiostandard, dariostandard, evastandard, davidstandard, renastandard, lunalegende, fabiomustang, darioglasfaser, evataifun]; // Belohnungen ans Ende
-const VERSION = '?v=22';
+export const SKINS = [weihnachten, standard, lunastandard, lunaretro, fabiostandard, dariostandard, evastandard, davidstandard, renastandard, lunalegende, fabiomustang, darioglasfaser, evataifun, renasuperwoman, davideismeister]; // Belohnungen ans Ende
+const VERSION = '?v=23';
 const KEY = 'merryhits.design'; // liest auch der Kopf von index.html, damit gleich die richtigen Farben da sind
 
 const byId = (id) => SKINS.find((s) => s.id === id);

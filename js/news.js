@@ -6,10 +6,10 @@
 // ihre Liste leer: Dann geht für sie kein Fenster auf.
 // Zu sehen ist davor immer eine 1: Aus 17 wird „Version 1.17“. Intern bleibt es bei der ganzen Zahl, denn daran
 // erkennen auch ältere Versionen auf anderen Handys, dass es etwas Neues gibt (lookForUpdate).
-import { $, h, icon, calm, onClosed, openSheet, sheetOpen } from './ui.js?v=22';
-import { SKINS, isLocked } from './skin.js?v=22';
+import { $, h, icon, calm, onClosed, openSheet, sheetOpen } from './ui.js?v=23';
+import { SKINS, isLocked } from './skin.js?v=23';
 
-export const VERSION = 22;
+export const VERSION = 23;
 /** So steht die Version in der App: 17 → „1.17“ */
 export const label = (v) => `1.${v}`;
 
@@ -19,6 +19,12 @@ export const label = (v) => `1.${v}`;
  *   { skin, title, text, free }            eigene Seite mit großem Bild. free: beide Texte, falls der gesperrte Skin hier schon frei ist
  */
 export const NEWS = {
+  23: [
+    { skin: 'renasuperwoman', title: 'Zu gewinnen: Rena Superwoman Holo', text: 'Graf Misston hat die Musik gestohlen! Fünf Superkräfte malen Renas Comic Feld für Feld aus. Welche das sind, steht unter „Skins“.', free: ['Neuer Skin: Rena Superwoman Holo', 'Großstadtnacht, Heldenmusik und schimmerndes Cape. Auf diesem Handy schon freigeschaltet, zu finden unter „Skins“.'] },
+    { skin: 'davideismeister', title: 'Zu gewinnen: David Eismeister Holo', text: '60 Meter Eis warten auf David. Jeder richtige Song macht einen Meter spiegelglatt, Hattrick und Sieg bringen mehr. Den Stand zeigt „Skins“.', free: ['Neuer Skin: David Eismeister Holo', 'Eishalle, Stadionorgel und schimmerndes Eis. Auf diesem Handy schon freigeschaltet, zu finden unter „Skins“.'] },
+    ['shirt', 'Freischalten mit dem Finger', 'Ist alles geschafft, hebt Rena mit einem Wisch nach oben ab. Bei David wischst du die zugefrorene Scheibe frei.'],
+    ['camera', 'Zwei neue Profilbilder', 'Rena Superwoman und David Eismeister gibt es als Profilbild, sobald der Skin dazu freigeschaltet ist.'],
+  ],
   22: [
     { skin: 'davidstandard', title: 'Neuer Skin: David Standard', text: 'David am DJ-Pult in Petrol und Orange, mit Blitz, Zielflagge und E-Gitarre. Liegt ab sofort unter „Skins“ bereit.' },
     { skin: 'renastandard', title: 'Neuer Skin: Rena Standard', text: 'Rena am DJ-Pult in Kirschrot und Mint, mit Schallringen, tanzenden Noten und Big Band. Auch dieser Skin ist sofort dabei.' },

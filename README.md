@@ -20,7 +20,7 @@ Am Ende gibt es eine Siegerehrung mit Statistik. Danach: nochmal mit allen Karte
 
 Kleine Regeln: Jeder startet mit einer Karte, die zum Ziel zählt. Bei gleichem Jahr sind beide Seiten richtig. Läuft die Zeit ab, zählt die gerade gewählte Lücke. Ist der Haufen leer, gewinnt, wer die meisten Karten hat.
 
-**Toneffekte:** Papier raschelt, Glöckchen klingeln, vor der Auflösung gibt es einen Trommelwirbel. Jedes Design klingt anders: Luna Standard nach Glas und E-Piano, Luna Retro nach Orgel, Bongos und Wah-Wah, Luna Legendär nach Harfe, Fanfare und Applaus, alle drei mit Bellen, Schnuppern und Winseln. Fabio Standard klingt nach DJ-Pult, Fabio Mustang Holo nach V8 und Synthesizer. Dario Standard klingt nach Wähltönen, Piano und Fingerschnipsen, Dario Ultra Glasfaser nach Glas, Lichtimpulsen und einem alten Modem. Eva Standard klingt nach Kaugummi-Pop, David Standard nach E-Gitarre und Donner, Rena Standard nach Big Band, Eva & Taifun Holo nach Hufgetrappel, Jagdhorn und Kristall. An- und ausschalten lassen sie sich im Spielmenü und in den Einstellungen. Ist das iPhone stumm geschaltet, sind sie unter Umständen nur zu hören, solange Musik läuft.
+**Toneffekte:** Papier raschelt, Glöckchen klingeln, vor der Auflösung gibt es einen Trommelwirbel. Jedes Design klingt anders: Luna Standard nach Glas und E-Piano, Luna Retro nach Orgel, Bongos und Wah-Wah, Luna Legendär nach Harfe, Fanfare und Applaus, alle drei mit Bellen, Schnuppern und Winseln. Fabio Standard klingt nach DJ-Pult, Fabio Mustang Holo nach V8 und Synthesizer. Dario Standard klingt nach Wähltönen, Piano und Fingerschnipsen, Dario Ultra Glasfaser nach Glas, Lichtimpulsen und einem alten Modem. Eva Standard klingt nach Kaugummi-Pop, David Standard nach E-Gitarre und Donner, Rena Standard nach Big Band, Eva & Taifun Holo nach Hufgetrappel, Jagdhorn und Kristall, Rena Superwoman Holo nach Heldenfanfare, Pauken und Flugwind, David Eismeister Holo nach Stadionorgel, Torhorn und Kufen auf Eis. An- und ausschalten lassen sie sich im Spielmenü und in den Einstellungen. Ist das iPhone stumm geschaltet, sind sie unter Umständen nur zu hören, solange Musik läuft.
 
 Tipp: Auf dem Handy über „Zum Home-Bildschirm“ hinzufügen, dann startet die App wie eine normale App.
 
@@ -82,6 +82,8 @@ Im Hauptmenü führt *Skins* in einen eigenen Bereich: oben die große Vorschau 
 | 🏁 Fabio Mustang Holo, Neonnacht mit Holo-Folie, V8, Hupe und Synthesizer (**erst mit allen fünf Teilen aus der Werkstatt**) | `skins/fabiomustang/` |
 | 🌐 Dario Ultra Glasfaser, Lichtfasern in Magenta und Türkis mit Holo-Folie, Laser und Modem (**erst mit allen fünf Abschnitten der Leitung**) | `skins/darioglasfaser/` |
 | 🐎 Eva & Taifun Holo, Kristalle in Rosa und Gold mit Holo-Folie, Hufgetrappel und Jagdhorn (**erst mit allen fünf Schleifen aus Taifuns Turnier**) | `skins/evataifun/` |
+| 🦸 Rena Superwoman Holo, Großstadtnacht in Königsblau, Scharlachrot und Gold mit Holo-Cape, Comic-Effekten und Heldenmusik (**erst mit allen fünf Feldern in Renas Comic**) | `skins/renasuperwoman/` |
+| 🏒 David Eismeister Holo, Eishalle in Nachtblau, Eisblau und Orange mit Holo-Eis, Stadionorgel und Torhorn (**erst mit 60 Metern glattem Eis**) | `skins/davideismeister/` |
 
 In den Luna-Designs spielt **Luna** mit, ein weißer Malteser mit Kopfhörern: Luna legt im Hauptmenü auf, grübelt beim Einsortieren, gibt bei richtigen Karten Pfote und schläft in der Pause. Wer Luna im Hauptmenü, in der Pause oder bei der Siegerehrung antippt, bekommt ein Wuff. Als Profilbild gibt es Luna in jedem Design.
 
@@ -94,6 +96,8 @@ In den Dario-Designs legt **Dario** auf, mal im Sakko, mal in der leuchtenden Ja
 In den Eva-Designs legt **Eva** auf, im Holo-Skin zusammen mit dem Pferd **Taifun**. Antippen lohnt sich: Taifun schnaubt oder wiehert, und die Edelsteine blitzen. Eva gibt es in jedem Design als Profilbild.
 
 In David Standard legt **David** auf, in Rena Standard **Rena**. Beim Antippen sprühen Funken oder klingen Noten, und bei der Auflösung rauscht die Zielflagge durch oder eine Notenzeile spielt sich nach oben. Beide sind in jedem Design als Profilbild dabei.
+
+In den Holo-Skins der beiden wird es größer: **Rena Superwoman** fliegt über die Stadt, beim Antippen springt ein Lautwort aus dem Bild, und bei falschen Karten schickt Graf Misston eine Wolke. **David Eismeister** fährt zu Beginn jeder Partie mit der Eismaschine durchs Bild, richtige Karten landen im Tor, falsche am Pfosten.
 
 ### Luna Legendär freispielen
 
@@ -160,6 +164,35 @@ Der anspruchsvollste Skin. Taifun scheut vor dem Sturm und muss durch ein ganzes
 
 Im Design selbst laufen bei richtigen Songs Hufspuren auf ein Hindernis zu und darüber hinweg, bei falschen fällt die Stange, vor der Auflösung zieht sich der Sturm zusammen, und zur Siegerehrung wachsen Kristalle. Für Folie und „Bewegung reduzieren“ gilt dasselbe wie beim Mustang.
 
+### Rena Superwoman Holo freispielen
+
+Graf Misston hat der Stadt die Musik gestohlen. Unter **Skins** führt der gesperrte Skin zu **Renas Comic**, einem Heft mit fünf Feldern. Erst sind sie nur Bleistiftskizzen, jede geschaffte Superkraft malt eins davon bunt aus. Die Reihenfolge ist egal:
+
+| Superkraft | Aufgabe |
+|---|---|
+| Superohr | Gleich den ersten eigenen Song der Partie richtig einsortieren |
+| Zeitreise | Richtige Songs aus drei verschiedenen Jahrzehnten in einer Partie |
+| Jetzt erst recht | Nach einem falsch gelegten Song gleich den nächsten eigenen richtig |
+| Röntgenblick | Einen Song richtig einsortieren, der höchstens ein Jahr neben einer deiner Karten liegt |
+| Superschlag | Die Partie mit mindestens zwei Karten Vorsprung gewinnen |
+
+- Es gelten dieselben Regeln wie in der Werkstatt: eine Person, eine Partie, Abrechnung danach, höchstens zwei Felder auf einmal. „Weiß ich nicht“ zählt nicht als falsch gelegt. Wer allein spielt, muss für den Superschlag das Ziel schaffen.
+- Ist das Heft voll, steht Rena nach der Siegerehrung als Schattenriss über den Dächern. **Mit dem Finger nach oben wischen**, und Rena hebt ab. Drei kurze Tipps gehen auch. Das Profilbild gibt es dazu.
+
+### David Eismeister Holo freispielen
+
+Nach dem letzten Spiel ist das Eis zerkratzt. Unter **Skins** führt der gesperrte Skin zu **Davids Eisfläche**, 60 Meter lang. Hier gibt es keine einzelnen Aufgaben, jede Partie bringt David ein Stück weiter:
+
+| Dafür gibt es | Meter |
+|---|---|
+| Jeder richtige Song | 1 |
+| Hattrick: drei richtige Songs in Folge (einmal je Partie und Person) | 3 |
+| Partie gewonnen | 5 |
+
+- Sitzen mehrere an einem Handy, zählen alle zusammen. Mit mehreren Handys zählt für jedes, wer daran spielt. Mehr als 15 Meter je Partie gibt es nicht.
+- Was glatt ist, bleibt glatt. Die Maschine steht immer dort, wo David gerade ist.
+- Nach 60 Metern ist die Scheibe vor dem Bild zugefroren. **Mit dem Finger freiwischen**, oder den Knopf **Maschine** antippen, dann fährt die Eismaschine selbst. Das Profilbild gibt es dazu.
+
 ### Alles auf einmal freischalten
 
 Für einzelne Personen gibt es einen geheimen Code. Unter **Skins** fünfmal schnell auf die Überschrift „Skins“ tippen, dann erscheint ein kleines Feld. Stimmt der Code, sind auf diesem Handy alle Belohnungen frei, auch spätere. Im Projekt steht nur sein Fingerabdruck (`CODE` in `js/reward.js`), nicht der Code selbst.
@@ -177,7 +210,7 @@ Ein neues Design, zum Beispiel für Ostern:
 5. Wer ein Maskottchen möchte: Bilder als WebP oder SVG in `img/` legen und in `skin.js` unter `pics` eintragen (`dj`, `idle`, `playing`, `choose`, `thinking`, `correct`, `incorrect`, `winner`, `waiting`). Die App zeigt sie von selbst an der passenden Stelle. Ohne `pics` bleibt alles wie im Standard-Design. Vorlage: `skins/lunastandard/`.
 6. `rank` (`basis`, `figur`, `legende` oder `holo`) und `scene` (Hintergrund der Vorschau) für den Skins-Bereich setzen, Symbole in `icons/` und die Angaben in `manifest.webmanifest` anpassen.
 7. In `js/skin.js` importieren und in die Liste `SKINS` eintragen. Mehr ist nicht nötig, die Auswahl erscheint von selbst.
-8. Soll das Design eine Belohnung sein: in `skin.js` den Eintrag `lock` ergänzen, wie bei `skins/lunalegende/` (nach einem Sieg) oder mit einer Baustelle wie bei `skins/fabiomustang/` und `skins/darioglasfaser/`: `lock.parts` sind die Aufgaben (`got` bekommt, was eine Person geschafft hat, siehe `feats` in `js/game.js`), `lock.picture` zeichnet den Stand, `lock.words` sind die Texte dazu. Mit `lock.ladder` geht es der Reihe nach, eine Aufgabe je Partie, mit `lock.hold` muss man den Startknopf gedrückt halten (Vorlage: `skins/evataifun/`). Belohnungen stehen in `SKINS` am Ende.
+8. Soll das Design eine Belohnung sein: in `skin.js` den Eintrag `lock` ergänzen, wie bei `skins/lunalegende/` (nach einem Sieg) oder mit einer Baustelle wie bei `skins/fabiomustang/` und `skins/darioglasfaser/`: `lock.parts` sind die Aufgaben (`got` bekommt, was eine Person geschafft hat, siehe `feats` in `js/game.js`), `lock.picture` zeichnet den Stand, `lock.words` sind die Texte dazu. Mit `lock.ladder` geht es der Reihe nach, eine Aufgabe je Partie (Vorlage: `skins/evataifun/`). Statt Aufgaben geht auch ein Zähler: `lock.total` ist das Ziel, `lock.earn` rechnet aus, was eine Person in einer Partie dazuverdient, `lock.perGame` begrenzt es, `lock.list` erklärt es (Vorlage: `skins/davideismeister/`). `lock.gesture` startet die Feier mit dem Finger statt mit einem Tipp: `hold` (gedrückt halten), `lift` (nach oben wischen) oder `wipe` (freiwischen), siehe `js/touch.js`. Belohnungen stehen in `SKINS` am Ende.
 9. Soll etwas durchs Bild fliegen: in `skin.js` unter `fx` Funktionen für `right`, `wrong`, `roll`, `finale`, `start`, `worn` oder `pet` eintragen. Während einer Partie (`start`, `roll`, `right`, `wrong`) liegen sie immer hinter Karten, Texten und Knöpfen. Vorlage: `skins/fabiomustang/`.
 
 Welches Design neue Besucher sehen, bestimmt der erste Eintrag in `SKINS` und die gleiche Angabe im Kopf von `index.html`.
@@ -265,12 +298,13 @@ Reine statische Seite ohne Server und ohne Build, gehostet über GitHub Pages au
 | `skins/holo.js` | Holo-Folie und Kippen für die drei Holo-Skins |
 | `css/comic.css`, `skins/comic.js` | Comic-Look und Sprechblasen für Weihnachten, Standard, Luna Standard und Luna Retro |
 | `js/finale.js` | Siegerehrung |
-| `js/reward.js` | Belohnungen: Designs mit Sieg, Baustelle (Werkstatt, Leitung, Turnier) oder Code freischalten, Feier |
+| `js/reward.js` | Belohnungen: Designs mit Sieg, Baustelle (Werkstatt, Leitung, Turnier, Comic, Eisfläche) oder Code freischalten, Feier |
+| `js/touch.js` | Gesten, mit denen eine Feier beginnt: gedrückt halten, nach oben wischen, freiwischen |
 | `js/player.js`, `js/spotify.js` | Wiedergabe und Spotify-Zugriff |
 | `js/sound.js` | Toneffekte, im Browser erzeugt, ohne Tondateien |
 
 Playlists, Jahre, Profilbilder, freigespielte Designs, die laufende Partie und die Anmeldung liegen nur im `localStorage` des Handys unter dem Präfix `merryhits.`. Alle Seiten unter `dsgamerpro.github.io` teilen sich denselben Speicher, deshalb braucht jede App dort einen eigenen Präfix.
 
-GitHub Pages lässt Browser Dateien 10 Minuten zwischenspeichern. Deshalb hängt an allen CSS-, JS- und Icon-Verweisen eine Versionsnummer (`?v=22`). Bei jeder Änderung überall um eins erhöhen (siehe „Neue Version herausbringen“), dann laden Handys sofort die neuen Dateien.
+GitHub Pages lässt Browser Dateien 10 Minuten zwischenspeichern. Deshalb hängt an allen CSS-, JS- und Icon-Verweisen eine Versionsnummer (`?v=23`). Bei jeder Änderung überall um eins erhöhen (siehe „Neue Version herausbringen“), dann laden Handys sofort die neuen Dateien.
 
 Die frühere Fassung mit gedruckten Karten steckt in der Git-Historie (Commit `02bc33f`).

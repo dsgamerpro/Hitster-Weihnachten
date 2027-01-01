@@ -90,7 +90,7 @@ dialog.sheet { box-shadow: 0 0 0 2.5px #071c28, 0 -20px 60px rgb(var(--ink-rgb) 
 
 /* ---------- Schallplatte: fertiges Bild, es dreht sich um die Mitte ---------- */
 .vinyl { background: #071c28; }
-.vinyl .spin { background: url("img/vinyl.webp?v=22") center / 100% 100% no-repeat; }
+.vinyl .spin { background: url("img/vinyl.webp?v=23") center / 100% 100% no-repeat; }
 .vinyl .grooves, .vinyl .label { display: none; }
 .now .mini.pic .spin, .gold-disc .spin { background: none; }
 .now .mini.pic .grooves, .gold-disc .grooves { display: block; }
@@ -113,14 +113,14 @@ dialog.sheet { box-shadow: 0 0 0 2.5px #071c28, 0 -20px 60px rgb(var(--ink-rgb) 
 .paper, .sleeve { border-radius: 10px; }
 .paper { box-shadow: 0 4px 9px -2px rgb(var(--shade) / 0.5), 0 0 0 2px #071c28; }
 .paper::after { opacity: 0.6; }
-.gift::before { content: ""; position: absolute; inset: 4%; left: 14%; right: -6%; border-radius: 50%; background: url("img/vinyl.webp?v=22") center / 100% 100%; } /* die Platte schaut heraus */
+.gift::before { content: ""; position: absolute; inset: 4%; left: 14%; right: -6%; border-radius: 50%; background: url("img/vinyl.webp?v=23") center / 100% 100%; } /* die Platte schaut heraus */
 .gift.half::before { display: none; }
-.g0 .paper, .sleeve.g0 { background: url("img/sleeve-sun.webp?v=22") center / cover; }
-.g1 .paper, .sleeve.g1 { background: url("img/sleeve-dots.webp?v=22") center / cover; }
-.g2 .paper, .sleeve.g2 { background: url("img/sleeve-waves.webp?v=22") center / cover; }
-.g3 .paper, .sleeve.g3 { background: url("img/sleeve-stripes.webp?v=22") center / cover; }
-.g4 .paper, .sleeve.g4 { background: url("img/waiting.webp?v=22") 50% 100% / 82% no-repeat, radial-gradient(circle, #ffa04d 0 24%, transparent 27%) 0 0 / 9% 9%, linear-gradient(#ff790b, #ff790b); }
-.g5 .paper, .sleeve.g5 { background: url("img/choose.webp?v=22") 50% 100% / 88% no-repeat, repeating-conic-gradient(#071c28 0 25%, #fff 0 50%) 0 0 / 14% 14% repeat-x, repeating-conic-gradient(#071c28 0 25%, #fff 0 50%) 0 100% / 14% 14% repeat-x, repeating-linear-gradient(118deg, #9de4ef 0 12%, #c5f0f6 12% 24%); }
+.g0 .paper, .sleeve.g0 { background: url("img/sleeve-sun.webp?v=23") center / cover; }
+.g1 .paper, .sleeve.g1 { background: url("img/sleeve-dots.webp?v=23") center / cover; }
+.g2 .paper, .sleeve.g2 { background: url("img/sleeve-waves.webp?v=23") center / cover; }
+.g3 .paper, .sleeve.g3 { background: url("img/sleeve-stripes.webp?v=23") center / cover; }
+.g4 .paper, .sleeve.g4 { background: url("img/waiting.webp?v=23") 50% 100% / 82% no-repeat, radial-gradient(circle, #ffa04d 0 24%, transparent 27%) 0 0 / 9% 9%, linear-gradient(#ff790b, #ff790b); }
+.g5 .paper, .sleeve.g5 { background: url("img/choose.webp?v=23") 50% 100% / 88% no-repeat, repeating-conic-gradient(#071c28 0 25%, #fff 0 50%) 0 0 / 14% 14% repeat-x, repeating-conic-gradient(#071c28 0 25%, #fff 0 50%) 0 100% / 14% 14% repeat-x, repeating-linear-gradient(118deg, #9de4ef 0 12%, #c5f0f6 12% 24%); }
 .g4 .paper::before, .sleeve.g4::before { content: "?"; position: absolute; right: 6%; top: 6%; width: 25%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: #071c28; color: #fff; box-shadow: 0 0 0 2px #fff; font: italic 900 calc(var(--card, 220px) * 0.16) / 1 var(--font-display); }
 .sleeve { box-shadow: 0 18px 40px -16px rgb(var(--shade) / 0.6), 0 0 0 3px #071c28; }
 /* Aufgerissen wird die Folie, die Hülle bleibt heil */
@@ -147,11 +147,11 @@ dialog.sheet { box-shadow: 0 0 0 2.5px #071c28, 0 -20px 60px rgb(var(--ink-rgb) 
 /* Falsch: Kurzschluss, der Blitz geht aus */
 .fuse > div { position: absolute; left: 0; right: 0; height: 90px; margin-top: -45px; display: flex; align-items: center; gap: 10px; animation: fuse 1.4s ease both; }
 .fuse i { flex: 1; height: 7px; border: 2px solid #071c28; border-width: 2px 0; background: #ff790b; animation: dead 0.1s linear 0.52s both; }
-.fuse svg { flex: none; width: 88px; height: 88px; animation: flicker 0.56s steps(1) both, dead 0.1s linear 0.56s both, droop 0.6s ease-in 0.6s both; }
+.fuse svg { flex: none; width: 88px; height: 88px; animation: flicker 0.56s steps(1) both, dead 0.1s linear 0.56s both, gatefall 0.6s ease-in 0.6s both; }
 @keyframes fuse { 0% { opacity: 0; } 10%, 72% { opacity: 0.75; } 100% { opacity: 0; } }
 @keyframes flicker { 0%, 100% { opacity: 1; } 18% { opacity: 0.15; } 30% { opacity: 1; } 48% { opacity: 0.1; } 56% { opacity: 0.9; } 78% { opacity: 0.2; } 88% { opacity: 1; } }
 @keyframes dead { to { fill: #9fb3bb; background: #9fb3bb; } }
-@keyframes droop { to { transform: rotate(-16deg) translateY(12px); } }
+@keyframes gatefall { to { transform: rotate(-16deg) translateY(12px); } }
 /* David angetippt: Funken */
 .sparks svg { position: absolute; width: 40px; height: 40px; margin: -20px 0 0 -20px; animation: spark 0.8s cubic-bezier(.15,.7,.4,1) var(--d) both; }
 .sparks svg:nth-child(3n) { fill: #9de4ef; }

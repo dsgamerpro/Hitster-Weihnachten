@@ -1,18 +1,21 @@
 // Belohnungen: Manche Designs muss man sich verdienen (lock im Design). Es gibt zwei Wege:
 //
 //   Sieg       An diesem Handy hat jemand eine Partie gewonnen.
-//   Baustelle  Mit lock.parts: Für jedes Teil gibt es eine kleine Aufgabe. Sind alle beisammen, darf man selbst starten.
-//              So entstehen der Mustang in der Werkstatt und Darios Glasfaser-Leitung. Bild und Worte dazu bringt das Design mit.
-//              Mit lock.ladder geht es der Reihe nach, eine Aufgabe je Partie: Taifuns Turnier.
+//   Baustelle  Mit lock.words: Man sammelt über mehrere Partien. Bild und Worte dazu bringt das Design mit.
+//              Mit lock.parts gibt es für jedes Teil eine kleine Aufgabe: der Mustang in der Werkstatt, Darios Glasfaser-Leitung,
+//              Renas Comic. Mit lock.ladder geht es der Reihe nach, eine Aufgabe je Partie: Taifuns Turnier.
+//              Mit lock.total zählt jeder richtige Song: Davids Eisfläche wird Meter für Meter glatt.
+//              Ist alles beisammen, startet man die Feier selbst: mit einem Tipp oder einer Geste (js/touch.js).
 //
 // Abgerechnet wird erst, wenn eine Partie zu Ende ist. Während des Spiels ist davon nichts zu sehen. Gefeiert wird nach
 // der Siegerehrung. Wer vorher weitertippt oder die App schließt, sieht die Feier beim nächsten Mal im Hauptmenü.
 // Danach steht das Design im Hauptmenü unter „Skins“ zur Auswahl (js/skins.js).
 // Wer den geheimen Code kennt, bekommt alles sofort, ohne Feier.
-import * as G from './game.js?v=22';
-import { $, h, icon, onClosed, openSheet, buzz, burst, fx, animate, pause, calm, toast } from './ui.js?v=22';
-import { SKINS, isLocked, setFree, unseen, useSkin } from './skin.js?v=22';
-import { sound, soundReady } from './sound.js?v=22';
+import * as G from './game.js?v=23';
+import { $, h, icon, onClosed, openSheet, buzz, burst, fx, animate, pause, calm, toast } from './ui.js?v=23';
+import { GESTURES } from './touch.js?v=23';
+import { SKINS, isLocked, setFree, unseen, useSkin } from './skin.js?v=23';
+import { sound } from './sound.js?v=23';
 
 const GOLD = ['#ffd978', '#f2b93b', '#fff4cf', '#a35cff', '#d5b3ff', '#c98a1c'];
 
@@ -23,7 +26,7 @@ const GOLD = ['#ffd978', '#f2b93b', '#fff4cf', '#a35cff', '#d5b3ff', '#c98a1c'];
 export function claim(g, dev = '') {
   const mine = g.players.map((_, i) => i).filter((i) => !dev || g.players[i].dev === dev);
   const won = G.champions(g).filter((i) => mine.includes(i));
-  for (const s of SKINS.filter((x) => isLocked(x) && !x.lock.parts)) {
+  for (const s of SKINS.filter((x) => isLocked(x) && !x.lock.words)) {
     if (!won.length) break;
     setFree(s.id, { who: won.map((i) => g.players[i].name).join(' und '), seen: false });
     if (s.lock.moving && !calm()) new Image().src = s.lock.moving; // bis zur Feier ist das große Bild da
@@ -34,32 +37,50 @@ export function claim(g, dev = '') {
 // ---------------------------------------------------------------- Baustellen
 
 const PER_GAME = 2; // mehr Teile je Design gibt es auf einmal nicht, sonst wäre oft schon nach einer Partie alles fertig
-const SHOP_KEY = 'merryhits.werkstatt'; // { fabiomustang: ['reifen', 'lack'], darioglasfaser: ['verteiler'], evataifun: ['e'], last: zuletzt abgerechnete Partie }
+const SHOP_KEY = 'merryhits.werkstatt'; // { fabiomustang: ['reifen', 'lack'], darioglasfaser: ['verteiler'], evataifun: ['e'], davideismeister: 12, last: zuletzt abgerechnete Partie }
 let shop = {};
 try { shop = JSON.parse(localStorage.getItem(SHOP_KEY)) || {}; } catch { /* noch keine Teile */ }
 
 /** Teile, die an diesem Handy schon verdient sind */
-export const built = (s) => s.lock.parts.filter((p) => Array.isArray(shop[s.id]) && shop[s.id].includes(p.id));
+const built = (s) => s.lock.parts.filter((p) => Array.isArray(shop[s.id]) && shop[s.id].includes(p.id));
+/** Wie weit ist die Baustelle? n von of */
+export function progress(s) {
+  if (s.lock.parts) return { n: built(s).length, of: s.lock.parts.length };
+  const n = shop[s.id];
+  return { n: Number.isInteger(n) ? Math.max(0, Math.min(n, s.lock.total)) : 0, of: s.lock.total };
+}
 
-/** Partie zu Ende: neue Teile einbauen. Zu sehen ist davon nur eine Zeile je Design unter den Ergebnissen, und die nur, wenn etwas dazukam. */
+/** Was bringt diese Partie? { save: neuer Stand, n, pic, text } oder null. did: Leistungen aller, die hier mitgespielt haben */
+function gain(skin, did) {
+  const { parts, ladder, earn, perGame, total, list, unit } = skin.lock;
+  const { n } = progress(skin);
+  if (!parts) {
+    const plus = Math.min(perGame, total - n, did.reduce((sum, f) => sum + earn(f), 0));
+    return plus > 0 ? { save: n + plus, n: n + plus, pic: list[0].pic, text: unit(plus) } : null;
+  }
+  const had = built(skin);
+  const todo = parts.filter((p) => !had.includes(p));
+  const fresh = (ladder ? todo.slice(0, 1) : todo).filter((p) => did.some(p.got)).slice(0, PER_GAME);
+  return fresh.length ? { save: [...had, ...fresh].map((p) => p.id), n: n + fresh.length, pic: fresh[0].pic, text: fresh.map((p) => p.name).join(' und ') } : null;
+}
+
+/** Partie zu Ende: weiterbauen. Zu sehen ist davon nur eine Zeile je Design unter den Ergebnissen, und die nur, wenn etwas dazukam. */
 function collect(g, mine) {
   const box = $('#endParts');
   box.replaceChildren();
   const last = g.log.map((l) => `${l.p}${l.id}`).join();
   if (shop.last === last) return; // Seite bei der Siegerehrung neu geladen
   const did = mine.map((i) => G.feats(g, i));
-  for (const skin of SKINS.filter((s) => s.lock && s.lock.parts && isLocked(s))) {
-    const { parts, words, ladder } = skin.lock;
-    const had = built(skin);
-    const todo = parts.filter((p) => !had.includes(p));
-    const fresh = (ladder ? todo.slice(0, 1) : todo).filter((p) => did.some(p.got)).slice(0, PER_GAME);
-    if (!fresh.length) continue;
-    shop = { ...shop, [skin.id]: [...had, ...fresh].map((p) => p.id), last };
-    const n = had.length + fresh.length;
-    if (n === parts.length) { setFree(skin.id, { who: '', seen: false }); continue; } // gleich wird gefeiert
+  for (const skin of SKINS.filter((s) => s.lock && s.lock.words && isLocked(s))) {
+    const { words } = skin.lock;
+    const { of } = progress(skin);
+    const got = gain(skin, did);
+    if (!got) continue;
+    shop = { ...shop, [skin.id]: got.save, last };
+    if (got.n === of) { setFree(skin.id, { who: '', seen: false }); continue; } // gleich wird gefeiert
     box.append(h('button', { class: 'end-parts', type: 'button', onclick: () => openShop(skin) },
-      h('img', { src: fresh[0].pic, alt: '', width: 44, height: 44 }),
-      h('span', {}, h('b', { text: `${words.fresh}: ${fresh.map((p) => p.name).join(' und ')}` }), h('small', { text: `${n} von ${parts.length} ${words.many} für ${skin.label}` }))));
+      h('img', { src: got.pic, alt: '', width: 44, height: 44 }),
+      h('span', {}, h('b', { text: `${words.fresh}: ${got.text}` }), h('small', { text: `${got.n} von ${of} ${words.many} für ${skin.label}` }))));
   }
   if (shop.last !== last) return;
   try { localStorage.setItem(SHOP_KEY, JSON.stringify(shop)); } catch { /* gilt dann bis zum Neuladen */ }
@@ -67,19 +88,21 @@ function collect(g, mine) {
 
 /** Baustelle zeigen: Was ist schon da, was fehlt noch? Geht es der Reihe nach, ist nur die nächste Aufgabe offen. */
 export function openShop(skin) {
-  const { parts, words, picture, look, ladder } = skin.lock;
-  const done = built(skin);
+  const { parts, words, picture, look, ladder, list } = skin.lock;
+  const done = parts ? built(skin) : [];
   const next = ladder && parts.find((p) => !done.includes(p));
+  const row = (cls, p, ...end) => h('li', { class: cls }, h('img', { src: p.pic, alt: '', width: 44, height: 44 }), h('div', {}, h('b', { text: p.name }), h('small', { text: p.how })), ...end);
+  const { n } = progress(skin);
   $('#sheet-shop-t').textContent = words.place;
   $('#shopPic').className = `shop-pic ${look}`;
-  $('#shopPic').innerHTML = picture(done.map((p) => p.id));
-  $('#shopInfo').textContent = words.status(done.length);
+  $('#shopPic').innerHTML = picture(parts ? done.map((p) => p.id) : n);
+  $('#shopInfo').textContent = words.status(n);
   $('#shopRule').textContent = words.rule;
-  $('#shopParts').replaceChildren(...parts.map((p) => {
+  $('#shopParts').replaceChildren(...(parts ? parts.map((p) => {
     const ok = done.includes(p);
     const wait = ladder && !ok && p !== next;
-    return h('li', { class: ok ? 'done' : p === next ? 'next' : '' }, h('img', { src: p.pic, alt: '', width: 44, height: 44 }), h('div', {}, h('b', { text: p.name }), h('small', { text: p.how })), ok ? icon('check') : wait ? icon('lock') : p === next ? h('em', { text: 'Jetzt' }) : null, h('span', { class: 'sr', text: ok ? ' geschafft' : wait ? ' kommt später dran' : ' fehlt noch' }));
-  }));
+    return row(ok ? 'done' : p === next ? 'next' : '', p, ok ? icon('check') : wait ? icon('lock') : p === next ? h('em', { text: 'Jetzt' }) : null, h('span', { class: 'sr', text: ok ? ' geschafft' : wait ? ' kommt später dran' : ' fehlt noch' }));
+  }) : list.map((p) => row('way', p, h('em', { text: p.worth })))));
   openSheet('sheet-shop');
 }
 
@@ -121,12 +144,12 @@ export async function celebrate() {
   $('#revealLights').replaceChildren(...(lock.lights || []).map(([x, y, r], i, all) => h('i', { style: `left:${x}%;top:${y}%;--r:${r}%;--i:${(i / all.length).toFixed(2)}` })));
   $('#revealTitle').textContent = skin.label;
   $('#revealText').textContent = lock.text ? lock.text : `${who ? `${who} hat gewonnen!` : 'Gewonnen!'} Zur Belohnung gibt es einen neuen Skin mit eigenen Bildern und Klängen, dazu ein neues Profilbild.`;
-  box.className = `reveal ${lock.look || ''} ${lock.parts ? 'garage' : ''} ${lock.hold ? 'hold' : ''}`;
+  box.className = `reveal ${lock.look || ''} ${lock.words ? 'garage' : ''} ${lock.gesture || ''}`;
   box.style.setProperty('--near', 0);
   const start = $('#revealStart');
-  start.hidden = !lock.parts;
+  start.hidden = !lock.words;
   $('#revealSpeed').textContent = lock.ticker ? lock.ticker[0] : '';
-  if (lock.parts) {
+  if (lock.words) {
     const [big, small, aria] = lock.words.start;
     $('#revealNote').textContent = lock.words.ready;
     start.replaceChildren(h('b', { text: big }), h('small', { text: small }));
@@ -134,8 +157,8 @@ export async function celebrate() {
   }
   box.showModal();
 
-  // Fertig gebaut: Den Motor oder das Licht macht man selbst an, Taifun hält man die Hand hin
-  if (lock.parts) {
+  // Fertig gebaut: Den Motor oder das Licht macht man selbst an, Taifun hält man die Hand hin, Rena hebt ab, David braucht freies Eis
+  if (lock.words) {
     if (!(await started(box, lock))) return;
     box.classList.add('cranking');
   }
@@ -143,7 +166,7 @@ export async function celebrate() {
 
   // Erst ein Schattenriss, der wackelt, dann geht das Licht an
   const { dark = 1150, tremble = 0.7 } = lock;
-  animate(pic, [0, -2, 2, -3, 3, -4, 4, 0].map((r, i) => ({ transform: lock.parts ? `scale(${(lock.hold ? 0.98 : 0.94) + i * 0.004}) translate(${r * tremble}px, ${(i % 2 ? 2 : -1) * tremble}px)` : `scale(${0.8 + i * 0.012}) rotate(${r}deg)` })), { duration: dark, easing: 'ease-in', fill: 'none' });
+  animate(pic, [0, -2, 2, -3, 3, -4, 4, 0].map((r, i) => ({ transform: lock.words ? `scale(${(lock.gesture ? 0.98 : 0.94) + i * 0.004}) translate(${r * tremble}px, ${(i % 2 ? 2 : -1) * tremble}px)` : `scale(${0.8 + i * 0.012}) rotate(${r}deg)` })), { duration: dark, easing: 'ease-in', fill: 'none' });
   const ticks = (lock.ticker || []).slice(1).map((v, i, all) => setTimeout(() => { $('#revealSpeed').textContent = v; }, dark * (0.5 + (0.45 * i) / (all.length - 1))));
   await new Promise((done) => { setTimeout(done, dark); });
   ticks.forEach(clearTimeout);
@@ -166,55 +189,12 @@ export async function celebrate() {
 function started(box, lock) {
   return new Promise((resolve) => {
     const start = $('#revealStart');
-    if (lock.hold) reachOut(box, start, lock, resolve);
+    if (lock.gesture) GESTURES[lock.gesture](box, start, lock, resolve);
     else start.onclick = () => { start.onclick = null; resolve(true); };
     // Die Meldung kann noch von der Feier davor stammen und verspätet kommen. Dann ist das Fenster schon wieder offen
     const shut = () => { if (box.open) return; box.removeEventListener('close', shut); resolve(false); };
     box.addEventListener('close', shut);
   });
-}
-
-/**
- * Statt eines Tipps: gedrückt halten, bis es ganz nah ist (lock.hold Millisekunden). Wer loslässt, verliert langsam wieder
- * Boden. Mehrere kurze Tipps führen auch ans Ziel, und über Tastatur oder Vorlesefunktion reicht einer.
- * Ist der Ton noch gesperrt (App frisch gestartet), geht es erst beim Loslassen weiter, sonst wäre die Feier stumm.
- */
-function reachOut(box, start, lock, resolve) {
-  let near = 0;
-  let held = false;
-  let down = 0; // seit wann gedrückt
-  let last = 0;
-  let beat = 0;
-  let frame = 0;
-  const go = (now) => {
-    const ms = Math.min(now - last, 100);
-    last = now;
-    near = Math.max(0, near + (held ? ms : -ms * 0.4) / lock.hold);
-    if (!box.open) { finished(false); return; }
-    if (near >= 1 && (!held || soundReady())) { finished(true); return; }
-    if (near >= 1) {
-      frame = 0;
-      box.style.setProperty('--near', 1);
-      $('small', start).textContent = 'jetzt loslassen';
-      start.onpointerup = start.onpointercancel = () => finished(true);
-      return;
-    }
-    box.style.setProperty('--near', near.toFixed(3));
-    if (held && now > beat) { beat = now + 430 - near * 170; sound(lock.step, near); buzz(12); }
-    frame = held || near ? requestAnimationFrame(go) : 0;
-  };
-  const wake = () => { if (!frame) { last = performance.now(); frame = requestAnimationFrame(go); } };
-  const finished = (ok) => {
-    cancelAnimationFrame(frame);
-    start.onpointerdown = start.onpointerup = start.onpointercancel = start.onclick = start.oncontextmenu = null;
-    start.classList.remove('held');
-    if (ok) { box.style.setProperty('--near', 1); resolve(true); }
-  };
-  const hold = (on) => { held = on; if (on) down = performance.now(); start.classList.toggle('held', on); wake(); };
-  start.onpointerdown = (e) => { start.setPointerCapture(e.pointerId); hold(true); };
-  start.onpointerup = start.onpointercancel = () => hold(false);
-  start.onclick = (e) => { if (e.detail === 0) finished(true); else if (performance.now() - down < 300) { near += 0.12; wake(); } };
-  start.oncontextmenu = (e) => e.preventDefault(); // langes Drücken öffnet sonst auf manchen Handys ein Menü
 }
 
 /** Feier beenden. wear: das neue Design gleich anziehen */
