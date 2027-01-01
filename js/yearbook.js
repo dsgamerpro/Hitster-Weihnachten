@@ -4,10 +4,10 @@
 // (werkzeug/jahresliste). Damit steht das Jahr für viele Songs sofort fest, ohne Nachschlagen und auch dann,
 // wenn eine Quelle gerade nicht antwortet. Die Liste sagt nur etwas über Jahre. Welche Songs gespielt werden, bestimmt
 // allein die Playlist.
-import { baseTitle, bareArtist, isOtherVersion, mainArtist, norm, yearInTitle } from './years.js?v=23';
+import { baseTitle, bareArtist, isOtherVersion, mainArtist, norm, yearInTitle } from './years.js?v=24';
 
-const FILE = 'data/jahre.txt?v=23';
-const HINTS = 'data/hinweise.txt?v=23'; // dasselbe Format: Jahre aus nur einer Datenbank (zählen als eine Stimme von mehreren) und ab wann es den Interpreten gibt
+const FILE = 'data/jahre.txt?v=24';
+const HINTS = 'data/hinweise.txt?v=24'; // dasselbe Format: Jahre aus nur einer Datenbank (zählen als eine Stimme von mehreren) und ab wann es den Interpreten gibt
 
 /** Kennung eines Songs, unabhängig von der Spotify-Nummer: „interpret|titel“. Titel nur aus Zeichen („?“) bleiben, wie sie sind */
 export const songKey = ({ t, a }) => `${bareArtist(mainArtist(a))}|${norm(baseTitle(t)) || norm(t) || String(t).trim()}`;

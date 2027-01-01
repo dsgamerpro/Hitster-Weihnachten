@@ -850,7 +850,7 @@ dialog.reveal[open] { display: flex; flex-direction: column; align-items: center
 .reveal.glas.garage { background: radial-gradient(circle at 50% 40%, #2b1042 0, #14071f 50%, #080210 84%); }
 .glas .reveal-luna { filter: brightness(0) drop-shadow(0 0 10px rgb(255 47 168 / 0.8)) drop-shadow(0 0 16px rgb(64 252 255 / 0.5)); }
 .glas.open .reveal-luna { filter: drop-shadow(0 14px 22px rgb(0 0 0 / 0.5)); }
-.glas .reveal-rays { inset: -6%; border-radius: 0; background: url("../skins/darioglasfaser/img/halo.svg?v=23") center / contain no-repeat; -webkit-mask: none; mask: none; animation-duration: 24s; }
+.glas .reveal-rays { inset: -6%; border-radius: 0; background: url("../skins/darioglasfaser/img/halo.svg?v=24") center / contain no-repeat; -webkit-mask: none; mask: none; animation-duration: 24s; }
 .glas .reveal-kicker, .glas .reveal-later { color: #ffb3dc; }
 .reveal.glas h2 { color: #ff8fd0; background-image: linear-gradient(100deg, #ff6fbf, #ffc4e8 36%, #b9a8ff 64%, #40fcff); }
 .glas .reveal-go { color: #fff; background: linear-gradient(100deg, #e20074, #b30a9c 52%, #6421df); box-shadow: 0 16px 30px -14px rgb(255 47 168 / 0.9), 0 0 0 1.5px rgb(255 176 224 / 0.65), inset 0 1px 0 rgb(255 255 255 / 0.5), inset 0 -3px 0 rgb(30 0 60 / 0.35); }
@@ -866,7 +866,7 @@ dialog.reveal[open] { display: flex; flex-direction: column; align-items: center
 .kristall.open .reveal-luna { filter: drop-shadow(0 14px 22px rgb(0 0 0 / 0.5)); }
 .hold .reveal-lights { position: absolute; inset: 0; }
 .hold.garage :is(.reveal-luna, .reveal-lights) { transform: translateY(calc((1 - var(--near)) * -7%)) scale(calc(0.66 + var(--near) * 0.34)); }
-.kristall .reveal-rays { inset: -7%; border-radius: 0; background: url("../skins/evataifun/img/halo.svg?v=23") center / contain no-repeat; -webkit-mask: none; mask: none; animation-duration: 28s; }
+.kristall .reveal-rays { inset: -7%; border-radius: 0; background: url("../skins/evataifun/img/halo.svg?v=24") center / contain no-repeat; -webkit-mask: none; mask: none; animation-duration: 28s; }
 .kristall.garage .reveal-rays { opacity: calc(var(--near) * 0.75); transition: none; }
 .kristall .reveal-kicker, .kristall .reveal-later { color: #ffd98a; }
 .reveal.kristall h2 { font-size: clamp(1.6rem, 8.2vw, 2.4rem); color: #ffd98a; background-image: linear-gradient(100deg, #fff1cf, #f9bc55 34%, #ff9cc4 68%, #ffd3e4); }
@@ -886,13 +886,13 @@ dialog.reveal[open] { display: flex; flex-direction: column; align-items: center
 /* Superwoman: Rena hebt ab, solange der Finger nach oben wischt (--near: 0 bis 1). Die Stadt bleibt unten zurück */
 .reveal.lift.garage, .reveal.lift.garage *, .reveal.wipe.garage, .reveal.wipe.garage * { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .reveal.heldin { background: radial-gradient(circle at 50% 36%, #3f7bff 0, #1b36a6 40%, #0a1238 80%); }
-.reveal.heldin.garage { background: url("../skins/renasuperwoman/img/stadt.svg?v=23") 50% calc(100% + var(--near) * 30svh) / max(100%, 520px) auto no-repeat, radial-gradient(circle at 50% 38%, rgb(63 123 255 / calc(0.2 + var(--near) * 0.6)) 0, transparent 60%), linear-gradient(#0a1238, #16246c); }
+.reveal.heldin.garage { background: url("../skins/renasuperwoman/img/stadt.svg?v=24") 50% calc(100% + var(--near) * 30svh) / max(100%, 520px) auto no-repeat, radial-gradient(circle at 50% 38%, rgb(63 123 255 / calc(0.2 + var(--near) * 0.6)) 0, transparent 60%), linear-gradient(#0a1238, #16246c); }
 .heldin .reveal-luna { filter: brightness(0) drop-shadow(0 0 9px rgb(255 210 77 / 0.9)) drop-shadow(0 0 18px rgb(255 59 78 / 0.6)); }
 .heldin.open .reveal-luna { filter: drop-shadow(0 14px 22px rgb(0 0 0 / 0.5)); }
 .lift .reveal-lights { position: absolute; inset: 0; }
 .lift.garage :is(.reveal-luna, .reveal-lights) { transform: translateY(calc((1 - var(--near)) * 34%)) scale(calc(0.56 + var(--near) * 0.44)); }
 .lift.garage .reveal-garage p { opacity: calc(1 - var(--near) * 1.2); }
-.heldin .reveal-rays { inset: -7%; border-radius: 0; background: url("../skins/renasuperwoman/img/halo.webp?v=23") center / contain no-repeat; -webkit-mask: none; mask: none; animation-duration: 28s; }
+.heldin .reveal-rays { inset: -7%; border-radius: 0; background: url("../skins/renasuperwoman/img/halo.webp?v=24") center / contain no-repeat; -webkit-mask: none; mask: none; animation-duration: 28s; }
 .heldin.garage .reveal-rays { opacity: calc(var(--near) * 0.85); transition: none; }
 .heldin .reveal-kicker, .heldin .reveal-later { color: #ffe08a; }
 .reveal.heldin h2 { font-size: clamp(1.6rem, 8vw, 2.4rem); color: #ffd24d; background-image: linear-gradient(176deg, #fff3cf, #ffd24d 46%, #f6b022); }
@@ -916,7 +916,7 @@ dialog.reveal[open] { display: flex; flex-direction: column; align-items: center
 .eis.garage:not(.cranking) .reveal-lights { display: none; }
 .reveal-ice { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 9%; transition: opacity 0.4s; cursor: grab; }
 .reveal-ice.gone { opacity: 0; }
-.eis .reveal-rays { inset: -7%; border-radius: 0; background: url("../skins/davideismeister/img/halo.webp?v=23") center / contain no-repeat; -webkit-mask: none; mask: none; animation-duration: 30s; }
+.eis .reveal-rays { inset: -7%; border-radius: 0; background: url("../skins/davideismeister/img/halo.webp?v=24") center / contain no-repeat; -webkit-mask: none; mask: none; animation-duration: 30s; }
 .eis .reveal-kicker, .eis .reveal-later { color: #a9eefb; }
 .reveal.eis h2 { font-size: clamp(1.7rem, 8.6vw, 2.6rem); color: #8fe9f8; background-image: linear-gradient(100deg, #6fe3f7, #ffffff 36%, #d8c6ff 66%, #ffd0a0); }
 .eis #revealText { color: #cfe8f5; }
@@ -951,7 +951,7 @@ dialog.reveal[open] { display: flex; flex-direction: column; align-items: center
 body:not([data-screen="menu"], [data-screen="skins"], [data-screen="end"]) :is(.deko, #dekoTop) *,
 body:not([data-screen="menu"], [data-screen="skins"], [data-screen="end"]) :is(.deko, #dekoTop) *::before,
 body:not([data-screen="menu"], [data-screen="skins"], [data-screen="end"]) :is(.deko, #dekoTop) *::after { animation-play-state: paused !important; }
-/* Seit einigen Sekunden keine Berührung: Auch alles andere ruht, bis wieder etwas passiert (stir in js/ui.js).
+/* Im Spiel seit einigen Sekunden keine Berührung: Auch alles andere ruht, bis wieder etwas passiert (stir in js/ui.js).
    Nur die Platte, die gerade spielt, dreht sich weiter. */
 :root[data-rest] :is(.deko, #dekoTop) *, :root[data-rest] :is(.deko, #dekoTop) *::before, :root[data-rest] :is(.deko, #dekoTop) *::after,
 :root[data-rest] :is(.buddy, .hat, .foil, .ring, .gold-rays, .reveal-rays, .street *, .course *, .eisbahn *, .notes i, .deck .vinyl, .ignition, .reveal-lights i, .turntable .spin, .gold-disc .spin),

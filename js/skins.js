@@ -1,9 +1,9 @@
 // Der Skins-Bereich im Hauptmenü: oben groß der Skin, den man gerade ansieht, darunter die ganze Sammlung.
 // Antippen heißt ansehen, „Anziehen“ wechselt. Gesperrte Skins stehen als Schattenriss dabei und verraten, wie man sie bekommt.
-import { $, h, icon, animate, burst, fx, toast, calm } from './ui.js?v=23';
-import { SKINS, currentSkin, useSkin, isLocked } from './skin.js?v=23';
-import { progress, openShop, redeem } from './reward.js?v=23';
-import { sound } from './sound.js?v=23';
+import { $, h, icon, animate, burst, fx, toast, calm } from './ui.js?v=24';
+import { SKINS, currentSkin, useSkin, isLocked } from './skin.js?v=24';
+import { progress, openShop, redeem } from './reward.js?v=24';
+import { sound } from './sound.js?v=24';
 
 /** Stufen, von „von Anfang an dabei“ bis „hart erarbeitet“ (rank in skin.js) */
 const RANKS = { basis: 'Basis', figur: 'Charakter', legende: 'Legendär', holo: 'Holo' };

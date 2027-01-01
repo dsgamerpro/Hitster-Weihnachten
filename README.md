@@ -255,7 +255,7 @@ Die App nutzt eine eigene Spotify-Developer-App. Die Client ID steht in [`js/con
 
 Früher haben Schnee, Lichter und die drehende Platte dauernd gezeichnet, dazu lief der Tonausgang durch. Jetzt gilt:
 
-- Im Spiel steht die Deko still. Es bewegt sich nur, was zum Spiel gehört, und nach 10 Sekunden ohne Berührung auch davon fast nichts mehr.
+- Im Spiel steht die Deko still. Es bewegt sich nur, was zum Spiel gehört, und nach 10 Sekunden ohne Berührung auch davon fast nichts mehr. Hauptmenü, Skins und Siegerehrung bewegen sich immer weiter.
 - Ohne Ton ist der Tonausgang zu, Nachfragen bei Spotify werden seltener.
 - *Einstellungen → Akku sparen* schaltet auch im Menü fast alle Bewegung ab.
 
@@ -305,6 +305,6 @@ Reine statische Seite ohne Server und ohne Build, gehostet über GitHub Pages au
 
 Playlists, Jahre, Profilbilder, freigespielte Designs, die laufende Partie und die Anmeldung liegen nur im `localStorage` des Handys unter dem Präfix `merryhits.`. Alle Seiten unter `dsgamerpro.github.io` teilen sich denselben Speicher, deshalb braucht jede App dort einen eigenen Präfix.
 
-GitHub Pages lässt Browser Dateien 10 Minuten zwischenspeichern. Deshalb hängt an allen CSS-, JS- und Icon-Verweisen eine Versionsnummer (`?v=23`). Bei jeder Änderung überall um eins erhöhen (siehe „Neue Version herausbringen“), dann laden Handys sofort die neuen Dateien.
+GitHub Pages lässt Browser Dateien 10 Minuten zwischenspeichern. Deshalb hängt an allen CSS-, JS- und Icon-Verweisen eine Versionsnummer (`?v=24`). Bei jeder Änderung überall um eins erhöhen (siehe „Neue Version herausbringen“), dann laden Handys sofort die neuen Dateien.
 
 Die frühere Fassung mit gedruckten Karten steckt in der Git-Historie (Commit `02bc33f`).

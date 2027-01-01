@@ -7,8 +7,8 @@
 // Alle drei füllen nach und nach --near am Fenster (0 bis 1), danach richtet sich das Aussehen (css/app.css). Es geht auch ohne
 // Geschick: Mehrere kurze Tipps führen ans Ziel, und über Tastatur oder Vorlesefunktion reicht einer auf den Knopf.
 // Ist der Ton noch gesperrt (App frisch gestartet), geht es erst beim Loslassen weiter, sonst wäre die Feier stumm.
-import { $, h, buzz, calm } from './ui.js?v=23';
-import { sound, soundReady } from './sound.js?v=23';
+import { $, h, buzz, calm } from './ui.js?v=24';
+import { sound, soundReady } from './sound.js?v=24';
 
 const LET_GO = 'jetzt loslassen';
 

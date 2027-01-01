@@ -2,7 +2,7 @@
 // Gesperrt, bis an diesem Handy alle fünf Felder in Renas Comic ausgemalt sind: siehe lock und js/reward.js.
 // Was hier fehlt (einige Texte), kommt aus dem Standard-Design. Ein eigenes Design bauen: siehe README, Abschnitt „Designs“.
 
-import { askTilt, shimmer, redraw } from '../holo.js?v=23';
+import { askTilt, shimmer, redraw } from '../holo.js?v=24';
 
 const noise = (i) => { const s = Math.sin(i * 12.9898) * 43758.5453; return s - Math.floor(s); };
 const rnd = (from, to) => from + Math.random() * (to - from);
@@ -219,7 +219,7 @@ const POWERS = [
   { id: 'mut', name: 'Jetzt erst recht', how: 'Nach einem falsch gelegten Song gleich den nächsten eigenen richtig', got: (f) => f.comeback },
   { id: 'blick', name: 'Röntgenblick', how: 'Song richtig einsortieren, der höchstens ein Jahr neben einer deiner Karten liegt', got: (f) => f.closest <= 1 },
   { id: 'faust', name: 'Superschlag', how: 'Die Partie mit mindestens zwei Karten Vorsprung gewinnen', got: (f) => f.won && f.lead >= 2 },
-].map((p) => ({ ...p, pic: `${IMG}kraft-${p.id}.svg?v=23` }));
+].map((p) => ({ ...p, pic: `${IMG}kraft-${p.id}.svg?v=24` }));
 
 const PLOT = ['Graf Misston hat der Stadt die Musik gestohlen. Nur Rena kann helfen!', 'Ein erster Ton ist zurück. Graf Misston wird nervös.', 'Rena ist ihm auf der Spur.', 'Die halbe Stadt summt schon wieder mit.', 'Nur noch ein Feld bis zum Finale!', 'Ende gut, alles klingt! Rena ist bereit zum Abheben.'];
 
@@ -239,8 +239,8 @@ function comic(done) {
     const [img, ix, iy, size] = p.pic;
     const rays = Array.from({ length: 12 }, (_, k) => { const a = (k / 12) * 6.283 + i; const q = (b) => `${(p.x + 170 * Math.cos(b)).toFixed(0)} ${(p.y + 170 * Math.sin(b)).toFixed(0)}`; return `M${p.x} ${p.y}L${q(a)}L${q(a + 0.26)}Z`; }).join('');
     const scene = ok
-      ? `<path d="M${p.at}Z" fill="${p.ink[0]}"/><path d="${rays}" fill="${p.ink[1]}" opacity=".5"/><rect x="0" y="0" width="360" height="200" fill="url(#rs-dots)"/><image href="${IMG}${img}.webp?v=23" x="${ix}" y="${iy}" width="${size}" height="${size}"/>`
-      : `<path d="M${p.at}Z" fill="#e9e4d6"/><path d="${rays}" fill="none" stroke="#b9b2a0" stroke-width=".8" stroke-dasharray="5 3"/><image href="${IMG}${img}.webp?v=23" x="${ix}" y="${iy}" width="${size}" height="${size}" filter="url(#rs-pencil)" opacity=".34"/><text x="${p.x}" y="${p.y + 15}" text-anchor="middle" font-size="42" fill="#5d5747" class="ask">?</text>`;
+      ? `<path d="M${p.at}Z" fill="${p.ink[0]}"/><path d="${rays}" fill="${p.ink[1]}" opacity=".5"/><rect x="0" y="0" width="360" height="200" fill="url(#rs-dots)"/><image href="${IMG}${img}.webp?v=24" x="${ix}" y="${iy}" width="${size}" height="${size}"/>`
+      : `<path d="M${p.at}Z" fill="#e9e4d6"/><path d="${rays}" fill="none" stroke="#b9b2a0" stroke-width=".8" stroke-dasharray="5 3"/><image href="${IMG}${img}.webp?v=24" x="${ix}" y="${iy}" width="${size}" height="${size}" filter="url(#rs-pencil)" opacity=".34"/><text x="${p.x}" y="${p.y + 15}" text-anchor="middle" font-size="42" fill="#5d5747" class="ask">?</text>`;
     const [word, wx, wy, turn] = p.word;
     const label = ok ? `<g class="wordart" transform="translate(${wx} ${wy}) rotate(${turn})"><path d="${blast(37, 18, 11, i * 5 + 2, 0.78)}" fill="#fff" stroke="#0a1136" stroke-width="2"/><text text-anchor="middle" y="5.500" font-size="15" fill="#e3142e">${word}</text></g>` : '';
     return `<g clip-path="url(#rs-${p.id})">${scene}</g><path d="M${p.at}Z" fill="none" stroke="#0a1136" stroke-width="3.200" stroke-linejoin="round"/>${label}`;
@@ -278,7 +278,7 @@ export default {
     how: 'Male mit deinen Superkräften Renas Comic aus',
     shadow: `${IMG}locked.webp`,
     still: `${IMG}unlock.webp`,
-    foil: `${IMG}unlock-folie.webp?v=23`,
+    foil: `${IMG}unlock-folie.webp?v=24`,
     lights: [[22.3, 82.6, 12], [53.7, 90.2, 15], [85.7, 80.7, 12], [9, 68.2, 10], [50.2, 68.2, 13], [11.5, 36.5, 9], [39, 51, 8], [58, 51, 8], [91.6, 37.9, 10], [74.6, 85.2, 8]], // Sterne im Bild: links, oben, Größe in Prozent
     colors: ['#ffd24d', '#ff3b4e', '#3f7bff', '#ffffff', '#ffe9a6', '#9ef0ff'],
     gesture: 'lift',

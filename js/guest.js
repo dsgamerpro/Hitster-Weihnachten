@@ -2,11 +2,11 @@
 //
 // Nebenbei hält jeder Gast eine Sicherung der Partie (backup.js). Meldet sich der Gastgeber nicht mehr, übernimmt einer
 // der Gäste. Wer, steht für alle gleich fest (heirs), und vorher wird gefragt, ob ihn wirklich niemand mehr hört.
-import { Room, canZip } from './net.js?v=23';
-import { PROTO } from './host.js?v=23';
-import { rebuild, heirs } from './backup.js?v=23';
-import { faceKey } from './faces.js?v=23';
-import { isLoggedIn } from './spotify.js?v=23';
+import { Room, canZip } from './net.js?v=24';
+import { PROTO } from './host.js?v=24';
+import { rebuild, heirs } from './backup.js?v=24';
+import { faceKey } from './faces.js?v=24';
+import { isLoggedIn } from './spotify.js?v=24';
 
 const HI = 4000;       // so oft ein Lebenszeichen
 const LOST = 10_000;   // so lange nichts vom Gastgeber gehört: Verbindung hakt

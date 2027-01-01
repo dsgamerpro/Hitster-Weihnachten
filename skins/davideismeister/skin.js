@@ -2,7 +2,7 @@
 // Gesperrt, bis an diesem Handy 60 Meter Eis glatt sind: siehe lock und js/reward.js.
 // Was hier fehlt (einige Texte), kommt aus dem Standard-Design. Ein eigenes Design bauen: siehe README, Abschnitt „Designs“.
 
-import { askTilt, shimmer, redraw } from '../holo.js?v=23';
+import { askTilt, shimmer, redraw } from '../holo.js?v=24';
 
 const noise = (i) => { const s = Math.sin(i * 12.9898) * 43758.5453; return s - Math.floor(s); };
 const rnd = (from, to) => from + Math.random() * (to - from);
@@ -166,7 +166,7 @@ const fx = {
     layer('arena', `<svg ${SIZE()}><defs><linearGradient id="deBeam0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9f6ff" stop-opacity=".6"/><stop offset="1" stop-color="#c9f6ff" stop-opacity="0"/></linearGradient><linearGradient id="deBeam1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb066" stop-opacity=".55"/><stop offset="1" stop-color="#ffb066" stop-opacity="0"/></linearGradient></defs>${beams}${snow}</svg>`, 6400);
   },
   /** Neue Partie: David fährt mit der Maschine unten durchs Bild, dahinter glänzt das Eis */
-  start({ layer }) { layer('drive', `<i class="wet"></i><img src="${IMG}unlock.webp?v=23" alt="">`, 1900); },
+  start({ layer }) { layer('drive', `<i class="wet"></i><img src="${IMG}unlock.webp?v=24" alt="">`, 1900); },
   /** Frisch angezogen */
   worn(kit) { fx.start(kit); askTilt(true); },
   /** David angetippt: Eis spritzt, die Tasten blitzen */
@@ -225,7 +225,7 @@ function rink(n) {
     <g opacity=".72">${line(20, '#2a6fe0', 5)}${line(40, '#2a6fe0', 5)}${line(30, '#f0442e', 4)}</g><g opacity=".5">${line(4, '#f0442e', 2)}${line(56, '#f0442e', 2)}</g>
     ${n > 0 && n < METERS ? `<path class="wetline" d="${edge}" stroke="url(#deHolo)" stroke-width="5" stroke-linecap="round"/>` : ''}
     <path d="M0 ${BOT}H360V186H0z" fill="#0b2340"/><path d="M0 ${BOT}H360" stroke="#ff8d2b" stroke-width="3"/>${posts}
-    <ellipse cx="${(cart + size * 0.48).toFixed(1)}" cy="160" rx="42" ry="4" fill="#04101f" opacity=".3"/><image href="${IMG}unlock.webp?v=23" x="${cart.toFixed(1)}" y="${160 - size * 0.92}" width="${size}" height="${size}"/></svg>`;
+    <ellipse cx="${(cart + size * 0.48).toFixed(1)}" cy="160" rx="42" ry="4" fill="#04101f" opacity=".3"/><image href="${IMG}unlock.webp?v=24" x="${cart.toFixed(1)}" y="${160 - size * 0.92}" width="${size}" height="${size}"/></svg>`;
 }
 
 const MOODS = [
@@ -282,9 +282,9 @@ export default {
     unit: (n) => (n === 1 ? 'ein Meter' : `${n} Meter`),
     picture: rink,
     list: [
-      { name: 'Richtiger Song', how: 'Jeder zählt, auch die der anderen an diesem Handy', worth: '+1 m', pic: `${IMG}eis-song.svg?v=23` },
-      { name: 'Hattrick', how: 'Drei richtige Songs in Folge', worth: '+3 m', pic: `${IMG}eis-hattrick.svg?v=23` },
-      { name: 'Partie gewonnen', how: 'Der Pokal bringt ein Extrastück', worth: '+5 m', pic: `${IMG}eis-pokal.svg?v=23` },
+      { name: 'Richtiger Song', how: 'Jeder zählt, auch die der anderen an diesem Handy', worth: '+1 m', pic: `${IMG}eis-song.svg?v=24` },
+      { name: 'Hattrick', how: 'Drei richtige Songs in Folge', worth: '+3 m', pic: `${IMG}eis-hattrick.svg?v=24` },
+      { name: 'Partie gewonnen', how: 'Der Pokal bringt ein Extrastück', worth: '+5 m', pic: `${IMG}eis-pokal.svg?v=24` },
     ],
     words: {
       place: 'Davids Eisfläche',
@@ -300,7 +300,7 @@ export default {
     how: 'Mach mit David 60 Meter Eis spiegelglatt',
     shadow: `${IMG}locked.webp`,
     still: `${IMG}unlock.webp`,
-    foil: `${IMG}unlock-folie.webp?v=23`,
+    foil: `${IMG}unlock-folie.webp?v=24`,
     lights: [[45.9, 35.5, 20], [8.3, 72.3, 13], [24.3, 72.6, 13], [55.4, 54.7, 12], [71.5, 15.3, 8], [40, 79, 9], [66.500, 77, 9], [90, 74, 10], [12, 46, 9]], // Rundumlicht, Scheinwerfer, Glanzpunkte: links, oben, Größe in Prozent
     colors: ['#8fe9f8', '#ffffff', '#ff8d2b', '#d8c6ff', '#4f9dff', '#ffd0a0'],
     gesture: 'wipe',

@@ -1,5 +1,5 @@
 // Kleine Bausteine für die Oberfläche: Elemente bauen, Hinweise, Fenster, Konfetti.
-import { currentSkin } from './skin.js?v=23';
+import { currentSkin } from './skin.js?v=24';
 
 export const $ = (s, root = document) => root.querySelector(s);
 
@@ -75,9 +75,13 @@ export const calm = () => root.hasAttribute('data-saver') || matchMedia('(prefer
 // Alles, was sich endlos bewegt, hält Prozessor und Bildschirm wach und macht das Handy warm. Deshalb steht die Deko
 // während einer Partie immer still, und nach ein paar Sekunden ohne Berührung ruht auch der Rest (app.css, „Akku
 // schonen“). Nur die Schallplatte dreht sich weiter, solange ein Song läuft.
+// Hauptmenü, Skins und Siegerehrung ruhen nie: Dort sind die Bewegungen zum Anschauen da.
 
 const root = document.documentElement;
 const REST = 10_000;
+const SHOW = ['menu', 'skins', 'end'];
+const onShow = () => SHOW.includes(document.body.dataset.screen);
+let resting = false;
 let restTimer = 0;
 const restHooks = [];
 /** fn(ruht) wird gerufen, wenn das Handy zur Ruhe kommt oder wieder aufwacht. */
@@ -86,13 +90,13 @@ export const onRest = (fn) => { restHooks.push(fn); };
 export function stir() {
   clearTimeout(restTimer);
   restTimer = setTimeout(rest, REST, true);
-  if (root.hasAttribute('data-rest')) rest(false);
+  if (resting) rest(false);
 }
-function rest(on) { root.toggleAttribute('data-rest', on); mood(); restHooks.forEach((fn) => fn(on)); }
+function rest(on) { resting = on; root.toggleAttribute('data-rest', on && !onShow()); mood(); restHooks.forEach((fn) => fn(on)); }
 /** Neigungssensor und Glanz der Holo-Designs laufen nur, wo man sie sieht. Die Designs hören auf dieses Ereignis. */
 let lively = null;
 export function mood() {
-  const now = !root.hasAttribute('data-rest') && !root.hasAttribute('data-saver') && document.visibilityState === 'visible' && ['menu', 'end', 'skins'].includes(document.body.dataset.screen);
+  const now = !root.hasAttribute('data-rest') && !root.hasAttribute('data-saver') && document.visibilityState === 'visible' && onShow();
   if (now !== lively) { lively = now; document.dispatchEvent(new CustomEvent('lebendig', { detail: now })); }
 }
 export const isLively = () => !!lively;
